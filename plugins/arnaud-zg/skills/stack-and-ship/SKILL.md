@@ -4,7 +4,7 @@ description:
   Ships a change from branch to stacked pull request by a project's house rules: branch names, the
   TDD commit sequence, a commit linter before each commit, `git commit -F` with explicit paths, the
   checks before a push, the PR body from the project's template checked by a script, changelog
-  entry, type label, board estimate, and one stack per phase that never force-pushes. Use when
+  entry, labels the project asks for, board estimate, and one stack per phase that never force-pushes. Use when
   committing, pushing, opening or updating a PR, stacking PRs for a phase, or when asked to "ship
   this", "open the PR", "commit this", "stack these PRs" or "is this PR ready".
 argument-hint: "[commit|pr|stack] [<issue number>] [--project <file>] [--bind <binding>]"

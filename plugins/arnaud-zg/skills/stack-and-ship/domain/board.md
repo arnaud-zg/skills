@@ -10,5 +10,5 @@ names. With no board bound, this page is skipped and the step says so.
 | its PR is open                            | the PR on the board with the issue's estimate, the issue to In review |
 | it is done but a person must configure it | the issue to Waiting, with a comment naming what to do                |
 
-Labels: every issue and PR gets its type label. Never apply a review label yourself: it records a
-human review.
+Labels: only those the adapter's Conventions name; none named, none applied. Never apply a review
+label yourself: it records a human review.
