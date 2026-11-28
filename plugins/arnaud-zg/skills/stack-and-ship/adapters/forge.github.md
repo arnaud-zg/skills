@@ -10,13 +10,13 @@ binds: the GitHub CLI, gh, and GitHub's stacks REST API
 
 ## Issues and pull requests
 
-| The step says           | Run                                                                                                      |
-| ----------------------- | -------------------------------------------------------------------------------------------------------- |
-| read the issue          | `gh issue view <N>`                                                                                      |
-| open the pull request   | `gh pr create --base <base> --head <branch> --title "<title>" --label "<type label>" --body-file <file>` |
-| update its body         | `gh pr edit <PR> --body-file <file>`                                                                     |
-| comment                 | `gh issue comment <N> --body-file <file>` (`gh pr comment` for a pull request)                           |
-| the issue's or PR's URL | `gh issue view <N> --json url --jq .url`, `gh pr view <PR> --json url --jq .url`                         |
+| The step says           | Run                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| read the issue          | `gh issue view <N>`                                                                                                |
+| open the pull request   | `gh pr create --base <base> --head <branch> --title "<title>" --body-file <file>`, `--label <l>` per adapter label |
+| update its body         | `gh pr edit <PR> --body-file <file>`                                                                               |
+| comment                 | `gh issue comment <N> --body-file <file>` (`gh pr comment` for a pull request)                                     |
+| the issue's or PR's URL | `gh issue view <N> --json url --jq .url`, `gh pr view <PR> --json url --jq .url`                                   |
 
 ## Stacks
 

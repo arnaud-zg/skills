@@ -18,8 +18,8 @@
    - screenshots for a UI change (the project's UI verify skill), or a line saying there is none;
    - a Mermaid diagram, if any, with explicit edges (`A --> C`, no `&`, no `\n` in labels);
    - nothing the adapter's PR rules ban.
-6. **Check it**, then open it through the `forge` port with its type label (base = the previous
-   step's branch in a stack):
+6. **Check it**, then open it through the `forge` port, with the labels the adapter names (base =
+   the previous step's branch in a stack):
 
    ```sh
    node ${CLAUDE_SKILL_DIR}/scripts/check-pr.mjs --title "<title>" --branch <branch> --body <file>
