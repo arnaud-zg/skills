@@ -1,5 +1,28 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.13.0
+
+### Minor Changes
+
+- [#90](https://github.com/arnaud-zg/skills/pull/90)
+  [`d98e62c`](https://github.com/arnaud-zg/skills/commit/d98e62c31b7c8410806d1e4e951fb04ef7914ecc)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Score each glance-audit comment from 1 to 10
+  with a reason, and write each Challenge and Ask as Problem, Proposal and Example. glance-first
+  draws copy snippets as review cards with a score meter, a collapsed reason and a Posted tick.
+
+- [#91](https://github.com/arnaud-zg/skills/pull/91)
+  [`cf7f657`](https://github.com/arnaud-zg/skills/commit/cf7f657582e368ed3adf5d5e8dbc6278a7fb7e1a)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - stack-and-ship applies only the labels a
+  project's adapter names, and none when it names none. A PR title already carries its type, so a
+  type label is opt-in.
+
+### Patch Changes
+
+- [#92](https://github.com/arnaud-zg/skills/pull/92)
+  [`47e2a99`](https://github.com/arnaud-zg/skills/commit/47e2a999e209fcc382056f169e43337d8df4cb81)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Releases go through shiplane
+  0.6.0-nightly.21, and each shipped pull request gets a release comment.
+
 ## 0.12.0
 
 ### Minor Changes
