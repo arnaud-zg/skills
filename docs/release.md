@@ -13,21 +13,20 @@ pnpm release    # opens the release PR, waits for its merge, then tags and creat
 in `shiplane.config.ts`. Each plugin has its own version, changelog (`plugins/<name>/CHANGELOG.md`)
 and `<name>--v<version>` tag.
 
-## 1. Write the commit subject
+## 1. Add a changeset
 
-Pull requests are squash merged, so a PR's title is its commit subject. Without its type and PR
-number, that subject is what users read. Only commits touching `plugins/<name>/` count.
+A pull request that should release a plugin carries a changeset. Its text is the changelog line
+users read, linked to the PR and its author.
 
-| Subject                              | In the changelog                        |
-| ------------------------------------ | --------------------------------------- |
-| `feat`, `fix`, `perf`                | one line each                           |
-| `docs`, `test`, `chore`, `refactor`… | the latest one, if nothing else has one |
+```sh
+pnpm changeset    # or: pnpm changeset add --minor @arnaud-zg/plugin-<name> -m "What users can now do."
+```
 
-The commits set the bump. `feat` is a minor. A subject marked `!` is a major (a minor below 1.0).
-Anything else is a patch. `pnpm release` turns these commits into a changeset and
-`changeset version` consumes it in the release PR. There is never one to create, commit or delete.
+Match the bump to the PR title: `feat` is a minor, `fix` a patch, and a title marked `!` a major (a
+minor below 1.0). A plugin with no changeset is not released, and a PR that releases nothing needs
+none. `changeset version` consumes every changeset in the release PR.
 
-A new plugin has no commits to read. It starts at `0.1.0` from the template, with a `CHANGELOG.md`
+A new plugin needs no changeset. It starts at `0.1.0` from the template, with a `CHANGELOG.md`
 holding that version's notes. `marketplace.unit.test.ts` fails on a plugin with no section for its
 version. Once it merges, `pnpm release` tags it.
 
@@ -36,14 +35,14 @@ version. Once it merges, `pnpm release` tags it.
 Run `pnpm release` from an up-to-date `main` with a clean working tree. It refuses anything else. It
 reads where things stand first, so each run picks up where the last one stopped:
 
-| Where things stand             | What `pnpm release` does                                                            |
-| ------------------------------ | ----------------------------------------------------------------------------------- |
-| commits pending, no release PR | shows each plugin's next version, asks which to release, then opens the release PR  |
-| a release PR is open           | waits for its merge: merge it on GitHub, or press `m` to merge it from the terminal |
-| merged or new, not tagged yet  | tags each plugin `<name>--v<version>` and creates its GitHub release                |
-| nothing pending                | says so and stops                                                                   |
+| Where things stand            | What `pnpm release` does                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| changesets pending, no PR     | shows each plugin's next version, asks which to release, then opens the release PR  |
+| a release PR is open          | waits for its merge: merge it on GitHub, or press `m` to merge it from the terminal |
+| merged or new, not tagged yet | tags each plugin `<name>--v<version>` and creates its GitHub release                |
+| nothing pending               | says so and stops                                                                   |
 
-To hold a plugin back, untick it at that first question: its commits wait for the next release.
+To hold a plugin back, untick it at that first question: its changesets wait for the next release.
 
 The release PR branches off `main`, because `main` is protected. It holds each plugin's new version,
 in `package.json` and every agent manifest, and its changelog.
