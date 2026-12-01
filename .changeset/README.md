@@ -1,6 +1,6 @@
 # Changesets
 
-This folder is shiplane's. `pnpm release` writes a changeset here from the commits since each
-plugin's last tag, and `changeset version` consumes it in the release PR, so it stays empty between
-releases and nothing here is written by hand. Plugins are private packages: changesets versions them
-and writes their changelogs, and never publishes them to npm.
+Each PR that should release a plugin adds a changeset here with `pnpm changeset`, and
+`changeset version` consumes them all in the release PR that `pnpm release` (shiplane) opens. A
+plugin with no changeset is not released. Plugins are private packages: changesets versions them and
+writes their changelogs, and never publishes them to npm.

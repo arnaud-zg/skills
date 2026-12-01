@@ -11,6 +11,9 @@ importers:
       '@arnaud-zg/configs':
         specifier: ^0.3.2
         version: 0.3.2(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.3)(typescript@6.0.3))(@commitlint/config-conventional@21.2.4)(@eslint/js@9.39.5)(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.9.10))(eslint-config-prettier@10.1.8(eslint@9.39.5(jiti@2.7.0)))(eslint@9.39.5(jiti@2.7.0))(lefthook@2.2.2)(prettier-plugin-packagejson@3.0.3(prettier@3.9.10))(prettier@3.9.10)(remark-cli@12.0.1)(remark-frontmatter@5.0.0)(remark-gfm@4.0.1)(remark-preset-lint-recommended@7.0.1)(typescript-eslint@8.72.1(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)
+      '@changesets/changelog-github':
+        specifier: ^2.0.0
+        version: 2.0.0
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.0.3
@@ -27,14 +30,14 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.9.10)
       '@shiplane/changesets':
-        specifier: 0.4.2
-        version: 0.4.2(shiplane@0.4.2)
+        specifier: 0.6.0-nightly.21
+        version: 0.6.0-nightly.21(shiplane@0.6.0-nightly.21)
       '@shiplane/git':
-        specifier: 0.4.2
-        version: 0.4.2(shiplane@0.4.2)
+        specifier: 0.6.0-nightly.21
+        version: 0.6.0-nightly.21(shiplane@0.6.0-nightly.21)
       '@shiplane/github':
-        specifier: 0.4.2
-        version: 0.4.2(shiplane@0.4.2)
+        specifier: 0.6.0-nightly.21
+        version: 0.6.0-nightly.21(shiplane@0.6.0-nightly.21)
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5
@@ -69,8 +72,8 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1
       shiplane:
-        specifier: 0.4.2
-        version: 0.4.2
+        specifier: 0.6.0-nightly.21
+        version: 0.6.0-nightly.21
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -197,6 +200,10 @@ packages:
     resolution: {integrity: sha512-3Dst2Ime2Op5nd4XmWJLPIgp11ZFqJqSkVug9izK6TDcIV4YlhPS4ECbEVR+eGI0bk0r1ItogD4j2Oli87bJrA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
+  '@changesets/changelog-github@2.0.0':
+    resolution: {integrity: sha512-i2c9rub+cYmgzYZ+xc6cFP/mOXRkd0pgcINOdsjC2rVGBWw95Kds7Nfpl9PHIB7QSmTfQdvkThVaUeYsW9tI8w==}
+    engines: {node: ^22.11 || ^24 || >=26}
+
   '@changesets/cli@3.0.3':
     resolution: {integrity: sha512-L1i67bMfkK6iC/kDejuNO4pFgTRcWIObsD6Qof2woP1I4M8tj17DGlcpRaTzTv1DYSP5EMwWdEtR8X0Pj5Jg3Q==}
     engines: {node: ^22.11 || ^24 || >=26, npm: '>=10.9.0', pnpm: '>=10.0.0', yarn: '>=4.5.2'}
@@ -216,6 +223,10 @@ packages:
 
   '@changesets/get-dependents-graph@3.0.0':
     resolution: {integrity: sha512-ji/t5wFA1zREKXRUePE6Qi+Qu2UgxCeSSGQrphezwvQZrp49B7sJ+8+wvM0tA7zPeSxYKCojDy3WWgrl+s+awg==}
+    engines: {node: ^22.11 || ^24 || >=26}
+
+  '@changesets/get-github-info@1.0.1':
+    resolution: {integrity: sha512-ifLQCky/ZtDgZ4xCiUMjnLZSJ8xk52iIzMJbBBPlZWjr2CiTNTaTDddIVWKicrUAdWuLWL7PUw2fNa1yPwLpIg==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/git@4.0.1':
@@ -242,24 +253,28 @@ packages:
     resolution: {integrity: sha512-c5GoiQyt3pxiXjrWSNoP8/GRf4kG+VnKzovx1OQM8dYYALlSwgedmkPmJ+ZqGxqwg9D3Bkj85Uo4KLd5BN3A0w==}
     engines: {node: ^22.11 || ^24 || >=26}
 
+  '@changesets/types@7.1.0':
+    resolution: {integrity: sha512-UmpOTft7EIMCJRpLy5oy8rLNXdyhTBMMOaNi5t4B/2zEiluyys3pKc1jBXDE22SXmmwMgKtJ/m2qxgD/w1iJJA==}
+    engines: {node: ^22.11 || ^24 || >=26}
+
   '@changesets/write@1.0.1':
     resolution: {integrity: sha512-q/ThtP9gcnEP6xlv7LrY26C2mHqdGBti/MmOVngt/M/oIGYkssmQGxPK9WzBNt2juVcH/vml2WQ+ra8LXYOTaA==}
     engines: {node: ^22.11 || ^24 || >=26}
-
-  '@clack/core@1.4.3':
-    resolution: {integrity: sha512-/kr3UWNtdJfxZtPgDqUOmG2pvwlmcLGheex5yiZKdwbzZJxhV+HMNR9QNmyY5cGwTNV6LrR7Jtp+KjhUAP1qBQ==}
-    engines: {node: '>= 20.12.0'}
 
   '@clack/core@1.5.1':
     resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}
     engines: {node: '>= 20.12.0'}
 
-  '@clack/prompts@1.7.0':
-    resolution: {integrity: sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A==}
+  '@clack/core@1.6.0':
+    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
     engines: {node: '>= 20.12.0'}
 
   '@clack/prompts@1.8.1':
     resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}
+    engines: {node: '>= 20.12.0'}
+
+  '@clack/prompts@1.9.0':
+    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
 
   '@commitlint/cli@21.2.4':
@@ -771,20 +786,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@shiplane/changesets@0.4.2':
-    resolution: {integrity: sha512-eNDhhuCL0x7LVJVwk+1trXZ7UQzHJhGZqMQY2QKjE/9ssHgvsoEBzppXlaNQupvOctK+wl56PzcsOgYk41xNDA==}
+  '@shiplane/changesets@0.6.0-nightly.21':
+    resolution: {integrity: sha512-noiNlwDmdR2t/1na5qj7Ce0kkoV/wd+EEzSVC9zjBjoxgQwWex59uO2+4ANO/L17rmM1qAbRwzKXEZ45E5JlTQ==}
     peerDependencies:
-      shiplane: 0.4.2
+      shiplane: 0.6.0-nightly.21
 
-  '@shiplane/git@0.4.2':
-    resolution: {integrity: sha512-VsVrSifj5fRTDOAwoea/tZs7E2c2pD9hXstQwMrH7WNAksOGJUYlFNFe/xP3K5KUIT/rAyRG7WSNwn2AtbbmmA==}
+  '@shiplane/git@0.6.0-nightly.21':
+    resolution: {integrity: sha512-kIEuvR9m+bsmQVC9CTzgpK4EmkFkKTTR6JeM+vPizYoaHrNzHK+Ph9LdVREiFkWYMICCWvgXhE2zatmgFZYkBA==}
     peerDependencies:
-      shiplane: 0.4.2
+      shiplane: 0.6.0-nightly.21
 
-  '@shiplane/github@0.4.2':
-    resolution: {integrity: sha512-0cEX7TH2uTwSfZXYscB5E8UUfwXr3DO5Dx9kfDHO7XWADcOl+RIPCcfGXxAyO05HVTvY5jqRbgHdEWbJLYvLeg==}
+  '@shiplane/github@0.6.0-nightly.21':
+    resolution: {integrity: sha512-zxYkezoNeCz1t1ugzAbaqU/65RSXhrsKdPnVuDpTBa+g80FWmkaZrE3WUlBaTpSVHC0ME82sVQQvYYIQcvlhNA==}
     peerDependencies:
-      shiplane: 0.4.2
+      shiplane: 0.6.0-nightly.21
 
   '@simple-libs/child-process-utils@2.0.0':
     resolution: {integrity: sha512-dvNoRKLijXnD0XoJAz94pbNuB5GQgDr55UhpSPhffDkTT0Cmcqh9jSCOtwfT2d4H6MI9E7c4SgtMuJXZ6F3c6A==}
@@ -1047,6 +1062,10 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
+    engines: {node: '>=22'}
+
   character-entities-html4@2.1.0:
     resolution: {integrity: sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==}
 
@@ -1132,6 +1151,9 @@ packages:
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
+
+  dataloader@2.2.3:
+    resolution: {integrity: sha512-y2krtASINtPFS1rSDjacrFgn1dcUuoREVabwlOGOe4SdxenREqwjwjElAdwvbGM7kgZz9a3KVicWR7vcz8rnzA==}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -1841,9 +1863,9 @@ packages:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
 
-  ora@9.4.1:
-    resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
-    engines: {node: '>=20'}
+  ora@10.0.0:
+    resolution: {integrity: sha512-jlxvSlLi1aKgPUnRf8NMjwyor1CM4K+faxuycHYTvygjjtkM596tQBXGEp/PQAVqzftrCBMRJlw6+RAJS5nOtQ==}
+    engines: {node: '>=22'}
 
   p-limit@3.1.0:
     resolution: {integrity: sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ==}
@@ -2073,8 +2095,8 @@ packages:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
 
-  shiplane@0.4.2:
-    resolution: {integrity: sha512-fvDz+L/ZMHNPmtpc257wsmzk5np9L6aP1fvrjxZGyWhVTOzyHvq4eNp+dlkqE1eC5UcQKNmHsi4NWZGqSBTsjg==}
+  shiplane@0.6.0-nightly.21:
+    resolution: {integrity: sha512-giTKfk5rIOPUiQ5sHtOK7WIXqM9svnRnZjhHM1cCNjS5fvNOZ5h0F4VlZoEBwezJHcuZfcHBzpF8GsjVWcHIvg==}
     hasBin: true
 
   siginfo@2.0.0:
@@ -2086,6 +2108,10 @@ packages:
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
+
+  sisteransi@2.0.0:
+    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+    engines: {node: '>=20'}
 
   sort-object-keys@2.1.0:
     resolution: {integrity: sha512-SOiEnthkJKPv2L6ec6HMwhUcN0/lppkeYuN1x63PbyPRrgSPIuBJCiYxYyvWRTtjMlOi14vQUCGUJqS6PLVm8g==}
@@ -2420,11 +2446,6 @@ packages:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
 
-  yaml@2.9.0:
-    resolution: {integrity: sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
-
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
     engines: {node: '>= 14.6'}
@@ -2445,9 +2466,6 @@ packages:
   yoctocolors@2.2.0:
     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
     engines: {node: '>=18'}
-
-  zod@4.3.6:
-    resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
@@ -2545,6 +2563,11 @@ snapshots:
     dependencies:
       '@changesets/types': 7.0.0
 
+  '@changesets/changelog-github@2.0.0':
+    dependencies:
+      '@changesets/get-github-info': 1.0.1
+      '@changesets/types': 7.1.0
+
   '@changesets/cli@3.0.3':
     dependencies:
       '@changesets/apply-release-plan': 8.1.1
@@ -2589,6 +2612,10 @@ snapshots:
       '@changesets/types': 7.0.0
       semver: 7.8.5
 
+  '@changesets/get-github-info@1.0.1':
+    dependencies:
+      dataloader: 2.2.3
+
   '@changesets/git@4.0.1':
     dependencies:
       '@changesets/errors': 1.0.0
@@ -2620,28 +2647,24 @@ snapshots:
 
   '@changesets/types@7.0.0': {}
 
+  '@changesets/types@7.1.0': {}
+
   '@changesets/write@1.0.1':
     dependencies:
       '@changesets/format': 0.1.3
       '@changesets/types': 7.0.0
       human-id: 4.2.2
 
-  '@clack/core@1.4.3':
-    dependencies:
-      fast-wrap-ansi: 0.2.2
-      sisteransi: 1.0.5
-
   '@clack/core@1.5.1':
     dependencies:
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
 
-  '@clack/prompts@1.7.0':
+  '@clack/core@1.6.0':
     dependencies:
-      '@clack/core': 1.4.3
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 1.0.5
+      sisteransi: 2.0.0
 
   '@clack/prompts@1.8.1':
     dependencies:
@@ -2649,6 +2672,13 @@ snapshots:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
+
+  '@clack/prompts@1.9.0':
+    dependencies:
+      '@clack/core': 1.6.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.2
+      sisteransi: 2.0.0
 
   '@commitlint/cli@21.2.4(conventional-commits-parser@7.1.3)(typescript@6.0.3)':
     dependencies:
@@ -3091,17 +3121,18 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.66.0':
     optional: true
 
-  '@shiplane/changesets@0.4.2(shiplane@0.4.2)':
+  '@shiplane/changesets@0.6.0-nightly.21(shiplane@0.6.0-nightly.21)':
     dependencies:
-      shiplane: 0.4.2
+      '@changesets/config': 4.0.1
+      shiplane: 0.6.0-nightly.21
 
-  '@shiplane/git@0.4.2(shiplane@0.4.2)':
+  '@shiplane/git@0.6.0-nightly.21(shiplane@0.6.0-nightly.21)':
     dependencies:
-      shiplane: 0.4.2
+      shiplane: 0.6.0-nightly.21
 
-  '@shiplane/github@0.4.2(shiplane@0.4.2)':
+  '@shiplane/github@0.6.0-nightly.21(shiplane@0.6.0-nightly.21)':
     dependencies:
-      shiplane: 0.4.2
+      shiplane: 0.6.0-nightly.21
 
   '@simple-libs/child-process-utils@2.0.0':
     dependencies:
@@ -3389,6 +3420,8 @@ snapshots:
 
   chalk@5.6.2: {}
 
+  chalk@6.0.1: {}
+
   character-entities-html4@2.1.0: {}
 
   character-entities-legacy@3.0.0: {}
@@ -3473,6 +3506,8 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
+
+  dataloader@2.2.3: {}
 
   debug@4.4.3:
     dependencies:
@@ -4340,9 +4375,9 @@ snapshots:
       type-check: 0.4.0
       word-wrap: 1.2.5
 
-  ora@9.4.1:
+  ora@10.0.0:
     dependencies:
-      chalk: 5.6.2
+      chalk: 6.0.1
       cli-cursor: 5.0.0
       cli-spinners: 3.4.0
       is-interactive: 2.0.0
@@ -4714,19 +4749,21 @@ snapshots:
 
   shell-quote@1.12.0: {}
 
-  shiplane@0.4.2:
+  shiplane@0.6.0-nightly.21:
     dependencies:
-      '@clack/prompts': 1.7.0
+      '@clack/prompts': 1.9.0
       jiti: 2.7.0
-      ora: 9.4.1
-      yaml: 2.9.0
-      zod: 4.3.6
+      ora: 10.0.0
+      yaml: 2.9.1
+      zod: 4.6.7
 
   siginfo@2.0.0: {}
 
   signal-exit@4.1.0: {}
 
   sisteransi@1.0.5: {}
+
+  sisteransi@2.0.0: {}
 
   sort-object-keys@2.1.0: {}
 
@@ -5136,8 +5173,6 @@ snapshots:
 
   y18n@5.0.8: {}
 
-  yaml@2.9.0: {}
-
   yaml@2.9.1: {}
 
   yargs-parser@22.0.0: {}
@@ -5154,8 +5189,6 @@ snapshots:
   yocto-queue@0.1.0: {}
 
   yoctocolors@2.2.0: {}
-
-  zod@4.3.6: {}
 
   zod@4.6.7: {}
 

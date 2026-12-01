@@ -23,8 +23,11 @@ cap, long output goes to a file returned by path, and mechanical lanes use a che
 
 See [docs/release.md](./docs/release.md). `main` is protected by a Lefthook hook, so the version
 bump goes through the release PR that `pnpm release` (shiplane) opens; after the merge, it tags.
-Commit subjects become each release's changelog lines, so write them for users. Don't bump, commit
-or tag directly on `main`.
+Don't bump, commit or tag directly on `main`. Versions come from changesets
+(`changesetsVersioning()`): a PR that should release a plugin carries one from `pnpm changeset` (or
+`pnpm changeset add --patch|--minor|--major <package> -m "<what changed>"`), its bump matching the
+PR title (`feat` minor, `fix` patch, `!` major, minor below 1.0). No changeset, nothing released; a
+PR that releases nothing needs none.
 
 ## Before committing
 
