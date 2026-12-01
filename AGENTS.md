@@ -18,8 +18,9 @@ the ones in [CLAUDE.md](./CLAUDE.md), which Claude Code reads: follow both the s
 ## Releasing
 
 See [docs/release.md](./docs/release.md). Never bump a version, commit or tag on `main` directly:
-`pnpm release` (shiplane) opens the release PR and writes the version into every manifest. Commit
-subjects become each release's changelog lines, so write them for users.
+`pnpm release` (shiplane) opens the release PR and writes the version into every manifest. A PR that
+should release a plugin carries a changeset from `pnpm changeset`, its bump matching the PR title
+(`feat` minor, `fix` patch, `!` major, minor below 1.0). No changeset, nothing released.
 
 ## Before committing
 

@@ -78,7 +78,7 @@ describe("a plugin added to the marketplace", () => {
   });
 
   test("has a changelog section for its version, so its GitHub release has real notes", () => {
-    // shiplane reads a release's notes from this section. A later release writes it from commits; a
+    // shiplane reads a release's notes from this section. A later release writes it from changesets; a
     // new plugin has none to read, so it carries its own from the template.
     for (const name of pluginDirs) {
       const pkg = readJson(path.join(pluginsDir, name, "package.json"));
