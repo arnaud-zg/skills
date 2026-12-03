@@ -5,7 +5,8 @@ fix stacks on the one booked before it.
 
 ## 1. Gather
 
-1. List the skills the session fired, or only those named as arguments.
+1. List the skills the session fired, or only those named as arguments. The retro is one of them
+   when the person later found what an earlier retro booked as 0 findings or dropped.
 2. Read each bound `feedback` adapter and write one line per friction. An adapter with nothing to
    read writes `<adapter>: nothing recorded`, which is not a zero.
 
