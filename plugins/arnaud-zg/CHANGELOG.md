@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.13.1
+
+### Patch Changes
+
+- [#94](https://github.com/arnaud-zg/skills/pull/94)
+  [`b62b4c9`](https://github.com/arnaud-zg/skills/commit/b62b4c9f6f207d1a01b336359f0765491ecc4e22)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - skill-retro: a gate the session obeyed that
+  the person questions or the record contradicts is a `wrong` finding, and the retro is in scope
+  when a person later finds what an earlier retro missed.
+
 ## 0.13.0
 
 ### Minor Changes
