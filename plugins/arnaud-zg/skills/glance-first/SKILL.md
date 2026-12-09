@@ -44,4 +44,5 @@ lists the targets and the adapter that answers each.
 | -------------------------------------------------- | ----------------------------------------------------- |
 | [domain/brief.md](domain/brief.md)                 | writing the brief: its fields, its limits, its budget |
 | [domain/pictures.md](domain/pictures.md)           | choosing a block's picture and marking what changed   |
+| [domain/design.md](domain/design.md)               | drawing the artifact page: the ten rules it follows   |
 | [scripts/check-brief.mjs](scripts/check-brief.mjs) | checking a brief file before it is drawn              |

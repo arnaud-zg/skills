@@ -24,7 +24,8 @@ into the brief's `convention`. The check holds them. It prints the body. Posting
 Ask for an _artifact page_. It starts from `adapters/report-template.html`. The numbers become one
 ruled strip and the goals a ladder. The steps become a dataflow with their owners, and the
 interfaces a ports table. Each comment is a readable sheet with a Copy button. A revision
-republishes to the same address.
+republishes to the same address. The rules the page follows are in
+[`domain/design.md`](../../skills/glance-first/domain/design.md).
 
 ## Show who owns what
 

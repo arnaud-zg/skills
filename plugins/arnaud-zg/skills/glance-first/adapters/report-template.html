@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Release gate report</title>
+    <title>Replace with the brief's title</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
-      /* ---- tokens -------------------------------------------------------------- */
+      /* Tokens: the one place a host changes the look. The rules are in domain/design.md. */
       :root {
         --bg: #f6f3ec;
         --surface: #fffdf8;
@@ -19,19 +19,13 @@
         --ink-2: #4b5852;
         --ink-3: #6d7a74;
         --rule: #ddd8cb;
-        --rule-soft: #ebe7db;
         --green: #0d6b58;
         --green-bg: #dfeee8;
         --amber: #8a4b00;
         --amber-bg: #fbe9c6;
-        --amber-edge: #d98a12;
-        --red: #a23a2a;
-        --focus: #0d6b58;
-        --shadow: 0 1px 0 rgba(29, 36, 32, 0.04), 0 8px 22px -16px rgba(29, 36, 32, 0.3);
-        --on-amber: #1d2420;
-        --serif: "Fraunces", Georgia, "Times New Roman", serif;
-        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --shadow: 0 8px 22px -16px rgba(29, 36, 32, 0.3);
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Inter", system-ui, sans-serif;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
@@ -41,16 +35,11 @@
           --ink-2: #b4beb7;
           --ink-3: #8c9891;
           --rule: #2e3832;
-          --rule-soft: #252d28;
           --green: #6fd3b8;
           --green-bg: #17352d;
           --amber: #f0b45a;
           --amber-bg: #3a2a0e;
-          --amber-edge: #d98a12;
-          --red: #f0a090;
-          --focus: #6fd3b8;
-          --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 22px -16px rgba(0, 0, 0, 0.7);
-          --on-amber: #f8ead2;
+          --shadow: 0 8px 22px -16px rgba(0, 0, 0, 0.7);
         }
       }
       :root[data-theme="dark"] {
@@ -60,127 +49,98 @@
         --ink-2: #b4beb7;
         --ink-3: #8c9891;
         --rule: #2e3832;
-        --rule-soft: #252d28;
         --green: #6fd3b8;
         --green-bg: #17352d;
         --amber: #f0b45a;
         --amber-bg: #3a2a0e;
-        --amber-edge: #d98a12;
-        --red: #f0a090;
-        --focus: #6fd3b8;
-        --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 22px -16px rgba(0, 0, 0, 0.7);
-        --on-amber: #f8ead2;
+        --shadow: 0 8px 22px -16px rgba(0, 0, 0, 0.7);
       }
 
-      /* ---- base ---------------------------------------------------------------- */
       * {
         box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
       }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.55;
+        font: 16px/1.55 var(--sans);
         -webkit-font-smoothing: antialiased;
       }
-      ::selection {
-        background: var(--amber-bg);
-        color: var(--ink);
-      }
       :focus-visible {
-        outline: 2px solid var(--focus);
+        outline: 2px solid var(--green);
         outline-offset: 3px;
         border-radius: 4px;
-      }
-      * {
-        scrollbar-width: thin;
-        scrollbar-color: var(--rule) transparent;
       }
       .page {
         max-width: 960px;
         margin: 0 auto;
         padding: 56px 20px 80px;
       }
-
-      /* ---- masthead ------------------------------------------------------------ */
-      .masthead {
-        max-width: 46rem;
-      }
-      h1 {
+      h1,
+      h2 {
         font-family: var(--serif);
         font-weight: 600;
-        font-size: clamp(2rem, 5vw, 3.1rem);
-        line-height: 1.06;
-        letter-spacing: -0.02em;
-        margin: 0 0 18px;
+        letter-spacing: -0.015em;
         text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.08;
+        margin: 0 0 18px;
+      }
+      h2 {
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        line-height: 1.15;
+        margin: 0 0 22px;
       }
       .lead {
         font-size: clamp(1.15rem, 2.4vw, 1.4rem);
         line-height: 1.42;
-        margin: 0 0 14px;
         max-width: 38rem;
-        text-wrap: pretty;
+        margin: 0 0 14px;
       }
       .meta {
         margin: 0;
         font-size: 0.82rem;
         color: var(--ink-3);
       }
+
+      /* People: an avatar or initials; a dashed circle for work nobody owns. */
       .people {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 10px 22px;
         margin-top: 18px;
-      }
-      .people-label {
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--ink-3);
+        font-size: 0.85rem;
+        color: var(--ink-2);
       }
       .person {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font-size: 0.85rem;
-        color: var(--ink-2);
-      }
-      .person em {
-        font-style: normal;
-        font-size: 0.76rem;
-        color: var(--ink-3);
       }
       .av {
         width: 22px;
         height: 22px;
         border-radius: 50%;
         object-fit: cover;
-        flex: none;
-        background: var(--green-bg);
-        color: var(--green);
         display: inline-grid;
         place-items: center;
+        background: var(--green-bg);
+        color: var(--green);
         font-size: 9px;
         font-weight: 700;
-        letter-spacing: 0.02em;
       }
-      .av.blank {
+      .av.empty {
+        background: none;
         border: 1px dashed var(--ink-3);
-        background: transparent;
       }
 
-      /* ---- figures: one ruled strip, not cards --------------------------------- */
+      /* Figures: one ruled strip, not a card each. */
       .figures {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         margin: 36px 0 28px;
         padding: 6px 16px;
         border-top: 1px solid var(--ink);
@@ -194,11 +154,7 @@
       }
       .figure b {
         display: block;
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 1.9rem;
-        line-height: 1;
-        letter-spacing: -0.02em;
+        font: 600 1.9rem/1 var(--serif);
         font-variant-numeric: tabular-nums;
       }
       .figure span {
@@ -206,40 +162,35 @@
         margin-top: 8px;
         font-size: 0.82rem;
         color: var(--ink-2);
-        line-height: 1.3;
       }
 
-      /* ---- callout ------------------------------------------------------------- */
       .callout {
         display: flex;
-        align-items: flex-start;
         gap: 14px;
+        align-items: flex-start;
+        margin: 0 0 40px;
+        padding: 14px 18px;
         background: var(--surface);
         border: 1px solid var(--rule);
         border-radius: 12px;
-        padding: 14px 18px;
-        margin: 0 0 44px;
         box-shadow: var(--shadow);
       }
-      .callout-tag {
+      .callout b {
         flex: none;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--amber);
-        background: var(--amber-bg);
         padding: 4px 9px;
         border-radius: 6px;
+        background: var(--amber-bg);
+        color: var(--amber);
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
       }
       .callout p {
         margin: 0;
-        font-size: 0.93rem;
         color: var(--ink-2);
-        max-width: 60ch;
+        font-size: 0.93rem;
       }
 
-      /* ---- contents ------------------------------------------------------------ */
       .toc {
         position: sticky;
         top: 0;
@@ -248,28 +199,19 @@
         align-items: center;
         gap: 4px;
         overflow-x: auto;
-        padding: 10px 0;
         margin-bottom: 40px;
-        background: color-mix(in srgb, var(--bg) 92%, transparent);
-        backdrop-filter: blur(8px);
+        padding: 10px 0;
+        background: var(--bg);
         border-bottom: 1px solid var(--rule);
-        scrollbar-width: none;
-      }
-      .toc::-webkit-scrollbar {
-        display: none;
       }
       .toc a {
         flex: none;
-        color: var(--ink-2);
-        text-decoration: none;
-        font-size: 0.88rem;
-        font-weight: 500;
         padding: 6px 12px;
         border-radius: 999px;
-      }
-      .toc a:hover {
-        background: var(--rule-soft);
-        color: var(--ink);
+        color: var(--ink-2);
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-decoration: none;
       }
       .toc a.on {
         background: var(--ink);
@@ -277,266 +219,47 @@
       }
       .counter {
         margin-left: auto;
+        padding-left: 12px;
         flex: none;
         font-size: 0.8rem;
         color: var(--ink-3);
-        padding-left: 12px;
-        font-variant-numeric: tabular-nums;
       }
 
-      /* ---- sections ------------------------------------------------------------ */
+      /* Sections: heading, picture, one line. */
       .section {
-        margin: 0 0 72px;
+        margin: 0 0 64px;
         scroll-margin-top: 72px;
-      }
-      h2 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: clamp(1.45rem, 3vw, 1.9rem);
-        line-height: 1.15;
-        letter-spacing: -0.015em;
-        margin: 0 0 22px;
-        text-wrap: balance;
       }
       .line {
         margin: 16px 0 0;
-        color: var(--ink-2);
-        font-size: 0.98rem;
         max-width: 40rem;
-      }
-
-      /* ---- goal ladder --------------------------------------------------------- */
-      .ladder {
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 16px;
-        padding: 28px;
-        box-shadow: var(--shadow);
-      }
-      .rung {
-        border: 1px solid var(--rule);
-        border-radius: 12px;
-        padding: 14px 18px;
-        background: var(--bg);
-      }
-      .rung b {
-        display: block;
-        font-size: 1rem;
-        font-weight: 600;
-        margin-top: 3px;
-      }
-      .rung-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-      }
-      .rung-owner {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        margin-top: 8px;
-        font-size: 0.78rem;
-        color: var(--ink-3);
-      }
-      .rung.epic {
-        width: 100%;
-      }
-      .rung.mid {
-        width: 84%;
-        margin: 0 auto;
-      }
-      .rung.main {
-        width: 68%;
-        margin: 0 auto;
-        background: var(--amber-bg);
-        border-color: var(--amber-edge);
-      }
-      .rung.main .rung-label,
-      .rung-date {
-        color: var(--amber);
-      }
-      .rung.main b {
-        color: var(--on-amber);
-      }
-      .rung-date {
-        display: block;
-        margin-top: 6px;
-        font-size: 0.78rem;
-      }
-      .rung-link {
-        width: 2px;
-        height: 18px;
-        background: var(--rule);
-        margin: 0 auto;
-      }
-      .rung-split {
-        width: 2px;
-        height: 22px;
-        background: var(--rule);
-        margin: 0 auto;
-        position: relative;
-      }
-      .rung-split::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 0;
-        width: 50%;
-        height: 100%;
-        border-top: 2px solid var(--rule);
-        border-left: 2px solid var(--rule);
-        border-right: 2px solid var(--rule);
-        transform: translateX(-50%);
-        border-radius: 4px 4px 0 0;
-        box-sizing: border-box;
-      }
-      .subgoals {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-top: 14px;
-      }
-      .subgoal {
-        border: 1px solid var(--rule);
-        border-radius: 12px;
-        padding: 14px 16px;
-        background: var(--bg);
-      }
-      .subgoal b {
-        display: block;
-        font-size: 0.95rem;
-        font-weight: 600;
-        margin: 3px 0 4px;
-      }
-      .sg-label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-      }
-      .sg-desc {
-        display: block;
-        font-size: 0.8rem;
-        color: var(--ink-3);
-      }
-      .sg-tickets {
-        display: flex;
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .tid {
-        font-family: var(--mono);
-        font-size: 0.78rem;
         color: var(--ink-2);
       }
-      .sg-tickets .tid {
-        font-size: 0.75rem;
-        padding: 2px 7px;
-        border: 1px solid var(--rule);
-        border-radius: 6px;
-      }
-      .ladder-foot {
-        margin-top: 16px;
-        text-align: center;
-        font-size: 0.78rem;
-        color: var(--ink-3);
-      }
-      .ladder-foot .sep {
-        color: var(--rule);
-      }
-
-      /* ---- dataflow: three Mermaid panels -------------------------------------- */
-      .flow {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-      }
-      .tracks {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 16px;
-      }
-      .tracks > .chart,
-      .flow > .chart {
+      .frame {
         min-width: 0;
-      }
-      .chart {
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 16px;
+        overflow-x: auto;
         padding: 18px;
-        box-shadow: var(--shadow);
-        overflow-x: auto;
-      }
-      .chart h3 {
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin: 0 0 12px;
-        color: var(--ink-2);
-      }
-      .chart pre.mermaid {
-        margin: 0;
-        text-align: center;
-        max-width: 100%;
-        overflow-x: auto;
-      }
-      .chart pre.mermaid svg {
-        max-width: 100%;
-        height: auto;
-      }
-
-      /* ---- tables -------------------------------------------------------------- */
-      .table-wrap {
-        padding: 6px;
-        overflow-x: auto;
+        background: var(--surface);
         border: 1px solid var(--rule);
         border-radius: 14px;
-        background: var(--surface);
         box-shadow: var(--shadow);
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      thead th {
-        text-align: left;
-        font-size: 0.74rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--ink-3);
-        padding: 14px 18px;
-        border-bottom: 1px solid var(--rule);
-        background: var(--bg);
-      }
-      tbody td {
-        padding: 14px 18px;
-        font-size: 0.93rem;
-        border-bottom: 1px solid var(--rule-soft);
-        vertical-align: top;
-        color: var(--ink-2);
-      }
-      tbody tr:last-child td {
-        border-bottom: 0;
-      }
-      tbody td:first-child {
-        color: var(--ink);
+      .frame pre.mermaid {
+        margin: 0;
+        text-align: center;
       }
 
-      /* ---- comment sheets ------------------------------------------------------ */
+      /* Comment sheet: readable prose; the raw text is kept for Copy. */
       .sheet {
         margin-top: 28px;
         background: var(--surface);
         border: 1px solid var(--rule);
-        border-radius: 16px;
+        border-radius: 14px;
         box-shadow: var(--shadow);
         overflow: hidden;
+      }
+      .sheet.done {
+        opacity: 0.6;
       }
       .sheet-head {
         display: flex;
@@ -545,135 +268,59 @@
         justify-content: space-between;
         gap: 12px;
         padding: 14px 22px;
-        border-bottom: 1px solid var(--rule);
         background: var(--bg);
+        border-bottom: 1px solid var(--rule);
       }
       .sheet-head h3 {
         margin: 0;
         font-size: 0.95rem;
-        font-weight: 600;
       }
-      .sheet-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
+      .sheet-body {
+        max-width: 46rem;
+        padding: 8px 26px 26px;
+        color: var(--ink-2);
+        font-size: 0.95rem;
+      }
+      .sheet-body h4 {
+        margin: 22px 0 8px;
+        font: 600 1.1rem var(--serif);
+        color: var(--ink);
       }
       .btn {
-        font: inherit;
-        font-size: 0.85rem;
-        font-weight: 600;
-        background: var(--ink);
-        color: var(--bg);
+        padding: 8px 16px;
         border: 0;
         border-radius: 8px;
-        padding: 8px 16px;
+        background: var(--ink);
+        color: var(--bg);
+        font: 600 0.85rem var(--sans);
         cursor: pointer;
-        transition:
-          transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.15s;
       }
       .btn:hover {
         opacity: 0.88;
       }
-      .btn:active {
-        transform: translateY(1px);
-      }
-      .btn.ok {
-        background: var(--green);
-        color: var(--surface);
-      }
       .posted {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
+        margin-left: 14px;
         font-size: 0.85rem;
         color: var(--ink-2);
-        cursor: pointer;
-      }
-      .posted input {
-        width: 16px;
-        height: 16px;
-        accent-color: var(--green);
-        cursor: pointer;
-      }
-      .sheet.done {
-        opacity: 0.6;
-      }
-      .sheet-body {
-        padding: 8px 26px 26px;
-        max-width: 46rem;
-      }
-      .sheet-body h4 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 1.12rem;
-        margin: 26px 0 8px;
-        letter-spacing: -0.01em;
-      }
-      .sheet-body h4:first-child {
-        margin-top: 18px;
-      }
-      .sheet-body p,
-      .sheet-body ul,
-      .sheet-body ol {
-        margin: 0 0 10px;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-        line-height: 1.6;
-        max-width: 62ch;
-      }
-      .sheet-body ul,
-      .sheet-body ol {
-        padding-left: 1.3rem;
-      }
-      .sheet-body li {
-        margin: 0 0 8px;
-        padding-left: 4px;
-      }
-      .sheet-body li::marker {
-        color: var(--ink-3);
       }
 
-      /* ---- folds and sources --------------------------------------------------- */
       details {
-        border-top: 1px solid var(--rule);
         padding: 14px 0;
-      }
-      details:last-of-type {
-        border-bottom: 1px solid var(--rule);
+        border-top: 1px solid var(--rule);
       }
       summary {
         cursor: pointer;
         font-weight: 600;
-        font-size: 0.95rem;
-        list-style: none;
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary::after {
-        content: "+";
-        font-weight: 400;
-        font-size: 1.2rem;
-        line-height: 1;
-        color: var(--ink-3);
-      }
-      details[open] summary::after {
-        content: "−";
       }
       details p {
-        margin: 12px 0 0;
         color: var(--ink-2);
         font-size: 0.93rem;
-        max-width: 62ch;
       }
       .sources {
         display: grid;
-        grid-template-columns: 1.4fr 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 28px;
+        margin-top: 56px;
         padding-top: 28px;
         border-top: 1px solid var(--ink);
         font-size: 0.82rem;
@@ -682,312 +329,113 @@
       .sources h3 {
         margin: 0 0 8px;
         font-size: 0.72rem;
-        font-weight: 600;
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: var(--ink-3);
       }
-      .sources ul {
-        margin: 0;
-        padding-left: 1.1rem;
-      }
-      .sources li {
-        margin-bottom: 5px;
-      }
-      .sources p {
-        margin: 0;
-      }
 
-      /* ---- responsive ---------------------------------------------------------- */
       @media (max-width: 760px) {
         .page {
           padding-top: 36px;
         }
-        .figures {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .figure:nth-child(3) {
+        .figure + .figure {
           border-left: 0;
-        }
-        .figure:nth-child(n + 3) {
-          border-top: 1px solid var(--rule);
-        }
-        .tracks {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .rung.mid,
-        .rung.main {
-          width: 100%;
-        }
-        .subgoals {
-          grid-template-columns: 1fr;
-        }
-        .ladder {
-          padding: 18px 14px;
-        }
-        .tracks {
-          grid-template-columns: 1fr;
-        }
-        .sources {
-          grid-template-columns: 1fr;
-          gap: 20px;
-        }
-        .sheet-body {
-          padding: 4px 18px 22px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
         }
-        .btn {
-          transition: none;
-        }
       }
     </style>
   </head>
   <body>
     <div class="page">
-      <!-- region: masthead. title, lead (the TLDR), meta line, optional people row -->
-      <header class="masthead">
-        <h1>Release gate report</h1>
-        <p class="lead">
-          Good idea. One thing to fix: the check runs at merge, but both incidents broke at release.
-        </p>
-        <p class="meta">Draft proposal <span aria-hidden="true">·</span> nothing posted</p>
+      <!-- region: masthead. Title, the TLDR as the lead, a meta line. No eyebrow above the title. -->
+      <header>
+        <h1>Replace with the brief's title</h1>
+        <p class="lead">Replace with the brief's TLDR: the answer, first.</p>
+        <p class="meta">Draft <span aria-hidden="true">·</span> nothing posted</p>
+        <!-- region: people. Optional. One row; a dashed circle for work nobody owns. -->
         <div class="people">
-          <span class="people-label">Working on it</span>
           <span class="person"><span class="av" aria-hidden="true">AR</span>A. Rivera</span>
-          <span class="person"><span class="av" aria-hidden="true">BC</span>B. Chen</span>
-          <span class="person"><span class="av blank" aria-hidden="true"></span>Unassigned</span>
+          <span class="person"><span class="av empty" aria-hidden="true"></span>Unassigned</span>
         </div>
       </header>
 
-      <!-- region: figures. One ruled strip. Value large, label small. No cards. -->
+      <!-- region: figures. One ruled strip: value large, label small. -->
       <div class="figures">
-        <div class="figure"><b>2</b><span>incidents replayed</span></div>
-        <div class="figure"><b>0</b><span>checks at release</span></div>
-        <div class="figure"><b>1</b><span>gate to move</span></div>
-        <div class="figure"><b>3 days</b><span>to the next release</span></div>
+        <div class="figure"><b>0</b><span>replace with a figure</span></div>
+        <div class="figure"><b>0</b><span>replace with a figure</span></div>
       </div>
 
       <!-- region: callout. Optional. The one problem the reader must see first. -->
       <div class="callout">
-        <span class="callout-tag">Main problem</span>
-        <p>The check runs at merge. Both incidents broke at release, after it had passed.</p>
+        <b>Main problem</b>
+        <p>Replace, or delete this region.</p>
       </div>
 
-      <!-- region: contents. Links to each block, no numbers unless the order matters. -->
+      <!-- region: contents. One link per section, by its heading. -->
       <nav class="toc" aria-label="Contents">
-        <a href="#goal">The goal</a>
-        <a href="#flow">Dataflow</a>
-        <a href="#ports">Ports</a>
-        <a href="#comments">Comments</a>
+        <a href="#one">First section</a>
         <span class="counter" id="counter">0 of 1 posted</span>
       </nav>
 
       <main>
-        <!-- region: goal ladder. Use when the work has a goal and sub-goals. -->
-        <section id="goal" class="section">
-          <h2>The goal, top to bottom</h2>
-          <div class="ladder">
-            <div class="rung epic">
-              <span class="rung-label">Program</span><b>Ship changes safely</b>
-              <span class="rung-owner"><span class="av" aria-hidden="true">AR</span>A. Rivera</span>
-            </div>
-            <div class="rung-link" aria-hidden="true"></div>
-            <div class="rung mid">
-              <span class="rung-label">Quarter goal</span><b>No broken release reaches users</b>
-            </div>
-            <div class="rung-link" aria-hidden="true"></div>
-            <div class="rung main">
-              <span class="rung-label">This sprint</span><b>Gate the release, not the merge</b>
-              <span class="rung-date">by 21 Dec</span>
-            </div>
-            <div class="rung-split" aria-hidden="true"></div>
-            <div class="subgoals">
-              <div class="subgoal">
-                <span class="sg-label">Sub-goal 1</span><b>Check what is live</b>
-                <span class="sg-desc">compare the deployed version</span>
-                <span class="sg-tickets"
-                  ><span class="tid">T-1</span><span class="tid">T-2</span></span
-                >
-              </div>
-              <div class="subgoal">
-                <span class="sg-label">Sub-goal 2</span><b>Fail the release early</b>
-                <span class="sg-desc">block before users see it</span>
-                <span class="sg-tickets"><span class="tid">T-3</span></span>
-              </div>
-            </div>
-            <div class="ladder-foot">
-              Then <span class="tid">T-4</span> dashboard <span class="sep">·</span>
-              <span class="tid">T-5</span> handover
-            </div>
-          </div>
-          <p class="line">Program, quarter and sprint goals narrow into two sub-goals.</p>
-        </section>
-
-        <!-- region: dataflow. Three Mermaid panels: one per track, one for the merge.
-             Each step names its owner. Port labels are edge labels. Mermaid must wait
-             for document.fonts.ready, or it measures labels in the fallback font and
-             clips them. -->
-        <section id="flow" class="section">
-          <h2>Dataflow, short</h2>
-          <div class="flow">
-            <div class="tracks">
-              <div class="chart">
-                <h3>Track 1 · events</h3>
-                <pre class="mermaid">
+        <!-- region: sections. Heading, picture, one line. Repeat per block. The picture is a
+             Mermaid chart, a table or an image: recipes are in domain/pictures.md. -->
+        <section id="one" class="section">
+          <h2>First section</h2>
+          <div class="frame">
+            <pre class="mermaid">
 flowchart TB
-  a(["event log"]) --> b["collector<br/>A. Rivera"]
-  b -- "the run" --> c["collector run<br/>unassigned"]
-  c -- "count point" --> d(["event_count"])
-  classDef done fill:#dfeee8,stroke:#0d6b58,color:#1d2420
-  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
-  class b done
-  class c,d later
-                </pre>
-              </div>
-              <div class="chart">
-                <h3>Track 2 · rules</h3>
-                <pre class="mermaid">
-flowchart TB
-  a(["rules.yml"]) --> b["classifier<br/>B. Chen"]
-  b -- "the run" --> c["classifier run<br/>unassigned"]
-  c -- "count point" --> d(["class_count"])
-  classDef mine fill:#fbe9c6,stroke:#d98a12,stroke-width:2px,color:#1d2420
-  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
-  class b mine
-  class c,d later
-                </pre>
-              </div>
-            </div>
-            <div class="chart">
-              <h3>Both series</h3>
-              <pre class="mermaid">
-flowchart LR
-  m(["2 series"]) --> n["T-4 overview dashboard<br/>unassigned"]
-  n --> o["definition page"]
-  n --> p["handover"]
-  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
-  class n,o,p later
-              </pre>
-            </div>
+  a(["input"]) --> b["REVIEW: step<br/>A. Rivera"]
+  b -- "port label" --> c(["output"])
+  classDef review fill:#dfeee8,stroke:#0d6b58,color:#1d2420
+  class b review
+            </pre>
           </div>
-          <p class="line">Chips are data, cards are steps, and each card names its owner.</p>
-        </section>
+          <p class="line">The one sentence the picture proves.</p>
 
-        <!-- region: ports. The interface between steps: one artifact, one shape. -->
-        <section id="ports" class="section">
-          <h2>Ports: what each step shares</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">From → To</th>
-                  <th scope="col">Shared</th>
-                  <th scope="col">Shape</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>rules → classifier</td>
-                  <td>rules.yml</td>
-                  <td>file rules</td>
-                </tr>
-                <tr>
-                  <td>collector → run</td>
-                  <td>event collector</td>
-                  <td>count, 2 tags</td>
-                </tr>
-                <tr>
-                  <td>classifier → run</td>
-                  <td>rule classifier</td>
-                  <td>count, 2 tags</td>
-                </tr>
-                <tr>
-                  <td>runs → dashboard</td>
-                  <td>two metrics</td>
-                  <td>the series queried</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="line">Every handoff is one named artifact with a fixed shape.</p>
-        </section>
-
-        <!-- region: comments. Each snippet is a readable sheet, not a code block.
-             The raw text lives in a hidden textarea, so Copy keeps it exact. -->
-        <section id="comments" class="section">
-          <h2>One comment, ready to post</h2>
+          <!-- Comment sheet: draw each copy snippet as prose. The textarea holds the exact text. -->
           <article class="sheet">
             <div class="sheet-head">
-              <h3>Reply on the proposal</h3>
-              <div class="sheet-actions">
+              <h3>Label of the snippet</h3>
+              <div>
                 <button class="btn copy" type="button">Copy</button>
                 <label class="posted"><input type="checkbox" data-card="0" /> Posted</label>
               </div>
             </div>
             <div class="sheet-body">
-              <h4>Main problem</h4>
-              <p>
-                The check runs at merge, but both incidents broke at release. I am not sure it would
-                have stopped them.
-              </p>
-              <h4>Proposal</h4>
-              <ul>
-                <li>Compare the deployed version before each release.</li>
-                <li>Fail the release, not the merge.</li>
-              </ul>
-              <h4>Questions</h4>
-              <ul>
-                <li>Which version does the gate compare against today?</li>
-              </ul>
+              <h4>Section of the comment</h4>
+              <p>Prose, bullets and numbered lists. Never monospace.</p>
             </div>
             <textarea class="raw" hidden>
-Main problem
-The check runs at merge, but both incidents broke at release. I am not sure it would have stopped them.
-
-Proposal
-- Compare the deployed version before each release.
-- Fail the release, not the merge.
-
-Questions
-- Which version does the gate compare against today?</textarea>
+Section of the comment
+Prose, bullets and numbered lists. Never monospace.</textarea>
           </article>
         </section>
 
-        <!-- region: folds. Proof only, outside the minute. -->
-        <section class="section">
-          <h2>Behind the claims</h2>
-          <details>
-            <summary>Evidence behind each point</summary>
-            <p>Both incidents show a release-time failure after the merge check passed.</p>
-          </details>
-          <details>
-            <summary>What this does not cover</summary>
-            <p>The canary path is out of scope for this change.</p>
-          </details>
-        </section>
+        <!-- region: fold. A closed details per entry. Proof only, outside the minute. -->
+        <details>
+          <summary>Evidence behind the claims</summary>
+          <p>Replace with the proof.</p>
+        </details>
       </main>
 
       <!-- region: sources. Read, not read, not tested. -->
       <div class="sources">
         <div>
           <h3>Read</h3>
-          <ul>
-            <li>The proposal and its two incidents</li>
-          </ul>
+          <p>What was read.</p>
         </div>
         <div>
           <h3>Not read</h3>
-          <ul>
-            <li>The release runbook</li>
-          </ul>
+          <p>What was not.</p>
         </div>
         <div>
           <h3>Not tested</h3>
-          <p>Nothing was run.</p>
+          <p>What nobody ran.</p>
         </div>
       </div>
     </div>
@@ -995,38 +443,6 @@ Questions
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
     <script>
       (function () {
-        function theme() {
-          var t = document.documentElement.getAttribute("data-theme");
-          if (t === "dark") return "dark";
-          if (t === "light") return "base";
-          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "base";
-        }
-        if (window.mermaid) {
-          window.mermaid.initialize({
-            startOnLoad: false,
-            securityLevel: "strict",
-            theme: theme(),
-            themeVariables: (function () {
-              var dark = theme() === "dark";
-              return {
-                fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
-                lineColor: dark ? "#8c9891" : "#6d7a74",
-                primaryColor: dark ? "#17352d" : "#dfeee8",
-                primaryBorderColor: dark ? "#6fd3b8" : "#0d6b58",
-                primaryTextColor: dark ? "#ebeee9" : "#1d2420",
-                edgeLabelBackground: dark ? "#1a211d" : "#f6f3ec",
-                tertiaryColor: dark ? "#1a211d" : "#fffdf8",
-              };
-            })(),
-          });
-          document.fonts.ready.then(function () {
-            window.mermaid.run({ querySelector: ".mermaid" });
-          });
-        }
-
         var KEY = "glance-report-posted";
         function read() {
           try {
@@ -1040,13 +456,31 @@ Questions
             localStorage.setItem(KEY, JSON.stringify(s));
           } catch (e) {}
         }
-        var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-card]"));
+
+        // Mermaid measures labels when it draws: wait for the fonts, or it clips them.
+        var dark =
+          document.documentElement.dataset.theme === "dark" ||
+          (!document.documentElement.dataset.theme &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        if (window.mermaid) {
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: dark ? "dark" : "base",
+            themeVariables: { fontFamily: "Inter, sans-serif", fontSize: "13px" },
+          });
+          document.fonts.ready.then(function () {
+            mermaid.run({ querySelector: ".mermaid" });
+          });
+        }
+
+        var boxes = [].slice.call(document.querySelectorAll("input[data-card]"));
         var counter = document.getElementById("counter");
         function paint() {
           var s = read(),
             n = 0;
           boxes.forEach(function (b) {
-            var on = !!s[b.getAttribute("data-card")];
+            var on = !!s[b.dataset.card];
             b.checked = on;
             b.closest(".sheet").classList.toggle("done", on);
             if (on) n++;
@@ -1056,23 +490,20 @@ Questions
         boxes.forEach(function (b) {
           b.addEventListener("change", function () {
             var s = read();
-            s[b.getAttribute("data-card")] = b.checked;
+            s[b.dataset.card] = b.checked;
             write(s);
             paint();
           });
         });
         paint();
 
-        document.querySelectorAll(".btn.copy").forEach(function (btn) {
+        [].forEach.call(document.querySelectorAll(".btn.copy"), function (btn) {
           btn.addEventListener("click", function () {
             var raw = btn.closest(".sheet").querySelector("textarea.raw");
-            var text = raw.value;
             function done() {
               btn.textContent = "Copied";
-              btn.classList.add("ok");
               setTimeout(function () {
                 btn.textContent = "Copy";
-                btn.classList.remove("ok");
               }, 1600);
             }
             function fallback() {
@@ -1084,35 +515,27 @@ Questions
               raw.hidden = true;
               done();
             }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(done, fallback);
-            } else {
-              fallback();
-            }
+            if (navigator.clipboard) navigator.clipboard.writeText(raw.value).then(done, fallback);
+            else fallback();
           });
         });
 
-        var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
-        var map = {};
-        links.forEach(function (a) {
-          map[a.getAttribute("href").slice(1)] = a;
-        });
+        // Contents bar: mark the section in view.
+        var links = [].slice.call(document.querySelectorAll(".toc a"));
         if ("IntersectionObserver" in window) {
           var io = new IntersectionObserver(
             function (entries) {
               entries.forEach(function (en) {
-                if (en.isIntersecting) {
-                  links.forEach(function (a) {
-                    a.classList.remove("on");
-                  });
-                  if (map[en.target.id]) map[en.target.id].classList.add("on");
-                }
+                if (!en.isIntersecting) return;
+                links.forEach(function (a) {
+                  a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id);
+                });
               });
             },
             { rootMargin: "-20% 0px -65% 0px" },
           );
-          Object.keys(map).forEach(function (id) {
-            var el = document.getElementById(id);
+          links.forEach(function (a) {
+            var el = document.querySelector(a.getAttribute("href"));
             if (el) io.observe(el);
           });
         }
