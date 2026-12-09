@@ -23,6 +23,7 @@ export const LIMITS = {
   line: 15,
   blocks: 4,
   fold: 2,
+  people: 6,
   columns: 3,
   numbers: 4,
   label: 5,
@@ -291,6 +292,47 @@ function foldFindings(fold) {
   return [...tooMany, ...pairFindings(entries, "fold", "heading", "text")];
 }
 
+// People are optional and named only by what a reader needs: who, and in which role. An avatar is a
+// picture address or embedded data, never a person's email or a contact detail.
+/** @param {any} people @returns {Finding[]} */
+function peopleFindings(people) {
+  if (people === undefined) return [];
+  if (!Array.isArray(people))
+    return [finding("people", "must be a list", "list each person as {name, role}")];
+  const tooMany =
+    people.length > LIMITS.people
+      ? [
+          finding(
+            "people",
+            `has ${people.length} people, at most ${LIMITS.people}`,
+            "keep the people who own the work, group the rest as one unassigned entry",
+          ),
+        ]
+      : [];
+  const entries = people.flatMap((entry, index) => {
+    const at = `people[${index}]`;
+    if (!isObject(entry)) return [finding(at, "must be an object", "write {name, role}")];
+    return [
+      ...(isText(entry.name) ? [] : [finding(`${at}.name`, "is missing", "name the person")]),
+      ...(entry.avatar !== undefined && !isText(entry.avatar)
+        ? [finding(`${at}.avatar`, "is empty", "give the picture address, or drop it")]
+        : []),
+      ...(isText(entry.avatar) &&
+      /@[\w.-]+\.\w+/.test(entry.avatar) &&
+      !/^(data:|https?:)/.test(entry.avatar)
+        ? [
+            finding(
+              `${at}.avatar`,
+              "looks like an email address",
+              "give a picture address, never an email",
+            ),
+          ]
+        : []),
+    ];
+  });
+  return [...tooMany, ...entries];
+}
+
 /** @param {any} sources @returns {Finding[]} */
 function sourceFindings(sources) {
   const read = listOf(sources?.read).filter(isText);
@@ -486,6 +528,7 @@ export function validateBrief(brief) {
     ...blocksFindings(brief),
     ...leadPictureFindings(brief.blocks),
     ...foldFindings(brief.fold),
+    ...peopleFindings(brief.people),
     ...sourceFindings(brief.sources),
     ...conventionFindings(brief),
     ...emDashFindings(brief),
