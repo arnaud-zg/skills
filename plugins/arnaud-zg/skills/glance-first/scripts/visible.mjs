@@ -107,6 +107,7 @@ export function visibleTexts(brief) {
     ["tldr", brief?.tldr],
     ...pairTexts(brief?.numbers, "numbers", ["value", "label"]),
     ...listOf(brief?.blocks).flatMap(blockTexts),
+    ...pairTexts(brief?.people, "people", ["name", "role"]),
     ...pairTexts(brief?.fold, "fold", ["heading", "text"]),
     ...sourceTexts(brief?.sources),
     ...footerTexts(brief),

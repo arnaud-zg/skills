@@ -324,3 +324,47 @@ describe("a brief that is not one", () => {
     assert.equal(readWords({}), 0);
   });
 });
+
+describe("the people who own the work", () => {
+  it("given no people, then there is no finding: the field is optional", () => {
+    assert.deepEqual(validateBrief(brief()), []);
+  });
+
+  it("given a person with a name, a role and a picture address, then there is no finding", () => {
+    const people = [{ name: "A. Rivera", role: "owner", avatar: "https://example.test/a.png" }];
+    assert.deepEqual(validateBrief(brief({ people })), []);
+  });
+
+  it("given a person with no name, then the finding names the person and the fix", () => {
+    const finding = findingFor(
+      validateBrief(brief({ people: [{ role: "owner" }] })),
+      "people[0].name",
+    );
+    assert.match(finding.message, /missing/);
+    assert.match(finding.fix, /name the person/);
+  });
+
+  it("given more people than the limit, then the finding says how many are allowed", () => {
+    const people = Array.from({ length: LIMITS.people + 1 }, (_, index) => ({ name: `P${index}` }));
+    const finding = findingFor(validateBrief(brief({ people })), "people");
+    assert.match(finding.message, /at most 6/);
+  });
+
+  it("given an email address as an avatar, then it is refused so no contact detail leaks", () => {
+    const people = [{ name: "A. Rivera", avatar: "a.rivera@example.test" }];
+    const finding = findingFor(validateBrief(brief({ people })), "people[0].avatar");
+    assert.match(finding.message, /email/);
+  });
+
+  it("given people that is not a list, then the finding asks for a list", () => {
+    assert.match(
+      findingFor(validateBrief(brief({ people: "A. Rivera" })), "people").message,
+      /list/,
+    );
+  });
+
+  it("given an em dash in a person's role, then the banned scan reads it", () => {
+    const people = [{ name: "A. Rivera", role: "owner \u2014 lead" }];
+    assert.ok(fields(validateBrief(brief({ people }))).includes("people[0].role"));
+  });
+});
