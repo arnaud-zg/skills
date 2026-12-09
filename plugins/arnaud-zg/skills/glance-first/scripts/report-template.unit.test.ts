@@ -48,6 +48,56 @@ describe("the adapter and the template name the same regions", () => {
   });
 });
 
+// The first column of the adapter's "Comment sheets" table, and the markup each part needs.
+const sheetParts = adapter
+  .split("## Comment sheets")[1]
+  .split("\n## ")[0]
+  .split("\n")
+  .filter((line) => /^\| [a-z]+ +\|/.test(line))
+  .map((line) => line.split("|")[1].trim());
+
+const SHEET_MARKUP: Partial<Record<string, RegExp>> = {
+  head: /class="sheet-head"/,
+  meter: /class="meter[\s"]/,
+  body: /class="sheet-body"/,
+  raw: /<textarea\s+class="raw"\s+hidden>/,
+  button: /class="btn copy"/,
+  reason: /<details\s+class="reason"/,
+  tick: /type="checkbox"\s+data-card=/,
+};
+
+describe("every part of a comment sheet the adapter names is in the template", () => {
+  it("given the adapter's sheet table, then it names the parts a reviewer relies on", () => {
+    for (const part of ["meter", "reason", "button", "tick"]) {
+      assert.ok(sheetParts.includes(part), `the adapter's sheet table lacks ${part}`);
+    }
+  });
+
+  it("given every part the adapter names, then every sheet in the template draws it", () => {
+    const unknown = sheetParts.filter((part) => !SHEET_MARKUP[part]);
+    assert.deepEqual(unknown, [], `no markup is known for: ${unknown.join(", ")}`);
+    const sheets = template.split(/<article\s+class="sheet"/).slice(1);
+    assert.ok(sheets.length > 0, "the template has no comment sheet");
+    sheets.forEach((sheet, index) => {
+      const body = sheet.split("</article>")[0];
+      const missing = sheetParts.filter((part) => !SHEET_MARKUP[part]?.test(body));
+      assert.deepEqual(missing, [], `sheet ${index + 1} lacks: ${missing.join(", ")}`);
+    });
+  });
+
+  it("given the adapter asks for filter chips, then the template draws them", () => {
+    assert.match(adapter, /filter chips/);
+    for (const filter of ["all", "first", "rest"]) {
+      assert.match(template, new RegExp(`class="chip"[^>]*data-filter="${filter}"`), filter);
+    }
+  });
+
+  it("given the adapter asks for a Problem label, then the template draws it in the warning colour", () => {
+    assert.match(adapter, /`Problem:` in the warning colour/);
+    assert.match(template, /class="label problem">Problem:/);
+  });
+});
+
 describe("the design rules hold in the markup", () => {
   it("given the template, then it carries no hand-placed SVG", () => {
     assert.doesNotMatch(template, /<svg\b/, "diagrams are Mermaid source, not coordinates");
@@ -77,11 +127,6 @@ describe("the design rules hold in the markup", () => {
   it("given the adapter, then it claims no motion the template cannot draw", () => {
     assert.doesNotMatch(adapter, /connectors draw|draw once on load/);
     assert.doesNotMatch(template, /@keyframes/);
-  });
-
-  it("given the adapter, then it claims no score meter the template lacks", () => {
-    assert.doesNotMatch(adapter, /`score` as a bar/);
-    assert.doesNotMatch(template, /class="meter"/);
   });
 
   it("given the design page, then it states ten rules", () => {

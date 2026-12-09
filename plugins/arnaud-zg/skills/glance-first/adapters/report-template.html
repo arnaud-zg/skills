@@ -303,6 +303,71 @@
         font-size: 0.85rem;
         color: var(--ink-2);
       }
+      /* Meter: score out of 10, green from 8, amber below. No score, no meter. */
+      .meter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px 0;
+        font-size: 0.78rem;
+        color: var(--ink-3);
+      }
+      .meter-bar {
+        flex: 0 0 120px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--rule);
+        overflow: hidden;
+      }
+      .meter-bar i {
+        display: block;
+        height: 100%;
+        background: var(--amber);
+      }
+      .meter.high .meter-bar i {
+        background: var(--green);
+      }
+      .meter b {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .sheet-body .label {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .sheet-body .label.problem {
+        color: var(--amber);
+      }
+      .reason {
+        margin: 0 22px 18px;
+        padding: 10px 0 0;
+        border-top: 1px solid var(--rule);
+        font-size: 0.88rem;
+        color: var(--ink-2);
+      }
+      .reason summary {
+        font-size: 0.82rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .chip {
+        padding: 6px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink-2);
+        font: 500 0.82rem var(--sans);
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
 
       details {
         padding: 14px 0;
@@ -378,7 +443,7 @@
       <!-- region: contents. One link per section, by its heading. -->
       <nav class="toc" aria-label="Contents">
         <a href="#one">First section</a>
-        <span class="counter" id="counter">0 of 1 posted</span>
+        <span class="counter" id="counter">0 of 2 posted</span>
       </nav>
 
       <main>
@@ -397,19 +462,65 @@ flowchart TB
           </div>
           <p class="line">The one sentence the picture proves.</p>
 
-          <!-- Comment sheet: draw each copy snippet as prose. The textarea holds the exact text. -->
-          <article class="sheet">
+          <!-- Filter chips: only with four sheets or more. They split the first sheet of each
+               block from the rest. Delete this element when there are fewer. -->
+          <div class="chips" role="group" aria-label="Filter comments">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="first" aria-pressed="false">
+              Post first
+            </button>
+            <button class="chip" type="button" data-filter="rest" aria-pressed="false">
+              The rest
+            </button>
+          </div>
+
+          <!-- Comment sheet, one per copy snippet. The meter and the reason come from score and
+               why; without a score, drop both. The textarea holds the exact text for Copy. -->
+          <article class="sheet" data-first="true">
             <div class="sheet-head">
-              <h3>Label of the snippet</h3>
+              <h3>Label of the first snippet</h3>
               <div>
                 <button class="btn copy" type="button">Copy</button>
                 <label class="posted"><input type="checkbox" data-card="0" /> Posted</label>
               </div>
             </div>
+            <div class="meter high" aria-label="Confidence 8.5 out of 10">
+              <span class="meter-bar"><i style="width: 85%"></i></span><b>8.5</b> / 10
+            </div>
+            <div class="sheet-body">
+              <p><span class="label problem">Problem:</span> What is wrong, and why it matters.</p>
+              <p><span class="label">Proposal:</span> What to do instead.</p>
+              <p><span class="label">Example:</span> One concrete case, with real values.</p>
+            </div>
+            <details class="reason" open>
+              <summary>Why this score</summary>
+              <p>What was checked, and what holds the score back.</p>
+            </details>
+            <textarea class="raw" hidden>
+Problem: What is wrong, and why it matters.
+Proposal: What to do instead.
+Example: One concrete case, with real values.</textarea>
+          </article>
+
+          <article class="sheet">
+            <div class="sheet-head">
+              <h3>Label of another snippet</h3>
+              <div>
+                <button class="btn copy" type="button">Copy</button>
+                <label class="posted"><input type="checkbox" data-card="1" /> Posted</label>
+              </div>
+            </div>
+            <div class="meter" aria-label="Confidence 6 out of 10">
+              <span class="meter-bar"><i style="width: 60%"></i></span><b>6</b> / 10
+            </div>
             <div class="sheet-body">
               <h4>Section of the comment</h4>
               <p>Prose, bullets and numbered lists. Never monospace.</p>
             </div>
+            <details class="reason">
+              <summary>Why this score</summary>
+              <p>A judgement call; one part was not read.</p>
+            </details>
             <textarea class="raw" hidden>
 Section of the comment
 Prose, bullets and numbered lists. Never monospace.</textarea>
@@ -467,7 +578,23 @@ Prose, bullets and numbered lists. Never monospace.</textarea>
             startOnLoad: false,
             securityLevel: "strict",
             theme: dark ? "dark" : "base",
-            themeVariables: { fontFamily: "Inter, sans-serif", fontSize: "13px" },
+            // Read the page's tokens, so the charts follow rule 3: colour means status only.
+            themeVariables: (function () {
+              var css = getComputedStyle(document.documentElement);
+              var token = function (name) {
+                return css.getPropertyValue(name).trim();
+              };
+              return {
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                primaryColor: token("--green-bg"),
+                primaryBorderColor: token("--green"),
+                primaryTextColor: token("--ink"),
+                lineColor: token("--ink-3"),
+                edgeLabelBackground: token("--bg"),
+                tertiaryColor: token("--surface"),
+              };
+            })(),
           });
           document.fonts.ready.then(function () {
             mermaid.run({ querySelector: ".mermaid" });
@@ -517,6 +644,21 @@ Prose, bullets and numbered lists. Never monospace.</textarea>
             }
             if (navigator.clipboard) navigator.clipboard.writeText(raw.value).then(done, fallback);
             else fallback();
+          });
+        });
+
+        // Filter chips: show every sheet, the first of each block, or the rest.
+        var chips = [].slice.call(document.querySelectorAll(".chip"));
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var mode = chip.dataset.filter;
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", String(c === chip));
+            });
+            [].forEach.call(document.querySelectorAll(".sheet"), function (sheet) {
+              var first = sheet.dataset.first === "true";
+              sheet.hidden = mode === "first" ? !first : mode === "rest" ? first : false;
+            });
           });
         });
 

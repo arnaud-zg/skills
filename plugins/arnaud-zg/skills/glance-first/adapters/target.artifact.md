@@ -54,24 +54,27 @@ shapes carry most reports. Each is a `mermaid` or `table` picture, so the brief 
 
 ## Comment sheets
 
-A copy snippet is a sheet, so the reader can read it before posting it.
+A copy snippet is a sheet, so the reader can read it, decide per snippet, and keep track.
 
-| Part   | From the snippet                                                          |
-| ------ | ------------------------------------------------------------------------- |
-| head   | `label`, as the sheet's heading                                           |
-| body   | `text`, drawn as prose: a heading per section, bullets and numbered lists |
-| raw    | the exact `text` in a hidden `<textarea>`, so Copy keeps every character  |
-| button | Copy: `navigator.clipboard.writeText` in the click, a select fallback     |
-| tick   | a "Posted" checkbox: the sheet dims, the contents bar counts the posted   |
+| Part   | From the snippet                                                               |
+| ------ | ------------------------------------------------------------------------------ |
+| head   | `label`, as the sheet's heading                                                |
+| meter  | `score` as a bar and a number, green from 8, amber below; none without a score |
+| body   | `text`, drawn as prose: a heading per section, bullets and numbered lists      |
+| raw    | the exact `text` in a hidden `<textarea>`, so Copy keeps every character       |
+| button | Copy: `navigator.clipboard.writeText` in the click, a select fallback          |
+| reason | `why`, in a `<details>` under the sheet, open on the first sheet only          |
+| tick   | a "Posted" checkbox: the sheet dims, the contents bar reads "2 of 7 posted"    |
 
+- Sheets are in the brief's order. With four sheets or more, filter chips above them split the first
+  sheet of each block from the rest.
+- A snippet with no `score` has no meter and no reason: head, body and Copy only.
 - Draw a sheet's sections as headings, its `-` lines as a list, its `1.` lines as an ordered list,
   the rest as paragraphs. Never in monospace.
 - The raw text stays exact. Never reword, reorder or re-punctuate what the reader will paste.
 - The tick state goes in `localStorage` inside `try/catch`, and the page works without it.
-- A text line that starts with `Problem:`, `Proposal:` or `Example:` has that word drawn as a bold
-  label, `Problem:` in the warning colour, so the reader finds the problem first.
-- A snippet's `score` and `why` are not drawn on the page. Read them from the brief when choosing
-  what to post.
+- A line that starts with `Problem:`, `Proposal:` or `Example:` has that word drawn as a bold label,
+  `Problem:` in the warning colour, so the reader finds the problem first.
 
 ## Publish
 
