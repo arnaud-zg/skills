@@ -57,10 +57,10 @@ shapes carry most reports, and the template holds one of each:
 - **Goal ladder.** Use it when the work sits under a program, a quarter goal or a sprint goal. Three
   rungs, each narrower than the one above, the current goal tinted and tagged. Two sub-goals below,
   each with its tickets. A footer names what comes after.
-- **Dataflow.** Use it when the work is a pipeline. One lane per track, three stages: data in, the
-  step, the data out. Chips are data, cards are steps. Each card carries its owner's avatar. A
-  connector carries its port label (`inputs`, `the run`, `2 series`). Two tracks merge into one
-  view, then branch to the last tickets.
+- **Dataflow.** Use it when the work is a pipeline. Three Mermaid panels: one per track, one for the
+  merge. Chips are data, cards are steps, and each step names its owner on a second line. A
+  connector carries its port label as an edge label (`the run`, `count point`, `2 series`). Draw
+  after `document.fonts.ready`, or Mermaid measures labels in the fallback font and clips them.
 - **Ports table.** Use it when the reader must know the interface, not the flow. One row per
   handoff: where it goes, what crosses, and its shape. Name tags, timestamps and flags in the shape.
 - On a phone the dataflow becomes the same two tracks stacked, one after the other. Never scale a

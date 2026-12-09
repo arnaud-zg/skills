@@ -451,36 +451,44 @@
         color: var(--rule);
       }
 
-      /* ---- dataflow ------------------------------------------------------------ */
-      .viz-wrap {
+      /* ---- dataflow: three Mermaid panels -------------------------------------- */
+      .flow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tracks {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .tracks > .chart,
+      .flow > .chart {
+        min-width: 0;
+      }
+      .chart {
         background: var(--surface);
         border: 1px solid var(--rule);
         border-radius: 16px;
-        padding: 14px;
+        padding: 18px;
         box-shadow: var(--shadow);
-        background-image: radial-gradient(var(--rule-soft) 1px, transparent 1px);
-        background-size: 22px 22px;
+        overflow-x: auto;
       }
-      .viz {
-        display: block;
-        width: 100%;
+      .chart h3 {
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 0 0 12px;
+        color: var(--ink-2);
+      }
+      .chart pre.mermaid {
+        margin: 0;
+        text-align: center;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .chart pre.mermaid svg {
+        max-width: 100%;
         height: auto;
-      }
-      .viz text {
-        font-family: var(--sans);
-      }
-      .viz .wire {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        animation: draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-      @keyframes draw {
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-      .flow-mobile {
-        display: none;
       }
 
       /* ---- tables -------------------------------------------------------------- */
@@ -705,7 +713,7 @@
           border-top: 1px solid var(--rule);
         }
         .tracks {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .rung.mid,
         .rung.main {
@@ -717,11 +725,8 @@
         .ladder {
           padding: 18px 14px;
         }
-        .viz-wrap {
-          display: none;
-        }
-        .flow-mobile {
-          display: block;
+        .tracks {
+          grid-template-columns: 1fr;
         }
         .sources {
           grid-template-columns: 1fr;
@@ -737,10 +742,6 @@
         }
         .btn {
           transition: none;
-        }
-        .viz .wire {
-          animation: none;
-          stroke-dashoffset: 0;
         }
       }
     </style>
@@ -826,312 +827,52 @@
           <p class="line">Program, quarter and sprint goals narrow into two sub-goals.</p>
         </section>
 
-        <!-- region: dataflow. One SVG per page. Chips are data, cards are steps,
-             each card names its owner. Port labels sit on the connectors. -->
+        <!-- region: dataflow. Three Mermaid panels: one per track, one for the merge.
+             Each step names its owner. Port labels are edge labels. Mermaid must wait
+             for document.fonts.ready, or it measures labels in the fallback font and
+             clips them. -->
         <section id="flow" class="section">
           <h2>Dataflow, short</h2>
-          <div class="viz-wrap">
-            <svg
-              class="viz"
-              viewBox="0 0 1000 560"
-              role="img"
-              aria-label="Dataflow: two collectors feed one dashboard"
-            >
-              <defs>
-                <clipPath id="avClip" clipPathUnits="objectBoundingBox">
-                  <circle cx=".5" cy=".5" r=".5" />
-                </clipPath>
-                <marker
-                  id="ah"
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="7"
-                  markerHeight="7"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)" />
-                </marker>
-                <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow
-                    dx="0"
-                    dy="2"
-                    stdDeviation="5"
-                    flood-color="var(--ink)"
-                    flood-opacity=".1"
-                  />
-                </filter>
-              </defs>
-              <rect
-                x="32"
-                y="40"
-                width="460"
-                height="330"
-                rx="16"
-                fill="var(--bg)"
-                stroke="var(--rule-soft)"
-              />
-              <rect
-                x="508"
-                y="40"
-                width="460"
-                height="330"
-                rx="16"
-                fill="var(--bg)"
-                stroke="var(--rule-soft)"
-              />
-              <circle cx="58" cy="68" r="5" fill="var(--green)" />
-              <text x="72" y="73" font-size="14" font-weight="600" fill="var(--ink)">
-                Track 1 · events
-              </text>
-              <circle cx="534" cy="68" r="5" fill="var(--amber-edge)" />
-              <text x="548" y="73" font-size="14" font-weight="600" fill="var(--ink)">
-                Track 2 · rules
-              </text>
-              <rect x="886" y="56" width="56" height="22" rx="11" fill="var(--amber-bg)" />
-              <text x="900" y="71" font-size="10.5" font-weight="700" fill="var(--amber)">NEW</text>
-
-              <rect
-                x="56"
-                y="100"
-                width="118"
-                height="30"
-                rx="15"
-                fill="var(--green-bg)"
-                stroke="var(--green)"
-                stroke-opacity=".28"
-              />
-              <text x="69" y="120" font-size="12" font-family="var(--mono)" fill="var(--green)">
-                event log
-              </text>
-              <path
-                class="wire"
-                d="M115 130 V180"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-                marker-end="url(#ah)"
-              />
-              <rect
-                x="116"
-                y="146"
-                width="62"
-                height="22"
-                rx="5"
-                fill="var(--surface)"
-                stroke="var(--rule-soft)"
-              />
-              <text x="125" y="161" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">
-                inputs
-              </text>
-
-              <g>
-                <rect
-                  x="56"
-                  y="180"
-                  width="300"
-                  height="92"
-                  rx="12"
-                  fill="var(--green-bg)"
-                  stroke="var(--green)"
-                  stroke-width="1.2"
-                  filter="url(#soft)"
-                />
-                <text x="72" y="206" font-size="11" font-family="var(--mono)" fill="var(--ink-3)">
-                  collector
-                </text>
-                <text x="72" y="228" font-size="14.5" font-weight="600" fill="var(--ink)">
-                  event collector
-                </text>
-                <circle cx="81" cy="249" r="9" fill="var(--surface)" stroke="var(--green)" />
-                <text x="76" y="252" font-size="9" font-weight="700" fill="var(--green)">AR</text>
-                <text x="96" y="253" font-size="11" fill="var(--ink-3)">A. Rivera</text>
-              </g>
-              <path
-                class="wire"
-                d="M206 272 V318"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-                marker-end="url(#ah)"
-              />
-              <rect
-                x="217"
-                y="284"
-                width="86"
-                height="22"
-                rx="5"
-                fill="var(--surface)"
-                stroke="var(--rule-soft)"
-              />
-              <text x="226" y="299" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">
-                the run
-              </text>
-              <rect
-                x="56"
-                y="318"
-                width="196"
-                height="36"
-                rx="18"
-                fill="var(--surface)"
-                stroke="var(--ink-3)"
-              />
-              <text x="72" y="341" font-size="12" font-family="var(--mono)" fill="var(--ink)">
-                event_count
-              </text>
-
-              <rect
-                x="532"
-                y="100"
-                width="130"
-                height="30"
-                rx="15"
-                fill="var(--green-bg)"
-                stroke="var(--green)"
-                stroke-opacity=".28"
-              />
-              <text x="545" y="120" font-size="12" font-family="var(--mono)" fill="var(--green)">
-                rules.yml
-              </text>
-              <path
-                class="wire"
-                d="M600 130 V180"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-                marker-end="url(#ah)"
-              />
-              <rect
-                x="611"
-                y="146"
-                width="62"
-                height="22"
-                rx="5"
-                fill="var(--surface)"
-                stroke="var(--rule-soft)"
-              />
-              <text x="620" y="161" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">
-                inputs
-              </text>
-
-              <g>
-                <rect
-                  x="532"
-                  y="180"
-                  width="360"
-                  height="92"
-                  rx="12"
-                  fill="var(--amber-bg)"
-                  stroke="var(--amber-edge)"
-                  stroke-width="2"
-                  filter="url(#soft)"
-                />
-                <text x="548" y="206" font-size="11" font-family="var(--mono)" fill="var(--ink-3)">
-                  classifier
-                </text>
-                <text x="548" y="228" font-size="14.5" font-weight="600" fill="var(--on-amber)">
-                  rule classifier
-                </text>
-                <circle cx="557" cy="249" r="9" fill="var(--surface)" stroke="var(--amber-edge)" />
-                <text x="552" y="252" font-size="9" font-weight="700" fill="var(--amber)">BC</text>
-                <text x="572" y="253" font-size="11" fill="var(--ink-3)">B. Chen</text>
-              </g>
-              <path
-                class="wire"
-                d="M712 272 V318"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-                marker-end="url(#ah)"
-              />
-              <rect
-                x="723"
-                y="284"
-                width="86"
-                height="22"
-                rx="5"
-                fill="var(--surface)"
-                stroke="var(--rule-soft)"
-              />
-              <text x="732" y="299" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">
-                the run
-              </text>
-              <rect
-                x="532"
-                y="318"
-                width="200"
-                height="36"
-                rx="18"
-                fill="var(--surface)"
-                stroke="var(--ink-3)"
-              />
-              <text x="548" y="341" font-size="12" font-family="var(--mono)" fill="var(--ink)">
-                class_count
-              </text>
-
-              <path
-                class="wire"
-                d="M154 356 C154 392 500 372 500 404"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-              />
-              <path
-                class="wire"
-                d="M632 356 C632 392 500 372 500 404"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-              />
-              <path
-                class="wire"
-                d="M500 404 V440"
-                pathLength="1"
-                fill="none"
-                stroke="var(--rule)"
-                stroke-width="1.6"
-                marker-end="url(#ah)"
-              />
-              <text x="514" y="392" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">
-                2 series
-              </text>
-
-              <g>
-                <rect
-                  x="300"
-                  y="440"
-                  width="400"
-                  height="84"
-                  rx="12"
-                  fill="var(--surface)"
-                  stroke="var(--rule)"
-                  stroke-width="1.2"
-                  stroke-dasharray="5 4"
-                  filter="url(#soft)"
-                />
-                <text x="316" y="466" font-size="11" font-family="var(--mono)" fill="var(--ink-3)">
-                  dashboard
-                </text>
-                <text x="316" y="488" font-size="14.5" font-weight="600" fill="var(--ink)">
-                  Overview dashboard
-                </text>
-                <circle
-                  cx="325"
-                  cy="507"
-                  r="8"
-                  fill="none"
-                  stroke="var(--ink-3)"
-                  stroke-dasharray="2 3"
-                />
-                <text x="340" y="511" font-size="11" fill="var(--ink-3)">unassigned</text>
-              </g>
-            </svg>
+          <div class="flow">
+            <div class="tracks">
+              <div class="chart">
+                <h3>Track 1 · events</h3>
+                <pre class="mermaid">
+flowchart TB
+  a(["event log"]) --> b["collector<br/>A. Rivera"]
+  b -- "the run" --> c["collector run<br/>unassigned"]
+  c -- "count point" --> d(["event_count"])
+  classDef done fill:#dfeee8,stroke:#0d6b58,color:#1d2420
+  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
+  class b done
+  class c,d later
+                </pre>
+              </div>
+              <div class="chart">
+                <h3>Track 2 · rules</h3>
+                <pre class="mermaid">
+flowchart TB
+  a(["rules.yml"]) --> b["classifier<br/>B. Chen"]
+  b -- "the run" --> c["classifier run<br/>unassigned"]
+  c -- "count point" --> d(["class_count"])
+  classDef mine fill:#fbe9c6,stroke:#d98a12,stroke-width:2px,color:#1d2420
+  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
+  class b mine
+  class c,d later
+                </pre>
+              </div>
+            </div>
+            <div class="chart">
+              <h3>Both series</h3>
+              <pre class="mermaid">
+flowchart LR
+  m(["2 series"]) --> n["T-4 overview dashboard<br/>unassigned"]
+  n --> o["definition page"]
+  n --> p["handover"]
+  classDef later fill:#fffdf8,stroke:#6d7a74,stroke-dasharray:5 4,color:#1d2420
+  class n,o,p later
+              </pre>
+            </div>
           </div>
           <p class="line">Chips are data, cards are steps, and each card names its owner.</p>
         </section>
@@ -1251,8 +992,41 @@ Questions
       </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
     <script>
       (function () {
+        function theme() {
+          var t = document.documentElement.getAttribute("data-theme");
+          if (t === "dark") return "dark";
+          if (t === "light") return "base";
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "base";
+        }
+        if (window.mermaid) {
+          window.mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: theme(),
+            themeVariables: (function () {
+              var dark = theme() === "dark";
+              return {
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                lineColor: dark ? "#8c9891" : "#6d7a74",
+                primaryColor: dark ? "#17352d" : "#dfeee8",
+                primaryBorderColor: dark ? "#6fd3b8" : "#0d6b58",
+                primaryTextColor: dark ? "#ebeee9" : "#1d2420",
+                edgeLabelBackground: dark ? "#1a211d" : "#f6f3ec",
+                tertiaryColor: dark ? "#1a211d" : "#fffdf8",
+              };
+            })(),
+          });
+          document.fonts.ready.then(function () {
+            window.mermaid.run({ querySelector: ".mermaid" });
+          });
+        }
+
         var KEY = "glance-report-posted";
         function read() {
           try {
