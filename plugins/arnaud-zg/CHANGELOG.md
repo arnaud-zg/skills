@@ -1,5 +1,28 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.14.0
+
+### Minor Changes
+
+- [#96](https://github.com/arnaud-zg/skills/pull/96)
+  [`d02f7e8`](https://github.com/arnaud-zg/skills/commit/d02f7e89ffe3620bec0950558f05fc60187b7cc5)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - glance-first takes an optional `people` list
+  in the brief: who owns the work, with a name, a role and an optional avatar. The check requires
+  the name, allows six entries, refuses an email as an avatar, and the banned-character scan reads
+  the names and roles.
+
+- [#96](https://github.com/arnaud-zg/skills/pull/96)
+  [`d02f7e8`](https://github.com/arnaud-zg/skills/commit/d02f7e89ffe3620bec0950558f05fc60187b7cc5)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - glance-first draws the artifact target as a
+  report: a ruled figures strip, a goal ladder, a two-track dataflow with owners, a ports table and
+  readable comment sheets, from a new `adapters/report-template.html`.
+
+### Patch Changes
+
+- [#97](https://github.com/arnaud-zg/skills/pull/97)
+  [`742429e`](https://github.com/arnaud-zg/skills/commit/742429e34f7f44b5036a7271e0a292442a260aa2)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Ship with shiplane 0.6.0-rc.6.
+
 ## 0.13.1
 
 ### Patch Changes
