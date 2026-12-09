@@ -5,20 +5,21 @@ the form. [scripts/check-brief.mjs](../scripts/check-brief.mjs) holds these limi
 
 ## The shape
 
-| Field        | Holds                                                                                                  | Limit                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| `title`      | a name for the work                                                                                    | 4 words                                                                     |
-| `target`     | where it lands: a target the [entry](../SKILL.md#ports) names                                          | required                                                                    |
-| `tldr`       | the answer, first: "Good idea. One thing to fix."                                                      | 25 words                                                                    |
-| `numbers`    | the key figures, each `{value, label}`: `{"value": "3x", "label": "faster cold start"}`                | 4; a digit in each value; label 5 words; `[]` only when the work holds none |
-| `blocks`     | each a `heading`, a `line`, a `picture`, and an optional `copy` list                                   | 1 to 4                                                                      |
-| `heading`    | what the block is about                                                                                | 6 words                                                                     |
-| `line`       | the one sentence the picture proves                                                                    | 15 words                                                                    |
-| `picture`    | `{kind: "mermaid", source}`, `{kind: "table", rows}`, `{kind: "image", src, alt}`, or `{kind: "none"}` | tables: 3 columns; images: `alt`; never `none` in the first block           |
-| `copy`       | `{label, text}` snippets a reader may want to paste, plus `score` and `why` when the author is rated   | both fields filled; `score` 1 to 10 in halves, always with its `why`        |
-| `fold`       | `{heading, text}` entries, collapsed, outside the minute                                               | 2 entries                                                                   |
-| `sources`    | `read` (a list, not empty), `notRead` (a list, `[]` when nothing), `notTested` (text)                  | all three                                                                   |
-| `convention` | optional: a caller's own format, held on top of the brief (below)                                      | its sections fit the blocks                                                 |
+| Field        | Holds                                                                                                     | Limit                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `title`      | a name for the work                                                                                       | 4 words                                                                     |
+| `target`     | where it lands: a target the [entry](../SKILL.md#ports) names                                             | required                                                                    |
+| `tldr`       | the answer, first: "Good idea. One thing to fix."                                                         | 25 words                                                                    |
+| `numbers`    | the key figures, each `{value, label}`: `{"value": "3x", "label": "faster cold start"}`                   | 4; a digit in each value; label 5 words; `[]` only when the work holds none |
+| `blocks`     | each a `heading`, a `line`, a `picture`, and an optional `copy` list                                      | 1 to 4                                                                      |
+| `heading`    | what the block is about                                                                                   | 6 words                                                                     |
+| `line`       | the one sentence the picture proves                                                                       | 15 words                                                                    |
+| `picture`    | `{kind: "mermaid", source}`, `{kind: "table", rows}`, `{kind: "image", src, alt}`, or `{kind: "none"}`    | tables: 3 columns; images: `alt`; never `none` in the first block           |
+| `copy`       | `{label, text}` snippets a reader may want to paste, plus `score` and `why` when the author is rated      | both fields filled; `score` 1 to 10 in halves, always with its `why`        |
+| `people`     | optional: who owns the work, each `{name, role, avatar}`. The avatar is a picture address, never an email | 6; `name` required                                                          |
+| `fold`       | `{heading, text}` entries, collapsed, outside the minute                                                  | 2 entries                                                                   |
+| `sources`    | `read` (a list, not empty), `notRead` (a list, `[]` when nothing), `notTested` (text)                     | all three                                                                   |
+| `convention` | optional: a caller's own format, held on top of the brief (below)                                         | its sections fit the blocks                                                 |
 
 ```json
 {

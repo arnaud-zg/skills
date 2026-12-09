@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Replace with the brief's title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Tokens: the one place a host changes the look. The rules are in domain/design.md. */
+      :root {
+        --bg: #f6f3ec;
+        --surface: #fffdf8;
+        --ink: #1d2420;
+        --ink-2: #4b5852;
+        --ink-3: #6d7a74;
+        --rule: #ddd8cb;
+        --green: #0d6b58;
+        --green-bg: #dfeee8;
+        --amber: #8a4b00;
+        --amber-bg: #fbe9c6;
+        --shadow: 0 8px 22px -16px rgba(29, 36, 32, 0.3);
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Inter", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #131815;
+          --surface: #1a211d;
+          --ink: #ebeee9;
+          --ink-2: #b4beb7;
+          --ink-3: #8c9891;
+          --rule: #2e3832;
+          --green: #6fd3b8;
+          --green-bg: #17352d;
+          --amber: #f0b45a;
+          --amber-bg: #3a2a0e;
+          --shadow: 0 8px 22px -16px rgba(0, 0, 0, 0.7);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #131815;
+        --surface: #1a211d;
+        --ink: #ebeee9;
+        --ink-2: #b4beb7;
+        --ink-3: #8c9891;
+        --rule: #2e3832;
+        --green: #6fd3b8;
+        --green-bg: #17352d;
+        --amber: #f0b45a;
+        --amber-bg: #3a2a0e;
+        --shadow: 0 8px 22px -16px rgba(0, 0, 0, 0.7);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.55 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 56px 20px 80px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.08;
+        margin: 0 0 18px;
+      }
+      h2 {
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        line-height: 1.15;
+        margin: 0 0 22px;
+      }
+      .lead {
+        font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+        line-height: 1.42;
+        max-width: 38rem;
+        margin: 0 0 14px;
+      }
+      .meta {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--ink-3);
+      }
+
+      /* People: an avatar or initials; a dashed circle for work nobody owns. */
+      .people {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 22px;
+        margin-top: 18px;
+        font-size: 0.85rem;
+        color: var(--ink-2);
+      }
+      .person {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .av {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: inline-grid;
+        place-items: center;
+        background: var(--green-bg);
+        color: var(--green);
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .av.empty {
+        background: none;
+        border: 1px dashed var(--ink-3);
+      }
+
+      /* Figures: one ruled strip, not a card each. */
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        margin: 36px 0 28px;
+        padding: 6px 16px;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--rule);
+      }
+      .figure {
+        padding: 16px 18px;
+      }
+      .figure + .figure {
+        border-left: 1px solid var(--rule);
+      }
+      .figure b {
+        display: block;
+        font: 600 1.9rem/1 var(--serif);
+        font-variant-numeric: tabular-nums;
+      }
+      .figure span {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.82rem;
+        color: var(--ink-2);
+      }
+
+      .callout {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 0 0 40px;
+        padding: 14px 18px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .callout b {
+        flex: none;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: var(--amber-bg);
+        color: var(--amber);
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .callout p {
+        margin: 0;
+        color: var(--ink-2);
+        font-size: 0.93rem;
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        margin-bottom: 40px;
+        padding: 10px 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+      }
+      .toc a {
+        flex: none;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: var(--ink-2);
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .toc a.on {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .counter {
+        margin-left: auto;
+        padding-left: 12px;
+        flex: none;
+        font-size: 0.8rem;
+        color: var(--ink-3);
+      }
+
+      /* Sections: heading, picture, one line. */
+      .section {
+        margin: 0 0 64px;
+        scroll-margin-top: 72px;
+      }
+      .line {
+        margin: 16px 0 0;
+        max-width: 40rem;
+        color: var(--ink-2);
+      }
+      .frame {
+        min-width: 0;
+        overflow-x: auto;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+      .frame pre.mermaid {
+        margin: 0;
+        text-align: center;
+      }
+
+      /* Comment sheet: readable prose; the raw text is kept for Copy. */
+      .sheet {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .sheet.done {
+        opacity: 0.6;
+      }
+      .sheet-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 22px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+      }
+      .sheet-head h3 {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+      .sheet-body {
+        max-width: 46rem;
+        padding: 8px 26px 26px;
+        color: var(--ink-2);
+        font-size: 0.95rem;
+      }
+      .sheet-body h4 {
+        margin: 22px 0 8px;
+        font: 600 1.1rem var(--serif);
+        color: var(--ink);
+      }
+      .btn {
+        padding: 8px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--ink);
+        color: var(--bg);
+        font: 600 0.85rem var(--sans);
+        cursor: pointer;
+      }
+      .btn:hover {
+        opacity: 0.88;
+      }
+      .posted {
+        margin-left: 14px;
+        font-size: 0.85rem;
+        color: var(--ink-2);
+      }
+      /* Meter: score out of 10, green from 8, amber below. No score, no meter. */
+      .meter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px 0;
+        font-size: 0.78rem;
+        color: var(--ink-3);
+      }
+      .meter-bar {
+        flex: 0 0 120px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--rule);
+        overflow: hidden;
+      }
+      .meter-bar i {
+        display: block;
+        height: 100%;
+        background: var(--amber);
+      }
+      .meter.high .meter-bar i {
+        background: var(--green);
+      }
+      .meter b {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .sheet-body .label {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .sheet-body .label.problem {
+        color: var(--amber);
+      }
+      .reason {
+        margin: 0 22px 18px;
+        padding: 10px 0 0;
+        border-top: 1px solid var(--rule);
+        font-size: 0.88rem;
+        color: var(--ink-2);
+      }
+      .reason summary {
+        font-size: 0.82rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .chip {
+        padding: 6px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink-2);
+        font: 500 0.82rem var(--sans);
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+
+      details {
+        padding: 14px 0;
+        border-top: 1px solid var(--rule);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        color: var(--ink-2);
+        font-size: 0.93rem;
+      }
+      .sources {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 28px;
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 1px solid var(--ink);
+        font-size: 0.82rem;
+        color: var(--ink-2);
+      }
+      .sources h3 {
+        margin: 0 0 8px;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding-top: 36px;
+        }
+        .figure + .figure {
+          border-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- region: masthead. Title, the TLDR as the lead, a meta line. No eyebrow above the title. -->
+      <header>
+        <h1>Replace with the brief's title</h1>
+        <p class="lead">Replace with the brief's TLDR: the answer, first.</p>
+        <p class="meta">Draft <span aria-hidden="true">·</span> nothing posted</p>
+        <!-- region: people. Optional. One row; a dashed circle for work nobody owns. -->
+        <div class="people">
+          <span class="person"><span class="av" aria-hidden="true">AR</span>A. Rivera</span>
+          <span class="person"><span class="av empty" aria-hidden="true"></span>Unassigned</span>
+        </div>
+      </header>
+
+      <!-- region: figures. One ruled strip: value large, label small. -->
+      <div class="figures">
+        <div class="figure"><b>0</b><span>replace with a figure</span></div>
+        <div class="figure"><b>0</b><span>replace with a figure</span></div>
+      </div>
+
+      <!-- region: callout. Optional. The one problem the reader must see first. -->
+      <div class="callout">
+        <b>Main problem</b>
+        <p>Replace, or delete this region.</p>
+      </div>
+
+      <!-- region: contents. One link per section, by its heading. -->
+      <nav class="toc" aria-label="Contents">
+        <a href="#one">First section</a>
+        <span class="counter" id="counter">0 of 2 posted</span>
+      </nav>
+
+      <main>
+        <!-- region: sections. Heading, picture, one line. Repeat per block. The picture is a
+             Mermaid chart, a table or an image: recipes are in domain/pictures.md. -->
+        <section id="one" class="section">
+          <h2>First section</h2>
+          <div class="frame">
+            <pre class="mermaid">
+flowchart TB
+  a(["input"]) --> b["REVIEW: step<br/>A. Rivera"]
+  b -- "port label" --> c(["output"])
+  classDef review fill:#dfeee8,stroke:#0d6b58,color:#1d2420
+  class b review
+            </pre>
+          </div>
+          <p class="line">The one sentence the picture proves.</p>
+
+          <!-- Filter chips: only with four sheets or more. They split the first sheet of each
+               block from the rest. Delete this element when there are fewer. -->
+          <div class="chips" role="group" aria-label="Filter comments">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="first" aria-pressed="false">
+              Post first
+            </button>
+            <button class="chip" type="button" data-filter="rest" aria-pressed="false">
+              The rest
+            </button>
+          </div>
+
+          <!-- Comment sheet, one per copy snippet. The meter and the reason come from score and
+               why; without a score, drop both. The textarea holds the exact text for Copy. -->
+          <article class="sheet" data-first="true">
+            <div class="sheet-head">
+              <h3>Label of the first snippet</h3>
+              <div>
+                <button class="btn copy" type="button">Copy</button>
+                <label class="posted"><input type="checkbox" data-card="0" /> Posted</label>
+              </div>
+            </div>
+            <div class="meter high" aria-label="Confidence 8.5 out of 10">
+              <span class="meter-bar"><i style="width: 85%"></i></span><b>8.5</b> / 10
+            </div>
+            <div class="sheet-body">
+              <p><span class="label problem">Problem:</span> What is wrong, and why it matters.</p>
+              <p><span class="label">Proposal:</span> What to do instead.</p>
+              <p><span class="label">Example:</span> One concrete case, with real values.</p>
+            </div>
+            <details class="reason" open>
+              <summary>Why this score</summary>
+              <p>What was checked, and what holds the score back.</p>
+            </details>
+            <textarea class="raw" hidden>
+Problem: What is wrong, and why it matters.
+Proposal: What to do instead.
+Example: One concrete case, with real values.</textarea>
+          </article>
+
+          <article class="sheet">
+            <div class="sheet-head">
+              <h3>Label of another snippet</h3>
+              <div>
+                <button class="btn copy" type="button">Copy</button>
+                <label class="posted"><input type="checkbox" data-card="1" /> Posted</label>
+              </div>
+            </div>
+            <div class="meter" aria-label="Confidence 6 out of 10">
+              <span class="meter-bar"><i style="width: 60%"></i></span><b>6</b> / 10
+            </div>
+            <div class="sheet-body">
+              <h4>Section of the comment</h4>
+              <p>Prose, bullets and numbered lists. Never monospace.</p>
+            </div>
+            <details class="reason">
+              <summary>Why this score</summary>
+              <p>A judgement call; one part was not read.</p>
+            </details>
+            <textarea class="raw" hidden>
+Section of the comment
+Prose, bullets and numbered lists. Never monospace.</textarea>
+          </article>
+        </section>
+
+        <!-- region: fold. A closed details per entry. Proof only, outside the minute. -->
+        <details>
+          <summary>Evidence behind the claims</summary>
+          <p>Replace with the proof.</p>
+        </details>
+      </main>
+
+      <!-- region: sources. Read, not read, not tested. -->
+      <div class="sources">
+        <div>
+          <h3>Read</h3>
+          <p>What was read.</p>
+        </div>
+        <div>
+          <h3>Not read</h3>
+          <p>What was not.</p>
+        </div>
+        <div>
+          <h3>Not tested</h3>
+          <p>What nobody ran.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+    <script>
+      (function () {
+        var KEY = "glance-report-posted";
+        function read() {
+          try {
+            return JSON.parse(localStorage.getItem(KEY) || "{}");
+          } catch (e) {
+            return {};
+          }
+        }
+        function write(s) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(s));
+          } catch (e) {}
+        }
+
+        // Mermaid measures labels when it draws: wait for the fonts, or it clips them.
+        var dark =
+          document.documentElement.dataset.theme === "dark" ||
+          (!document.documentElement.dataset.theme &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        if (window.mermaid) {
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: dark ? "dark" : "base",
+            // Read the page's tokens, so the charts follow rule 3: colour means status only.
+            themeVariables: (function () {
+              var css = getComputedStyle(document.documentElement);
+              var token = function (name) {
+                return css.getPropertyValue(name).trim();
+              };
+              return {
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                primaryColor: token("--green-bg"),
+                primaryBorderColor: token("--green"),
+                primaryTextColor: token("--ink"),
+                lineColor: token("--ink-3"),
+                edgeLabelBackground: token("--bg"),
+                tertiaryColor: token("--surface"),
+              };
+            })(),
+          });
+          document.fonts.ready.then(function () {
+            mermaid.run({ querySelector: ".mermaid" });
+          });
+        }
+
+        var boxes = [].slice.call(document.querySelectorAll("input[data-card]"));
+        var counter = document.getElementById("counter");
+        function paint() {
+          var s = read(),
+            n = 0;
+          boxes.forEach(function (b) {
+            var on = !!s[b.dataset.card];
+            b.checked = on;
+            b.closest(".sheet").classList.toggle("done", on);
+            if (on) n++;
+          });
+          counter.textContent = n + " of " + boxes.length + " posted";
+        }
+        boxes.forEach(function (b) {
+          b.addEventListener("change", function () {
+            var s = read();
+            s[b.dataset.card] = b.checked;
+            write(s);
+            paint();
+          });
+        });
+        paint();
+
+        [].forEach.call(document.querySelectorAll(".btn.copy"), function (btn) {
+          btn.addEventListener("click", function () {
+            var raw = btn.closest(".sheet").querySelector("textarea.raw");
+            function done() {
+              btn.textContent = "Copied";
+              setTimeout(function () {
+                btn.textContent = "Copy";
+              }, 1600);
+            }
+            function fallback() {
+              raw.hidden = false;
+              raw.select();
+              try {
+                document.execCommand("copy");
+              } catch (e) {}
+              raw.hidden = true;
+              done();
+            }
+            if (navigator.clipboard) navigator.clipboard.writeText(raw.value).then(done, fallback);
+            else fallback();
+          });
+        });
+
+        // Filter chips: show every sheet, the first of each block, or the rest.
+        var chips = [].slice.call(document.querySelectorAll(".chip"));
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var mode = chip.dataset.filter;
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", String(c === chip));
+            });
+            [].forEach.call(document.querySelectorAll(".sheet"), function (sheet) {
+              var first = sheet.dataset.first === "true";
+              sheet.hidden = mode === "first" ? !first : mode === "rest" ? first : false;
+            });
+          });
+        });
+
+        // Contents bar: mark the section in view.
+        var links = [].slice.call(document.querySelectorAll(".toc a"));
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                links.forEach(function (a) {
+                  a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id);
+                });
+              });
+            },
+            { rootMargin: "-20% 0px -65% 0px" },
+          );
+          links.forEach(function (a) {
+            var el = document.querySelector(a.getAttribute("href"));
+            if (el) io.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

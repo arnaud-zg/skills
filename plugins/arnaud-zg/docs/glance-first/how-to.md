@@ -21,8 +21,18 @@ into the brief's `convention`. The check holds them. It prints the body. Posting
 
 ## Publish a page
 
-Ask for an _artifact page_. Mermaid renders natively, the numbers become stat tiles, and a revision
-republishes to the same address.
+Ask for an _artifact page_. It starts from `adapters/report-template.html`. The numbers become one
+ruled strip and the goals a ladder. The steps become a dataflow with their owners, and the
+interfaces a ports table. Each comment is a readable sheet with a Copy button. A revision
+republishes to the same address. The rules the page follows are in
+[`domain/design.md`](../../skills/glance-first/domain/design.md).
+
+## Show who owns what
+
+Give the brief a `people` list: `{name, role, avatar}`, 6 at most. The page shows an avatar on each
+owner's card, or initials when there is none. Unowned work gets one dashed empty avatar. The avatar
+is a picture address, never an email. When the host's page cannot load outside pictures, embed the
+picture as a data address.
 
 ## Print it in the terminal
 

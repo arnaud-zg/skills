@@ -20,6 +20,9 @@ cannot draw.
 | how a total splits (a budget, a score)         | `pie`             | 5 slices at most                        |
 | a trend with real numbers                      | `xychart-beta`    | one series, labelled axes               |
 | checks and their status, or any list of facts  | table             | 3 columns at most                       |
+| how goals narrow into sub-goals                | goal ladder       | see the artifact adapter                |
+| what each step takes in and hands out          | dataflow          | two tracks, see the artifact adapter    |
+| which artifact crosses a boundary              | ports table       | `From → To`, `Shared`, `Shape`          |
 | what a screen looks like, before and after     | image             | one screenshot, with alt text           |
 
 ## Writing a chart
