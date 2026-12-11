@@ -27,9 +27,9 @@
 
    Fix each `plain:` note it prints under the result. A note never fails the check.
 
-7. **Register it** through the `board` port: the PR with the issue's estimate, the issue to In
-   review ([board.md](../domain/board.md)); in a phase, append it to the stack
-   ([stack.md](stack.md)). Comments on issues and PRs follow the adapter's Conventions.
+7. **Register it** through the `board` port: the issue's estimate, the issue to In review
+   ([board.md](../domain/board.md)); in a phase, append it to the stack ([stack.md](stack.md)).
+   Comments on issues and PRs follow the adapter's Conventions.
 8. **CI by hand.** When the adapter names a CI command, the project runs its checks by hand: a PR
    gets none on its own, and a run is started with that command when one is wanted.
 9. **Never merge** unless the person asks for that merge at that moment.

@@ -7,7 +7,7 @@ requests and stacks live, and which board tracks them are three questions the wo
 | --------- | ----- | --------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------- | ----------------- |
 | `project` | 1     | a step's word for a command, a place, an id or a rule     | the project's command, path, id or value for it            | restates a rule of the skill, or drops one              | none              |
 | `forge`   | 1     | an issue to read, a PR to open or update, a stack to grow | the issue's body, the PR's number and URL, the stack order | merges, force-pushes, or pushes from a stacking command | `github`          |
-| `board`   | 1     | an issue or PR, a status, an estimate                     | the item on the board with its fields set                  | applies a review label, or types an id from memory      | `github-projects` |
+| `board`   | 1     | an issue, a status, an estimate                           | the item on the board with its fields set                  | applies a review label, or types an id from memory      | `github-projects` |
 
 ## Adapters
 

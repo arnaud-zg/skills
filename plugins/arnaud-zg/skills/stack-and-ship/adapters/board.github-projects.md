@@ -1,6 +1,6 @@
 ---
 fulfils: board
-delivers: an issue or pull request on the board, with its status and estimate set
+delivers: an issue on the board, with its status and estimate set; never a pull request
 takes:
   number, owner, project id, status field and its option ids, estimate field (from the project
   adapter's Board section)
@@ -12,7 +12,7 @@ binds: the GitHub CLI, gh project
 Every id comes from the project adapter's Board section, never from memory.
 
 ```sh
-ITEM=$(gh project item-add <number> --owner <owner> --url <issue-or-pr-url> --format json --jq .id)
+ITEM=$(gh project item-add <number> --owner <owner> --url <issue-url> --format json --jq .id)
 gh project item-edit --id "$ITEM" --project-id <project id> \
   --field-id <status field> --single-select-option-id <status id>
 gh project item-edit --id "$ITEM" --project-id <project id> \
