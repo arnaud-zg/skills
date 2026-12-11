@@ -2,8 +2,8 @@
 fulfils: board
 delivers: an issue with its GitHub issue status set, and its PR on the project with the estimate
 takes:
-  owner, status ids, the label for Waiting, project number and id, estimate field (from the project
-  adapter's Board section)
+  owner, status ids, project number and id, the status field and its Waiting option, estimate field
+  (from the project adapter's Board section)
 binds: the GitHub CLI, gh api graphql, gh project
 ---
 
@@ -21,8 +21,14 @@ gh api graphql -f issue="$ISSUE" -f status=<status id> -f query='
   }'
 ```
 
-Waiting has no issue status: keep the issue at In review and add the Board section's label
-(`gh issue edit <issue> --add-label <label>`), then remove it once the person has configured it.
+Waiting has no issue status: keep the issue at In review and set the Waiting option of the project's
+status field on its item, a side state the issue status lacks.
+
+```sh
+ITEM=$(gh project item-add <number> --owner <owner> --url <issue-url> --format json --jq .id)
+gh project item-edit --id "$ITEM" --project-id <project id> \
+  --field-id <status field> --single-select-option-id <waiting id>
+```
 
 The estimate stays on the project, on the PR:
 
