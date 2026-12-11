@@ -1,6 +1,6 @@
 ---
 fulfils: board
-delivers: an issue with its GitHub issue status set, and its PR on the project with the estimate
+delivers: an issue with its GitHub issue status set, and on the project with its estimate
 takes:
   owner, status ids, project number and id, the status field and its Waiting option, estimate field
   (from the project adapter's Board section)
@@ -30,10 +30,10 @@ gh project item-edit --id "$ITEM" --project-id <project id> \
   --field-id <status field> --single-select-option-id <waiting id>
 ```
 
-The estimate stays on the project, on the PR:
+The estimate goes on the issue's project item; a PR never goes on the project:
 
 ```sh
-ITEM=$(gh project item-add <number> --owner <owner> --url <pr-url> --format json --jq .id)
+ITEM=$(gh project item-add <number> --owner <owner> --url <issue-url> --format json --jq .id)
 gh project item-edit --id "$ITEM" --project-id <project id> \
   --field-id <estimate field> --number <points>
 ```
