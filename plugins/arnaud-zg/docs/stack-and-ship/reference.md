@@ -8,11 +8,11 @@
 
 ## Verbs
 
-| Verb     | Ends on                                                              |
-| -------- | -------------------------------------------------------------------- |
-| `commit` | a branch named for its value, one commit per TDD step, nothing stray |
-| `pr`     | the checks read, the branch pushed, a checked PR open on the board   |
-| `stack`  | every PR of a phase in one stack, in order, nothing force-pushed     |
+| Verb     | Ends on                                                                       |
+| -------- | ----------------------------------------------------------------------------- |
+| `commit` | a branch named for its value, one commit per TDD step, nothing stray          |
+| `pr`     | the checks read, the branch pushed, a checked PR open, its issue on the board |
+| `stack`  | every PR of a phase in one stack, in order, nothing force-pushed              |
 
 ## Ports
 
