@@ -1,5 +1,16 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.15.0
+
+### Minor Changes
+
+- [#100](https://github.com/arnaud-zg/skills/pull/100)
+  [`48542cf`](https://github.com/arnaud-zg/skills/commit/48542cf89a036e7398a13f7aab64e5c1c11497e6)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - stack-and-ship gets a `github-issue-status`
+  board adapter: it sets GitHub's issue status on the issue itself, marks Waiting on the project's
+  status field and keeps the estimate on the project. A project adapter's Board section picks it
+  with `Adapter: github-issue-status`.
+
 ## 0.14.0
 
 ### Minor Changes
