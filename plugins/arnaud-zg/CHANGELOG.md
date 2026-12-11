@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.15.1
+
+### Patch Changes
+
+- [#102](https://github.com/arnaud-zg/skills/pull/102)
+  [`7855862`](https://github.com/arnaud-zg/skills/commit/7855862ea960ac4067f919f0df538245d20c6212)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - stack-and-ship puts only issues on the board,
+  never a pull request: the estimate goes on the issue's item, and opening a PR no longer adds it.
+  The board domain page names the issue-status adapter without linking outward to it.
+
 ## 0.15.0
 
 ### Minor Changes
