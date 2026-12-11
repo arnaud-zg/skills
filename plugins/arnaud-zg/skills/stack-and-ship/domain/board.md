@@ -4,6 +4,10 @@
 there and sets its fields; the project adapter's Board section holds the board's ids and status
 names. With no board bound, this page is skipped and the step says so.
 
+The Board section may pick the adapter: `Adapter: github-issue-status`
+([board.github-issue-status.md](../adapters/board.github-issue-status.md)) replaces the default, as
+`--bind` would.
+
 | When                                      | Move                                                                  |
 | ----------------------------------------- | --------------------------------------------------------------------- |
 | work on an issue starts                   | the issue to In progress                                              |

@@ -16,11 +16,12 @@
 
 ## Ports
 
-| Port      | Default           | Built-in adapter                                  |
-| --------- | ----------------- | ------------------------------------------------- |
-| `project` | none              | the file in `.agents/adapters/stack-and-ship/`    |
-| `forge`   | `github`          | `gh` for issues and PRs, GitHub's stacks REST API |
-| `board`   | `github-projects` | `gh project` item add and field edits             |
+| Port      | Default              | Built-in adapter                                                           |
+| --------- | -------------------- | -------------------------------------------------------------------------- |
+| `project` | none                 | the file in `.agents/adapters/stack-and-ship/`                             |
+| `forge`   | `github`             | `gh` for issues and PRs, GitHub's stacks REST API                          |
+| `board`   | `github-projects`    | `gh project` item add and field edits                                      |
+| `board`   | bound by the project | `github-issue-status`: the issue's own status, the estimate on the project |
 
 ## The project adapter
 
