@@ -1,5 +1,14 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.16.1
+
+### Patch Changes
+
+- [#109](https://github.com/arnaud-zg/skills/pull/109)
+  [`d976db7`](https://github.com/arnaud-zg/skills/commit/d976db7b252116012925d5759d8f945f173220c0)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - The docs read more easily: steps as numbered
+  lists, fields as tables, and each README opens with what it does for you.
+
 ## 0.16.0
 
 ### Minor Changes
