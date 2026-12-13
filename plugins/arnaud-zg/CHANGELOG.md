@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.17.0
+
+### Minor Changes
+
+- [#112](https://github.com/arnaud-zg/skills/pull/112)
+  [`75eda1f`](https://github.com/arnaud-zg/skills/commit/75eda1f9b9f167d3ef08f0dfb1600ea8d4110e12)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - doc-compass: a README's docs table gets a 📜
+  Changelog row when a CHANGELOG.md sits beside it, and the entry rule checks it; after a breaking
+  change, only the latest docs are rewritten.
+
 ## 0.16.1
 
 ### Patch Changes
