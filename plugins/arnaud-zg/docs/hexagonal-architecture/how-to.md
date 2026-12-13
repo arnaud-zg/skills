@@ -71,12 +71,16 @@ node <hexagonal-skill-builder>/scripts/migrate-adapters.mjs          # prints th
 node <hexagonal-skill-builder>/scripts/migrate-adapters.mjs --write  # moves with git mv, rewrites links
 ```
 
-It moves each `<port>.<name>.md` of an installed skill to `.agents/adapters/<skill>/`. It rewrites
-every mention of the old folder in the tracked text files. It removes the emptied folders. It
-refuses when a different file already sits at a target. A second run finds nothing to do. Lines that
-name the old folder in pieces are listed for you to fix by hand. One example is
-`join(root, ".domain-first", "adapters")`. `--skill <name>` limits it to one skill. Use it for a
-project that moves one at a time. Run the check after.
+It moves each `<port>.<name>.md` of an installed skill to `.agents/adapters/<skill>/`:
+
+1. it moves the files;
+2. it rewrites every mention of the old folder in the tracked text files;
+3. it removes the emptied folders.
+
+It refuses when a different file already sits at a target, and a second run finds nothing to do.
+Lines that build the old path in pieces, such as `join(root, ".domain-first", "adapters")`, are
+listed for you to fix by hand. `--skill <name>` limits it to one skill, for a project that moves one
+at a time. Run the check after.
 
 ## Change the port contract
 

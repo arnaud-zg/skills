@@ -22,9 +22,11 @@ flowchart TB
 
 ## Many lenses, few findings
 
-Seven lenses look everywhere so nothing is missed. Most find nothing. The three tests then drop the
-hunch, the point the source already answers, and the point a reviewer already made, credited instead
-of repeated.
+Seven lenses look everywhere so nothing is missed, and most find nothing. Three tests then drop:
+
+- the hunch;
+- the point the source already answers;
+- the point a reviewer already made, credited instead of repeated.
 
 ## One point leads
 

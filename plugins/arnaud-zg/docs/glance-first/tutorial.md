@@ -42,9 +42,13 @@ BRIEF OK 142/200 words, 3/4 blocks, target artifact
 
 ## 4. Read it the way your reader will
 
-Open the page. Read only the first line: you know the answer. Glance at the numbers under it: you
-know how big it is. Look at the first diagram: you see what changed, marked `NEW:`. Stop there if
-you like. The rest is proof.
+Open the page and read it as your reader will:
+
+1. The first line: you know the answer.
+2. The numbers under it: you know how big it is.
+3. The first diagram: you see what changed, marked `NEW:`.
+
+Stop there if you like. The rest is proof.
 
 ## Next
 

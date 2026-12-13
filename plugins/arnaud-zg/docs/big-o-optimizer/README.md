@@ -5,11 +5,15 @@
 **Make slow code fast without changing what it does, like swapping a page-by-page search through a
 phone book for its index, then checking every name still comes out the same.**
 
-A skill that lowers the time complexity of a piece of code, for example from O(n²) down to O(n). It
-never changes what the code returns. It works in any programming language. It names the Big O from
-the code and picks a known pattern. It rewrites the smallest piece and proves the behaviour with the
-project's tests. Language details (JavaScript and TypeScript, Python, Go built in) are adapters a
-project can inject as a file. So is extra behaviour, such as a benchmark or a lint.
+A skill that lowers the time complexity of a piece of code, for example from O(n²) to O(n), in any
+programming language, without changing what the code returns:
+
+1. It names the Big O from the code.
+2. It picks a known pattern and rewrites the smallest piece.
+3. It proves the behaviour with the project's tests.
+
+Language details (JavaScript and TypeScript, Python and Go built in) and extra behaviour, such as a
+benchmark or a lint, are adapters a project drops in as a file.
 
 ## At a glance
 

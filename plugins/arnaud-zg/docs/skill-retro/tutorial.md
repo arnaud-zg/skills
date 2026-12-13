@@ -24,7 +24,7 @@ From the repository, run the weight script on the skills folder:
 node plugins/arnaud-zg/skills/skill-retro/scripts/weight.mjs plugins/arnaud-zg/skills
 ```
 
-Each skill gets one line, then its pages, then the text said twice:
+Each skill gets one line, followed by its pages and the text it says twice:
 
 ```text
 skill-retro  description 369 ch ~93 tok  entry 282 ch ~71 tok  pages 15883 ch ~3971 tok

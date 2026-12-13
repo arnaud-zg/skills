@@ -35,9 +35,11 @@ one left out.
 | `reply`       | Reply              | one per entry in `questions`        |
 | `more`        | Ask                | none                                |
 
-A `quote` is copied exactly (only spacing may differ). It holds at least 4 words or 20 characters.
-It occurs once in the source text. A Challenge or an Ask has three lines, `Problem:`, `Proposal:`
-and `Example:`, two sentences at most each. A Suggest or a Reply is 4 sentences at most.
+| Part           | Rule                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------- |
+| `quote`        | copied exactly (only spacing may differ), 4 words or 20 characters at least, found once |
+| Challenge, Ask | three lines, `Problem:`, `Proposal:` and `Example:`, two sentences at most each         |
+| Suggest, Reply | 4 sentences at most                                                                     |
 
 ## Check
 

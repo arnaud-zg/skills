@@ -34,9 +34,16 @@
 | `measure`  | `measure.read` | `measure.bench`                                                  | `.agents/adapters/big-o-optimizer/measure.<name>.md`  |
 | `extra`    | none           |                                                                  | `.agents/adapters/big-o-optimizer/extra.<name>.md`    |
 
-Frontmatter has four keys. The key `fulfils` is the port. The key `matches` applies to `language`
-only and holds file extensions. The key `step` applies to `extra` only. The key `replaces` is an
-adapter to take the place of. Both `fulfils` and `replaces` follow the
+Frontmatter has four keys:
+
+| Key        | Holds                                                                 | For             |
+| ---------- | --------------------------------------------------------------------- | --------------- |
+| `fulfils`  | the port                                                              | every adapter   |
+| `matches`  | file extensions                                                       | `language` only |
+| `step`     | when it runs: `before rewrite`, `after verify` or `end` (the default) | `extra` only    |
+| `replaces` | an adapter to take the place of                                       | any adapter     |
+
+`fulfils` and `replaces` follow the
 [shared port and adapter contract](../../skills/hexagonal-architecture/domain/contract.md).
 
 ## Patterns

@@ -24,10 +24,13 @@ node scripts/check-docs.mjs [<folder> [--index <page>]] [--ban <text>]... [--jso
 | `--json`         | off                                         | print `{ sets: [{ docs, pages }], findings }` instead of text               |
 | `-h`, `--help`   |                                             | print the usage                                                             |
 
-It skips `node_modules`, `.git`, `dist` and `.cache`. It gives the same report on every machine for
-the same files. Pages are read in sorted order. Findings are sorted by rule, file and line without
-the locale. A path only exists when every name in it matches the disk's spelling exactly, even on a
-case-insensitive disk.
+It skips `node_modules`, `.git`, `dist` and `.cache`, and gives the same report on every machine for
+the same files:
+
+- pages are read in sorted order;
+- findings are sorted by rule, file and line, without the locale;
+- a path exists only when every name in it matches the disk's spelling, even on a case-insensitive
+  disk.
 
 ## `doc-compass.json`
 
@@ -83,9 +86,12 @@ whose title ends with `(moved)` is a gravestone, exempt from `indexed` and `fram
 ## Templates
 
 Source of truth: [`templates/`](../../skills/doc-compass/templates/README.md). They form a whole
-`docs/` folder. They hold as copied. When plain-language is installed, the Tutorial and how-to steps
-are written at its `strict` level (one action, a verb first, 20 words at most). The Reference and
-the Explanation are written at `standard`.
+`docs/` folder and hold as copied. With plain-language installed, they are written at two levels:
+
+| Pages                  | Level                                                |
+| ---------------------- | ---------------------------------------------------- |
+| Tutorial, how-to steps | `strict`: one action, a verb first, 20 words at most |
+| Reference, Explanation | `standard`                                           |
 
 - `README.md`: the index, a routing table, and every page with its time
 - `tutorial.md`: one path, each step with "You should see"

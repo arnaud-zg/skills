@@ -5,10 +5,13 @@
 **Explain anything once, and have your manager and your senior engineer both get it, like a good
 teacher who starts with why it matters and goes deeper only for those who want to.**
 
-A skill that explains a product, a change or an idea in one text that climbs. It opens with the
-value in everyday words, then what it does and the idea behind it, then how the parts fit and what
-it trades. Each reader stops when they have enough. The levels shape the order and never show on the
-page.
+A skill that explains a product, a change or an idea in one text that climbs:
+
+1. the value, in everyday words;
+2. what it does, and the idea behind it;
+3. how the parts fit, and what it trades.
+
+Each reader stops when they have enough. The levels shape the order and never show on the page.
 
 ## At a glance
 

@@ -1,8 +1,10 @@
 # 📚 Documentation: Agent Skills and plugins for Claude Code, Codex, Cursor and more
 
+**Use a skill in a few minutes, or ship your own to every coding agent, tested and released like the
+ones here.**
+
 How to use the skills in the `arnaud-zg-skills` marketplace, and how to add your own. The docs
-follow [Diataxis](https://diataxis.fr/): each topic has four pages, one per reader need, so you can
-go straight to the kind of page you want.
+follow [Diataxis](https://diataxis.fr/): each topic has four pages, one per reader need.
 
 - **[Find and use a skill](../plugins/arnaud-zg/README.md#skills)**: the one list of skills, each
   linking its tutorial, how-to guides, reference and explanation.
