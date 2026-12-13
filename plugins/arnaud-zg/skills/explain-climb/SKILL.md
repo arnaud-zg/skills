@@ -41,8 +41,9 @@ reader needs, and offer the next step in one line.
 - **Each step stands alone.** A reader who stops after the first sentence leaves with something
   true, not a teaser.
 - **Value, not features.** The first sentence says what the reader gets, never "X is a tool that…".
-- **A comparison is everyday and concrete**, and the text says where it stops holding, at the step
-  where it does.
+- **A comparison keeps what matters for the reader's question, and drops the rest.** It is everyday
+  and concrete, picked so what it predicts at that scale is true: a map keeps the streets, not the
+  bricks. The text names a question it cannot answer, at the step where it stops holding.
 - **Jargon enters only at the step that needs it**, defined where it first appears.
 - **Every fact is read from the target**, never recalled: a number, a name, a limit.
 
@@ -52,6 +53,8 @@ reader needs, and offer the next step in one line.
 2. Does it open with what the reader gets, not with what the thing is?
 3. Search the text for a level label. There is none.
 4. Is every technical term defined at its first use?
+5. Name one question the comparison answers right and one it cannot. If either is missing, pick
+   another comparison.
 
 If `plain-language` is installed, write each sentence by it at the standard level.
 
@@ -59,6 +62,8 @@ If `plain-language` is installed, write each sentence by it at the standard leve
 
 - **Expertise reversal effect** (Kalyuga, Ayres, Chandler and Sweller, _Educational Psychologist_,
   2003): guidance that helps a novice loses its value, and can hurt, as the reader gains knowledge.
+- **Structure-mapping** (Gentner, _Cognitive Science_, 1983): an analogy helps when it carries the
+  relations between things, not how the things look, so a comparison is judged by what it predicts.
 - **Progressive disclosure** (Nielsen Norman Group): the essential first, the rest on demand.
 - **Developers search, scan and stop** once they have their answer (Meng, Steinhardt and Schubert,
   _Communication Design Quarterly_, 2019), so the answer leads.

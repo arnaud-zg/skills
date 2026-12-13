@@ -37,6 +37,25 @@ for the writer. The reader sees one explanation that starts easy and goes deep.
 | a table of levels       | quick to scan                    | reads as a form, repeats itself    |
 | one text for one reader | simple to write                  | wrong for every other reader       |
 
+## A comparison keeps only what survives at the reader's scale
+
+A comparison is a small model, and a model is useful for what it leaves out: a map gets you across a
+city because it drops the bricks and keeps the streets. Gentner's structure-mapping theory
+(_Cognitive Science_, 1983) says the same of analogy: it helps when it carries the relations between
+things, not how they look.
+
+Physics gives the sharpest case. Near a phase transition, the point where a forest fire stops dying
+out and crosses the whole forest, a toy grid of trees predicts how a real fire's reach grows. That
+is universality: zoomed out, the details of the grid wash out and the behaviour stays. Yet the same
+toy model gets the tipping point itself wrong, because that number depends on the grid. So a good
+comparison is chosen for the question, and says which question it cannot answer.
+
+| Comparison                    | Answers right                          | Cannot answer           |
+| ----------------------------- | -------------------------------------- | ----------------------- |
+| a fire drill, for a preflight | does the change break seeded rows      | is production data safe |
+| a ledger, for event sourcing  | can I trust and replay the state       | how fast is a query     |
+| a smoke detector, for a guard | will I hear about it before it spreads | where the fire started  |
+
 ## Rules we dropped, and why
 
 - **A visible table of levels**: tried first in doc-compass, dropped because it made docs read as a
