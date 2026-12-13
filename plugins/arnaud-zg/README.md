@@ -2,12 +2,10 @@
 
 `arnaud-zg` is a plugin for [Claude Code](https://claude.com/claude-code),
 [Codex](https://developers.openai.com/codex), [Cursor](https://cursor.com) and GitHub Copilot CLI.
-It bundles [Agent Skills](https://code.claude.com/docs/en/skills) (`SKILL.md` folders). They are a
-skill linter, a [Diataxis](https://diataxis.fr/) docs writer and checker, a simplifier and a Big O
-optimizer. The rest cover one-minute briefs, sceptical audits, testing-trophy tests, session retros,
-a usage-window check, hexagonal architecture and plain-language output. They also install in any
-other agent the [skills CLI](https://github.com/vercel-labs/skills) supports, such as Gemini CLI and
-OpenCode. Each skill has its own tutorial, how-to guides, reference and explanation. MIT.
+It bundles [Agent Skills](https://code.claude.com/docs/en/skills) (`SKILL.md` folders) for docs,
+tests, skills, reviews and writing, listed below. They also install in any other agent the
+[skills CLI](https://github.com/vercel-labs/skills) supports, such as Gemini CLI and OpenCode. Each
+skill has its own tutorial, how-to guides, reference and explanation. MIT.
 
 ```sh
 /plugin install arnaud-zg --marketplace arnaud-zg/skills
@@ -32,9 +30,10 @@ See [Install](#install) to pin a version or enable the plugin for a whole team.
 | [⏳ `usage-runway`](docs/usage-runway/README.md)                       | Whether the next job fits the usage window left: GO or PARK               | _do we have enough credit_, `/arnaud-zg:usage-runway`   | Node, read-only            |
 | [🚢 `stack-and-ship`](docs/stack-and-ship/README.md)                   | Commits, opens and stacks PRs by your rules, never force-pushed           | _ship this_, `/arnaud-zg:stack-and-ship`                | Node, `gh`                 |
 | [🏆 `testing-trophy`](docs/testing-trophy/README.md)                   | Plans, writes and audits tests by the testing trophy                      | _audit the tests_, `/arnaud-zg:testing-trophy`          | Node, read-only            |
+| [🪜 `explain-climb`](docs/explain-climb/README.md)                     | Explains anything from its value, in everyday words, to the details       | _explain this simply_, `/arnaud-zg:explain-climb`       | Nothing, instructions only |
 
-The checkers print every finding with its file, line and fix. They exit `1` on a finding, so they
-gate CI and commit hooks as they are.
+The checkers print each finding with its file, line and fix, and exit `1` on one: they gate CI as
+they are.
 
 ## Install
 
@@ -53,10 +52,10 @@ gate CI and commit hooks as they are.
 - **No hooks, no MCP server, no network.** Nothing runs unless a skill is called.
 - **Each script-backed skill pre-approves only its own scripts** through `allowed-tools`. Everything
   else asks.
-- **`radical-simplify` is instructions only.** It proposes a redesign and edits nothing.
+- **`radical-simplify` and `explain-climb` are instructions only.** They edit nothing.
 
-Read each skill's `SKILL.md` under `skills/` before you install, as you would any dependency. The
-agent reads `SKILL.md`, not this page.
+Read each skill's `SKILL.md` under `skills/` before you install. The agent reads `SKILL.md`, not
+this page.
 
 ### In an agent other than Claude Code
 
