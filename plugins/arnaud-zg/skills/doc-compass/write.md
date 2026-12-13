@@ -16,25 +16,27 @@ after, for whoever wants it.
 The second line works for a manager and an engineer alike; the first only for someone who already
 knows why they would want it.
 
-## Explain it at every level
+## Explain it from the first level to the last
 
 Readers arrive knowing very different amounts. Instruction that helps a newcomer slows an expert,
-and the reverse (why: R-06). So explain the core idea at a few levels, short to deep, and let each
-reader stop at theirs, the way an expert explains one idea to a child, a student and a peer.
+and the reverse (why: R-06). So the explanation climbs, the way an expert explains one idea to a
+child, then a student, then a peer: each reader reads until they have enough, and stops.
 
-| Level        | The reader          | Give them                                         | Where           |
-| ------------ | ------------------- | ------------------------------------------------- | --------------- |
-| 1. Anyone    | no technical ground | the value and an everyday comparison, no jargon   | README, index   |
-| 2. Developer | new to this tool    | what it does, the main idea, one picture          | Explanation top |
-| 3. Practiced | uses it already     | how the parts fit, the trade-offs                 | Explanation     |
-| 4. Expert    | extends or audits   | the edge cases, the exact contract, the decisions | Reference, ADRs |
+The levels shape the order of the writing; they never show on the page. No table of levels, no "for
+beginners" heading: the reader sees one explanation that starts easy and goes deep.
 
-- **Each level stands alone.** A reader who stops at level 1 leaves with something true, not a
-  teaser.
-- **A comparison carries level 1**: "like a smoke detector for migrations". Name where it stops
-  holding at level 2.
-- **One term per level, defined where it first appears.** Jargon enters at the level that needs it.
-- **Open the Explanation with the levels table** from the template, then argue each principle below.
+1. **The value, in everyday words.** What changes for the reader, often with a comparison: "like a
+   smoke detector for migrations". Someone outside the field can repeat it.
+2. **What it does, and the idea that makes it work.** The first technical terms, each defined where
+   it appears, and the one picture that shows it.
+3. **How the parts fit, and what it trades.** For the reader who uses it already.
+4. **The exact contract, the edge cases, the decisions.** Usually the Reference and the ADRs, linked
+   rather than repeated.
+
+- **Each step stands alone.** A reader who stops after the first sentence leaves with something
+  true, not a teaser.
+- **Name where the comparison stops holding**, at the step where it does.
+- **Jargon enters only at the step that needs it.**
 
 ## Pick the form by what the information is
 

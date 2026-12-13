@@ -5,15 +5,14 @@
 
 **Why {product} works the way it does.** To get something done, see the [How-to guides](how-to.md).
 
-<!-- Open with the idea at three levels, each one true on its own, so every reader stops at theirs
-     (write.md). Then each heading states a principle as a sentence and argues it. A flow is a
-     diagram, a trade-off a table: delete whichever the content does not need. -->
+<!-- Open with one paragraph that climbs: the value in everyday words first, then what it does and
+     the idea behind it, then the trade-off. No table of levels, no "for beginners": one
+     explanation that starts easy and goes deep (write.md). Then each heading states a principle as
+     a sentence and argues it. A flow is a diagram, a trade-off a table: delete what the content
+     does not need. -->
 
-| If you are…      | The idea                                                  |
-| ---------------- | --------------------------------------------------------- |
-| new to it        | {the value in everyday words, with a comparison}          |
-| a developer      | {what it does and the main idea, in one or two sentences} |
-| already using it | {how the parts fit, and the trade-off it makes}           |
+{The value in everyday words, with a comparison.} {What it does, and the idea that makes it work.}
+{The trade-off it makes, for the reader who already uses it.}
 
 ## {A principle, stated as a sentence}
 
