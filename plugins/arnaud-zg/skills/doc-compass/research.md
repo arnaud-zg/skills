@@ -54,10 +54,12 @@ documentation.
 Used for: the check that keeps docs true and reachable, examples a test runs, and a shape that stays
 the same across every set.
 
-## R-06 · Diataxis: four reader needs, four kinds of page
+## R-06 · What helps a newcomer slows an expert
 
-Procida's Diataxis framework (diataxis.fr) sorts documentation by what the reader needs at that
-moment: to learn (tutorial), to do (how-to), to look up (reference), to understand (explanation).
-Mixing them serves no reader well.
+Kalyuga, Ayres, Chandler and Sweller named it the expertise reversal effect (_Educational
+Psychologist_, 2003): guidance that helps learners with little knowledge loses its value, and can
+hurt, as they gain it, because experts must process what they no longer need. Nielsen Norman Group's
+progressive disclosure applies the same idea to interfaces: the essential first, the rest on demand.
 
-Used for: the whole skill. Each page answers one need; see [SKILL.md](SKILL.md).
+Used for: explaining the core idea at several levels, the value first, each reader stopping at
+theirs.

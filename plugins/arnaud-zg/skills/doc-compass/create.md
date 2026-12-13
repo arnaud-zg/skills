@@ -39,9 +39,22 @@
     when it has any, then a diagram or table before the prose it proves. A reader should know what
     the page gives them in under one minute. When the `glance-first` skill is installed, write that
     opening with it.
-11. **Link the set from the project's README** with [the block](blocks/readme-docs.md), the same in
-    every package, at the repository's current address. Name that README as the set's `"readme"` in
-    `doc-compass.json`, so the check holds it.
+11. **Link the set from the project's README** with the block below, the same in every package, at
+    the repository's current address: full addresses, since npm and docs importers read the README
+    too. Keep the rows of pages that exist. Name that README as the set's `"readme"` in
+    `doc-compass.json`, so the check holds it (why: E-15).
+
+    ```markdown
+    ## 📚 Documentation
+
+    | If you want to…                  | Read                                                                                  |
+    | -------------------------------- | ------------------------------------------------------------------------------------- |
+    | learn by doing, from scratch     | 🚀 [Tutorial](https://github.com/{owner}/{repo}/blob/main/{folder}/tutorial.md)       |
+    | get a specific task done         | 🛠️ [How-to guides](https://github.com/{owner}/{repo}/blob/main/{folder}/how-to.md)    |
+    | look up a command, field or rule | 📖 [Reference](https://github.com/{owner}/{repo}/blob/main/{folder}/reference.md)     |
+    | understand why it works this way | 💡 [Explanation](https://github.com/{owner}/{repo}/blob/main/{folder}/explanation.md) |
+    ```
+
 12. **Wire the check where it runs.** List the docs folders and banned strings in
     `doc-compass.json`, with `"examples": "<folder>"` when examples do not live in `examples/`, then
     call the check with no arguments from a commit hook or the project's verify script, not only

@@ -7,13 +7,13 @@
 
 <!-- The title is the page's name, as every link to it says. What the reader builds goes in the
      bold line above, not in the title. A lesson, not a manual: one path, no options. Every step
-     ends with what the reader should see, copied from a real run. Vary the form with the content:
-     a command is a code block, a result is an output block, a sequence is numbered. -->
+     ends with what the reader should see, copied from a real run. A command is a code block, a
+     result an output block; add a diagram only when what they build is a flow. -->
 
-```mermaid
-flowchart LR
-  A["{starting point}"] --> B["{first outcome}"] --> C["{what they have at the end}"]
-```
+You will:
+
+1. {first outcome}
+2. {second outcome}
 
 ## Before you start
 
@@ -37,7 +37,7 @@ You should see:
 
 ## What you learned
 
-- {one line per outcome in the diagram}
+- {one line per outcome above}
 
 ## Next
 

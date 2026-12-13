@@ -71,4 +71,3 @@ clean check says nothing about the [guards](guards.md).
 - [evidence.md](evidence.md): read when asked what a rule or guard was paid for.
 - [research.md](research.md): read when asked what the writing guide stands on.
 - `templates/`: copy as `docs/` to start. Every page there already holds.
-- `blocks/readme-docs.md`: the "📚 Documentation" block every README carries.

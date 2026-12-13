@@ -3,4 +3,5 @@
 ---
 
 doc-compass: three new rules (titled, listed, entry) keep every docs set framed alike, and write.md,
-backed by research.md, picks the form each piece of content needs.
+backed by research.md, leads with the product's value, explains it at several levels of reader, and
+picks the form each piece of content needs.

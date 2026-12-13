@@ -420,7 +420,12 @@ function listed(docs, add) {
       missing.length > 0
         ? `${file} holds ${String(tasks.length)} tasks; its list at the top misses #${missing.join(", #")}`
         : `${file} lists its tasks out of the order of its sections`,
-      "open the page with a list linking every task heading, in the order of the sections",
+      `open the page with this list, in the order of the sections:\n${tasks
+        .map(
+          ({ heading }) =>
+            `    - [${heading.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")}](#${slugOf(heading)})`,
+        )
+        .join("\n")}`,
     );
   }
 }
@@ -441,7 +446,7 @@ function entryBlock(docs, add, entry) {
       file,
       1,
       `${file} has no "## 📚 Documentation" block`,
-      "copy blocks/readme-docs.md into it, with the docs folder's address",
+      "copy the block of create.md step 11 into it, with the docs folder's address",
     );
     return;
   }
@@ -473,7 +478,7 @@ function entryBlock(docs, add, entry) {
       near && onBranch(near.to) !== want
         ? `${near.to} is not where ${name} lives: ${want.replace("/*/", "/main/")}`
         : `the "📚 Documentation" block of ${file} has no "${title}" link to ${name}`,
-      "copy the row from blocks/readme-docs.md, with the repository's current address",
+      "copy the row from create.md step 11, with the repository's current address",
     );
   }
 }

@@ -5,9 +5,15 @@
 
 **Why {product} works the way it does.** To get something done, see the [How-to guides](how-to.md).
 
-<!-- Each heading states a principle as a sentence, then argues it. Name the alternatives and why
-     they lost. Prose carries the argument here, but break it where the content changes shape: a
-     flow is a diagram, a trade-off is a table. A design choice worth recording gets an ADR. -->
+<!-- Open with the idea at three levels, each one true on its own, so every reader stops at theirs
+     (write.md). Then each heading states a principle as a sentence and argues it. A flow is a
+     diagram, a trade-off a table: delete whichever the content does not need. -->
+
+| If you are…      | The idea                                                  |
+| ---------------- | --------------------------------------------------------- |
+| new to it        | {the value in everyday words, with a comparison}          |
+| a developer      | {what it does and the main idea, in one or two sentences} |
+| already using it | {how the parts fit, and the trade-off it makes}           |
 
 ## {A principle, stated as a sentence}
 

@@ -60,7 +60,7 @@ node scripts/check-docs.mjs docs --index ../README.md
 
 ## Link the docs the same way from every README
 
-1. Paste [`blocks/readme-docs.md`](../../skills/doc-compass/blocks/readme-docs.md) into the
+1. Paste the block from step 11 of [`create.md`](../../skills/doc-compass/create.md) into the
    package's README, with the docs folder's address on GitHub.
 2. Name that README in the docs set's entry of `doc-compass.json`:
 
