@@ -80,3 +80,23 @@ build.
 Four package READMEs ended with "Full guides" linking the docs folder on GitHub. Every reader landed
 on a file listing and had to pick a page. The check passed, since a folder exists. The same sweep
 found eleven more links to folders, in the root README, the docs and three examples.
+
+## E-14 · Titles longer than their links
+
+Two packages' docs, imported into one site, titled their tutorials "🚀 expo-native-guard: Stop a
+native-only import from crashing Expo Go" and "🚀 Tutorial: prove a row survives your migrations".
+The overview linked both as "🚀 Tutorial"; the sidebar showed the long titles, cut off, and
+differently built. A reader could not tell the same page apart in two places.
+
+## E-15 · One block, two shapes, one wrong address
+
+The same two packages ended their READMEs with a docs block: "📚 Docs" with bold bullets in one, "📚
+Documentation" with inline links in the other. The first linked its pages at the repository's old
+name, so the docs importer did not recognise them as its own pages, and every link on the imported
+site went to GitHub instead of the page beside it. No check read the README.
+
+## E-16 · A task list on some how-to pages only
+
+A how-to page listing its twelve tasks at the top was the easiest to use, but the other packages'
+how-to pages had no list, or one out of the order of the sections. The reader could not rely on the
+layout from one package to the next.

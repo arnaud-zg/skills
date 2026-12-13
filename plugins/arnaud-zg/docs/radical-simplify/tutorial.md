@@ -1,7 +1,9 @@
-# 🚀 Tutorial: cut a refund flow down to one tap
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [✂️ radical-simplify](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Cut a refund flow down to one tap.**
 
 Five minutes. You will hand the skill a slow, real-looking process, read its six sections, and pick
 the first change to make.

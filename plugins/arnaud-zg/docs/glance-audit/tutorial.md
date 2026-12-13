@@ -1,7 +1,9 @@
-# 🚀 Tutorial: audit a plan in one minute
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🔍 glance-audit](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Audit a plan in one minute.**
 
 **5 minutes, 4 steps: install, ask, check, read.**
 

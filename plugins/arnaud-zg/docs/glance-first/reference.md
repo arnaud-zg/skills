@@ -1,4 +1,4 @@
-# 📖 Reference: glance-first
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [👁️ glance-first](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

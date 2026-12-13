@@ -20,9 +20,10 @@ allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/check-docs.mjs *)
 | **Doing**   | 🚀 Tutorial: learn     | 🛠️ How-to: get it done |
 | **Knowing** | 💡 Explanation: why    | 📖 Reference: look up  |
 
-A page that serves two needs serves neither (why: E-04). Every page opens glance-first: the answer
-line, the key numbers, then a picture before the prose, as [create.md](create.md) says. Decisions
-get their own records, linked from the explanation.
+A page that serves two needs serves neither (why: E-04). Each page is titled by its name above, and
+every set and README is framed alike. Inside the frame, each piece of content takes the form it
+needs (steps, table, diagram, code, prose), as [write.md](write.md) says. Decisions get their own
+records, linked from the explanation.
 
 `${CLAUDE_SKILL_DIR}` is this skill's folder. Claude Code sets it; in another agent, use the folder
 that holds this file.
@@ -47,14 +48,15 @@ node ${CLAUDE_SKILL_DIR}/scripts/check-docs.mjs [<folder> [--index <page>]] [--b
 - With no folder it checks what `doc-compass.json` lists, or `docs/` when there is none:
 
   ```json
-  { "ban": ["—"], "docs": ["docs"], "examples": "examples" }
+  { "ban": ["—"], "docs": ["docs", { "folder": "docs/kit", "readme": "packages/kit/README.md" }] }
   ```
 
 - A project that will run the check again gets that file, so every run checks the same sets.
 - It exits 0 when the docs hold, 1 on a finding, and 2 when there is nothing to check.
 
-Eight rules: `indexed`, `resolves`, `framed`, `superseded`, `generated`, `small`, `banned` and
-`examples`. What each says and how to fix it is in [audit.md](audit.md#the-rules).
+Eleven rules: `indexed`, `resolves`, `framed`, `superseded`, `generated`, `small`, `banned`,
+`examples`, `titled`, `listed` and `entry`. What each says and how to fix it is in
+[audit.md](audit.md#the-rules).
 
 Show the findings as printed: each has a file, a line and its fix. Fix them, run the check again,
 and stop at exit 0. **Never relax a rule or drop a page from the check to make the docs pass.** A
@@ -64,6 +66,9 @@ clean check says nothing about the [guards](guards.md).
 
 - [create.md](create.md), [place.md](place.md), [maintain.md](maintain.md), [audit.md](audit.md):
   one page per verb.
+- [write.md](write.md): read before writing any page: the form, the shape and the voice.
 - [guards.md](guards.md): read before writing any page, for what no check can see.
 - [evidence.md](evidence.md): read when asked what a rule or guard was paid for.
+- [research.md](research.md): read when asked what the writing guide stands on.
 - `templates/`: copy as `docs/` to start. Every page there already holds.
+- `blocks/readme-docs.md`: the "📚 Documentation" block every README carries.

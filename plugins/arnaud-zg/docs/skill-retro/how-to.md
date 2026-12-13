@@ -1,4 +1,4 @@
-# 🛠️ How-to guides: skill-retro
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🔁 skill-retro](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
@@ -12,6 +12,13 @@
 | review findings too | add `handoffs`                          |
 | parked work too     | add `deferred` or `deferred(tag=…)`     |
 | other branch names  | `stack=gh-stack(skills-prefix=…, …)`    |
+
+- [Retro only some skills](#retro-only-some-skills)
+- [Add subagent handoffs and deferred rows](#add-subagent-handoffs-and-deferred-rows)
+- [Set the stack's branch names](#set-the-stacks-branch-names)
+- [Bound idle time to a budget](#bound-idle-time-to-a-budget)
+- [Measure spend by hand](#measure-spend-by-hand)
+- [Find the base for a fix by hand](#find-the-base-for-a-fix-by-hand)
 
 ## Retro only some skills
 

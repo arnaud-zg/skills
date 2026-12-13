@@ -1,7 +1,9 @@
-# 🚀 Tutorial: catch a domain that imports its database
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [⬡ hexagonal-architecture](README.md) › **🚀 Tutorial**
 · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Catch a domain that imports its database.**
 
 **2 minutes, 2 runs: a leak, then the same code with a port.**
 

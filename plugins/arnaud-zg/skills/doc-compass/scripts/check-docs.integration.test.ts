@@ -49,7 +49,7 @@ describe("given a docs folder that holds", () => {
   test("when the check runs with no path, then it reads docs/, says so and exits 0", () => {
     const cwd = projectWith({
       "docs/README.md": "# Docs\n\n[Tutorial](tutorial.md)\n",
-      "docs/tutorial.md": home("Tutorial"),
+      "docs/tutorial.md": home("🚀 Tutorial"),
     });
     const { status, stdout } = check(cwd);
     expect(stdout).toContain("✓ 2 pages in docs hold.");
@@ -130,7 +130,7 @@ describe("given an index above the docs folder", () => {
   test("when --index points at it, then links resolve from its folder", () => {
     const cwd = projectWith({
       "README.md": "# Kit\n\n[Tutorial](docs/tutorial.md)\n",
-      "docs/tutorial.md": "# Tutorial\n\n[Home](../README.md) · [Gone](how-to.md)\n",
+      "docs/tutorial.md": "# 🚀 Tutorial\n\n[Home](../README.md) · [Gone](how-to.md)\n",
     });
     const { status, stdout } = check(cwd, "docs", "--index", "../README.md");
     expect(stdout).toContain("docs/tutorial.md:3  resolves");
@@ -235,7 +235,7 @@ describe("given an examples folder in doc-compass.json", () => {
   const docs = {
     "doc-compass.json": JSON.stringify({ docs: ["docs"], examples: "examples" }),
     "docs/README.md": "# Docs\n\n[Reference](reference.md)\n",
-    "docs/reference.md": `${home("Reference")}\n[Basic](../examples/basic.ts)\n`,
+    "docs/reference.md": `${home("📖 Reference")}\n[Basic](../examples/basic.ts)\n`,
     "examples/basic.ts": "export const basic = 1;\n",
   };
 
@@ -258,8 +258,8 @@ describe("given an examples folder in doc-compass.json", () => {
   test("when a test runs the example's folder, then a file inside it holds, and the folder link does not", () => {
     const cwd = projectWith({
       ...docs,
-      "docs/reference.md": `${home("Reference")}\n[Order](../examples/shop/before/order.ts)\n`,
-      "docs/how-to.md": `${home("How-to")}\n[Shop](../examples/shop/before/)\n`,
+      "docs/reference.md": `${home("📖 Reference")}\n[Order](../examples/shop/before/order.ts)\n`,
+      "docs/how-to.md": `${home("🛠️ How-to guides")}\n[Shop](../examples/shop/before/)\n`,
       "docs/README.md": "# Docs\n\n[Reference](reference.md) [How-to](how-to.md)\n",
       "examples/shop/before/order.ts": "export const order = 1;\n",
       "examples/shop.test.ts": 'run("shop/before");\n',
@@ -276,7 +276,7 @@ describe("given packages that each keep examples beside their docs", () => {
     const cwd = projectWith({
       "doc-compass.json": JSON.stringify({ docs: [{ folder: "packages/a/docs" }] }),
       "packages/a/docs/README.md": "# A\n\n[Reference](reference.md)\n",
-      "packages/a/docs/reference.md": `${home("Reference")}\n[Basic](../examples/basic.ts)\n`,
+      "packages/a/docs/reference.md": `${home("📖 Reference")}\n[Basic](../examples/basic.ts)\n`,
       "packages/a/examples/basic.ts": "export const basic = 1;\n",
       "packages/a/src/basic.test.ts": 'import "../examples/basic";\n',
     });
@@ -290,7 +290,7 @@ describe("given a project holding a link to nothing", () => {
   test("when the check looks for tests, then it steps over the link", () => {
     const cwd = projectWith({
       "docs/README.md": "# Docs\n\n[Reference](reference.md)\n",
-      "docs/reference.md": `${home("Reference")}\n[Basic](../examples/basic.ts)\n`,
+      "docs/reference.md": `${home("📖 Reference")}\n[Basic](../examples/basic.ts)\n`,
       "examples/basic.ts": "export const basic = 1;\n",
       "examples/basic.test.ts": 'import "./basic";\n',
     });
@@ -303,7 +303,7 @@ describe('given "plain": true in doc-compass.json', () => {
   const files = (plain: unknown) => ({
     "doc-compass.json": JSON.stringify({ docs: ["docs"], plain }),
     "docs/README.md": "# Docs\n\n[Tutorial](tutorial.md)\n",
-    "docs/tutorial.md": `${home("Tutorial")}\n1. The step is basically skipped; then run it.\n`,
+    "docs/tutorial.md": `${home("🚀 Tutorial")}\n1. The step is basically skipped; then run it.\n`,
   });
 
   test("when a tutorial step breaks a strict rule, then a plain note names it and the docs still hold", () => {
@@ -331,5 +331,29 @@ describe('given "plain": true in doc-compass.json', () => {
     const { status, stderr } = check(projectWith(files("yes")));
     expect(stderr).toContain('"plain" must be true or false');
     expect(status).toBe(2);
+  });
+});
+
+describe('given a docs set with a "readme" in doc-compass.json', () => {
+  const docs = (address: string) => ({
+    "doc-compass.json": JSON.stringify({
+      docs: [{ folder: "docs/kit", index: "../README.md", readme: "packages/kit/README.md" }],
+    }),
+    "package.json": JSON.stringify({ repository: "github:acme/kit" }),
+    "docs/README.md": "# Docs\n\n[Tutorial](kit/tutorial.md)\n",
+    "docs/kit/tutorial.md": "# 🚀 Tutorial\n\n[Home](../README.md)\n",
+    "packages/kit/README.md": `# kit\n\n## 📚 Documentation\n\n| If you want to… | Read |\n| --- | --- |\n| learn by doing | 🚀 [Tutorial](${address}tutorial.md) |\n`,
+  });
+
+  test("when it links the pages at the repository's address, then the docs hold", () => {
+    const cwd = projectWith(docs("https://github.com/acme/kit/blob/main/docs/kit/"));
+    expect(check(cwd).status).toBe(0);
+  });
+
+  test("when it links them at an old name, then the check names the address and exits 1", () => {
+    const cwd = projectWith(docs("https://github.com/acme/old/blob/main/docs/kit/"));
+    const { status, stdout } = check(cwd);
+    expect(stdout).toContain("packages/kit/README.md:7  entry");
+    expect(status).toBe(1);
   });
 });

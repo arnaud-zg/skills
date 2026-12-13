@@ -1,7 +1,9 @@
-# 🚀 Tutorial: turn a nested lookup into one pass
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [⚡ big-o-optimizer](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Turn a nested lookup into one pass.**
 
 Five minutes. You will hand the skill a slow filter and read its before → after table. Then you
 check that the rewrite returns the same users.

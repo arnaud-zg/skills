@@ -1,8 +1,10 @@
-# 💡 Explanation: why it proves both
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [⚡ big-o-optimizer](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why it proves both.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

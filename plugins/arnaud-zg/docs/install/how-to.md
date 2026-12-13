@@ -1,6 +1,8 @@
-# 🛠️ How-to: install the arnaud-zg skills in each agent
+# 🛠️ How-to guides
 
 [arnaud-zg](../../README.md) › **Install**
+
+**Install the arnaud-zg skills in each agent.**
 
 **Claude Code**, in one step (Claude Code 2.1.275 or later). This installs every skill:
 

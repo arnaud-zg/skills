@@ -24,20 +24,24 @@
    strict level, the Reference and the Explanation at standard, by
    [plain-language](../plain-language/SKILL.md) if installed. Without it: one action per step, a
    verb first, 20 words at most.
-7. **Title every how-to as a task** ("Rotate the API key"), and keep the list at the top in the
-   order of the sections.
+7. **Title each quadrant page by its name**, `# 🚀 Tutorial`, and put what it covers in the bold
+   line under it. **Title every how-to task as a task** ("Rotate the API key"); with two tasks or
+   more, list them all at the top, in the order of the sections, on every how-to page.
 8. **Every "why" goes in the Explanation**, each heading a principle stated as a sentence. A real
    design choice also gets a record in `adr/`, linked from there; an architecture choice (which
    port, which adapter) is one, see hexagonal-architecture's
    [design](../hexagonal-architecture/verbs/design.md) if installed.
 9. **Replace every `{placeholder}`.** A page still holding one is not done. Find them with
    `grep -rn '{[A-Za-z]' docs`.
-10. **Open every page glance-first.** Under the title, one line that answers the reader's question,
-    then the page's key numbers (steps, minutes, limits, defaults) when it has any, then a diagram
-    or table before the prose it proves. A reader should know what the page gives them in under one
-    minute. When the `glance-first` skill is installed, write that opening with it.
-11. **Link the set from the project's README**, one emoji and one line per quadrant, so a reader
-    finds the docs from the front door.
+10. **Write it to be read, not filled in**: the form each piece of content needs, a rhythm, a voice,
+    by [write.md](write.md). **Open every page glance-first.** Under the title, one line that
+    answers the reader's question, then the page's key numbers (steps, minutes, limits, defaults)
+    when it has any, then a diagram or table before the prose it proves. A reader should know what
+    the page gives them in under one minute. When the `glance-first` skill is installed, write that
+    opening with it.
+11. **Link the set from the project's README** with [the block](blocks/readme-docs.md), the same in
+    every package, at the repository's current address. Name that README as the set's `"readme"` in
+    `doc-compass.json`, so the check holds it.
 12. **Wire the check where it runs.** List the docs folders and banned strings in
     `doc-compass.json`, with `"examples": "<folder>"` when examples do not live in `examples/`, then
     call the check with no arguments from a commit hook or the project's verify script, not only

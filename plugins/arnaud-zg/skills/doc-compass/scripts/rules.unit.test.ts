@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { anchorsOf, inspectDocs, isGravestone, slugOf } from "./rules.mjs";
+import { anchorsOf, inspectDocs, isGravestone, QUADRANTS, slugOf } from "./rules.mjs";
 
 type Pages = Record<string, string>;
 
@@ -26,9 +26,8 @@ function findingsOf(pages: Pages, options = {}) {
 
 describe("a docs set that holds", () => {
   test("given an index and four quadrant pages that link home, then nothing is found", () => {
-    const quadrants = ["tutorial.md", "how-to.md", "reference.md", "explanation.md"];
-    const pages: Pages = { "README.md": indexOf(...quadrants) };
-    for (const file of quadrants) pages[file] = page(file);
+    const pages: Pages = { "README.md": indexOf(...QUADRANTS.map(([file]) => file)) };
+    for (const [file, title] of QUADRANTS) pages[file] = page(title);
     expect(findingsOf(pages)).toEqual([]);
   });
 });
@@ -241,7 +240,7 @@ describe("examples", () => {
   });
 
   test("given a reference page with no example file, then it is reported on its first line", () => {
-    const pages = { "README.md": indexOf("reference.md"), "reference.md": page("Reference") };
+    const pages = { "README.md": indexOf("reference.md"), "reference.md": page("📖 Reference") };
     expect(findingsOf(pages, options())).toEqual([
       { rule: "examples", file: "reference.md", line: 1 },
     ]);
@@ -250,7 +249,7 @@ describe("examples", () => {
   test("given an example file no test runs, then the link is reported on its line", () => {
     const pages = {
       "README.md": indexOf("how-to.md"),
-      "how-to.md": page("How-to", "[Basic](../examples/basic.ts)"),
+      "how-to.md": page("🛠️ How-to guides", "[Basic](../examples/basic.ts)"),
     };
     expect(findingsOf(pages, options())).toEqual([
       { rule: "examples", file: "how-to.md", line: 5 },
@@ -260,14 +259,108 @@ describe("examples", () => {
   test("given a tested example on each working page, then nothing is found", () => {
     const pages = {
       "README.md": indexOf("reference.md", "tutorial.md"),
-      "reference.md": page("Reference", "[Basic](../examples/basic.ts)"),
-      "tutorial.md": page("Tutorial"),
+      "reference.md": page("📖 Reference", "[Basic](../examples/basic.ts)"),
+      "tutorial.md": page("🚀 Tutorial"),
     };
     expect(findingsOf(pages, options(["../examples/basic.ts"]))).toEqual([]);
   });
 
   test("given no examples folder, then the rule stays off", () => {
-    const pages = { "README.md": indexOf("reference.md"), "reference.md": page("Reference") };
+    const pages = { "README.md": indexOf("reference.md"), "reference.md": page("📖 Reference") };
     expect(findingsOf(pages)).toEqual([]);
+  });
+});
+
+describe("titled", () => {
+  test("given a tutorial titled with its subject, then its title line is reported", () => {
+    const pages = {
+      "README.md": indexOf("tutorial.md"),
+      "tutorial.md": page("🚀 Tutorial: build a kit in ten steps"),
+    };
+    expect(findingsOf(pages)).toEqual([{ rule: "titled", file: "tutorial.md", line: 1 }]);
+  });
+
+  test("given a page that is not a quadrant, then any title holds", () => {
+    const pages = {
+      "README.md": indexOf("how-to-rotate-keys.md"),
+      "how-to-rotate-keys.md": page("Rotate the API key"),
+    };
+    expect(findingsOf(pages)).toEqual([]);
+  });
+});
+
+describe("listed", () => {
+  const howTo = (top: string) =>
+    page(
+      "🛠️ How-to guides",
+      `${top}\n\n## Rotate the key\n\nStep.\n\n## Revoke a key\n\nStep.\n\n## Example\n\nA file.`,
+    );
+
+  test("given two tasks and no list at the top, then the first task is reported", () => {
+    const pages = { "README.md": indexOf("how-to.md"), "how-to.md": howTo("One task each.") };
+    expect(findingsOf(pages)).toEqual([{ rule: "listed", file: "how-to.md", line: 7 }]);
+  });
+
+  test("given a list of every task in order, then it holds, and the closing example needs no row", () => {
+    const list = "- [Rotate the key](#rotate-the-key)\n- [Revoke a key](#revoke-a-key)";
+    const pages = { "README.md": indexOf("how-to.md"), "how-to.md": howTo(list) };
+    expect(findingsOf(pages)).toEqual([]);
+  });
+
+  test("given the list out of order, then it is reported", () => {
+    const list = "- [Revoke a key](#revoke-a-key)\n- [Rotate the key](#rotate-the-key)";
+    const pages = { "README.md": indexOf("how-to.md"), "how-to.md": howTo(list) };
+    expect(findingsOf(pages)).toEqual([{ rule: "listed", file: "how-to.md", line: 8 }]);
+  });
+
+  test("given a how-to with one task, then it needs no list", () => {
+    const pages = {
+      "README.md": indexOf("how-to.md"),
+      "how-to.md": page("🛠️ How-to guides", "## Rotate the key\n\nStep."),
+    };
+    expect(findingsOf(pages)).toEqual([]);
+  });
+});
+
+describe("entry", () => {
+  const url = "https://github.com/acme/kit/blob/main/docs/kit/";
+  const block = (base: string) =>
+    [
+      "# kit\n\nIt does one thing.\n\n## 📚 Documentation\n",
+      "| If you want to…              | Read |",
+      "| ---------------------------- | ---- |",
+      `| learn by doing, from scratch | 🚀 [Tutorial](${base}tutorial.md) |`,
+      `| look up a command or field   | 📖 [Reference](${base}reference.md) |`,
+      "\n## License\n",
+    ].join("\n");
+  const docs = {
+    "README.md": indexOf("kit/tutorial.md", "kit/reference.md"),
+    "kit/tutorial.md": page("🚀 Tutorial", "", "[Home](../README.md)"),
+    "kit/reference.md": page("📖 Reference", "", "[Home](../README.md)"),
+  };
+  const entry = (text: string) => ({
+    entry: { file: "../packages/kit/README.md", text, url, folder: "kit/" },
+  });
+
+  test("given the block linking each page at the repository's address, then it holds", () => {
+    expect(findingsOf(docs, entry(block(url)))).toEqual([]);
+  });
+
+  test("given another branch, then it holds too", () => {
+    expect(findingsOf(docs, entry(block(url.replace("/main/", "/next/"))))).toEqual([]);
+  });
+
+  test("given links to the repository's old name, then each one is reported on its line", () => {
+    const old = url.replace("/kit/blob", "/old-kit/blob");
+    expect(findingsOf(docs, entry(block(old)))).toEqual([
+      { rule: "entry", file: "../packages/kit/README.md", line: 9 },
+      { rule: "entry", file: "../packages/kit/README.md", line: 10 },
+    ]);
+  });
+
+  test("given a README with no block, then it is reported on its first line", () => {
+    expect(findingsOf(docs, entry("# kit\n\n## 📚 Docs\n"))).toEqual([
+      { rule: "entry", file: "../packages/kit/README.md", line: 1 },
+    ]);
   });
 });

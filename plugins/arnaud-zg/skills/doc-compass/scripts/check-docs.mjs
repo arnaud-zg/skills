@@ -29,8 +29,12 @@ const USAGE = `Usage: node check-docs.mjs [<folder> [--index <page>]] [--ban <te
 
 ${CONFIG}, beside package.json:
 
-  { "ban": ["—"], "docs": ["docs", { "folder": "packages/cli/docs", "index": "../README.md" }],
-    "examples": "examples", "plain": true }
+  { "ban": ["—"], "docs": ["docs", { "folder": "docs/cli", "index": "../README.md",
+    "readme": "packages/cli/README.md" }], "examples": "examples", "plain": true }
+
+"readme" is a README, from the project root, that must hold the "📚 Documentation" block linking
+that docs set's pages at the repository's address, read from the "repository" of the nearest
+package.json above it.
 
 "examples" is the folder, from the project root, that holds example files, for every docs set or
 in one "docs" entry. Left out, each docs set reads the examples/ folder beside it. A test runs an example when a test file names its path from that folder.
@@ -41,7 +45,7 @@ Exit 0 when the docs hold, 1 on a finding, 2 when there is nothing to check.`;
 
 const SKIP = new Set(["node_modules", ".git", "dist", ".cache"]);
 
-/** @typedef {{ folder: string, index: string, examples?: string | null }} DocsSet */
+/** @typedef {{ folder: string, index: string, examples?: string | null, readme?: string | null }} DocsSet */
 
 const colour =
   (process.env.FORCE_COLOR ?? "") !== "" && process.env.FORCE_COLOR !== "0"
@@ -123,6 +127,7 @@ function readConfig(/** @type {string} */ path) {
       folder,
       index = "README.md",
       examples: own = null,
+      readme = null,
       ...extra
     } = /** @type {Record<string, unknown>} */ (
       typeof entry === "object" && entry !== null ? entry : {}
@@ -131,13 +136,19 @@ function readConfig(/** @type {string} */ path) {
       typeof folder !== "string" ||
       typeof index !== "string" ||
       (own !== null && (typeof own !== "string" || own === "")) ||
+      (readme !== null && (typeof readme !== "string" || readme === "")) ||
       Object.keys(extra).length > 0
     ) {
       bad(
-        `each "docs" entry is a folder, or { "folder": "...", "index": "...", "examples": "..." }`,
+        `each "docs" entry is a folder, or { "folder": "...", "index": "...", "examples": "...", "readme": "..." }`,
       );
     }
-    return { folder, index, examples: /** @type {string | null} */ (own) };
+    return {
+      folder,
+      index,
+      examples: /** @type {string | null} */ (own),
+      readme: /** @type {string | null} */ (readme),
+    };
   });
   return {
     sets: /** @type {DocsSet[]} */ (sets),
@@ -246,6 +257,58 @@ function exampleOptions(
   };
 }
 
+/** A package.json "repository" as a web address: `https://github.com/owner/repo`; null if none. */
+function repositoryOf(/** @type {unknown} */ repository) {
+  const raw =
+    typeof repository === "string"
+      ? repository
+      : typeof repository === "object" && repository !== null && "url" in repository
+        ? String(repository.url)
+        : "";
+  const short = /^(?:github:)?([\w.-]+\/[\w.-]+)$/.exec(raw);
+  if (short) return `https://github.com/${short[1] ?? ""}`;
+  const full = /github\.com[/:]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/.exec(raw);
+  return full ? `https://github.com/${full[1] ?? ""}` : null;
+}
+
+/** The repository's address from the nearest package.json above `from`, up to the project root. */
+function repositoryAbove(/** @type {string} */ cwd, /** @type {string} */ from) {
+  for (let dir = from; !relative(cwd, dir).startsWith(".."); dir = dirname(dir)) {
+    const manifest = join(dir, "package.json");
+    if (existsExactly(manifest)) {
+      const url = repositoryOf(JSON.parse(readFileSync(manifest, "utf8")).repository);
+      if (url) return url;
+    }
+    if (dir === cwd) break;
+  }
+  return null;
+}
+
+/** The "📚 Documentation" block to check, when the docs set names a README. */
+function entryOf(
+  /** @type {string} */ cwd,
+  /** @type {DocsSet} */ set,
+  /** @type {string} */ base,
+  /** @type {string} */ folder,
+) {
+  if (!set.readme) return {};
+  const full = resolve(cwd, set.readme);
+  if (!existsExactly(full)) stop(`${set.readme}, the "readme" of ${set.folder}, does not exist.`);
+  const repository = repositoryAbove(cwd, dirname(full));
+  if (repository === null) {
+    stop(`no package.json above ${set.readme} names its "repository", to address its docs.`);
+  }
+  const inside = posixOf(relative(base, folder));
+  return {
+    entry: {
+      file: posixOf(relative(base, full)),
+      text: readFileSync(full, "utf8"),
+      url: `${repository}/blob/main/${posixOf(relative(cwd, folder))}/`,
+      folder: inside ? `${inside}/` : "",
+    },
+  };
+}
+
 /** @typedef {(text: string, options: { level: string }) => { findings: { line: number, rule: string, message: string, fix: string }[] }} CheckText */
 
 /** The plain-language check, when that skill is installed beside this one; null when it is not. */
@@ -296,6 +359,7 @@ function check(cwd, set, ban, examples, checkText) {
     },
     sourceExists: (source) => existsExactly(resolve(cwd, source)),
     ...exampleOptions(cwd, base, examples),
+    ...entryOf(cwd, set, base, folder),
   }).map((finding) => ({ ...finding, path: posixOf(join(relative(cwd, base), finding.file)) }));
   const notes = checkText
     ? [...pages].flatMap(([page, text]) =>

@@ -1,7 +1,9 @@
-# 🚀 Tutorial: rewrite a note in plain language
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [✍️ plain-language](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Rewrite a note in plain language.**
 
 **5 minutes, 4 steps: install, ask, check, read.**
 

@@ -1,8 +1,10 @@
-# 💡 Explanation: why docs need a compass
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [🧭 doc-compass](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why docs need a compass.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

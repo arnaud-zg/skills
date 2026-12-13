@@ -10,6 +10,10 @@
 //   small       every page fits in 300 lines
 //   banned      no page holds a string the project bans (only when some are given)
 //   examples    every reference and how-to page links an example file, and a test runs each one
+//   titled      a quadrant page is titled as the links to it name it: "# 🚀 Tutorial"
+//   listed      a how-to.md with two tasks or more lists every one at its top, in order
+//   entry       a project's README holds the "📚 Documentation" block, linking every quadrant page
+//               at the repository's own address (only when the README is given)
 //
 // A docs set is a map of each Markdown page's path inside the docs folder to its text. Nothing
 // here reads the disk: `check-docs.mjs` does, and calls `inspectDocs`.
@@ -17,7 +21,7 @@
 import { posix } from "node:path";
 
 /** @typedef {Map<string, string>} Docs */
-/** @typedef {"indexed" | "resolves" | "framed" | "superseded" | "generated" | "small" | "banned" | "examples"} Rule */
+/** @typedef {"indexed" | "resolves" | "framed" | "superseded" | "generated" | "small" | "banned" | "examples" | "titled" | "listed" | "entry"} Rule */
 /**
  * @typedef {object} Finding
  * @property {Rule} rule
@@ -41,6 +45,16 @@ import { posix } from "node:path";
  *   project's examples folder; the examples rule runs only when this is given
  * @property {(path: string) => boolean} [isTested] whether some test of the project names the
  *   example at that path; which tests, and how, is the project's choice
+ * @property {Entry} [entry] the project's README, to check its "📚 Documentation" block
+ */
+/**
+ * @typedef {object} Entry
+ * @property {string} file the README's path, as findings name it
+ * @property {string} text the README's text
+ * @property {string} [folder] the docs folder's path among the pages, such as `kit/`; empty when
+ *   the pages sit at the top
+ * @property {string} url where the docs folder lives on the host, such as
+ *   `https://github.com/owner/repo/blob/main/docs/kit/`; any branch in its place is accepted
  */
 /** @typedef {(rule: Rule, file: string, line: number, message: string, fix: string) => void} Add */
 
@@ -53,6 +67,9 @@ export const RULES = /** @type {const} */ ([
   "small",
   "banned",
   "examples",
+  "titled",
+  "listed",
+  "entry",
 ]);
 export const LIMITS = { page: 300, frame: 10 };
 
@@ -347,6 +364,120 @@ function examples(docs, add, options) {
   }
 }
 
+/** Each quadrant page by its file name, with the one title every link to it uses. */
+export const QUADRANTS = /** @type {const} */ ([
+  ["tutorial.md", "🚀 Tutorial"],
+  ["how-to.md", "🛠️ How-to guides"],
+  ["reference.md", "📖 Reference"],
+  ["explanation.md", "💡 Explanation"],
+]);
+
+/** A page's first `# ` heading and where it starts, outside code; null when it has none. */
+function titleOf(/** @type {string} */ text) {
+  const match = /^#\s+(.+?)\s*#*\s*$/m.exec(unfenced(text));
+  return match ? { title: match[1] ?? "", index: match.index } : null;
+}
+
+/** @param {Docs} docs @param {Add} add */
+function titled(docs, add) {
+  for (const [file, text] of docs) {
+    const title = QUADRANTS.find(([name]) => posix.basename(file) === name)?.[1];
+    const found = title ? titleOf(text) : null;
+    if (!title || isGravestone(text) || found?.title === title) continue;
+    add(
+      "titled",
+      file,
+      found ? lineOf(text, found.index) : 1,
+      `${file} is titled "${found?.title ?? ""}", not "${title}" as every link to it says`,
+      `title it "# ${title}", and say what the page covers in the line under it`,
+    );
+  }
+}
+
+// Sections that close a how-to page rather than hold a task.
+const CLOSING = /^(examples?|next( steps)?|see also|related)$/i;
+
+/** @param {Docs} docs @param {Add} add */
+function listed(docs, add) {
+  for (const [file, text] of docs) {
+    if (posix.basename(file) !== "how-to.md" || isGravestone(text)) continue;
+    const plain = unfenced(text);
+    const tasks = [...plain.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)]
+      .map((match) => ({ heading: match[1] ?? "", index: match.index }))
+      .filter(({ heading }) => !CLOSING.test(heading.replace(/[*_`]/g, "").trim()));
+    const first = tasks[0];
+    if (tasks.length < 2 || first === undefined) continue;
+    const top = plain.slice(0, first.index);
+    const linked = [...top.matchAll(/\]\(\s*#([^)\s]+)\s*\)/g)].map((match) => match[1] ?? "");
+    const wanted = tasks.map(({ heading }) => slugOf(heading));
+    const order = linked.filter((slug) => wanted.includes(slug));
+    if (order.join("\n") === wanted.join("\n")) continue;
+    const missing = wanted.filter((slug) => !linked.includes(slug));
+    add(
+      "listed",
+      file,
+      lineOf(text, first.index),
+      missing.length > 0
+        ? `${file} holds ${String(tasks.length)} tasks; its list at the top misses #${missing.join(", #")}`
+        : `${file} lists its tasks out of the order of its sections`,
+      "open the page with a list linking every task heading, in the order of the sections",
+    );
+  }
+}
+
+/** The address of a page in a README's block, any branch: `…/blob/<branch>/<folder>/<page>`. */
+const onBranch = (/** @type {string} */ url) => url.replace(/\/blob\/[^/]+\//, "/blob/*/");
+
+/** @param {Docs} docs @param {Add} add @param {Entry | undefined} entry */
+function entryBlock(docs, add, entry) {
+  if (!entry) return;
+  const { file, text, url, folder = "" } = entry;
+  const plain = unfenced(text);
+  const heading = /^##\s+📚 Documentation\s*$/m.exec(plain);
+  const pages = QUADRANTS.filter(([name]) => docs.has(`${folder}${name}`));
+  if (heading === null) {
+    add(
+      "entry",
+      file,
+      1,
+      `${file} has no "## 📚 Documentation" block`,
+      "copy blocks/readme-docs.md into it, with the docs folder's address",
+    );
+    return;
+  }
+  const end = plain.slice(heading.index + heading[0].length).search(/^##?\s/m);
+  const block = plain.slice(
+    heading.index,
+    end === -1 ? undefined : heading.index + heading[0].length + end,
+  );
+  const links = [...block.matchAll(LINK)].map((match) => ({
+    label: /^!?\[([^\]]*)\]/.exec(match[0])?.[1] ?? "",
+    to: match[1] ?? "",
+    index: heading.index + match.index,
+  }));
+  for (const [name, title] of pages) {
+    const want = onBranch(`${url.replace(/\/?$/, "/")}${name}`);
+    const label = title.split(" ").slice(1).join(" ");
+    const found = links.find((link) => onBranch(link.to) === want);
+    if (
+      found &&
+      found.label === label &&
+      block.includes(`${title.split(" ")[0] ?? ""} [${label}](`)
+    )
+      continue;
+    const near = links.find((link) => link.to.endsWith(`/${name}`) || link.label === label);
+    add(
+      "entry",
+      file,
+      lineOf(text, near?.index ?? heading.index),
+      near && onBranch(near.to) !== want
+        ? `${near.to} is not where ${name} lives: ${want.replace("/*/", "/main/")}`
+        : `the "📚 Documentation" block of ${file} has no "${title}" link to ${name}`,
+      "copy the row from blocks/readme-docs.md, with the repository's current address",
+    );
+  }
+}
+
 /**
  * Every finding in the docs set, rule by rule, then by page and line.
  * @param {Docs} docs
@@ -373,6 +504,9 @@ export function inspectDocs(docs, options = {}) {
   small(docs, add);
   banned(docs, add, options.banned ?? []);
   examples(docs, add, options);
+  titled(docs, add);
+  listed(docs, add);
+  entryBlock(docs, add, options.entry);
   // Plain code-unit order, never the locale's, so every machine prints the same report.
   const order = (/** @type {string} */ x, /** @type {string} */ y) => (x < y ? -1 : x > y ? 1 : 0);
   return findings.sort(

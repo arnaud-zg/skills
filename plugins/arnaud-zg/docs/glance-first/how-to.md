@@ -1,4 +1,4 @@
-# 🛠️ How-to guides: glance-first
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [👁️ glance-first](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
@@ -12,6 +12,14 @@
 | _an artifact page_     | `artifact`       | Mermaid, tables  |
 | _it in the terminal_   | `terminal`       | tables, 100 cols |
 | _a Markdown file at …_ | `markdown`       | Mermaid, tables  |
+
+- [Write a pull request description](#write-a-pull-request-description)
+- [Publish a page](#publish-a-page)
+- [Show who owns what](#show-who-owns-what)
+- [Print it in the terminal](#print-it-in-the-terminal)
+- [Write a Markdown file](#write-a-markdown-file)
+- [Present work with no figure in it](#present-work-with-no-figure-in-it)
+- [Check a brief by hand](#check-a-brief-by-hand)
 
 ## Write a pull request description
 

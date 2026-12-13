@@ -1,4 +1,4 @@
-# 📖 Reference: glance-audit
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [🔍 glance-audit](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

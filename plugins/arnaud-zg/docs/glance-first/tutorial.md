@@ -1,7 +1,9 @@
-# 🚀 Tutorial: present a change in one minute
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [👁️ glance-first](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Present a change in one minute.**
 
 **5 minutes, 4 steps: install, ask, check, read.**
 

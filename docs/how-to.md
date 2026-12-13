@@ -1,9 +1,22 @@
-# 🛠️ How-to guides: add, document, test and release a plugin for every agent
+# 🛠️ How-to guides
 
 [📚 Docs home](README.md) › Writing plugins › [🚀 Tutorial](tutorial.md) · **🛠️ How-to** ·
 [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
 
-Task-oriented recipes. For the guided first run, use [tutorial.md](./tutorial.md).
+**Add, document, test and release a plugin for every agent.** New here? Start with the
+[Tutorial](tutorial.md).
+
+- [Add a plugin](#add-a-plugin)
+- [Add a skill to an existing plugin](#add-a-skill-to-an-existing-plugin)
+- [Add a subagent](#add-a-subagent)
+- [Add hooks](#add-hooks)
+- [Add an MCP server](#add-an-mcp-server)
+- [Make a plugin depend on a base](#make-a-plugin-depend-on-a-base)
+- [Test, evaluate and document](#test-evaluate-and-document)
+- [Release a version](#release-a-version)
+- [Rename a plugin](#rename-a-plugin)
+- [Remove a plugin](#remove-a-plugin)
+- [Review a plugin before installing one you did not write](#review-a-plugin-before-installing-one-you-did-not-write)
 
 ## Add a plugin
 
@@ -36,10 +49,9 @@ cp -R templates/plugin-template plugins/<name>
    - The plugin is missing from the catalogue.
    - Its changelog has no section for its version.
 
-   Those are the steps that are easy to skip when copying the template. `manifests.unit.test.ts` and
-   `agents.integration.test.ts` fail in two cases. One is an agent manifest that disagrees with the
-   Claude one. The other is a manifest that does not reach the skills. `pnpm test:e2e` installs
-   every skill through the real skills CLI.
+   `manifests.unit.test.ts` and `agents.integration.test.ts` fail when an agent manifest disagrees
+   with the Claude one, or does not reach the skills. `pnpm test:e2e` installs every skill through
+   the real skills CLI.
 
 ## Add a skill to an existing plugin
 
@@ -101,8 +113,8 @@ handler scripts through `${CLAUDE_PLUGIN_ROOT}`, which expands to the installed 
 Keep the escaped quotes: the expanded path can contain spaces, and `claude plugin validate --strict`
 fails on an unquoted `${CLAUDE_PLUGIN_ROOT}`.
 
-Hooks run on the installing machine, on every matching tool call. Keep them fast and make them exit
-non-zero only when you genuinely want to block.
+Hooks run on the installing machine, on every matching tool call: keep them fast, and exit non-zero
+only to block.
 
 ## Add an MCP server
 
@@ -147,13 +159,11 @@ ranges by hand in the same release.
 
 ## Test, evaluate and document
 
-Test locally, draft and evaluate a skill, and document a plugin:
-[test-and-document.md](test-and-document.md).
+See [test-and-document.md](test-and-document.md).
 
 ## Release a version
 
-Moved to its own page so an agent routed here loads only the release steps:
-[Release a version](release.md).
+See [Release a version](release.md).
 
 ## Rename a plugin
 
@@ -170,9 +180,8 @@ to `null` instead of a name when a plugin is removed for good.
 
 ## Remove a plugin
 
-Delete the directory and its marketplace entry, and add `"<name>": null` to `renames`. If you want
-existing installs cleaned up rather than left orphaned, set `forceRemoveDeletedPlugins: true` at the
-marketplace root. Removed plugins are then uninstalled automatically and flagged for users.
+Delete the directory and its marketplace entry, and add `"<name>": null` to `renames`. To uninstall
+it from existing installs too, set `forceRemoveDeletedPlugins: true` at the marketplace root.
 
 ## Review a plugin before installing one you did not write
 

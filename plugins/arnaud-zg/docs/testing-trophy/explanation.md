@@ -1,8 +1,10 @@
-# 💡 Explanation: why the trophy is widest at integration
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [🏆 testing-trophy](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why the trophy is widest at integration.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

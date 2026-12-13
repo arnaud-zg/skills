@@ -1,8 +1,10 @@
-# 💡 Explanation: why fix the skills, and never live
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [🔁 skill-retro](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why fix the skills, and never live.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

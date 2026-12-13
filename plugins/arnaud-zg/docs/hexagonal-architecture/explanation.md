@@ -1,8 +1,10 @@
-# 💡 Explanation: why every dependency points inward
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [⬡ hexagonal-architecture](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why every dependency points inward.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

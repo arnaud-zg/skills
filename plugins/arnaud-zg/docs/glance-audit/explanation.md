@@ -1,8 +1,10 @@
-# 💡 Explanation: why an audit keeps so little
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [🔍 glance-audit](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why an audit keeps so little.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

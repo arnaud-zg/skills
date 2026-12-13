@@ -1,4 +1,4 @@
-# 📖 Reference: big-o-optimizer
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [⚡ big-o-optimizer](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

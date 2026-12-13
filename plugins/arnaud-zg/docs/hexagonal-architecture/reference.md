@@ -1,4 +1,4 @@
-# 📖 Reference: hexagonal-architecture
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [⬡ hexagonal-architecture](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

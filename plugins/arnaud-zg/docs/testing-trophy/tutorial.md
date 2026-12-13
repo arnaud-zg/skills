@@ -1,7 +1,9 @@
-# 🚀 Tutorial: check a first test suite
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🏆 testing-trophy](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Check a first test suite.**
 
 **2 minutes, 2 steps: run the check, read the counts.**
 

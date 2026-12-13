@@ -1,10 +1,16 @@
-# 🛠️ How-to guides: testing-trophy
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🏆 testing-trophy](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
 **3 verbs, one check.**
+
+- [Choose the testing trophy for a project](#choose-the-testing-trophy-for-a-project)
+- [Plan the tests for a package](#plan-the-tests-for-a-package)
+- [Plan from a user story](#plan-from-a-user-story)
+- [Write a failing test for a bug](#write-a-failing-test-for-a-bug)
+- [Fix an inverted trophy](#fix-an-inverted-trophy)
 
 ## Choose the testing trophy for a project
 
