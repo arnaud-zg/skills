@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🔁 skill-retro**
 
+**Each session makes your AI agent's skills cheaper and more accurate, like a team retrospective
+where every lesson becomes a change, not a note.**
+
 A skill that finds what made a session's skills slow, wrong or expensive in tokens. It ranks it by
 cost and trims each skill. It books every fix as its own draft pull request in a skills stack beside
 the feature stack.

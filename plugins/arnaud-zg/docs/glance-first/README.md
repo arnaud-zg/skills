@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **👁️ glance-first**
 
+**Your reader gets the point in under a minute, like a newspaper front page: the headline, the
+numbers, the photo, then the story.**
+
 A skill that presents any piece of work so a reader gets the key information in under one minute.
 The answer comes first, then the key numbers. Then come at most four blocks that each open on a
 diagram, chart, table or screenshot marking what changed. A script checks the brief before anything

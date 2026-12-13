@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **✂️ radical-simplify**
 
+**Turn a slow, confusing process into the obvious one, like clearing a cluttered desk before buying
+a better organiser.**
+
 A skill that rebuilds a process, product or UI into its simplest, fastest, clearest version. It
 works strictly in six steps: Question, Remove, Simplify, Reimagine, Accelerate, Automate. So nothing
 gets optimized that should have been removed, and nothing gets automated that should have been

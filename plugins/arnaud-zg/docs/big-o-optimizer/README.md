@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **⚡ big-o-optimizer**
 
+**Make slow code fast without changing what it does, like swapping a page-by-page search through a
+phone book for its index, then checking every name still comes out the same.**
+
 A skill that lowers the time complexity of a piece of code, for example from O(n²) down to O(n). It
 never changes what the code returns. It works in any programming language. It names the Big O from
 the code and picks a known pattern. It rewrites the smallest piece and proves the behaviour with the

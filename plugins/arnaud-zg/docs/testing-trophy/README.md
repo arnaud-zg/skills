@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🏆 testing-trophy**
 
+**Tests that fail when the app breaks, not tests that pass while it does, like testing a car by
+driving it instead of only checking each bolt.**
+
 A skill that plans, writes and audits tests by Kent C. Dodds'
 [testing trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications): static
 checks, a few unit tests, mostly integration tests, a few end to end. A script counts the tests per

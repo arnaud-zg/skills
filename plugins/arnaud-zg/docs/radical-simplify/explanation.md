@@ -6,7 +6,11 @@ Explanation**
 
 **Why the order is strict.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Most improvements speed up steps that should not exist. The skill asks first whether each step,
+field or rule should be there at all, removes what has no reason, and only then simplifies,
+redesigns, speeds up and automates what is left. The six steps run in strict order, so nothing gets
+optimised that should have been removed and nothing gets automated that should have been simplified.
+To get something done, see the [How-to guides](how-to.md).
 
 ## The cheapest step is the one that no longer exists
 

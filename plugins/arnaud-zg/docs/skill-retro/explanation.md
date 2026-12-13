@@ -6,7 +6,11 @@ Explanation**
 
 **Why fix the skills, and never live.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+When an agent wastes time or tokens, the cause is usually in the instructions it read, and it comes
+back next session unless they change. The skill ranks a session's friction by what it cost, trims
+the skill responsible, and books each fix as its own draft pull request in a stack of skill changes.
+Fixes never go live mid-session: a person merges them, and the next session reads the fix. To get
+something done, see the [How-to guides](how-to.md).
 
 **A skill gets cheaper and truer only when its friction is fixed where the next session reads it.**
 

@@ -6,7 +6,11 @@ Explanation**
 
 **Why an audit keeps so little.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Most reviews list everything they notice, and the point that matters drowns among fair but minor
+ones. The skill reads a document, plan or pull request through seven lenses, then keeps only
+findings that are real, not already covered and not yet raised, with the most severe first. Every
+quote is checked against the source before anything is shown, and the skill never posts: the person
+decides what to send. To get something done, see the [How-to guides](how-to.md).
 
 **A reviewer is trusted for what they leave out: one critical point beats ten fair ones.**
 

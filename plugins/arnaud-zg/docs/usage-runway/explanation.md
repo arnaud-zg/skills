@@ -6,7 +6,11 @@ Explanation**
 
 **Why the clock, not a token ceiling.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Claude Code's usage allowance resets every few hours, and a long job that hits the limit stops in
+the middle. The skill reads the clock of that window and any limit already hit, then answers in one
+word whether the next job fits: GO or PARK. It never guesses a token ceiling, because measured
+ceilings varied elevenfold; the clock and real limit hits are the only signals it trusts. To get
+something done, see the [How-to guides](how-to.md).
 
 **The meter answers from the clock, because the token ceiling spread elevenfold.**
 

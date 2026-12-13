@@ -3,6 +3,9 @@
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🧩
 hexagonal-skill-builder**
 
+**Instructions for your AI coding agent that do what they say, every time, like a building inspector
+for the skills you give it.**
+
 A linter and writing guide for [Agent Skills](https://code.claude.com/docs/en/skills), the
 `SKILL.md` folders that Claude Code and other coding agents load. Write skills that do what they
 say, and check them against four rules a script can hold. Every finding comes with its file, its
