@@ -363,4 +363,23 @@ describe("entry", () => {
       { rule: "entry", file: "../packages/kit/README.md", line: 1 },
     ]);
   });
+
+  const changelog = "https://github.com/acme/kit/blob/main/packages/kit/CHANGELOG.md";
+  const withChangelog = (text: string) => ({
+    entry: { file: "../packages/kit/README.md", text, url, folder: "kit/", changelog },
+  });
+
+  test("given a changelog beside the README and its row in the block, then it holds", () => {
+    const text = block(url).replace(
+      "\n\n## License",
+      `\n| see what changed in each release | 📜 [Changelog](${changelog}) |\n\n## License`,
+    );
+    expect(findingsOf(docs, withChangelog(text))).toEqual([]);
+  });
+
+  test("given a changelog beside the README but no row for it, then the block is reported", () => {
+    expect(findingsOf(docs, withChangelog(block(url)))).toEqual([
+      { rule: "entry", file: "../packages/kit/README.md", line: 5 },
+    ]);
+  });
 });

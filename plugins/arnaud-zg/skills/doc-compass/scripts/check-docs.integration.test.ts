@@ -356,4 +356,14 @@ describe('given a docs set with a "readme" in doc-compass.json', () => {
     expect(stdout).toContain("packages/kit/README.md:7  entry");
     expect(status).toBe(1);
   });
+
+  test("when a CHANGELOG.md sits beside the README and the block skips it, then the check asks for its row", () => {
+    const cwd = projectWith({
+      ...docs("https://github.com/acme/kit/blob/main/docs/kit/"),
+      "packages/kit/CHANGELOG.md": "# kit\n\n## 0.1.0\n",
+    });
+    const { status, stdout } = check(cwd);
+    expect(stdout).toContain('has no "📜 Changelog" link to CHANGELOG.md');
+    expect(status).toBe(1);
+  });
 });

@@ -54,7 +54,10 @@
     | get a specific task done         | 🛠️ [How-to guides](https://github.com/{owner}/{repo}/blob/main/{folder}/how-to.md)    |
     | look up a command, field or rule | 📖 [Reference](https://github.com/{owner}/{repo}/blob/main/{folder}/reference.md)     |
     | understand why it works this way | 💡 [Explanation](https://github.com/{owner}/{repo}/blob/main/{folder}/explanation.md) |
+    | see what changed in each release | 📜 [Changelog](https://github.com/{owner}/{repo}/blob/main/{package}/CHANGELOG.md)    |
     ```
+
+    The last row is there when a `CHANGELOG.md` sits beside the README, as Changesets writes it.
 
 12. **Wire the check where it runs.** List the docs folders and banned strings in
     `doc-compass.json`, with `"examples": "<folder>"` when examples do not live in `examples/`, then

@@ -299,12 +299,17 @@ function entryOf(
     stop(`no package.json above ${set.readme} names its "repository", to address its docs.`);
   }
   const inside = posixOf(relative(base, folder));
+  // Changesets, and most release tools, write the changelog beside the package's README.
+  const changelog = join(dirname(full), "CHANGELOG.md");
   return {
     entry: {
       file: posixOf(relative(base, full)),
       text: readFileSync(full, "utf8"),
       url: `${repository}/blob/main/${posixOf(relative(cwd, folder))}/`,
       folder: inside ? `${inside}/` : "",
+      ...(existsExactly(changelog)
+        ? { changelog: `${repository}/blob/main/${posixOf(relative(cwd, changelog))}` }
+        : {}),
     },
   };
 }
