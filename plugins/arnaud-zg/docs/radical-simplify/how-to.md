@@ -1,10 +1,18 @@
-# 🛠️ How-to guides: point radical-simplify at the right target
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [✂️ radical-simplify](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
+**Point radical-simplify at the right target.**
+
 One recipe per kind of target. For a first run, see the [Tutorial](tutorial.md).
+
+- [Simplify a screen or a component in code](#simplify-a-screen-or-a-component-in-code)
+- [Simplify a flow that spans several files](#simplify-a-flow-that-spans-several-files)
+- [Simplify a process written in a doc](#simplify-a-process-written-in-a-doc)
+- [Keep a constraint that must stay](#keep-a-constraint-that-must-stay)
+- [Get it to fire without the slash command](#get-it-to-fire-without-the-slash-command)
 
 ## Simplify a screen or a component in code
 

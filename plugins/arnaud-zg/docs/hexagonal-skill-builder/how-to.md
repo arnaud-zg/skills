@@ -1,8 +1,10 @@
-# 🛠️ How-to guides: lint Agent Skills in CI, hooks and JSON
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🧩 hexagonal-skill-builder](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
+
+**Lint Agent Skills in CI, hooks and JSON.**
 
 Short recipes. New here? Start with the [tutorial](tutorial.md).
 
@@ -19,6 +21,15 @@ flowchart LR
 
 `check.mjs` is the skill's `scripts/check.mjs`. In Claude, ask to **check the skills** and it finds
 it for you.
+
+- [Check every skill in a project](#check-every-skill-in-a-project)
+- [Check one skill, or one folder of skills](#check-one-skill-or-one-folder-of-skills)
+- [Fail a build when a skill breaks](#fail-a-build-when-a-skill-breaks)
+- [Make sure every test actually runs](#make-sure-every-test-actually-runs)
+- [Use the results in another tool](#use-the-results-in-another-tool)
+- [Create a skill](#create-a-skill)
+- [Split a long entry](#split-a-long-entry)
+- [Say why a rule exists](#say-why-a-rule-exists)
 
 ## Check every skill in a project
 

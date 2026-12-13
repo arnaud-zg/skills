@@ -1,10 +1,16 @@
-# 🛠️ How-to guides: plain-language
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [✍️ plain-language](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
 **One recipe per task.** For the first run, see the [Tutorial](tutorial.md).
+
+- [Check a file](#check-a-file)
+- [Check text from another program](#check-text-from-another-program)
+- [Check French text](#check-french-text)
+- [Name a level in your own skill](#name-a-level-in-your-own-skill)
+- [Give two parts of one text two levels](#give-two-parts-of-one-text-two-levels)
 
 ## Check a file
 

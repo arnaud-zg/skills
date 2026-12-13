@@ -1,7 +1,9 @@
-# 💡 Explanation: what Agent Skills, plugins and marketplaces are
+# 💡 Explanation
 
 [📚 Docs home](README.md) › Writing plugins › [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) ·
 [📖 Reference](reference.md) · **💡 Explanation**
+
+**What Agent Skills, plugins and marketplaces are.**
 
 This page is about the model. If you want commands, read [how-to.md](./how-to.md).
 

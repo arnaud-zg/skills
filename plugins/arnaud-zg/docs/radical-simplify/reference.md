@@ -1,4 +1,4 @@
-# 📖 Reference: radical-simplify
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [✂️ radical-simplify](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

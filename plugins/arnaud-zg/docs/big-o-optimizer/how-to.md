@@ -1,10 +1,18 @@
-# 🛠️ How-to guides: plug your own behaviour into big-o-optimizer
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [⚡ big-o-optimizer](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
+**Plug your own behaviour into big-o-optimizer.**
+
 One recipe per need. For a first run, see the [Tutorial](tutorial.md).
+
+- [Teach it a language](#teach-it-a-language)
+- [Get timings, not only the Big O](#get-timings-not-only-the-big-o)
+- [Inject your own step](#inject-your-own-step)
+- [Replace how behaviour is verified](#replace-how-behaviour-is-verified)
+- [Use an adapter for one run only](#use-an-adapter-for-one-run-only)
 
 ## Teach it a language
 

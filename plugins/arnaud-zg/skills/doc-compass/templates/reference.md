@@ -1,12 +1,13 @@
-# 📖 Reference: {product}
+# 📖 Reference
 
 [🏠 Home](README.md) · [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·
 [💡 Explanation](explanation.md)
 
-Everything to look up. For the reasons behind it, see the [Explanation](explanation.md).
+**Every {command, option and field} of {product}, to look up.** The reasons behind them are in the
+[Explanation](explanation.md).
 
-<!-- Dry, complete, ordered like the thing it describes. Mostly tables. Each table names its source
-     of truth in code, so the reader knows what wins when they disagree. No advice, no story. -->
+<!-- Dry, complete, ordered like the thing it describes. Mostly tables: each names its source of
+     truth in code, so the reader knows what wins when they disagree. No advice, no story. -->
 
 ## Commands
 

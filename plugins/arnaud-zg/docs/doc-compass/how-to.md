@@ -1,8 +1,10 @@
-# 🛠️ How-to guides: check Diataxis docs in CI, hooks and audits
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🧭 doc-compass](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
+
+**Check Diataxis docs in CI, hooks and audits.**
 
 One task per section. New here? Start with the [Tutorial](tutorial.md). Every option named here is
 in the [Reference](reference.md).
@@ -10,6 +12,7 @@ in the [Reference](reference.md).
 - [Fail a build when the docs break](#fail-a-build-when-the-docs-break)
 - [Ban a house-style string](#ban-a-house-style-string)
 - [Check docs whose home is the project README](#check-docs-whose-home-is-the-project-readme)
+- [Link the docs the same way from every README](#link-the-docs-the-same-way-from-every-readme)
 - [Keep a page that moved](#keep-a-page-that-moved)
 - [Audit a docs set that grew without rules](#audit-a-docs-set-that-grew-without-rules)
 
@@ -54,6 +57,20 @@ then resolve from its folder.
 ```sh
 node scripts/check-docs.mjs docs --index ../README.md
 ```
+
+## Link the docs the same way from every README
+
+1. Paste the block from step 11 of [`create.md`](../../skills/doc-compass/create.md) into the
+   package's README, with the docs folder's address on GitHub.
+2. Name that README in the docs set's entry of `doc-compass.json`:
+
+   ```json
+   {
+     "docs": [{ "folder": "docs/kit", "index": "../README.md", "readme": "packages/kit/README.md" }]
+   }
+   ```
+
+3. Run the check. A link to the repository's old name, or a missing page, is an `entry` finding.
 
 ## Keep a page that moved
 

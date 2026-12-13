@@ -1,8 +1,10 @@
-# 💡 Explanation: why the clock, not a token ceiling
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [⏳ usage-runway](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why the clock, not a token ceiling.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

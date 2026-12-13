@@ -1,9 +1,12 @@
 # 📚 {PRODUCT} documentation
 
 <!-- The index. Every page must be reachable from here, or the check reports it as `indexed`.
-     One pitch line, then route the reader. Never teach on this page. -->
+     The value first, in everyday words; then what it is, for a developer; then route. Never teach
+     here, and never label the levels: the text simply starts easy and goes deeper. -->
 
-{One sentence: what {PRODUCT} is and who these docs are for.}
+**{What {PRODUCT} does for you, in the reader's words: the problem gone, the time saved.}**
+
+{One or two sentences for a developer: what it is, and the idea that makes it work.}
 
 ## Which page do I need?
 

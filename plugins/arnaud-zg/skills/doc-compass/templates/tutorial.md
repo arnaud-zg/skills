@@ -1,19 +1,19 @@
-# 🚀 Tutorial: {what the reader builds}
+# 🚀 Tutorial
 
 [🏠 Home](README.md) · **🚀 Tutorial** · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
-New here? Do this once, in order. {About N minutes.}
+**{What the reader builds}, in about {N} minutes.**
 
-<!-- A lesson, not a manual. One path, no options, no "or you could". Every step ends with what
-     the reader should see, copied from a real run. Options belong in the how-to guides.
-     Each step is one action that starts with a verb, in 20 words or fewer. -->
+<!-- The title is the page's name, as every link to it says. What the reader builds goes in the
+     bold line above, not in the title. A lesson, not a manual: one path, no options. Every step
+     ends with what the reader should see, copied from a real run. A command is a code block, a
+     result an output block; add a diagram only when what they build is a flow. -->
 
 You will:
 
 1. {first outcome}
 2. {second outcome}
-3. {third outcome}
 
 ## Before you start
 
@@ -33,7 +33,7 @@ You should see:
 
 ## 2. {Second step}
 
-{One short paragraph, then the command and what the reader should see.}
+{One or two sentences on what this step changes, then the command and what the reader sees.}
 
 ## What you learned
 

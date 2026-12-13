@@ -1,8 +1,10 @@
-# 💡 Explanation: why the order is strict
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [✂️ radical-simplify](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why the order is strict.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

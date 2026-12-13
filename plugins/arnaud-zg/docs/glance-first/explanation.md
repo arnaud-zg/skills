@@ -1,8 +1,10 @@
-# 💡 Explanation: why the answer, then the numbers, then the picture
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [👁️ glance-first](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why the answer, then the numbers, then the picture.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

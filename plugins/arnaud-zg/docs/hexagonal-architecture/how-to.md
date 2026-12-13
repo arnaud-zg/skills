@@ -1,10 +1,20 @@
-# 🛠️ How-to guides: hexagonal-architecture
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [⬡ hexagonal-architecture](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
 **3 verbs, one check.**
+
+- [Choose hexagonal architecture for a project](#choose-hexagonal-architecture-for-a-project)
+- [Design a new feature](#design-a-new-feature)
+- [Audit a codebase or a skill](#audit-a-codebase-or-a-skill)
+- [Pull the database out of the domain](#pull-the-database-out-of-the-domain)
+- [Use your own folder names](#use-your-own-folder-names)
+- [Run the check in CI](#run-the-check-in-ci)
+- [Add an adapter to a skill](#add-an-adapter-to-a-skill)
+- [Migrate project adapters to the one folder](#migrate-project-adapters-to-the-one-folder)
+- [Change the port contract](#change-the-port-contract)
 
 ## Choose hexagonal architecture for a project
 

@@ -1,7 +1,9 @@
-# 🚀 Tutorial: start a checked Diataxis docs set
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🧭 doc-compass](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Start a checked Diataxis docs set.**
 
 Ten minutes. You will copy the templates into a project and break the docs twice. You watch the
 check find both, fix them, and end with a clean result.

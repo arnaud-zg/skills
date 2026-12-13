@@ -1,4 +1,4 @@
-# 📖 Reference: plain-language
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [✍️ plain-language](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

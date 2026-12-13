@@ -1,4 +1,4 @@
-# 🛠️ How-to guides: usage-runway
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [⏳ usage-runway](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
@@ -11,6 +11,13 @@
 | _how much is left?_         | nothing     | the window, the reset, a GO      |
 | _does a 40 minute job fit?_ | `--need 40` | GO, or PARK until a printed time |
 | _the report for a script_   | `--json`    | the same report as JSON          |
+
+- [See what is left in the window](#see-what-is-left-in-the-window)
+- [Check a job before you start it](#check-a-job-before-you-start-it)
+- [Park a long run and resume it](#park-a-long-run-and-resume-it)
+- [Wait out a limit already hit](#wait-out-a-limit-already-hit)
+- [Feed the report to another script](#feed-the-report-to-another-script)
+- [Check before a long retro](#check-before-a-long-retro)
 
 ## See what is left in the window
 

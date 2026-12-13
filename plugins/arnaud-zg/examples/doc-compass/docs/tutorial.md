@@ -1,8 +1,8 @@
-# 🚀 Tutorial: say hello
+# 🚀 Tutorial
 
 [🏠 Home](README.md) · **🚀 Tutorial**
 
-Run the command and read its one line.
+**Say hello.** Run the command and read its one line.
 
 ```sh
 hello

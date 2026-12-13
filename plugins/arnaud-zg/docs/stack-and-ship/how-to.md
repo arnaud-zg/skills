@@ -1,4 +1,4 @@
-# 🛠️ How-to guides: stack-and-ship
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🚢 stack-and-ship](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
@@ -13,6 +13,12 @@
 | ship without phases                  | leave `phaseId` out                          |
 | use another forge or board           | a drop-in adapter and `--bind`               |
 | keep the project file somewhere else | `--project <file>`                           |
+
+- [Require a line in every body](#require-a-line-in-every-body)
+- [Ban a closing keyword, or allow one](#ban-a-closing-keyword-or-allow-one)
+- [Ship without phases](#ship-without-phases)
+- [Use another forge or board](#use-another-forge-or-board)
+- [Stack a phase](#stack-a-phase)
 
 ## Require a line in every body
 

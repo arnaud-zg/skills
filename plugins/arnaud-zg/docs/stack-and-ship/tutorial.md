@@ -1,7 +1,9 @@
-# 🚀 Tutorial: ship a first checked pull request
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🚢 stack-and-ship](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Ship a first checked pull request.**
 
 **10 minutes, 4 steps: install, describe the project, write a body, check it.**
 

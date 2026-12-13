@@ -1,7 +1,9 @@
-# 📖 Reference: plugin manifests for each agent, layout and CLI
+# 📖 Reference
 
 [📚 Docs home](README.md) › Writing plugins › [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) ·
 **📖 Reference** · [💡 Explanation](explanation.md)
+
+**Plugin manifests for each agent, layout and CLI.**
 
 Field-by-field. Verified against Claude Code `2.1.263` manifest schemas and `claude plugin --help`.
 Re-check after a major CLI upgrade.

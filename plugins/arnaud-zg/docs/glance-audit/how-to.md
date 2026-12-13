@@ -1,4 +1,4 @@
-# 🛠️ How-to guides: glance-audit
+# 🛠️ How-to guides
 
 [📚 Docs home](../../../../docs/README.md) › [🔍 glance-audit](README.md) ›
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
@@ -11,6 +11,13 @@
 | _audit this doc_, _poke holes_    | `document`     | the document, then comments to you  |
 | _review this PR_, _is this sound_ | `pull-request` | the description, the diff, comments |
 | _check this report_, _status box_ | `status`       | the report alone, as handed         |
+
+- [Audit a document](#audit-a-document)
+- [Audit a pull request](#audit-a-pull-request)
+- [Check a status report](#check-a-status-report)
+- [Choose where the result lands](#choose-where-the-result-lands)
+- [Answer questions addressed to you](#answer-questions-addressed-to-you)
+- [Check a result by hand](#check-a-result-by-hand)
 
 ## Audit a document
 

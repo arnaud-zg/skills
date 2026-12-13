@@ -1,8 +1,10 @@
-# 💡 Explanation: why 80% of STE, and why three levels
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [✍️ plain-language](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why 80% of STE, and why three levels.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 

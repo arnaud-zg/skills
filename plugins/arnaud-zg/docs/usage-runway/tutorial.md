@@ -1,7 +1,9 @@
-# 🚀 Tutorial: get your first GO or PARK
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [⏳ usage-runway](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Get your first GO or PARK.**
 
 **5 minutes, 4 steps: install, ask, read, act.**
 

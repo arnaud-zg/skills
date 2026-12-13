@@ -1,8 +1,10 @@
-# 🚀 Tutorial: write and lint your first Agent Skill
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🧩 hexagonal-skill-builder](README.md) › **🚀
 Tutorial** · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
+
+**Write and lint your first Agent Skill.**
 
 Ten minutes. You will write a skill with two mistakes in it and watch the check find both. Then you
 fix them and get a clean result.

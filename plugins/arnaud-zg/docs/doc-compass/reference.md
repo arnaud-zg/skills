@@ -1,8 +1,10 @@
-# 📖 Reference: doc-compass command, exit codes and rules
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [🧭 doc-compass](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·
 [💡 Explanation](explanation.md)
+
+**Doc-compass command, exit codes and rules.**
 
 Everything to look up. For the reasons behind it, see the [Explanation](explanation.md).
 
@@ -40,7 +42,9 @@ says what is wrong.
 ```
 
 - `docs`: the docs sets to check, in order, at least one. Each is a folder, or a
-  `{ "folder", "index" }` object
+  `{ "folder", "index", "examples", "readme" }` object. `readme` is a README, from the project root,
+  that must hold the `📚 Documentation` block; its links are read against the `repository` of the
+  nearest `package.json` above it
 - `ban`: optional. Strings no page may hold outside code, each non-empty
 - `examples`: optional. The folder, from the project root, that holds example files, `examples` when
   left out
@@ -59,16 +63,19 @@ says what is wrong.
 
 Source of truth: [`scripts/rules.mjs`](../../skills/doc-compass/scripts/rules.mjs).
 
-| Rule         | Reports                                                                                             |
-| ------------ | --------------------------------------------------------------------------------------------------- |
-| `indexed`    | a page no chain of links reaches from the index. A link to a folder reaches its `README.md`         |
-| `resolves`   | a relative link to nothing, or an anchor no heading makes, with GitHub's slugs                      |
-| `framed`     | a page with no link to the index, or to the `README.md` of a folder above it, in its first 10 lines |
-| `superseded` | a line with "Superseded by" and a link, whose target never links back                               |
-| `generated`  | a "Generated … from \`source\`" line whose source does not exist, from the current folder           |
-| `small`      | a page over 300 lines                                                                               |
-| `banned`     | each `--ban` string found outside code blocks, inline code and comments                             |
-| `examples`   | a `reference` or `how-to` page linking no example file, or an example no test file names by path    |
+| Rule         | Reports                                                                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `indexed`    | a page no chain of links reaches from the index. A link to a folder reaches its `README.md`                                               |
+| `resolves`   | a relative link to nothing, or an anchor no heading makes, with GitHub's slugs                                                            |
+| `framed`     | a page with no link to the index, or to the `README.md` of a folder above it, in its first 10 lines                                       |
+| `superseded` | a line with "Superseded by" and a link, whose target never links back                                                                     |
+| `generated`  | a "Generated … from \`source\`" line whose source does not exist, from the current folder                                                 |
+| `small`      | a page over 300 lines                                                                                                                     |
+| `banned`     | each `--ban` string found outside code blocks, inline code and comments                                                                   |
+| `examples`   | a `reference` or `how-to` page linking no example file, or an example no test file names by path                                          |
+| `titled`     | a `tutorial.md`, `how-to.md`, `reference.md` or `explanation.md` whose title is not its name, such as `# 🚀 Tutorial`                     |
+| `listed`     | a `how-to.md` with two tasks or more whose top does not link every task heading, in order; `Example`, `Next` and `See also` are not tasks |
+| `entry`      | a `readme` with no `## 📚 Documentation` block, or one missing a page, or linking it at another address than the repository's             |
 
 Links inside code, HTML comments, URLs with a scheme and absolute paths are never checked. A page
 whose title ends with `(moved)` is a gravestone, exempt from `indexed` and `framed`.

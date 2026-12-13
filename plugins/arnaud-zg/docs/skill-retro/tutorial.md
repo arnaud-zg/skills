@@ -1,7 +1,9 @@
-# 🚀 Tutorial: run your first retro
+# 🚀 Tutorial
 
 [📚 Docs home](../../../../docs/README.md) › [🔁 skill-retro](README.md) › **🚀 Tutorial** ·
 [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · [💡 Explanation](explanation.md)
+
+**Run your first retro.**
 
 **4 steps: install, measure, ask, read the report.**
 

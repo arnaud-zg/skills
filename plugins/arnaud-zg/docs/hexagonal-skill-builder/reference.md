@@ -1,8 +1,10 @@
-# 📖 Reference: hexagonal-skill-builder command, exit codes and rules
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [🧩 hexagonal-skill-builder](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·
 [💡 Explanation](explanation.md)
+
+**Hexagonal-skill-builder command, exit codes and rules.**
 
 What the check reads, what it looks for, and what it prints.
 

@@ -1,4 +1,4 @@
-# 📖 Reference: skill-retro
+# 📖 Reference
 
 [📚 Docs home](../../../../docs/README.md) › [🔁 skill-retro](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · **📖 Reference** ·

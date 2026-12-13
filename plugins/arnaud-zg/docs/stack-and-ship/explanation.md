@@ -1,8 +1,10 @@
-# 💡 Explanation: why one stack, merged up, never forced
+# 💡 Explanation
 
 [📚 Docs home](../../../../docs/README.md) › [🚢 stack-and-ship](README.md) ›
 [🚀 Tutorial](tutorial.md) · [🛠️ How-to](how-to.md) · [📖 Reference](reference.md) · **💡
 Explanation**
+
+**Why one stack, merged up, never forced.**
 
 Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
 
