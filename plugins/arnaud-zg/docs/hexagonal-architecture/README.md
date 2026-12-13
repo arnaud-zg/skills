@@ -3,6 +3,9 @@
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **⬡
 hexagonal-architecture**
 
+**Change a database, an API or a framework without rewriting your business rules, like a house whose
+wiring can be replaced without moving a wall.**
+
 A skill that designs, audits and refactors code and Agent Skills by hexagonal architecture (ports
 and adapters, clean architecture). Every dependency points inward, from adapters to the domain. A
 script reads imports and Markdown links and flags each one that points outward. It also holds the

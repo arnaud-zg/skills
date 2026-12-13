@@ -6,7 +6,11 @@ Explanation**
 
 **Why one stack, merged up, never forced.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+A change is easy to review when it arrives in small pieces with names that say what each one is for.
+The skill ships work as stacked pull requests, one per step of the plan, with commits named by their
+value, checks before each push, and a description a script checks. A fix lands low in the stack and
+merges up branch by branch, never force-pushed, and the house rules live in one project file. To get
+something done, see the [How-to guides](how-to.md).
 
 **A change is shipped when a reviewer can merge it without asking a question.**
 

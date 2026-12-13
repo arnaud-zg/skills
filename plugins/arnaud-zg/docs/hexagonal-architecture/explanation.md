@@ -6,7 +6,12 @@ Explanation**
 
 **Why every dependency points inward.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+An app's rules, such as how a price is computed, change for business reasons; the tools around them
+change when a vendor does. Ports and adapters keep the two apart: the core declares the interfaces
+it needs, adapters at the edge implement them, and every import points inward. A script reads
+imports in four languages and links in Markdown and flags each one that points outward, so the
+boundary holds without anyone watching it. To get something done, see the
+[How-to guides](how-to.md).
 
 ## The core changes for business reasons, the edges for technical ones
 

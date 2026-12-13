@@ -6,7 +6,11 @@ Explanation**
 
 **Why a skill's shape is its behaviour.**
 
-Why the skill works the way it does. For commands, read the [how-to](how-to.md).
+An AI coding agent follows a skill, a folder of written instructions, to the letter, so a vague or
+broken skill fails quietly. The skill helps write them and checks them against four rules a script
+can hold: named, small, resolves and tested, each finding with its file, line and fix. Shape matters
+because the agent loads a skill in layers, each with a cost in tokens, and eight guards cover what
+no script can see. For commands, read the [how-to](how-to.md).
 
 ## A skill's shape is its behaviour
 

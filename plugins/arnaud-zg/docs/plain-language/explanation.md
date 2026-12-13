@@ -6,7 +6,11 @@ Explanation**
 
 **Why 80% of STE, and why three levels.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Long sentences, passive voice and filler make readers work harder than the content needs. The skill
+takes the writing rules of ASD-STE100, Simplified Technical English, and leaves its dictionary of
+900 approved words, so the text stays natural. It writes at three levels, from strict for steps to
+follow to light for a chat, and a script checks the text in English or French before you see it. To
+get something done, see the [How-to guides](how-to.md).
 
 **ASD-STE100 has two parts. The skill takes the first and leaves the second.**
 

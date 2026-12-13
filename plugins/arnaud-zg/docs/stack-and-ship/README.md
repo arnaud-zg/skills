@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🚢 stack-and-ship**
 
+**Pull requests a reviewer merges without a single question, like a parcel that arrives labelled,
+checked and packed in the right order.**
+
 A skill that ships a change from a branch to a stacked pull request by your project's house rules.
 The rules cover branch and commit names that say the value and one commit per TDD step. They also
 cover the checks before a push, a PR body a script checks, the board, and one stack per phase that

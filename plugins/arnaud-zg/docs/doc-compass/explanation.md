@@ -6,7 +6,11 @@ Explanation**
 
 **Why docs need a compass.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+People open docs for one of four reasons: to learn, to get a task done, to look something up, or to
+understand why. Diataxis gives each its own page, and the skill writes them from templates and says
+which ones a code change touches. Rules a script can hold, such as a link to nothing or a page no
+index reaches, live in the check; what only a reader can judge lives in the guards and the writing
+guide, each paid for by a real incident. To get something done, see the [How-to guides](how-to.md).
 
 ## Every reader arrives with one need
 

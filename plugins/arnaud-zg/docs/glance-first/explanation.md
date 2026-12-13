@@ -6,7 +6,11 @@ Explanation**
 
 **Why the answer, then the numbers, then the picture.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Busy readers decide from the first line and a picture, and skip the rest. The skill turns a change,
+a pull request or a report into a brief built in the order the eye moves: one answer line, a strip
+of key numbers, then at most four blocks that each open on a diagram, chart, table or screenshot
+marking what changed. A script checks the brief before it is drawn, so the limits hold every time,
+not only when someone remembers. To get something done, see the [How-to guides](how-to.md).
 
 **The page is built in the order the eye moves: answer, figure, picture, words.**
 

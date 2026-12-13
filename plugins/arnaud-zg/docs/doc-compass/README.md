@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🧭 doc-compass**
 
+**Docs where every reader finds their answer, and that stay true as the code moves, like a librarian
+who shelves each page where people look for it and checks every week that nothing went missing.**
+
 A skill that writes [Diataxis](https://diataxis.fr/) documentation and keeps it true. It starts a
 docs set from templates. It sorts content into the right quadrant. It says what to update after a
 code change. It checks the docs for the breaks that make them go stale. These are pages no index

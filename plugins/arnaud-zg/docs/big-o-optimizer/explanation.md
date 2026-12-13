@@ -6,7 +6,11 @@ Explanation**
 
 **Why it proves both.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+Some code slows down badly as data grows, because it repeats work for every item it holds. The skill
+finds that spot, names how its cost grows (O(n²), O(n)), and rewrites only that piece with a known
+pattern such as a `Set` or a `Map`. Speed alone is not the goal: a `Set` drops duplicates and a
+`Map` reorders, so the project's tests run before and after, and one is written first when none
+reaches the code. To get something done, see the [How-to guides](how-to.md).
 
 ## Faster and wrong is a bug
 

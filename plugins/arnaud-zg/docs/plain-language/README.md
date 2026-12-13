@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **✍️ plain-language**
 
+**Text anyone follows on the first read, like the short, clear steps of an aircraft maintenance
+manual, applied to everything Claude writes.**
+
 A skill that writes any output in plain language, after ASD-STE100 (Simplified Technical English).
 ASD-STE100 is the controlled language of aircraft maintenance manuals. The skill takes its writing
 rules, not its dictionary. A script checks the text before you see it.

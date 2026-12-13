@@ -2,6 +2,9 @@
 
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🔍 glance-audit**
 
+**Know in one minute what is wrong with a plan before it ships, like a sharp colleague who reads all
+of it and tells you the one point that matters, with the quote to prove it.**
+
 A skill that reads a document, plan, pull request or status report like a careful sceptic,
 challenges its claims and finds the points worth discussing. It hands back a one-line verdict, the
 critical finding with its proof, and comments anchored on exact quotes, ready to paste. A script

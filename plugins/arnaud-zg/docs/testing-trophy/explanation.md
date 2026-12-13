@@ -6,7 +6,11 @@ Explanation**
 
 **Why the trophy is widest at integration.**
 
-Why the skill works the way it does. To get something done, see the [How-to guides](how-to.md).
+People use modules together, never one function alone, so a test that uses the code the way they do
+catches what they would hit. The testing trophy weighs a suite that way: static checks, a few unit
+tests, mostly integration tests, a few end to end. A script counts the tests per layer and flags an
+upside-down trophy, mocks of the project's own code, and tests named after functions instead of the
+behaviour they prove. To get something done, see the [How-to guides](how-to.md).
 
 ## A test earns trust by resembling real use
 
