@@ -55,6 +55,8 @@ import { posix } from "node:path";
  *   the pages sit at the top
  * @property {string} url where the docs folder lives on the host, such as
  *   `https://github.com/owner/repo/blob/main/docs/kit/`; any branch in its place is accepted
+ * @property {string} [changelog] where the changelog beside the README lives on the host, when it
+ *   has one, such as `https://github.com/owner/repo/blob/main/packages/kit/CHANGELOG.md`
  */
 /** @typedef {(rule: Rule, file: string, line: number, message: string, fix: string) => void} Add */
 
@@ -365,6 +367,9 @@ function examples(docs, add, options) {
 }
 
 /** Each quadrant page by its file name, with the one title every link to it uses. */
+/** The README block's row for the changelog, after the four quadrants. */
+export const CHANGELOG = "📜 Changelog";
+
 export const QUADRANTS = /** @type {const} */ ([
   ["tutorial.md", "🚀 Tutorial"],
   ["how-to.md", "🛠️ How-to guides"],
@@ -436,7 +441,7 @@ const onBranch = (/** @type {string} */ url) => url.replace(/\/blob\/[^/]+\//, "
 /** @param {Docs} docs @param {Add} add @param {Entry | undefined} entry */
 function entryBlock(docs, add, entry) {
   if (!entry) return;
-  const { file, text, url, folder = "" } = entry;
+  const { file, text, url, folder = "", changelog } = entry;
   const plain = unfenced(text);
   const heading = /^##\s+📚 Documentation\s*$/m.exec(plain);
   const pages = QUADRANTS.filter(([name]) => docs.has(`${folder}${name}`));
@@ -460,8 +465,17 @@ function entryBlock(docs, add, entry) {
     to: match[1] ?? "",
     index: heading.index + match.index,
   }));
-  for (const [name, title] of pages) {
-    const want = onBranch(`${url.replace(/\/?$/, "/")}${name}`);
+  // A changelog beside the README is a row too: what changed is the question after "how".
+  const rows = [
+    ...pages.map(([name, title]) => ({
+      name,
+      title,
+      at: `${url.replace(/\/?$/, "/")}${name}`,
+    })),
+    ...(changelog ? [{ name: "CHANGELOG.md", title: CHANGELOG, at: changelog }] : []),
+  ];
+  for (const { name, title, at } of rows) {
+    const want = onBranch(at);
     const label = title.split(" ").slice(1).join(" ");
     const found = links.find((link) => onBranch(link.to) === want);
     if (

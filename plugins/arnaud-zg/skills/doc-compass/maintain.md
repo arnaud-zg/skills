@@ -22,6 +22,7 @@ flowchart LR
 | makes a design choice                             | a new ADR, linked from 💡 Explanation                       |
 | reverses a design choice                          | a new ADR that supersedes the old one, linked both ways     |
 | removes a feature                                 | delete its rows and sections; the Explanation says why      |
+| breaks what a user's code relies on               | the latest pages only: each release tag keeps its own docs  |
 | moves or renames a page                           | a gravestone if anything cites the old path, else delete it |
 | changes what a generated page is built from       | regenerate it in the same commit                            |
 | changes nothing a reader sees                     | nothing, and say so                                         |

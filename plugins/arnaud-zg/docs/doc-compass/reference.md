@@ -78,7 +78,7 @@ Source of truth: [`scripts/rules.mjs`](../../skills/doc-compass/scripts/rules.mj
 | `examples`   | a `reference` or `how-to` page linking no example file, or an example no test file names by path                                          |
 | `titled`     | a `tutorial.md`, `how-to.md`, `reference.md` or `explanation.md` whose title is not its name, such as `# 🚀 Tutorial`                     |
 | `listed`     | a `how-to.md` with two tasks or more whose top does not link every task heading, in order; `Example`, `Next` and `See also` are not tasks |
-| `entry`      | a `readme` with no `## 📚 Documentation` block, or one missing a page, or linking it at another address than the repository's             |
+| `entry`      | a `readme` with no `## 📚 Documentation` block, or one missing a page or the `📜 Changelog` beside it, or linking at another address      |
 
 Links inside code, HTML comments, URLs with a scheme and absolute paths are never checked. A page
 whose title ends with `(moved)` is a gravestone, exempt from `indexed` and `framed`.
