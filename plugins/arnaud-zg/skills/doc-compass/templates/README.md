@@ -2,7 +2,8 @@
 
 <!-- The index. Every page must be reachable from here, or the check reports it as `indexed`.
      The value first, in everyday words; then what it is, for a developer; then route. Never teach
-     here, and never label the levels: the text simply starts easy and goes deeper. -->
+     here, and never label the levels: the text simply starts easy and goes deeper
+     (explain-climb, if installed). -->
 
 **{What {PRODUCT} does for you, in the reader's words: the problem gone, the time saved.}**
 

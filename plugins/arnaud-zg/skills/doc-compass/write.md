@@ -4,39 +4,12 @@
 of developer docs search for one fact, scan for it and leave (why: R-01, R-02). Write every page so
 a scanning reader finds their answer, and a careful reader still gets the whole argument.
 
-## Lead with the value
+## Lead with the value, then climb
 
-Say what the reader gets before how it works. A README, a docs home and an Explanation open with the
-outcome in the reader's words: the problem gone, the time saved, the risk caught. Mechanism comes
-after, for whoever wants it.
-
-- **Before:** "A Vitest plugin that seeds rows and replays migrations against a SQLite database."
-- **After:** "Find the migration that breaks on real data while your tests run, not in production."
-
-The second line works for a manager and an engineer alike; the first only for someone who already
-knows why they would want it.
-
-## Explain it from the first level to the last
-
-Readers arrive knowing very different amounts. Instruction that helps a newcomer slows an expert,
-and the reverse (why: R-06). So the explanation climbs, the way an expert explains one idea to a
-child, then a student, then a peer: each reader reads until they have enough, and stops.
-
-The levels shape the order of the writing; they never show on the page. No table of levels, no "for
-beginners" heading: the reader sees one explanation that starts easy and goes deep.
-
-1. **The value, in everyday words.** What changes for the reader, often with a comparison: "like a
-   smoke detector for migrations". Someone outside the field can repeat it.
-2. **What it does, and the idea that makes it work.** The first technical terms, each defined where
-   it appears, and the one picture that shows it.
-3. **How the parts fit, and what it trades.** For the reader who uses it already.
-4. **The exact contract, the edge cases, the decisions.** Usually the Reference and the ADRs, linked
-   rather than repeated.
-
-- **Each step stands alone.** A reader who stops after the first sentence leaves with something
-  true, not a teaser.
-- **Name where the comparison stops holding**, at the step where it does.
-- **Jargon enters only at the step that needs it.**
+A README, a docs home and an Explanation open with what the reader gets, in everyday words, then go
+deeper sentence by sentence, never labelling a level: by [explain-climb](../explain-climb/SKILL.md)
+if installed (why: R-06). Without it: the value first, then what it does and the idea behind it,
+then the trade-off, each step true on its own.
 
 ## Pick the form by what the information is
 

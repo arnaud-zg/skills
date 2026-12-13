@@ -56,7 +56,7 @@ Every plugin carries a `README.md` and a `docs/` folder with four pages, one per
 
 ```
 plugins/<name>/
-├── README.md            # what it is, install, a short FAQ, links to the four pages
+├── README.md            # its value first (explain-climb), install, a short FAQ, the four pages
 └── docs/
     ├── tutorial.md      # learning: one guided first run that always works
     ├── how-to.md        # a task: goal-titled recipes for someone who knows the basics

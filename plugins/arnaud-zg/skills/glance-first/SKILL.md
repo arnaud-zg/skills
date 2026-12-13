@@ -14,6 +14,8 @@ allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/check-brief.mjs *)
 **The reader should know the answer from the first line and be free to stop there.** Then they look
 before they read: the key numbers come next, and every block shows its picture before its words.
 Everything below the numbers is proof, not required reading. At most 200 words, under one minute.
+Write the answer as the value to the reader, by [explain-climb](../explain-climb/SKILL.md) if
+installed.
 
 | Order | What the eye lands on | Limit                         |
 | ----- | --------------------- | ----------------------------- |

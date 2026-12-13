@@ -142,6 +142,23 @@ describe("the examples the docs show", () => {
     expect(status).toBe(0);
   });
 
+  test("given explain-climb/migration-preflight.md, then it opens on the value and labels no level", () => {
+    const text = readFileSync(example("explain-climb/migration-preflight.md"), "utf8");
+    expect(text).not.toMatch(/^\S+ is an? /);
+    expect(text).not.toMatch(/\blevel \d|for beginners|ELI5|non-technical/i);
+  });
+
+  test("given explain-climb/migration-preflight.md, then it holds the plain-language standard level", () => {
+    const { status, stdout } = run(
+      skill("plain-language", "check-plain.mjs"),
+      "--level",
+      "standard",
+      example("explain-climb/migration-preflight.md"),
+    );
+    expect(stdout).toContain("PLAIN OK");
+    expect(status).toBe(0);
+  });
+
   test("given skill-retro/session.jsonl, then the 45 minute silence is an IDLE line", () => {
     const { status, stdout } = run(
       skill("skill-retro", "gaps.mjs"),

@@ -12,8 +12,9 @@
    the person first unless they approved pushing for this run. Never force.
 5. **Write the body** from the project's PR template into a file, never a blank body, at standard
    level by [plain-language](../../plain-language/SKILL.md), if installed:
-   - the value first, then what changed with concrete numbers (tests, lines, timings), shaped by the
-     adapter's PR body section and by the `glance-first` skill, if installed;
+   - the value first, by [explain-climb](../../explain-climb/SKILL.md) if installed, then what
+     changed with concrete numbers (tests, lines, timings), shaped by the adapter's PR body section
+     and by the `glance-first` skill, if installed;
    - the issue linked the way the adapter's PR rules require;
    - screenshots for a UI change (the project's UI verify skill), or a line saying there is none;
    - a Mermaid diagram, if any, with explicit edges (`A --> C`, no `&`, no `\n` in labels);

@@ -7,7 +7,7 @@
 
 <!-- Open with one paragraph that climbs: the value in everyday words first, then what it does and
      the idea behind it, then the trade-off. No table of levels, no "for beginners": one
-     explanation that starts easy and goes deep (write.md). Then each heading states a principle as
+     explanation that starts easy and goes deep (explain-climb, if installed). Then each heading states a principle as
      a sentence and argues it. A flow is a diagram, a trade-off a table: delete what the content
      does not need. -->
 
