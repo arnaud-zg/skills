@@ -44,6 +44,8 @@ reader needs, and offer the next step in one line.
 - **A comparison keeps what matters for the reader's question, and drops the rest.** It is everyday
   and concrete, picked so what it predicts at that scale is true: a map keeps the streets, not the
   bricks. The text names a question it cannot answer, at the step where it stops holding.
+- **One comparison, carried up the climb.** Extend the first one rather than add another at each
+  step: each new one is another model to hold. Where it stops holding is the next step.
 - **Jargon enters only at the step that needs it**, defined where it first appears.
 - **Every fact is read from the target**, never recalled: a number, a name, a limit.
 

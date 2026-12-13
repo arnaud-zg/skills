@@ -56,6 +56,12 @@ comparison is chosen for the question, and says which question it cannot answer.
 | a ledger, for event sourcing  | can I trust and replay the state       | how fast is a query     |
 | a smoke detector, for a guard | will I hear about it before it spreads | where the fire started  |
 
+One comparison is enough, carried as far as it holds. An official fuel figure explains a performance
+proxy at every step: it compares cars (the value), because every car runs the same test (how it
+works), it does not predict your own consumption (what it trades), and it is redone when the engines
+change (the contract). A design note that added a city map and a pacer beside it made the reader
+hold three models, and the pacer made a step look needed that was later removed.
+
 ## Rules we dropped, and why
 
 - **A visible table of levels**: tried first in doc-compass, dropped because it made docs read as a

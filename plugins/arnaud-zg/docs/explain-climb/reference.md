@@ -30,6 +30,7 @@
 - The first sentence says what the reader gets, never "X is a tool that…".
 - A comparison keeps what matters for the reader's question, is everyday and concrete, and the text
   names a question it cannot answer.
+- One comparison, carried up the climb: where it stops holding is the next step.
 - Jargon enters only at the step that needs it.
 - Every fact is read from the target.
 
