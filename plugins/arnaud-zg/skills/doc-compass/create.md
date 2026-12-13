@@ -2,7 +2,8 @@
 
 1. **Ask who reads the docs and what they come to do.** Users of a library, operators of a service,
    contributors to a repo: each audience gets its own set. Write the answer as the index's pitch
-   line.
+   line: what the docs give that reader, in everyday words, by
+   [explain-climb](../explain-climb/SKILL.md) if installed.
 2. **Size to the need.** A tool under a few hundred lines needs a README with the four headings, not
    four pages. Split into pages when a section outgrows a screen (why: E-04).
 3. **Copy the templates as they are.** `templates/` is a whole `docs/` folder: index, the four

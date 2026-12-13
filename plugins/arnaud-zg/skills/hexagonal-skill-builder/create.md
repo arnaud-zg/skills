@@ -16,7 +16,8 @@
    into it as well.
 6. **Read [guards.md](guards.md) before writing a number, an output or an edit script.**
 7. **Write a README.md beside the entry if people will install it.** The entry is followed as
-   instructions, so it is no place for a pitch (why: E-08).
+   instructions, so it is no place for a pitch (why: E-08). Open the README with what the skill does
+   for its reader, by [explain-climb](../explain-climb/SKILL.md) if installed.
 
 Then run the check, and on a skill with layer folders, hexagonal-architecture's check too.
 
