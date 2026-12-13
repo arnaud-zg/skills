@@ -46,11 +46,11 @@ description: Use when the user asks to review, check or sanity-check a database 
 2. …
 ```
 
-The body is a prompt addressed to Claude. The `description` is the trigger. Claude reads every
-installed skill's `name` and `description` at all times, and loads the body only when a request
-matches. That asymmetry is the whole design. Descriptions are cheap and always resident. Bodies are
-expensive and loaded on demand. A vague description means the skill never fires. A body stuffed with
-reference material means every firing costs you context.
+The body is a prompt addressed to Claude; the `description` is its trigger. Claude always reads
+every installed skill's `name` and `description`, and loads a body only when a request matches. That
+asymmetry is the whole design: a description is cheap and always there, so a vague one means the
+skill never fires; a body is expensive and loaded on demand, so a stuffed one costs context on every
+firing.
 
 Two flavours, distinguished only by frontmatter:
 
@@ -94,10 +94,11 @@ plugins. It is the thing a user adds once:
 ```
 
 From then on they can install any plugin it lists. `claude plugin marketplace update` refreshes the
-list, and `claude plugin update` installs a plugin's newer version. Trust is granted at this level,
-not per plugin. Adding a marketplace means accepting whatever its maintainer lists, now and later.
-That is why cross-marketplace dependencies require an explicit allowlist (see below): adding one
-marketplace must not silently pull code from another.
+list, and `claude plugin update` installs a plugin's newer version.
+
+**Trust is granted at this level, not per plugin.** Adding a marketplace accepts whatever its
+maintainer lists, now and later. So cross-marketplace dependencies need an explicit allowlist (see
+below): adding one marketplace must not quietly pull code from another.
 
 A marketplace does not have to host the plugins it lists. Entries can point at subdirectories of
 other repositories, pinned to a tag and a commit SHA. That is how the official catalogue lists
@@ -109,11 +110,12 @@ How a plugin builds on a base, and why: [composition.md](composition.md).
 
 ## Why the docs follow Diataxis
 
-A reader arrives with one of four needs. They want to learn, get a task done, look something up, or
-understand. A page that tries to serve two of them serves neither. A tutorial that stops to explain
-loses the learner. A reference full of advice is slow to scan. A how-to that teaches from zero
-wastes the expert's time. [Diataxis](https://diataxis.fr/) names the four needs and gives each its
-own page. A reader knows where to look, and a writer knows where a paragraph belongs.
+A reader arrives with one of four needs: to learn, to do a task, to look something up, or to
+understand. A page that serves two serves neither: a tutorial that stops to explain loses the
+learner, and a how-to that teaches from zero wastes the expert's time.
+
+[Diataxis](https://diataxis.fr/) gives each need its own page. A reader knows where to look, and a
+writer knows where a paragraph belongs.
 
 This repository applies it twice. `docs/` documents the marketplace itself (writing and shipping
 plugins). Each `plugins/<name>/docs/` documents one plugin for the people who use it. Both have the

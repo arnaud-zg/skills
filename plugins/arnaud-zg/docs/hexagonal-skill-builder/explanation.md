@@ -66,10 +66,11 @@ nobody can explain is the first one to be relaxed. A rule with its story stays.
 
 ## Why it reads, and never writes
 
-The check only reports. It changes no file, needs only Node, and opens no connection. So it is safe
-to pre-approve, which the skill does for that one command. It can gate a commit or a CI job without
-a second tool. You can run it on a skill you have not decided to trust yet. Fixing is the author's
-job, or Claude's, with the finding's `→` as the instruction.
+The check only reports: it changes no file, needs only Node, and opens no connection. That makes it
+safe to pre-approve, which the skill does for that one command, to gate a commit or a CI job without
+a second tool, and to run on a skill you have not decided to trust yet.
+
+Fixing is the author's job, or Claude's, with the finding's `→` as the instruction.
 
 ## Why `README.md` and `docs/` sit outside the skill
 

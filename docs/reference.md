@@ -71,8 +71,12 @@ only to point somewhere non-standard, and **their override semantics differ**:
 single skill with `SKILL.md` at its top level.
 
 `${CLAUDE_PLUGIN_ROOT}` expands to the installed plugin directory. Use it in every hook command and
-script path. Never use a relative or hard-coded path. Quote it, since the expanded path can contain
-spaces: `"command": "\"${CLAUDE_PLUGIN_ROOT}/hooks-handlers/x.sh\""`.
+script path, never a relative or hard-coded path, and quote it, since the path can hold spaces:
+
+```json
+"command": "\"${CLAUDE_PLUGIN_ROOT}/hooks-handlers/x.sh\""
+```
+
 `claude plugin validate --strict` fails on an unquoted one.
 
 ## `SKILL.md` frontmatter

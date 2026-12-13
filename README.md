@@ -1,7 +1,10 @@
 <h1 align="center">🧰 skills</h1>
 
-Arnaud Zheng's Agent Skills (`SKILL.md`) for Diataxis documentation, tests, skill linting and
-reviews. They install with a version and uninstall cleanly in
+**Give your coding agent the habits of a careful engineer, like docs that stay true and tests that
+catch real bugs, and install them once in every agent you use.**
+
+Arnaud Zheng's Agent Skills (`SKILL.md`) for documentation, tests, skill linting, reviews and
+writing. They install with a version and uninstall cleanly in
 [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex),
 [Cursor](https://cursor.com), [GitHub Copilot CLI](https://docs.github.com/copilot) and any other
 agent that reads `SKILL.md`, instead of being copy-pasted into each agent's folder. Every skill here

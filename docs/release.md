@@ -47,10 +47,14 @@ To hold a plugin back, untick it at that first question: its changesets wait for
 The release PR branches off `main`, because `main` is protected. It holds each plugin's new version,
 in `package.json` and every agent manifest, and its changelog.
 
-Once it merges, shiplane tags each version on the commit that brought it. It pushes the tags. It
-creates each GitHub release with the plugin's changelog section as its notes. A failed step undoes
-what it ran and says so. Fix whatever stopped it and run `pnpm release` again. To see where each
-plugin stands without changing anything, run `pnpm shiplane status`.
+Once it merges, shiplane:
+
+1. tags each version on the commit that brought it;
+2. pushes the tags;
+3. creates each GitHub release, with the plugin's changelog section as its notes.
+
+A failed step undoes what it ran and says so: fix what stopped it and run `pnpm release` again. To
+see where each plugin stands without changing anything, run `pnpm shiplane status`.
 
 Run `claude plugin validate . --strict` before merging the release PR. shiplane tags with git, so
 nothing else validates the plugin at release time.
@@ -88,7 +92,7 @@ The tag does a narrower job: it makes the plugin resolvable by a dependency rang
 
 ## Why plugins carry a package.json
 
-A plugin's real manifest is `.claude-plugin/plugin.json`. The `package.json` beside it is private
-and never published. It exists only so changesets can see the plugin as a workspace package and
-version it. Shiplane's `agentPlugin()` copies the result into every agent manifest in the same
-release PR. Nothing has to keep them in step by hand.
+A plugin's real manifest is `.claude-plugin/plugin.json`. The `package.json` beside it is private,
+never published, and exists only so changesets see the plugin as a workspace package and version it.
+Shiplane's `agentPlugin()` then copies the version into every agent manifest in the same release PR,
+so nothing is kept in step by hand.

@@ -11,9 +11,12 @@ A linter and writing guide for [Agent Skills](https://code.claude.com/docs/en/sk
 say, and check them against four rules a script can hold. Every finding comes with its file, its
 line and its fix.
 
-A skill is a set of instructions a model follows to the letter. So how it is organised is how it
-behaves. A link to a page that moved sends it nowhere. A long entry is paid for on every call. A
-script nobody tests was only ever watched.
+A skill is a set of instructions a model follows to the letter, so how it is organised is how it
+behaves:
+
+- a link to a page that moved sends it nowhere;
+- a long entry is paid for on every call;
+- a script nobody tests was only ever watched.
 
 ## At a glance
 

@@ -23,24 +23,36 @@
 
 ## Write a pull request description
 
-Ask _write the PR description for this branch_. The skill reads the repository's pull request
-template and its agent instructions file. It writes their sections, banned characters and footer
-into the brief's `convention`. The check holds them. It prints the body. Posting it is yours.
+Ask _write the PR description for this branch_.
+
+1. The skill reads the repository's pull request template and its agent instructions file.
+2. It writes their sections, banned characters and footer into the brief's `convention`, which the
+   check holds.
+3. It prints the body. Posting it is yours.
 
 ## Publish a page
 
-Ask for an _artifact page_. It starts from `adapters/report-template.html`. The numbers become one
-ruled strip and the goals a ladder. The steps become a dataflow with their owners, and the
-interfaces a ports table. Each comment is a readable sheet with a Copy button. A revision
-republishes to the same address. The rules the page follows are in
+Ask for an _artifact page_. It starts from `adapters/report-template.html`, and each part of the
+brief takes its own form:
+
+| In the brief | On the page                         |
+| ------------ | ----------------------------------- |
+| numbers      | one ruled strip                     |
+| goals        | a ladder                            |
+| steps        | a dataflow with their owners        |
+| interfaces   | a ports table                       |
+| each comment | a readable sheet with a Copy button |
+
+A revision republishes to the same address. The rules the page follows are in
 [`domain/design.md`](../../skills/glance-first/domain/design.md).
 
 ## Show who owns what
 
-Give the brief a `people` list: `{name, role, avatar}`, 6 at most. The page shows an avatar on each
-owner's card, or initials when there is none. Unowned work gets one dashed empty avatar. The avatar
-is a picture address, never an email. When the host's page cannot load outside pictures, embed the
-picture as a data address.
+Give the brief a `people` list, `{name, role, avatar}`, 6 at most. Each owner's card shows their
+avatar, or initials when there is none, and unowned work gets one dashed empty avatar.
+
+The avatar is a picture address, never an email. When the host's page cannot load outside pictures,
+embed it as a data address.
 
 ## Print it in the terminal
 

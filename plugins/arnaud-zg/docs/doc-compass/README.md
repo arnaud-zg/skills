@@ -6,9 +6,9 @@
 who shelves each page where people look for it and checks every week that nothing went missing.**
 
 A skill that writes [Diataxis](https://diataxis.fr/) documentation and keeps it true. It starts a
-docs set from templates. It sorts content into the right quadrant. It says what to update after a
-code change. It checks the docs for the breaks that make them go stale. These are pages no index
-reaches, links and anchors to nothing, and decisions superseded one way only.
+docs set from templates, sorts content into the right quadrant, and says what to update after a code
+change. Its check finds what makes docs go stale: pages no index reaches, links and anchors to
+nothing, decisions superseded one way only, and titles or task lists that drift between sets.
 
 ## At a glance
 

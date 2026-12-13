@@ -42,9 +42,11 @@ AUDIT OK 1 of 1 finding kept, 1 comment, every quote found
 
 ## 4. Read the verdict
 
-Read only the first line, such as "Good idea. One thing to fix.": you know the answer. Look at the
-**Fix first** table: the finding, its severity, its evidence. Copy the Challenge under it and paste
-it on the plan yourself. Nothing was posted.
+1. Read only the first line, such as "Good idea. One thing to fix.": you know the answer.
+2. Look at the **Fix first** table: the finding, its severity, its evidence.
+3. Copy the Challenge under it and paste it on the plan yourself.
+
+Nothing was posted.
 
 ## Next
 

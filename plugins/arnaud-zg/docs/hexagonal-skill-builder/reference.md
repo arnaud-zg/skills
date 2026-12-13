@@ -34,9 +34,14 @@ node scripts/migrate-adapters.mjs [root] [--skill <name> ...] [--write] [--json]
 ```
 
 `--adapters` checks the files in `.agents/adapters/<skill>/` under the root (the repository's top
-folder when left out) instead of skills. Dotfiles and READMEs beside them are skipped. `--skills`
-adds a folder of skills an adapter may be for. The shelf this skill is installed on is always read.
-Exit `0` clean, `1` on a finding, `2` when the project has no adapters at all.
+folder when left out) instead of skills; dotfiles and READMEs beside them are skipped. `--skills`
+adds a folder of skills an adapter may be for; the shelf this skill is installed on is always read.
+
+| Exit | When                               |
+| ---- | ---------------------------------- |
+| `0`  | clean                              |
+| `1`  | a finding                          |
+| `2`  | the project has no adapters at all |
 
 | Check     | Fails when                                                              |
 | --------- | ----------------------------------------------------------------------- |
@@ -48,12 +53,15 @@ Exit `0` clean, `1` on a finding, `2` when the project has no adapters at all.
 | `legacy`  | a `.<skill>/adapters/` folder of an installed skill is left at the root |
 
 `migrate-adapters.mjs` prints the plan and writes nothing without `--write`. It takes a
-`.<x>/adapters/` folder in two cases. One is when `x` is an installed skill or its old alias. The
-other is when `x` is named with `--skill`. It moves only `<port>.<name>.md` files. Anything else is
-left in place and listed. With `--write`, it moves each legacy file by `git mv`. It rewrites the old
-folder's mentions in tracked text files, and removes the emptied folders. `--skill <name>` limits it
-to that skill's folder. Use it for a project that moves one skill at a time. Exit `1` when a
-different file already sits at a target. Nothing is written then.
+`.<x>/adapters/` folder when `x` is an installed skill or its old alias, or is named with `--skill`,
+and moves only `<port>.<name>.md` files; anything else is left in place and listed. With `--write`:
+
+1. it moves each legacy file by `git mv`;
+2. it rewrites the old folder's mentions in tracked text files;
+3. it removes the emptied folders.
+
+`--skill <name>` limits it to one skill's folder. Exit `1` when a different file already sits at a
+target; nothing is written then.
 
 ## Where it looks
 

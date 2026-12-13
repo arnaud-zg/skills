@@ -41,10 +41,11 @@ the last line, or the `verdict` field.
 
 ## What it reads
 
-Every `.jsonl` under `~/.claude/projects/`, every project, up to three directories deep. Files not
-touched for a week are skipped. Billed is
-`input_tokens + output_tokens + cache_creation_input_tokens`. Cache reads are not counted. A limit
-hit is a line carrying `quotaLimits`, `five_hour` or `seven_day`.
+| It reads    | Rule                                                                                          |
+| ----------- | --------------------------------------------------------------------------------------------- |
+| files       | every `.jsonl` under `~/.claude/projects/`, three directories deep; a week untouched, skipped |
+| billed      | `input_tokens + output_tokens + cache_creation_input_tokens`; cache reads not counted         |
+| a limit hit | a line carrying `quotaLimits`, `five_hour` or `seven_day`                                     |
 
 ## Files
 

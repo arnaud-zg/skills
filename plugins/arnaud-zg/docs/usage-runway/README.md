@@ -5,9 +5,9 @@
 **Never get cut off by a usage limit halfway through a task, like checking the fuel gauge before a
 long drive.**
 
-A skill that tells you how much of Claude Code's usage window is left and when it resets. It also
-says whether the next piece of work fits before it does. It answers in one word: **GO** or **PARK**.
-It reads the clock and any limit already hit. It never guesses a token ceiling.
+A skill that tells you how much of Claude Code's usage window is left, when it resets, and whether
+the next piece of work fits before it does. It answers in one word, **GO** or **PARK**, from the
+clock and any limit already hit, and never guesses a token ceiling.
 
 **1 command** · **1 word back** · **5h window** · **x 1.5 margin**
 

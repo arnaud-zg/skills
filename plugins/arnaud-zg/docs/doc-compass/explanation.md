@@ -32,18 +32,23 @@ why the skill splits such pages rather than adding headings to them.
 
 ## Docs rot by omission, not by mistake
 
-The docs this skill was built from were written with care. They went stale for three reasons. A page
-was added and the index was not. A heading was renamed and its links were not. A decision was
-reversed and the old record still read as current. Each is something nobody did. The check looks for
-exactly these, because they are the ones a careful writer misses.
+The docs this skill was built from were written with care, and still went stale, three ways:
 
-## Why seven rules, and why these
+- a page was added, and the index was not;
+- a heading was renamed, and its links were not;
+- a decision was reversed, and the old record still read as current.
 
-Each rule stands for a failure seen in a real docs set. The skill writes each one up. You can read
-them in [`evidence.md`](../../skills/doc-compass/evidence.md). A rule nobody has paid for would pass
-on every project and prove nothing. A script cannot see some things, such as a tutorial with a fork
-in it or a number written from memory. These stay in `guards.md` as guidance until someone finds a
-way to check them.
+Each is something nobody did. The check looks for exactly these, because they are what a careful
+writer misses.
+
+## Why these rules
+
+Each rule stands for a failure seen in a real docs set, written up in
+[`evidence.md`](../../skills/doc-compass/evidence.md). A rule nobody has paid for would pass on
+every project and prove nothing.
+
+What a script cannot see, such as a tutorial with a fork in it or a number written from memory,
+stays in `guards.md` as guidance until someone finds a way to check it.
 
 ## Rewrite, never annotate
 

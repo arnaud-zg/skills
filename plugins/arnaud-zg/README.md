@@ -1,11 +1,11 @@
 # arnaud-zg: Agent Skills for docs, tests, skills and reviews, in any coding agent
 
-`arnaud-zg` is a plugin for [Claude Code](https://claude.com/claude-code),
-[Codex](https://developers.openai.com/codex), [Cursor](https://cursor.com) and GitHub Copilot CLI.
-It bundles [Agent Skills](https://code.claude.com/docs/en/skills) (`SKILL.md` folders) for docs,
-tests, skills, reviews and writing, listed below. They also install in any other agent the
-[skills CLI](https://github.com/vercel-labs/skills) supports, such as Gemini CLI and OpenCode. Each
-skill has its own tutorial, how-to guides, reference and explanation. MIT.
+**Skills that make your coding agent work like a careful engineer, in any agent you use.**
+
+`arnaud-zg` bundles [Agent Skills](https://code.claude.com/docs/en/skills) (`SKILL.md` folders) for
+docs, tests, skills, reviews and writing, listed below. It installs in Claude Code, Codex, Cursor
+and Copilot CLI as a plugin, and in Gemini CLI, OpenCode and others through the
+[skills CLI](https://github.com/vercel-labs/skills). MIT.
 
 ```sh
 /plugin install arnaud-zg --marketplace arnaud-zg/skills
