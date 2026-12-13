@@ -1,5 +1,29 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.16.0
+
+### Minor Changes
+
+- [#106](https://github.com/arnaud-zg/skills/pull/106)
+  [`f53d9be`](https://github.com/arnaud-zg/skills/commit/f53d9be2aaddcb6ba4a0133b8676f430ac33857b)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - New explain-climb skill: explains anything
+  from its value, in everyday words, to the technical details, so every reader stops where they have
+  enough.
+
+- [#104](https://github.com/arnaud-zg/skills/pull/104)
+  [`0f75a4e`](https://github.com/arnaud-zg/skills/commit/0f75a4e1bad9c8527d20fb811726d21dead42c39)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - doc-compass: three new rules (titled, listed,
+  entry) keep every docs set framed alike, and write.md, backed by research.md, leads with the
+  product's value, explains it from everyday words down to the details, and picks the form each
+  piece of content needs.
+
+### Patch Changes
+
+- [#105](https://github.com/arnaud-zg/skills/pull/105)
+  [`05fd7b4`](https://github.com/arnaud-zg/skills/commit/05fd7b42818cddf5d43d5cf3eb08b1aa3de74e2b)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Each skill's docs open with what it does for
+  you, in everyday words, and its Explanation climbs from that to the details.
+
 ## 0.15.1
 
 ### Patch Changes
