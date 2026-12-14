@@ -28,7 +28,6 @@ and how to call it are in the [plugin's skills table](./plugins/arnaud-zg/README
 | Write any output in plain language, after Simplified Technical English (STE)           | [`plain-language`](./plugins/arnaud-zg/docs/plain-language/README.md)                   |
 | Explain anything so a manager and an engineer both get it: the value first, then climb | [`explain-climb`](./plugins/arnaud-zg/docs/explain-climb/README.md)                     |
 | After a session, find what made the skills slow or costly and fix them                 | [`skill-retro`](./plugins/arnaud-zg/docs/skill-retro/README.md)                         |
-| Check if the next job fits in your Claude usage window: GO or PARK                     | [`usage-runway`](./plugins/arnaud-zg/docs/usage-runway/README.md)                       |
 | Commit, open and stack pull requests by your project's rules, never force-pushing      | [`stack-and-ship`](./plugins/arnaud-zg/docs/stack-and-ship/README.md)                   |
 
 ## Install

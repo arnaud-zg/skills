@@ -43,8 +43,7 @@ A package with no layer folder in its path, and a web address, are never a layer
 
 [`domain/contract.md`](../../skills/hexagonal-architecture/domain/contract.md): port columns,
 adapter keys (`fulfils`, `takes`, `replaces`), the binding grammar, drop-ins, and what a
-`ports/PORTS.md` holds. Followed by big-o-optimizer, glance-audit, glance-first, skill-retro and
-usage-runway.
+`ports/PORTS.md` holds. Followed by big-o-optimizer, glance-audit, glance-first and skill-retro.
 
 ## Example
 

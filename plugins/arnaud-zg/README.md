@@ -27,7 +27,6 @@ See [Install](#install) to pin a version or enable the plugin for a whole team.
 | [🔍 `glance-audit`](docs/glance-audit/README.md)                       | Challenges a doc, plan or PR: a verdict and comments to paste             | _audit this_, _poke holes_, `/arnaud-zg:glance-audit`   | Node, never posts          |
 | [✍️ `plain-language`](docs/plain-language/README.md)                   | Writes output after STE: short, active, no filler                         | _write this plainly_                                    | Node, reads one file       |
 | [🔁 `skill-retro`](docs/skill-retro/README.md)                         | Finds what slowed a session's skills, and books each fix as a draft PR    | _retro_, _improve the skills_, `/arnaud-zg:skill-retro` | Node, `gh` for the stack   |
-| [⏳ `usage-runway`](docs/usage-runway/README.md)                       | Whether the next job fits the usage window left: GO or PARK               | _do we have enough credit_, `/arnaud-zg:usage-runway`   | Node, read-only            |
 | [🚢 `stack-and-ship`](docs/stack-and-ship/README.md)                   | Commits, opens and stacks PRs by your rules, never force-pushed           | _ship this_, `/arnaud-zg:stack-and-ship`                | Node, `gh`                 |
 | [🏆 `testing-trophy`](docs/testing-trophy/README.md)                   | Plans, writes and audits tests by the testing trophy                      | _audit the tests_, `/arnaud-zg:testing-trophy`          | Node, read-only            |
 | [🪜 `explain-climb`](docs/explain-climb/README.md)                     | Explains anything from its value, in everyday words, to the details       | _explain this simply_, `/arnaud-zg:explain-climb`       | Nothing, instructions only |
@@ -60,4 +59,3 @@ this page.
 ### In an agent other than Claude Code
 
 `${CLAUDE_SKILL_DIR}` means the skill's own folder. Each `SKILL.md` that uses it says so.
-`usage-runway` reads Claude Code's transcripts only. Elsewhere it has nothing to measure yet.
