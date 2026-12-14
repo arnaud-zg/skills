@@ -1,5 +1,38 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.18.0
+
+### Minor Changes
+
+- [#114](https://github.com/arnaud-zg/skills/pull/114)
+  [`9cd7b6a`](https://github.com/arnaud-zg/skills/commit/9cd7b6a59425ae6e77f0cd81560ed77f568612d4)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - usage-runway is removed.
+
+  Why it is no longer needed:
+
+  - Claude Code now stops when a usage limit lands, knows when that limit resets, and resumes the
+    work by itself once it has. Waiting out a reset was the half of the skill a caller relied on
+    most, and the host now does it.
+  - The other half, a GO or PARK before work starts, could not see a limit coming. The skill dropped
+    its token ceiling after the ones it derived from three limit hits spread elevenfold (8.7M, 5.3M,
+    about 804k), so its verdict came from the clock alone: a window with hours left and almost no
+    credit still said GO.
+  - When it did say PARK on the clock alone, it was wrong to. A reset brings more credit, so a job
+    that runs across one is fine. Never Be Late's production line parked a night run twice for over
+    two hours with no limit hit, and had to add an adapter that turns those PARKs back into GO.
+
+  What to do instead: nothing to migrate. Callers that ran it when installed (skill-retro, Never Be
+  Late's production line, Kipik Academy's audit-and-conquer) already go on without it. Keep the one
+  rule it made followable: a limit may land between units of work, never inside one, so split long
+  work into units that each leave the repo in a good state.
+
+### Patch Changes
+
+- [#111](https://github.com/arnaud-zg/skills/pull/111)
+  [`065689c`](https://github.com/arnaud-zg/skills/commit/065689c0d57aea1609b1a86ad5d54d6c0e995ca8)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - explain-climb picks each comparison for the
+  reader's question, and names one question it cannot answer.
+
 ## 0.17.0
 
 ### Minor Changes
