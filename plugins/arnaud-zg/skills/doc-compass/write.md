@@ -11,6 +11,22 @@ deeper sentence by sentence, never labelling a level: by [explain-climb](../expl
 if installed (why: R-06). Without it: the value first, then what it does and the idea behind it,
 then the trade-off, each step true on its own.
 
+A README's lead has a fixed shape. A repository's root README gets two lines in its centred block:
+the promise in bold, in the reader's words, then one plain line of proof (what it works with, what
+it needs none of). A package README gets one bold sentence under its header: the promise, a colon,
+the proof. For example:
+
+```markdown
+<div align="center">
+  <b>Find migrations that break on real data when your tests run, not in production.</b>
+  <br/>
+  Every migration runs with rows in place: Drizzle, Prisma or plain SQL, on SQLite or Postgres, no Docker.
+</div>
+
+**Find migrations that break on real data when your tests run, not in production: every migration
+runs with data in place.**
+```
+
 ## Pick the form by what the information is
 
 The form follows the content, never the habit. A page built from one form only, all paragraphs or
