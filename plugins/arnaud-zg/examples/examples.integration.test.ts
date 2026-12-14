@@ -168,12 +168,6 @@ describe("the examples the docs show", () => {
     expect(status).toBe(0);
   });
 
-  test("given usage-runway/decide.mjs, then two hours against forty minutes is PARK", () => {
-    const { status, stdout } = run(example("usage-runway/decide.mjs"));
-    expect(stdout).toContain("PARK: the window resets in 40m, under the 3h00 this needs");
-    expect(status).toBe(0);
-  });
-
   test("given stack-and-ship/body.md and Acme's adapter, then the PR holds every house rule", () => {
     const { status, stdout } = run(
       skill("stack-and-ship", "check-pr.mjs"),

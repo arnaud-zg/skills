@@ -58,5 +58,4 @@ BOOKED  <pull request> <skill> <one line> <before -> after>
 DROPPED <skill> <why>
 ```
 
-Before a long retro, a `usage-runway` skill, when installed, says GO or PARK. A `glance-first`
-skill, when installed, can present the report.
+A `glance-first` skill, when installed, can present the report.
