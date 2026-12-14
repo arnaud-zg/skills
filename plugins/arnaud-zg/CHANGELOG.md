@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.19.0
+
+### Minor Changes
+
+- [#116](https://github.com/arnaud-zg/skills/pull/116)
+  [`2be2e99`](https://github.com/arnaud-zg/skills/commit/2be2e992955d546e06ffb04bd58696e31b799bd8)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - doc-compass gives every README lead the same
+  shape: two lines for a repository's root README (the promise in bold, then one line of proof), one
+  bold sentence for a package README.
+
 ## 0.18.0
 
 ### Minor Changes
