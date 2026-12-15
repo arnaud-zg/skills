@@ -36,7 +36,7 @@ export default defineRelease({
   // agent manifests (.claude-plugin, .codex-plugin, .cursor-plugin) in the same release PR.
   modules: [agentPlugin()],
   // A plugin has no test step: agents install what main holds.
-  releasePath: ["production"],
+  releasePath: ["released"],
   features: [
     // Once a version is released, each PR it holds gets one comment saying so.
     releaseComments({
