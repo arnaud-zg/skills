@@ -1,5 +1,26 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.21.0
+
+### Minor Changes
+
+- [#124](https://github.com/arnaud-zg/skills/pull/124)
+  [`ea46f7c`](https://github.com/arnaud-zg/skills/commit/ea46f7ca7e48b9fa2542ebe8a1af562c870b6c1c)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - glance-audit checks a claim of absence
+  against the whole set, two independent ways, and names its exact noun.
+
+- [#123](https://github.com/arnaud-zg/skills/pull/123)
+  [`7dcb698`](https://github.com/arnaud-zg/skills/commit/7dcb69814a7be4f221c4529050c5078dce5e58c6)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - glance-first gives every status its reason,
+  links ticket keys and pull requests, and keeps status pages current.
+
+### Patch Changes
+
+- [#125](https://github.com/arnaud-zg/skills/pull/125)
+  [`54f37e8`](https://github.com/arnaud-zg/skills/commit/54f37e89c6f834ffc05a7e0c5e6587001f89a596)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - plain-language and stack-and-ship load with
+  their name and description again: a colon in each description broke its YAML.
+
 ## 0.20.0
 
 ### Minor Changes
