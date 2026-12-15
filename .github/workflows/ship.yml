@@ -1,0 +1,54 @@
+# Ships with shiplane: `pnpm shiplane --via ci`, or Run workflow here.
+# Written by `shiplane setup`; `shiplane doctor` keeps the pin current.
+name: Ship
+run-name: Ship to ${{ inputs.destination }}${{ inputs.dry-run && ' (dry run)' || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      units:
+        description: "Units to ship, space separated (empty: every unit not there yet)"
+        type: string
+        default: ""
+      destination:
+        description: "Where to ship the ref this runs on: the release path's step"
+        type: choice
+        options: [production]
+        default: production
+      ref:
+        description: "The tag to ship; shiplane sets it (empty: the ref this runs on)"
+        type: string
+        default: ""
+      dry-run:
+        description: "Show what would ship, ship nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: write
+  actions: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  ship:
+    name: Ship to ${{ inputs.destination }}
+    runs-on: ubuntu-26.04
+    # For its secrets and branch rules: shiplane records each deploy, so GitHub records none.
+    environment:
+      name: ${{ inputs.destination }}
+      deployment: false
+    concurrency:
+      group: ship-${{ inputs.destination }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@219bf4ee5ea48f40fcae677aad07c8f694ae8338 # shiplane@0.6.0-rc.16
+        with:
+          units: ${{ inputs.units }}
+          destination: ${{ inputs.destination }}
+          dry-run: ${{ inputs.dry-run }}
