@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.21.1
+
+### Patch Changes
+
+- [#127](https://github.com/arnaud-zg/skills/pull/127)
+  [`4dc7db6`](https://github.com/arnaud-zg/skills/commit/4dc7db67cdb3e3a7d2be1b6c446199db78e05c21)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - claude.ai accepts the plugin again: an
+  example shipped a second `.claude-plugin/plugin.json`, and claude.ai refuses a plugin that holds
+  more than one.
+
 ## 0.21.0
 
 ### Minor Changes
