@@ -60,7 +60,8 @@ Pin third-party entries with both `ref` and `sha`. A tag can be moved. A SHA can
 
 ## `plugin.json`
 
-In the plugin's `.claude-plugin/` directory.
+In the plugin's `.claude-plugin/` directory. Use only the fields below: claude.ai strips any other
+top-level key with a warning, `$schema` included. `marketplace.unit.test.ts` rejects them.
 
 - `name` (string, required): Unique id, used for namespacing. Kebab-case, no spaces.
 - `displayName` (string): Human-readable name shown in the UI, may contain spaces and casing. Not
@@ -68,7 +69,8 @@ In the plugin's `.claude-plugin/` directory.
 - `version` (string): Semver. Claude Code compares it with the installed version to decide whether
   an update exists: until it changes, users keep their cached copy. Set by the release flow here,
   never by hand.
-- `description` (string): User-facing explanation of what the plugin provides
+- `description` (string): User-facing explanation of what the plugin provides. At most 500
+  characters, the claude.ai limit. `marketplace.unit.test.ts` checks it.
 - `author` (object): `{ name, email?, url? }`
 - `homepage` (string (URL)):
 - `repository` (string): Source repository URL

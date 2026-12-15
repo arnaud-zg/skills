@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "plugin-template",
   "displayName": "Plugin Template",
   "version": "0.1.0",

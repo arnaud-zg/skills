@@ -12,7 +12,7 @@ const pluginDirs = readdirSync(pluginsDir, { withFileTypes: true })
   .map((entry) => entry.name);
 
 const marketplace = readJson(path.join(root, ".claude-plugin", "marketplace.json")) as unknown as {
-  plugins: { name: string; source: string }[];
+  plugins: { name: string; source: string; description?: string }[];
 };
 
 // The plugin template is copied into plugins/ to start a new plugin, and every field in it has to
@@ -105,6 +105,55 @@ describe("a plugin added to the marketplace", () => {
       expect(readFileSync(changelog, "utf8"), `plugins/${name} ${pkg.version}`).toContain(
         `\n## ${pkg.version}\n`,
       );
+    }
+  });
+});
+
+// claude.ai warns about these when it syncs the marketplace. `claude plugin validate --strict` lets
+// both through. The template is held to them too, because every new plugin starts as a copy of it.
+describe("a manifest claude.ai reads", () => {
+  const MAX_DESCRIPTION = 500;
+  // The fields docs/manifests.md documents. claude.ai strips any other key, `$schema` included.
+  const KNOWN_FIELDS = [
+    "name",
+    "displayName",
+    "version",
+    "description",
+    "author",
+    "homepage",
+    "repository",
+    "license",
+    "keywords",
+    "defaultEnabled",
+    "dependencies",
+    "metadata",
+  ];
+  const manifests = [
+    ...pluginDirs.map((name) => `plugins/${name}`),
+    "templates/plugin-template",
+  ].map((dir) => ({
+    dir,
+    manifest: readJson(path.join(root, dir, ".claude-plugin", "plugin.json")),
+  }));
+
+  test("has only documented top-level fields, so no `$schema`", () => {
+    for (const { dir, manifest } of manifests) {
+      const unknown = Object.keys(manifest).filter((key) => !KNOWN_FIELDS.includes(key));
+      expect(unknown, `${dir}/.claude-plugin/plugin.json has unrecognized fields`).toEqual([]);
+    }
+  });
+
+  test("has a description of at most 500 characters, in plugin.json and in the catalogue", () => {
+    const described = [
+      ...manifests.map(({ dir, manifest }) => ({ from: dir, text: manifest.description })),
+      ...marketplace.plugins.map((p) => ({
+        from: `catalogue entry ${p.name}`,
+        text: p.description,
+      })),
+    ];
+    for (const { from, text } of described) {
+      expect(text?.length, `${from} has no description`).toBeGreaterThan(0);
+      expect(text?.length, `${from} description is too long`).toBeLessThanOrEqual(MAX_DESCRIPTION);
     }
   });
 });

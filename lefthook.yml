@@ -12,7 +12,8 @@ pre-commit:
     plugins:
       glob: "{.claude-plugin,plugins,templates}/**"
       run: pnpm lint:plugins
-    # claude.ai refuses a plugin with a second manifest, which the validator does not check.
+    # claude.ai refuses a second manifest, and warns about unknown plugin.json fields and descriptions
+    # over 500 characters. The validator checks none of these.
     claude-ai:
-      glob: "{.claude-plugin,plugins}/**"
+      glob: "{.claude-plugin,plugins,templates}/**"
       run: pnpm exec vitest run marketplace.unit.test.ts
