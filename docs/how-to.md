@@ -195,7 +195,7 @@ installing:
 
 ## Example
 
-[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/.claude-plugin/plugin.json): the smallest
-plugin manifest.
+[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/plugin.json): the smallest plugin
+manifest. In your plugin it goes at `.claude-plugin/plugin.json`.
 [`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) reads
 it.

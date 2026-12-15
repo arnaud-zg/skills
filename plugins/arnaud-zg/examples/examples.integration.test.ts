@@ -35,10 +35,11 @@ describe("the examples the docs show", () => {
     expect(settings.enabledPlugins).toEqual({ "arnaud-zg@arnaud-zg-skills": true });
   });
 
-  test("given marketplace/.claude-plugin/plugin.json, then it is a plugin manifest", () => {
-    const manifest = JSON.parse(
-      readFileSync(example("marketplace/.claude-plugin/plugin.json"), "utf8"),
-    ) as Record<string, unknown>;
+  test("given marketplace/plugin.json, then it is a plugin manifest", () => {
+    const manifest = JSON.parse(readFileSync(example("marketplace/plugin.json"), "utf8")) as Record<
+      string,
+      unknown
+    >;
     expect(manifest).toMatchObject({ name: "hello-tools", version: "0.1.0" });
   });
 

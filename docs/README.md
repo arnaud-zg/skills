@@ -23,9 +23,9 @@ follow [Diataxis](https://diataxis.fr/): each topic has four pages, one per read
 
 These pages cover building and shipping plugins here, not using them.
 
-| 🚀 Tutorial                            | 🛠️ How-to guides                                                                | 📖 Reference                                                            | 💡 Explanation                                                                                      |
-| -------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Build your first plugin](tutorial.md) | [Add](how-to.md), [test, document](test-and-document.md), [release](release.md) | [Layout, CLI](reference.md), [manifests](manifests.md), [tags](tags.md) | [Skills, plugins, marketplaces](explanation.md), [composition](composition.md), [agents](agents.md) |
+| 🚀 Tutorial                            | 🛠️ How-to guides                                                                | 📖 Reference                                                                                       | 💡 Explanation                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Build your first plugin](tutorial.md) | [Add](how-to.md), [test, document](test-and-document.md), [release](release.md) | [Layout, CLI](reference.md), [manifests](manifests.md), [claude.ai](claude-ai.md), [tags](tags.md) | [Skills, plugins, marketplaces](explanation.md), [composition](composition.md), [agents](agents.md) |
 
 A new skill gets one row in its plugin README's skills table, and its own README for the summary.
 [Document a plugin](test-and-document.md#document-a-plugin) says how.

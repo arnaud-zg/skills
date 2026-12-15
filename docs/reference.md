@@ -47,7 +47,7 @@ Its tooling (Prettier, ESLint, TypeScript, remark, commitlint, Lefthook) comes f
 ## Manifests
 
 Field-by-field tables for `marketplace.json` and `plugin.json`, for each agent, live in
-[manifests.md](manifests.md).
+[manifests.md](manifests.md). What claude.ai also refuses: [claude-ai.md](claude-ai.md).
 
 ## Component discovery
 
@@ -131,7 +131,7 @@ Installed plugin directories are recorded per-install. `claude plugin list` and
 
 ## Example
 
-[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/.claude-plugin/plugin.json): the smallest
-plugin manifest.
+[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/plugin.json): the smallest plugin
+manifest. In your plugin it goes at `.claude-plugin/plugin.json`.
 [`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) reads
 it.

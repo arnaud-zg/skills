@@ -98,6 +98,51 @@ describe("a plugin added to the marketplace", () => {
   });
 });
 
+// Claude Code and claude.ai read the same plugin, and claude.ai is stricter. `claude plugin validate`
+// passes on everything below, so without these checks the first sign is a failed or partial sync.
+describe("a plugin claude.ai accepts as well as Claude Code", () => {
+  test("has one .claude-plugin/plugin.json, at its root, and none nested in an example", () => {
+    // claude.ai refuses the whole plugin when a second one sits anywhere below the root, even in an
+    // example (marketplace_sync_multiple_manifests). `claude plugin validate` does not check this.
+    const manifest = path.join(".claude-plugin", "plugin.json");
+    for (const name of pluginDirs) {
+      const found = readdirSync(path.join(pluginsDir, name), { recursive: true, encoding: "utf8" });
+      const manifests = found.filter((file) => `${path.sep}${file}`.endsWith(path.sep + manifest));
+      expect(manifests, `plugins/${name}`).toEqual([manifest]);
+    }
+  });
+
+  test("has no bin/ directory, which claude.ai does not install", () => {
+    for (const name of pluginDirs) {
+      expect(existsSync(path.join(pluginsDir, name, "bin")), `plugins/${name}/bin`).toBe(false);
+    }
+  });
+
+  test("has a kebab-case name of 64 characters or fewer", () => {
+    for (const name of pluginDirs) {
+      expect(name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect(name.length, `plugins/${name}`).toBeLessThanOrEqual(64);
+    }
+  });
+
+  test("has no < or > in a skill description, which claude.ai reads as an XML tag", () => {
+    for (const name of pluginDirs) {
+      const skills = path.join(pluginsDir, name, "skills");
+      if (!existsSync(skills)) continue;
+      for (const skill of readdirSync(skills)) {
+        const file = path.join(skills, skill, "SKILL.md");
+        if (!existsSync(file)) continue;
+        // The value runs to the next top-level key. `>-` after the colon is YAML, not text.
+        const description = /^description:[ \t]*(?:[>|][+-]?[ \t]*$)?([\s\S]*?)(?=^\S)/m.exec(
+          readFileSync(file, "utf8"),
+        )?.[1];
+        expect(description?.trim(), `${file} has no description`).toBeTruthy();
+        expect(description, file).not.toMatch(/[<>]/);
+      }
+    }
+  });
+});
+
 describe("the plugin template", () => {
   test("stays outside plugins/, so it is never versioned, tagged or listed", () => {
     expect(pluginDirs).not.toContain("plugin-template");
