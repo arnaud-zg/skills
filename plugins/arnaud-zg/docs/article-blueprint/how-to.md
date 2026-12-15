@@ -7,10 +7,19 @@
 **Use it in Claude chat, resume an article, and carry lessons to the next one.** New here? Start
 with the [Tutorial](tutorial.md).
 
+- [Set it up in Claude Code](#set-it-up-in-claude-code)
 - [Use it in Claude chat](#use-it-in-claude-chat)
 - [Resume an article](#resume-an-article)
 - [Save an article started in chat](#save-an-article-started-in-chat)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
+
+## Set it up in Claude Code
+
+1. Run `/plugin install arnaud-zg --marketplace arnaud-zg/skills`.
+2. Connect the Claude Docs connector, by its own setup instructions.
+3. Start Claude Code in your articles repo, and ask "Run the article-blueprint pre-flight".
+
+Every check comes back ready.
 
 ## Use it in Claude chat
 

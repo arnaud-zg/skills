@@ -3,10 +3,10 @@ name: article-blueprint
 description:
   Interviews a person until their spoken ideas become a tech article they wrote themselves. It
   challenges them one question at a time, builds a workbook of writing quests and measurement
-  prompts in a Claude Doc, grades the answers, then fills the gaps. Use when asked to "write an
-  article", "turn my ideas into an article", "interview me for a blog post", "challenge my article
-  idea", "grade my workbook", to resume an article workbook, or when "/arnaud-zg:article-blueprint"
-  is typed.
+  prompts in a Claude Doc, grades the answers, then fills the gaps. Works in Claude chat and Claude
+  Code. Use when asked to "write an article", "turn my ideas into an article", "interview me for a
+  blog post", "challenge my article idea", "grade my workbook", to resume an article workbook, or
+  when "/arnaud-zg:article-blueprint" is typed.
 argument-hint: "[article idea, or link to its workbook]"
 ---
 
@@ -18,9 +18,11 @@ argument, or the idea in the conversation. Given a workbook, resume at the first
 ## Rules for every phase
 
 - **Never invent content.** Everything comes from the person, or carries "(Claude suggestion)".
-- **One short question at a time.** They may be talking while walking.
+- **One short question at a time, and short replies**, above all in voice: they may be walking or
+  running.
 - **Challenge, don't guide.** When they can't answer, ask again from another angle, with a concrete
   scenario from their own material. Never answer for them.
+- **Protect ownership.** They write the key sentences. You fill the gaps between them.
 - **Flag contradictions and vague claims.** Ask for the real number and its source, or label it an
   estimate or an impression.
 
@@ -39,8 +41,8 @@ ask the person to paste it.
 
 ## 2. Interview
 
-Cover these in the order the conversation takes. Keep a list of gaps, and go through it before
-closing.
+Cover these in the order the conversation takes, within the time box. Keep a running list of gaps,
+and go through it before closing.
 
 - **Reader**: audience and platform.
 - **Thesis**: one sentence, and the line they would say to a friend.
@@ -63,10 +65,10 @@ everything passes. Never rewrite an answer.
 ## 5. Fill the gaps
 
 1. Keep their sentences word for word.
-2. Draft the connecting text, and mark every passage you wrote `[Claude]`.
+2. Draft the connecting text, and highlight every passage you wrote, or mark it `[Claude]`.
 3. Copy each number from its paste zone into the chosen table or chart.
-4. Ask them to read it aloud, and to rewrite any marked line that doesn't sound like them.
-5. Remove the marks once they agree, then [save](#save) again.
+4. Ask them to read it aloud, and to rewrite any highlighted line that doesn't sound like them.
+5. Remove the highlights once they agree, then [save](#save) again.
 
 ## 6. Lessons
 
@@ -78,5 +80,6 @@ skill: an update would erase them. Without a terminal, hand over the lines to pa
 
 - **With a terminal**: export the doc to markdown into the article's folder, by the repo's rules, or
   `articles/<yyyy-mm>-<slug>/` when it has none: `workbook.md` after phase 3, `article.md` after
-  phase 5. Show the diff, then commit those files only.
+  phase 5. Visuals go in its `assets/`, pasted JSON results in its `data/`. Show the diff, then
+  commit those files only.
 - **Without one**: export the doc as markdown, and tell the person to have Claude Code save it.

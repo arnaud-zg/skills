@@ -44,7 +44,9 @@ articles/
 ├── LESSONS.md
 └── <yyyy-mm>-<slug>/
     ├── workbook.md
-    └── article.md
+    ├── article.md
+    ├── assets/    # visuals and cover
+    └── data/      # JSON results of the measurement prompts
 ```
 
 ## Example
