@@ -12,3 +12,7 @@ pre-commit:
     plugins:
       glob: "{.claude-plugin,plugins,templates}/**"
       run: pnpm lint:plugins
+    # The rules claude.ai applies and the validator skips: docs/claude-ai.md.
+    claude-ai:
+      glob: "{.claude-plugin,plugins}/**"
+      run: pnpm exec vitest run marketplace.unit.test.ts

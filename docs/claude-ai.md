@@ -4,7 +4,7 @@
 
 Claude Code and claude.ai install the same plugin, and claude.ai is stricter.
 `claude plugin validate` passes on all of these, so `marketplace.unit.test.ts` checks them
-(`pnpm test`):
+(`pnpm test`, and on each commit that touches a plugin):
 
 - A second `.claude-plugin/plugin.json` anywhere below the plugin root, even in an example. The
   whole plugin fails to sync.
