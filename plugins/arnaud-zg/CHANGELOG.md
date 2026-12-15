@@ -1,5 +1,14 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.22.0
+
+### Minor Changes
+
+- [#131](https://github.com/arnaud-zg/skills/pull/131)
+  [`5f4fd8f`](https://github.com/arnaud-zg/skills/commit/5f4fd8f87135651b7510e8d65e96dfdfba66348f)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Add article-blueprint: an interview coach
+  that turns spoken ideas into an article you wrote yourself.
+
 ## 0.21.2
 
 ### Patch Changes
