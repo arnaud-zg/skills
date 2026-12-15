@@ -1,5 +1,14 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.21.2
+
+### Patch Changes
+
+- [#129](https://github.com/arnaud-zg/skills/pull/129)
+  [`e5bc3c7`](https://github.com/arnaud-zg/skills/commit/e5bc3c7818e9ae5439f0ed5effd068b093c3bd2f)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - claude.ai loads the plugin without warnings:
+  its description fits the 500 character limit, and `plugin.json` no longer carries a `$schema` key.
+
 ## 0.21.1
 
 ### Patch Changes
