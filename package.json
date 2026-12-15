@@ -23,6 +23,7 @@
     "lint:docs": "node plugins/arnaud-zg/skills/doc-compass/scripts/check-docs.mjs",
     "lint:fix": "eslint . --fix",
     "lint:md": "remark . --frail --quiet",
+    "lint:plugins": "node scripts/lint-plugins.mjs",
     "prepare": "lefthook install",
     "release": "shiplane",
     "test": "vitest run",

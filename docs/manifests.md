@@ -14,7 +14,7 @@ At the repository root, in `.claude-plugin/`.
 - `description` (string): Shown when browsing marketplaces
 - `metadata.pluginRoot` (string): Base directory for bare `source` names, e.g. `"./plugins"` makes
   `"source": "formatter"` resolve to `./plugins/formatter`. Sources already starting with `./` are
-  unaffected.
+  unaffected. Unused here: this repository writes the full path.
 - `metadata.version` (string): Marketplace version. Optional, and unused here: nothing updates it,
   so a hand-written value goes stale. This repository omits it and versions plugins individually
   instead.

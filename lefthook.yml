@@ -8,3 +8,7 @@ pre-commit:
     docs:
       glob: "{docs,plugins/*/docs}/**/*.md"
       run: pnpm lint:docs
+    # `claude plugin validate .` alone never opens a plugin, so this validates each one too.
+    plugins:
+      glob: "{.claude-plugin,plugins,templates}/**"
+      run: pnpm lint:plugins

@@ -33,4 +33,4 @@ PR that releases nothing needs none.
 
 Run
 `pnpm typecheck && pnpm lint && pnpm lint:md && pnpm lint:context && pnpm lint:docs && pnpm format:check && pnpm test`
-and `claude plugin validate . --strict`. All must pass.
+and `pnpm lint:plugins`. All must pass.

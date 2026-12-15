@@ -25,4 +25,4 @@ jobs:
       - run: pnpm lint:docs
       - run: pnpm format:check
       - run: pnpm test
-      - run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
+      - run: pnpm lint:plugins

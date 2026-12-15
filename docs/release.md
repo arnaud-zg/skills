@@ -56,8 +56,8 @@ Once it merges, shiplane:
 A failed step undoes what it ran and says so: fix what stopped it and run `pnpm release` again. To
 see where each plugin stands without changing anything, run `pnpm shiplane status`.
 
-Run `claude plugin validate . --strict` before merging the release PR. shiplane tags with git, so
-nothing else validates the plugin at release time.
+Run `pnpm lint:plugins` before merging the release PR. shiplane tags with git, so nothing else
+validates the plugin at release time.
 
 Leave `version` out of the plugin's marketplace entry. Claude Code reads `plugin.json` first, so a
 version there is ignored at install time and can only go stale. `marketplace.unit.test.ts` fails if

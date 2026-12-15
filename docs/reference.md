@@ -19,7 +19,7 @@ skills/
 ├── .cursor-plugin/
 │   └── marketplace.json          # the catalogue for Cursor
 ├── AGENTS.md                     # contributor rules for agents other than Claude Code
-├── plugins/                      # plugins hosted here (metadata.pluginRoot)
+├── plugins/                      # plugins hosted here (one folder each)
 │   └── <plugin>/
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # the manifest for Claude Code and Copilot CLI
@@ -111,7 +111,7 @@ what surfaces it as a slash command.
 - `claude plugin uninstall <name>`: Remove
 - `claude plugin prune`: Remove auto-installed dependencies nothing needs
 - `claude plugin validate <path> [--strict]`: Validate a plugin or marketplace. `--strict` fails on
-  warnings. Use it in CI
+  warnings. On a marketplace it never opens the plugins: `pnpm lint:plugins` validates each one too
 - `claude plugin init <name> [--with …]`: Scaffold into `~/.claude/skills/<name>/`. Components:
   `skills agents hooks mcp lsp output-style channel`
 - `claude plugin tag [path]`: Create `<name>--v<version>` git tag, checking manifests agree
