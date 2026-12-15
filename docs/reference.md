@@ -131,7 +131,7 @@ Installed plugin directories are recorded per-install. `claude plugin list` and
 
 ## Example
 
-[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/plugin.json): the smallest plugin
-manifest. In your plugin it goes at `.claude-plugin/plugin.json`.
-[`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) reads
+[`settings.json`](../plugins/arnaud-zg/examples/install/settings.json): settings that register this
+marketplace and turn the plugin on.
+[`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) checks
 it.
