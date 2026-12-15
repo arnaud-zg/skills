@@ -51,13 +51,12 @@ with a verb.
 
 ## Files
 
-| File                                                                   | Role                                        |
-| ---------------------------------------------------------------------- | ------------------------------------------- |
-| [`SKILL.md`](../../skills/radical-simplify/SKILL.md)                   | finds the target, names the verb            |
-| [`verbs/simplify.md`](../../skills/radical-simplify/verbs/simplify.md) | the procedure, from reading to handing over |
-| [`domain/steps.md`](../../skills/radical-simplify/domain/steps.md)     | the six steps and the final rules           |
-| [`domain/output.md`](../../skills/radical-simplify/domain/output.md)   | the sections and the count                  |
-| [`evals/simplifies-a-flow`](../../evals/simplifies-a-flow/prompt.md)   | fires, keeps the order, counts              |
+| File                                                                 | Role                                        |
+| -------------------------------------------------------------------- | ------------------------------------------- |
+| [`SKILL.md`](../../skills/radical-simplify/SKILL.md)                 | the procedure, from reading to handing over |
+| [`domain/steps.md`](../../skills/radical-simplify/domain/steps.md)   | the six steps and the final rules           |
+| [`domain/output.md`](../../skills/radical-simplify/domain/output.md) | the sections and the count                  |
+| [`evals/simplifies-a-flow`](../../evals/simplifies-a-flow/prompt.md) | fires, keeps the order, counts              |
 
 ## Example
 

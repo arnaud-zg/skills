@@ -17,16 +17,13 @@ simplest, fastest and clearest version that still does the job, and proves it wi
 The target is the argument, or what the conversation points at: a described process, a product, a
 screen, a flow in the code. If there is no target, ask for one and stop.
 
-## Verb
+## Steps
 
-| Verb         | Does                                                             | File                                   |
-| ------------ | ---------------------------------------------------------------- | -------------------------------------- |
-| **simplify** | reads the target, works the six steps in order, hands a redesign | [verbs/simplify.md](verbs/simplify.md) |
-
-Read the verb's file and follow it. It proposes; it never edits the target.
-
-## Map
-
-- [domain/steps.md](domain/steps.md): read before working the steps. What each one asks, and the
-  final rules.
-- [domain/output.md](domain/output.md): read before writing the result. Its sections and its count.
+1. **Read** the target. If it is a file or code, read it before anything else, so every step works
+   on what exists, not on a guess.
+2. **Count** what it has today: steps, screens, fields, clicks or decisions.
+3. **Work the six steps** of [domain/steps.md](domain/steps.md), strictly in order. Each step works
+   only on what survived the one before.
+4. **Count again**, from the proposal.
+5. **Hand over** in the shape of [domain/output.md](domain/output.md), then stop. Changing the
+   target is a separate request, once the person agrees.
