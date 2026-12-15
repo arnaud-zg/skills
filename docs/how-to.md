@@ -195,7 +195,7 @@ installing:
 
 ## Example
 
-[`plugin.json`](../plugins/arnaud-zg/examples/marketplace/.claude-plugin/plugin.json): the smallest
-plugin manifest.
-[`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) reads
+[`release-notes/SKILL.md`](../plugins/arnaud-zg/examples/hexagonal-skill-builder/release-notes/SKILL.md):
+a small skill that holds all four rules.
+[`examples.integration.test.ts`](../plugins/arnaud-zg/examples/examples.integration.test.ts) checks
 it.

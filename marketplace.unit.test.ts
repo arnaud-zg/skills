@@ -50,6 +50,17 @@ describe("a plugin added to the marketplace", () => {
     }
   });
 
+  test("has one .claude-plugin/plugin.json, at its root, and none nested in an example", () => {
+    // claude.ai refuses the whole plugin when a second one sits anywhere below the root, even in an
+    // example (marketplace_sync_multiple_manifests). `claude plugin validate` does not check this.
+    const manifest = path.join(".claude-plugin", "plugin.json");
+    for (const name of pluginDirs) {
+      const found = readdirSync(path.join(pluginsDir, name), { recursive: true, encoding: "utf8" });
+      const manifests = found.filter((file) => `${path.sep}${file}`.endsWith(path.sep + manifest));
+      expect(manifests, `plugins/${name}`).toEqual([manifest]);
+    }
+  });
+
   test("carries the same version in package.json and plugin.json", () => {
     // Changesets bumps package.json and writes the changelog against it; Claude Code installs
     // whatever plugin.json says. shiplane's agentPlugin() copies one into the other in the release
