@@ -1,6 +1,6 @@
 {
   "name": "arnaud-zg",
-  "version": "0.21.2",
+  "version": "0.22.0",
   "description": "Arnaud Zheng's Agent Skills for building and shipping software: write and lint skills, keep Diataxis docs true, plan and audit tests, apply hexagonal architecture, lower Big O, simplify a process or UI, and ship stacked pull requests. Others explain work in plain language, brief a reader in under a minute, and audit a document's claims. Scripts back many of the checks.",
   "author": {
     "name": "Arnaud Zheng",
