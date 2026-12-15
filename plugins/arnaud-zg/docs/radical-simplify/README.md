@@ -6,9 +6,10 @@
 a better organiser.**
 
 A skill that rebuilds a process, product or UI into its simplest, fastest, clearest version. It
-works strictly in six steps: Question, Remove, Simplify, Reimagine, Accelerate, Automate. So nothing
-gets optimized that should have been removed, and nothing gets automated that should have been
-simplified.
+follows [The Algorithm](https://www.dvx.ventures/the-algorithm), the five steps used at Tesla and
+SpaceX, plus one for the experience. It works strictly in this order: Question, Remove, Simplify,
+Reimagine, Accelerate, Automate. So nothing gets optimized that should have been removed, and
+nothing gets automated that should have been simplified.
 
 ## At a glance
 

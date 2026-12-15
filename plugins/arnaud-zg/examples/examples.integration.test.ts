@@ -138,6 +138,7 @@ describe("the examples the docs show", () => {
     expect(answer).toMatch(/\*\*Before → after\*\*: \d+ .+ → \d+/);
     expect(answer).toContain("**First change**:");
     expect(answer).toContain("**Protected**:");
+    expect(text).toContain("**May come back**:");
   });
 
   test("given radical-simplify/adapters/constraints.shop.md, then it is a constraints adapter that names what stays and its owner", () => {

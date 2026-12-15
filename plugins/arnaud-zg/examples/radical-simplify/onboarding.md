@@ -3,26 +3,28 @@
 Today a new user signs up, confirms an email, answers a survey and takes a tour. Support then types
 a welcome email.
 
-**Before → after**: 4 steps → 3 steps, and 4 steps before the product → 0.
+**Before → after**: 4 steps → 3 steps, and 4 steps before the product → 0. Cycle time not measured.
 
 **First change**: remove the survey.
 
-**Protected**: the email check, by the person who asked. Security owns it.
+**Protected**: the email check, in the request. Priya, in security, can lift it.
 
 ## Question
 
-| Element       | Why it exists                                     | Verdict                                   |
-| ------------- | ------------------------------------------------- | ----------------------------------------- |
-| Account form  | "Save your work", says its title                  | Keep, but ask for it later                |
-| Email check   | "Stops fake accounts", in the security notes      | Ask security: can it wait until the save? |
-| Survey        | Not found in the docs or the history              | Remove                                    |
-| Tour          | "The first screen confuses people", in its commit | Remove, the sample replaces it            |
-| Welcome email | "Brings people back", in the growth plan          | Keep                                      |
+| Element       | Why it exists                                     | Verdict                                |
+| ------------- | ------------------------------------------------- | -------------------------------------- |
+| Account form  | "Save your work", says its title                  | Keep, but ask for it later             |
+| Email check   | "Stops fake accounts", in the security notes      | Ask Priya: can it wait until the save? |
+| Survey        | Not found in the docs or the history              | Remove                                 |
+| Tour          | "The first screen confuses people", in its commit | Remove, the sample replaces it         |
+| Welcome email | "Brings people back", in the growth plan          | Keep                                   |
 
 ## Remove
 
 - Drop the survey. Nothing breaks: no report reads its answers.
 - Drop the tour. Nothing breaks.
+
+**May come back**: the tour, if new users open the sample and leave without changing it.
 
 ## Simplify
 
@@ -36,7 +38,7 @@ The account form keeps one field: the email address.
 
 ## Accelerate
 
-Check the email address after the save, if security agrees. The user never waits for it.
+Check the email address after the save, if Priya agrees. The user never waits for it.
 
 ## Automate
 

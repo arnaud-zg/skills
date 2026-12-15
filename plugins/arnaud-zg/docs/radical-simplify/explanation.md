@@ -12,6 +12,30 @@ redesigns, speeds up and automates what is left. The six steps run in strict ord
 optimised that should have been removed and nothing gets automated that should have been simplified.
 To get something done, see the [How-to guides](how-to.md).
 
+## Where the method comes from
+
+The order is [The Algorithm](https://www.dvx.ventures/the-algorithm), the five steps Elon Musk used
+at Tesla and SpaceX, taught by Jon McNeill, a former president of Tesla: question every requirement,
+delete, simplify and optimize, accelerate cycle time, automate.
+
+| The Algorithm               | This skill   |
+| --------------------------- | ------------ |
+| Question every requirement  | 1 Question   |
+| Delete every possible step  | 2 Remove     |
+| Simplify and optimize       | 3 Simplify   |
+| none: this skill's addition | 4 Reimagine  |
+| Accelerate cycle time       | 5 Accelerate |
+| Automate                    | 6 Automate   |
+
+Reimagine is here because most targets have a screen, and a screen trimmed field by field keeps its
+old shape. Two more rules come from
+[Walter Isaacson's account of it](https://fs.blog/elon-musk-the-algorithm/). Each requirement
+carries a person's name. And if you never add back about 10% of what you deleted, you did not delete
+enough.
+
+The skill departs from it once: it never removes a protected rule by itself. It proposes, so the
+person named as the owner decides.
+
 ## The cheapest step is the one that no longer exists
 
 Speeding up a step still leaves it to build, test, explain and maintain. Removing it costs nothing
@@ -35,7 +59,8 @@ This is why the skill favours defaults, context and one primary action over opti
 A step that looks useless is sometimes there because something once went wrong. So the skill looks
 for why each element exists before it removes it, and shows the words it found or the places it
 searched. A project can also protect its own rules in a constraints file. A protected rule is still
-questioned, but the question goes to its owner.
+questioned, but the question goes to its owner, by name. A department cannot explain a rule or agree
+to lift it; a person can.
 
 ## Why a fixed output
 

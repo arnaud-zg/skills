@@ -59,16 +59,17 @@ fulfils: constraints
 
 # constraints · shop
 
-| Stays                        | Owner    | Rule                            | Check        |
-| ---------------------------- | -------- | ------------------------------- | ------------ |
-| the port before each payment | platform | `docs/architecture.md#payments` | `pnpm check` |
-| the consent checkbox         | legal    | `docs/privacy.md#consent`       | read by hand |
+| Stays                        | Owner          | Rule                            | Check        |
+| ---------------------------- | -------------- | ------------------------------- | ------------ |
+| the port before each payment | Dana, platform | `docs/architecture.md#payments` | `pnpm check` |
+| the consent checkbox         | Sam, legal     | `docs/privacy.md#consent`       | read by hand |
 
 ## After approval
 
 Make the change with the team's code conventions skill, then run its review.
 ```
 
+Name a person as the owner, not only a team: the skill reports a team alone as "owner not named".
 Link each rule, never copy it: the page that states it stays its only home. The skill finds the file
 on its next run and names it in the **Protected** line.
 

@@ -16,16 +16,17 @@ stops.
 
 ## Steps
 
-Strictly in this order. Each step works only on what survived the one before.
+Strictly in this order. Each step works only on what survived the one before. All but the fourth are
+[The Algorithm](explanation.md#where-the-method-comes-from).
 
-| Step         | Does                                                                          |
-| ------------ | ----------------------------------------------------------------------------- |
-| 1 Question   | challenges every requirement, rule, step, field, screen, approval             |
-| 2 Remove     | deletes what creates no meaningful value, and prefers deleting to speeding up |
-| 3 Simplify   | smart defaults, progressive disclosure, one primary action, simple language   |
-| 4 Reimagine  | rebuilds the experience from scratch, aiming for 10×. It asks what can vanish |
-| 5 Accelerate | cuts waiting, clicks, handoffs, data entry and transitions                    |
-| 6 Automate   | automates repetitive, predictable, error-prone work, invisibly, and only now  |
+| Step         | Does                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| 1 Question   | challenges every requirement, rule, step, field, screen, approval                                    |
+| 2 Remove     | deletes what creates no meaningful value, and prefers deleting to speeding up                        |
+| 3 Simplify   | smart defaults, progressive disclosure, one primary action, simple language                          |
+| 4 Reimagine  | this skill's own step: rebuilds the experience from scratch, aiming for 10×. It asks what can vanish |
+| 5 Accelerate | shortens the whole cycle, from request to result, longest wait first                                 |
+| 6 Automate   | automates repetitive, predictable, error-prone work, invisibly, and only now                         |
 
 ## Rules
 
@@ -46,18 +47,18 @@ A project's own go in `.agents/adapters/radical-simplify/<port>.<name>.md`. The 
 
 ## Output
 
-| Part           | Holds                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------- |
-| Before → after | the count, never estimated                                                             |
-| First change   | the one to make first                                                                  |
-| Protected      | the constraints applied and where they came from, or "none given"                      |
-| Question       | a table: element, why it exists with its source, verdict (keep, remove, ask its owner) |
-| Remove         | what goes, and what breaks, or "nothing"                                               |
-| Simplify       | what remains, made simpler                                                             |
-| Reimagine      | the new experience, as steps or an ASCII sketch                                        |
-| Accelerate     | the waits and transitions cut                                                          |
-| Automate       | what runs on its own, and its trigger                                                  |
-| Next step      | how to make the change once you agree                                                  |
+| Part           | Holds                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| Before → after | the count, never estimated, and the cycle time or "not measured"                          |
+| First change   | the one to make first                                                                     |
+| Protected      | the constraints applied and where they came from, or "none given"                         |
+| Question       | a table: element, why it exists with its source, verdict (keep, remove, ask its owner)    |
+| Remove         | what goes, what breaks or "nothing", and which cuts may come back, with the sign to watch |
+| Simplify       | what remains, made simpler                                                                |
+| Reimagine      | the new experience, as steps or an ASCII sketch                                           |
+| Accelerate     | the waits and transitions cut                                                             |
+| Automate       | what runs on its own, and its trigger                                                     |
+| Next step      | how to make the change once you agree                                                     |
 
 Written at the `standard` level of plain-language, and each list of actions at `strict`, when that
 skill is installed. Without it: sentences under 25 words, actions under 20, each action starting

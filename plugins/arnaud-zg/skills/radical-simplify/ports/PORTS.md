@@ -24,12 +24,12 @@ about how it is built. If that is unclear, take `screen` and say so.
 A project drops `constraints.<name>.md` in `.agents/adapters/radical-simplify/` at its root, or the
 person names a file in the request. It holds one table:
 
-| Column | Holds                                                       |
-| ------ | ----------------------------------------------------------- |
-| Stays  | the element or rule, in the project's words                 |
-| Owner  | who can lift it                                             |
-| Rule   | the page that states it, linked, never copied               |
-| Check  | the command that fails when it is broken, or "read by hand" |
+| Column | Holds                                                                         |
+| ------ | ----------------------------------------------------------------------------- |
+| Stays  | the element or rule, in the project's words                                   |
+| Owner  | the person who can lift it, by name. A team alone counts as "owner not named" |
+| Rule   | the page that states it, linked, never copied                                 |
+| Check  | the command that fails when it is broken, or "read by hand"                   |
 
 It may add a section named **After approval**: the skill or command that makes the change.
 

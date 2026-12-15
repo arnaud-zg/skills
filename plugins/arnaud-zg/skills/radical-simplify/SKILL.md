@@ -12,7 +12,8 @@ argument-hint: "[process, product, screen or file to optimize]"
 # Radical Simplify
 
 **The cheapest step is the one that no longer exists.** The skill rebuilds its target into the
-simplest, fastest and clearest version that still does the job, and proves it with a count.
+simplest, fastest and clearest version that still does the job, and proves it with a count. The
+method is [The Algorithm](https://www.dvx.ventures/the-algorithm), plus one step for the experience.
 
 The target is the argument, or what the conversation points at: a described process, a product, a
 screen, a flow in the code. If there is no target, ask for one and stop.
