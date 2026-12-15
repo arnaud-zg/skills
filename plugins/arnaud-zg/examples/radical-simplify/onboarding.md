@@ -9,17 +9,17 @@ a welcome email.
 
 **First change**: remove the survey.
 
-**Protected**: the email check, in the request. Priya, in security, can lift it.
+**Protected**: the email check, in the request. `@acme/security` can lift it.
 
 ## Question
 
-| Element       | Why it exists                                     | Verdict                                |
-| ------------- | ------------------------------------------------- | -------------------------------------- |
-| Account form  | "Save your work", says its title                  | Keep, but ask for it later             |
-| Email check   | "Stops fake accounts", in the security notes      | Ask Priya: can it wait until the save? |
-| Survey        | Not found in the docs or the history              | Remove                                 |
-| Tour          | "The first screen confuses people", in its commit | Remove, the sample replaces it         |
-| Welcome email | "Brings people back", in the growth plan          | Keep                                   |
+| Element       | Why it exists                                     | Verdict                                           |
+| ------------- | ------------------------------------------------- | ------------------------------------------------- |
+| Account form  | "Save your work", says its title                  | Keep, but ask for it later                        |
+| Email check   | "Stops fake accounts", in the security notes      | Ask `@acme/security`: can it wait until the save? |
+| Survey        | Not found in the docs or the history              | Remove                                            |
+| Tour          | "The first screen confuses people", in its commit | Remove, the sample replaces it                    |
+| Welcome email | "Brings people back", in the growth plan          | Keep                                              |
 
 ## Remove
 
@@ -40,7 +40,7 @@ The account form keeps one field: the email address.
 
 ## Accelerate
 
-Check the email address after the save, if Priya agrees. The user never waits for it.
+Check the email address after the save, if `@acme/security` agrees. The user never waits for it.
 
 ## Automate
 

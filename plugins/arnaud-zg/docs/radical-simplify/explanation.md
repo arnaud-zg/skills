@@ -33,8 +33,9 @@ old shape. Two more rules come from
 carries a person's name. And if you never add back about 10% of what you deleted, you did not delete
 enough.
 
-The skill departs from it once: it never removes a protected rule by itself. It proposes, so the
-person named as the owner decides.
+The skill departs from it in two more ways. It never removes a protected rule by itself. It
+proposes, so the owner decides. And an owner can be a team alias, such as `@acme/payments`, where
+The Algorithm wants one person: what matters here is that someone answers.
 
 ## The cheapest step is the one that no longer exists
 
@@ -59,8 +60,8 @@ This is why the skill favours defaults, context and one primary action over opti
 A step that looks useless is sometimes there because something once went wrong. So the skill looks
 for why each element exists before it removes it, and shows the words it found or the places it
 searched. A project can also protect its own rules in a constraints file. A protected rule is still
-questioned, but the question goes to its owner, by name. A department cannot explain a rule or agree
-to lift it; a person can.
+questioned, but the question goes to its owner, by `@` handle. A bare department name cannot explain
+a rule or agree to lift it; whoever answers the handle can.
 
 ## Why a fixed output
 

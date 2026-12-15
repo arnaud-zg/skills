@@ -4,10 +4,10 @@ fulfils: constraints
 
 # constraints · shop
 
-| Stays                        | Owner          | Rule                            |
-| ---------------------------- | -------------- | ------------------------------- |
-| the port before each payment | Dana, platform | `docs/architecture.md#payments` |
-| the consent checkbox         | Sam, legal     | `docs/privacy.md#consent`       |
+| Stays                        | Owner            | Rule                            |
+| ---------------------------- | ---------------- | ------------------------------- |
+| the port before each payment | `@acme/payments` | `docs/architecture.md#payments` |
+| the consent checkbox         | `@sam`           | `docs/privacy.md#consent`       |
 
 ## After approval
 

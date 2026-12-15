@@ -10,13 +10,14 @@ at Tesla and SpaceX. The fourth is this skill's own.
 Challenge every requirement, rule, step, field, screen, approval and constraint:
 
 - Why does this exist?
-- Who asked for it, by name?
+- Who owns it, as an `@` handle?
 - What happens if we remove it?
 - Is it a real constraint or legacy complexity?
 
-**A requirement belongs to a person, never to a department.** "Legal" cannot be asked why; someone
-there can. Take the name from the constraints, the request or the history. With only a team, say
-"owner not named" and make finding that person the question. Never guess one.
+**A requirement has an owner someone can ask**: a person (`@dana`) or a team alias
+(`@acme/payments`). A bare name, such as "legal", reaches nobody. Take the handle from the
+constraints, the request or `CODEOWNERS`. With none, say "owner not named" and make finding one the
+question. Never guess one.
 
 **Protected is not exempt.** What a constraint protects, or what looks like law, security or money,
 is challenged like the rest, but only its owner can lift it: ask, never remove. The rest is legacy.

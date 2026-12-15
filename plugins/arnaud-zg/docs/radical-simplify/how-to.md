@@ -59,19 +59,20 @@ fulfils: constraints
 
 # constraints · shop
 
-| Stays                        | Owner          | Rule                            |
-| ---------------------------- | -------------- | ------------------------------- |
-| the port before each payment | Dana, platform | `docs/architecture.md#payments` |
-| the consent checkbox         | Sam, legal     | `docs/privacy.md#consent`       |
+| Stays                        | Owner            | Rule                            |
+| ---------------------------- | ---------------- | ------------------------------- |
+| the port before each payment | `@acme/payments` | `docs/architecture.md#payments` |
+| the consent checkbox         | `@sam`           | `docs/privacy.md#consent`       |
 
 ## After approval
 
 Make the change with the team's code conventions skill, then run its review.
 ```
 
-Name a person as the owner, not only a team: the skill reports a team alone as "owner not named".
-Link each rule, never copy it: the page that states it stays its only home. The skill finds the file
-on its next run and names it in the **Protected** line.
+Write the owner as an `@` handle, as in `CODEOWNERS`: a person (`@sam`) or a team
+(`@acme/payments`). The skill reports a bare name, such as "legal", as "owner not named". Link each
+rule, never copy it: the page that states it stays its only home. The skill finds the file on its
+next run and names it in the **Protected** line.
 
 ## Get it to fire without the slash command
 
