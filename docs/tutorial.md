@@ -25,7 +25,6 @@ name:
 
 ```jsonc
 {
-  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "hello-tools",
   "displayName": "Hello Tools",
   "version": "0.1.0",
