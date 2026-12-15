@@ -17,6 +17,13 @@ reason, so a host with its own style can keep the rule and change the look.
 | 9   | Grid tracks are `minmax(0, 1fr)`. A wide chart scrolls inside its own frame.                                                       | A plain `1fr` lets the widest child widen the whole page on a phone.           |
 | 10  | No decorative motion.                                                                                                              | Motion on a one-minute read costs time without adding a fact.                  |
 
+## Status pages
+
+- Every status carries its word and one "Why:" line with its reason.
+- Show when the page was last updated, and drop any line a later state replaced.
+- Motion that shows a state change, such as a spinner turning into a tick, is allowed with a
+  reduced-motion fallback. Rule 10 bans decoration only.
+
 ## Swapping the look
 
 Change the tokens in the `:root` block (colours, the two typefaces, the shadow) and keep the rules.
