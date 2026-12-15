@@ -47,7 +47,7 @@ Its tooling (Prettier, ESLint, TypeScript, remark, commitlint, Lefthook) comes f
 ## Manifests
 
 Field-by-field tables for `marketplace.json` and `plugin.json`, for each agent, live in
-[manifests.md](manifests.md). What claude.ai also refuses: [claude-ai.md](claude-ai.md).
+[manifests.md](manifests.md).
 
 ## Component discovery
 
