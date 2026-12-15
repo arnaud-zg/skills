@@ -21,8 +21,8 @@ export default defineRelease({
     // @changesets/changelog-github: each line links its PR and thanks its author.
     versioning: changesetsVersioning(),
   }),
-  // Follow the run each release starts until it ends.
-  watch: true,
+  // Nothing ships through GitHub Actions, so there is no ship.yml.
+  via: "local",
   // Changesets bumps each plugin's package.json; agentPlugin() writes the new version into its
   // agent manifests (.claude-plugin, .codex-plugin, .cursor-plugin) in the same release PR.
   modules: [agentPlugin()],

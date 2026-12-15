@@ -30,14 +30,14 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.9.10)
       '@shiplane/changesets':
-        specifier: 0.6.0-rc.6
-        version: 0.6.0-rc.6(shiplane@0.6.0-rc.6)
+        specifier: 0.6.0-rc.16
+        version: 0.6.0-rc.16(shiplane@0.6.0-rc.16)
       '@shiplane/git':
-        specifier: 0.6.0-rc.6
-        version: 0.6.0-rc.6(shiplane@0.6.0-rc.6)
+        specifier: 0.6.0-rc.16
+        version: 0.6.0-rc.16(shiplane@0.6.0-rc.16)
       '@shiplane/github':
-        specifier: 0.6.0-rc.6
-        version: 0.6.0-rc.6(shiplane@0.6.0-rc.6)
+        specifier: 0.6.0-rc.16
+        version: 0.6.0-rc.16(shiplane@0.6.0-rc.16)
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5
@@ -72,8 +72,8 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1
       shiplane:
-        specifier: 0.6.0-rc.6
-        version: 0.6.0-rc.6
+        specifier: 0.6.0-rc.16
+        version: 0.6.0-rc.16
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -786,20 +786,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@shiplane/changesets@0.6.0-rc.6':
-    resolution: {integrity: sha512-3yn+MbPFuSr8/EXZyfeDmi98z5h/5qqNqAltrpKeLotVoFJzIzFBbmRoaSlTUWgcdehwadThrA4zQugFxK6NhA==}
+  '@shiplane/changesets@0.6.0-rc.16':
+    resolution: {integrity: sha512-PXXVocVVX6GukWB+YzdsonA8jCLiemV9fJXqiR1kEIhrDudBth41c1Mh0D54QsuUIIlvpQciMqn/nrvshZjLSg==}
     peerDependencies:
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
-  '@shiplane/git@0.6.0-rc.6':
-    resolution: {integrity: sha512-d1lHm4foDdg3TfsogP7aIjw/XBCmRZFKOgmYM/nkMDXHYgdSfSvBBPPVJY4otIt6ouChoC+j1zob+c0k67yYGg==}
+  '@shiplane/git@0.6.0-rc.16':
+    resolution: {integrity: sha512-jFAcpR+/ImaTh0Spt1bIISH7V2qLJPw46EUxDg2fjRjyDq27Csq+Z9flDucntjzNm+9udEfCQEgDNfkVhQZ5Xg==}
     peerDependencies:
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
-  '@shiplane/github@0.6.0-rc.6':
-    resolution: {integrity: sha512-WqdtvWWoEfxJ+ME3EcBkELErOWrHOlDhqljC75TnRfLNF2Yb8Bg61EXldV4mkysh7XvEVGvYLCCY88R3cSy6aQ==}
+  '@shiplane/github@0.6.0-rc.16':
+    resolution: {integrity: sha512-swdFtDwszHXMeMwyJ91v7nVY1GmsgKjk9sPwUUZSyZruD+6qGJPYIv8dWaY2S2iNSQRkNeCu2IJPCxSKhMxBsA==}
     peerDependencies:
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
   '@simple-libs/child-process-utils@2.0.0':
     resolution: {integrity: sha512-dvNoRKLijXnD0XoJAz94pbNuB5GQgDr55UhpSPhffDkTT0Cmcqh9jSCOtwfT2d4H6MI9E7c4SgtMuJXZ6F3c6A==}
@@ -2095,8 +2095,8 @@ packages:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
 
-  shiplane@0.6.0-rc.6:
-    resolution: {integrity: sha512-GIYo5H7d/y5tmkosQX6wkUgaJlUg1ivg4q2H0USRCmLE47doEIqUi6p95ynEICjPbvlyCD0bGsDJe66Uoz9Xqw==}
+  shiplane@0.6.0-rc.16:
+    resolution: {integrity: sha512-XGyY8f85pub3DLtt1eY2FiW8MHZk44Att0XbGTe4P6mc2FDlToVK1ZNPdnbrNBcQN4DyszCiuNrAtdJfaOVCbg==}
     hasBin: true
 
   siginfo@2.0.0:
@@ -3121,18 +3121,18 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.66.0':
     optional: true
 
-  '@shiplane/changesets@0.6.0-rc.6(shiplane@0.6.0-rc.6)':
+  '@shiplane/changesets@0.6.0-rc.16(shiplane@0.6.0-rc.16)':
     dependencies:
       '@changesets/config': 4.0.1
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
-  '@shiplane/git@0.6.0-rc.6(shiplane@0.6.0-rc.6)':
+  '@shiplane/git@0.6.0-rc.16(shiplane@0.6.0-rc.16)':
     dependencies:
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
-  '@shiplane/github@0.6.0-rc.6(shiplane@0.6.0-rc.6)':
+  '@shiplane/github@0.6.0-rc.16(shiplane@0.6.0-rc.16)':
     dependencies:
-      shiplane: 0.6.0-rc.6
+      shiplane: 0.6.0-rc.16
 
   '@simple-libs/child-process-utils@2.0.0':
     dependencies:
@@ -4749,7 +4749,7 @@ snapshots:
 
   shell-quote@1.12.0: {}
 
-  shiplane@0.6.0-rc.6:
+  shiplane@0.6.0-rc.16:
     dependencies:
       '@clack/prompts': 1.9.0
       jiti: 2.7.0
