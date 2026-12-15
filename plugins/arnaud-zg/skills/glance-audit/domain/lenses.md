@@ -9,7 +9,10 @@ Run all of them. Most find nothing. Keep only what matters.
 
 1. **Claims against reality.** Pull out every strong word ("any", "impossible", "never", "no
    longer", "always", "done", "all green") and test it. A common failure: a type or schema guarantee
-   presented as a behaviour guarantee.
+   presented as a behaviour guarantee. A claim of absence ("nothing", "none", "0") is tested by
+   listing the whole set it covers, every item with its state, and checking it two independent ways,
+   such as by path and by content. The claim names its exact noun: "no fixture copy merged", not
+   "nothing merged".
 2. **Walk the incidents.** For each incident, bug or failure the source cites, replay it with the
    proposal in place. Which check fails, and at what point: build, merge, release or run? If none
    fails, the proposal does not cover that incident.
