@@ -131,6 +131,13 @@ describe("the examples the docs show", () => {
     ]);
   });
 
+  test("given radical-simplify/onboarding.md, then it gives each element a verdict and closes on a count", () => {
+    const text = readFileSync(example("radical-simplify/onboarding.md"), "utf8");
+    expect(text).toMatch(/\| Element +\| Why it exists +\| Verdict +\|/);
+    expect(text).toMatch(/\*\*Before → after\*\*: \d+ .+ → \d+/);
+    expect(text).toContain("**First change**:");
+  });
+
   test("given radical-simplify/onboarding.md, then its output holds the plain-language standard level", () => {
     const { status, stdout } = run(
       skill("plain-language", "check-plain.mjs"),

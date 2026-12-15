@@ -38,5 +38,5 @@ simplified.
 - **It proposes and does not edit.** The result is a written redesign. It changes code only if you
   ask for that afterwards.
 
-Read [`SKILL.md`](../../skills/radical-simplify/SKILL.md) before installing it. Claude reads
-`SKILL.md`, not this page.
+Read [`SKILL.md`](../../skills/radical-simplify/SKILL.md) and the pages it links before installing
+it. Claude reads those, not this page.
