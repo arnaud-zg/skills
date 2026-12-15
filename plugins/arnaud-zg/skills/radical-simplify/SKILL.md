@@ -18,23 +18,23 @@ method is [The Algorithm](https://www.dvx.ventures/the-algorithm), plus one step
 The target is the argument, or what the conversation points at: a described process, a product, a
 screen, a flow in the code. If there is no target, ask for one and stop.
 
-## Verb
+## Steps
 
-| Verb         | Does                                                             | File                                   |
-| ------------ | ---------------------------------------------------------------- | -------------------------------------- |
-| **simplify** | reads the target, works the six steps in order, hands a redesign | [verbs/simplify.md](verbs/simplify.md) |
+1. **Find what is protected**: the `constraints` in `.agents/adapters/radical-simplify/` at the
+   project's root, even when nobody mentions them, and any the person states. How:
+   [ports/PORTS.md](ports/PORTS.md).
+2. **Read** the target by the table below, so every step works on what exists, not on a guess.
+3. **Count** what it has today, and its cycle time when the lengths are known.
+4. **Find the reasons** for each element that may go. Keep the words found with their source, or the
+   places searched when nothing turned up.
+5. **Work the six steps** of [domain/steps.md](domain/steps.md), strictly in order. Each step works
+   only on what survived the one before.
+6. **Count again**, from the proposal.
+7. **Hand over** in the shape of [domain/output.md](domain/output.md), then stop. Changing the
+   target is a separate request, once the person agrees.
 
-Read the verb's file and follow it. It proposes; it never edits the target.
-
-## Ports
-
-Two questions are asked of the world: how the target is read (`subject`), and what must stay in it
-(`constraints`). Each run works with no adapter given, and a project can drop in its own.
-[ports/PORTS.md](ports/PORTS.md) says how.
-
-## Map
-
-- [domain/steps.md](domain/steps.md): read before working the steps. What each one asks, and the
-  final rules.
-- [domain/output.md](domain/output.md): read before writing the result. Its sections and its count.
-- [ports/PORTS.md](ports/PORTS.md): read when picking the subject or looking for constraints.
+| Target                      | Read                                               | Count                                       | Look for reasons in                             |
+| --------------------------- | -------------------------------------------------- | ------------------------------------------- | ----------------------------------------------- |
+| a process, a doc, a product | the description, and any form or script it names   | steps, handoffs, approvals, fields, waits   | the doc, the policy it cites, its history       |
+| a screen, a form            | the component, its children, the screens around it | screens, fields, buttons, decisions, clicks | comments, tests, the commit that added it       |
+| the shape of code           | the files, who calls them, their tests             | files, layers crossed, settings, branches   | comments, tests, decision records, `git log -S` |

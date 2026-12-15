@@ -144,7 +144,7 @@ describe("the examples the docs show", () => {
   test("given radical-simplify/adapters/constraints.shop.md, then it is a constraints adapter that names what stays and its owner", () => {
     const text = readFileSync(example("radical-simplify/adapters/constraints.shop.md"), "utf8");
     expect(text).toMatch(/^---\nfulfils: constraints\n---/);
-    expect(text).toMatch(/\| Stays +\| Owner +\| Rule +\| Check +\|/);
+    expect(text).toMatch(/\| Stays +\| Owner +\| Rule +\|/);
   });
 
   test("given radical-simplify/onboarding.md, then its output holds the plain-language standard level", () => {

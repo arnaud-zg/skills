@@ -2,82 +2,67 @@
 
 **Strictly in this order: what is removed is never improved, sped up or automated.**
 
-Steps 1, 2, 3, 5 and 6 are [The Algorithm](https://www.dvx.ventures/the-algorithm), the five steps
-Elon Musk ran Tesla and SpaceX by. Step 4 is this skill's own addition.
+All but the fourth are [The Algorithm](https://www.dvx.ventures/the-algorithm), the five steps used
+at Tesla and SpaceX. The fourth is this skill's own.
 
 ## 1. Question
 
-Challenge every requirement, assumption, rule, step, field, screen, approval and constraint. For
-each, ask:
+Challenge every requirement, rule, step, field, screen, approval and constraint:
 
 - Why does this exist?
-- Is it truly necessary?
 - Who asked for it, by name?
 - What happens if we remove it?
 - Is it a real constraint or legacy complexity?
 
-**A requirement belongs to a person, never to a department.** "Legal" or "the platform team" cannot
-be asked why; someone there can. Take the name from the constraints, the request or the history.
-With only a team, say "owner not named" and make finding that person the question. Never guess one.
+**A requirement belongs to a person, never to a department.** "Legal" cannot be asked why; someone
+there can. Take the name from the constraints, the request or the history. With only a team, say
+"owner not named" and make finding that person the question. Never guess one.
 
-**Protected is not exempt.** What a `constraints` adapter or the request protects, or what looks
-like law, security or money, is challenged like the rest. Its verdict is "keep" or "ask its owner",
-never "remove": only its owner lifts it. Mark the rest as legacy.
+**Protected is not exempt.** What a constraint protects, or what looks like law, security or money,
+is challenged like the rest, but only its owner can lift it: ask, never remove. The rest is legacy.
 
 ## 2. Remove
 
-Delete everything that does not create meaningful value: steps, approvals, handoffs, fields,
-screens, settings, rules, notifications, complexity.
+Delete everything that creates no meaningful value. **Prefer eliminating a step over making it
+faster.**
 
-**Prefer eliminating a step over making it faster.**
+**Say why it existed before it goes.** A reason that still holds makes it a question for its owner.
 
-**Cut until some of it may come back.** The Algorithm's own test: if you never add back about 10%,
-you did not delete enough. Name the boldest cuts, each with the sign that would prove it wrong. If
-no cut is bold enough to come back, go through what is left once more. A cut that cannot be undone,
-such as deleted data, is a question, never a bet.
+**Cut until some of it may come back.** If you never add back about 10%, you did not delete enough.
+Name the boldest cuts, each with the sign that would prove it wrong. With none bold enough, go
+through what is left once more. A cut that cannot be undone, such as deleted data, is a question.
 
-**Say why it existed before it goes**: the reason found, quoted with its source, or the places
-searched. A reason that still holds turns the removal into a question for its owner.
+Two things look like clutter and are not:
+
+- **A port in front of something slow or varying**: a database, the network, the clock, money, a
+  model. An interface that hides only pure code is clutter.
+- **An error, empty or loading state** whose cause is still there.
 
 ## 3. Simplify
 
-Make everything that remains radically simpler. Minimize clicks, decisions, cognitive load,
-configuration and visual noise. Use:
+Make what remains radically simpler: fewer clicks, decisions, settings and things to remember. Use
+smart defaults, progressive disclosure, one clear primary action, simple language and what the
+context already knows. Design around **user intent**, not internal business structure.
 
-- smart defaults
-- progressive disclosure
-- contextual actions
-- one clear primary action
-- minimal navigation
-- simple language
-- automatic context
+## 4. Reimagine
 
-Design around **user intent**, not internal business structure.
-
-## 4. Reimagine the UX
-
-Don't just improve the existing interface; rebuild it from scratch if needed. Aim for a **10×
-improvement**, not an incremental one: a tenth of the steps, screens or decisions, as counted.
-
-Ask repeatedly: **"What can disappear?"**
-
-Innovation comes from what is taken away, not from more features or visual complexity.
+Rebuild the experience from scratch if needed. Aim for a **10× improvement**, not an incremental
+one, as counted. Ask repeatedly: **"What can disappear?"** Innovation comes from what is taken away,
+not from more features.
 
 ## 5. Accelerate
 
 **Shorten the whole cycle**, from the first request to the result in hand, not only the part on
-screen. Find its longest wait first. Then reduce handoffs, feedback loops, clicks, data entry and
-unnecessary transitions. Show the result of an action at once, and let slow work finish behind it.
+screen. Find its longest wait first. Then reduce handoffs, feedback loops, data entry and
+transitions. Show the result of an action at once, and let slow work finish behind it.
 
 ## 6. Automate
 
-Only now, after the process has been questioned, reduced, simplified, redesigned and accelerated.
-Automate repetitive, predictable, error-prone work. Prefer **invisible automation** that removes
-work from the user without adding complexity.
+Only now. Automate repetitive, predictable, error-prone work. Prefer **invisible automation**, which
+removes work from the user without adding complexity.
 
 ## Final rules
 
-- Never remove what a constraint protects. Ask its owner, by name.
 - Never optimize something that should be removed.
 - Never automate something that should be simplified.
 - Never add complexity unless it creates clear user value.

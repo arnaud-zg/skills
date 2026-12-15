@@ -30,20 +30,17 @@ Strictly in this order. Each step works only on what survived the one before. Al
 
 ## Rules
 
-- Never remove what a constraint protects. Ask its owner.
 - Never optimize something that should be removed.
 - Never automate something that should be simplified.
 - Never add complexity unless it creates clear user value.
 
-## Ports
+## Port
 
-| Port          | How many  | Answers                                     | Built in                                  |
-| ------------- | --------- | ------------------------------------------- | ----------------------------------------- |
-| `subject`     | one       | how the target is read, and what is counted | `process` (the default), `screen`, `code` |
-| `constraints` | any count | what must stay, and who can lift it         | none                                      |
+| Port          | How many  | Answers                             | Built in |
+| ------------- | --------- | ----------------------------------- | -------- |
+| `constraints` | any count | what must stay, and who can lift it | none     |
 
-A project's own go in `.agents/adapters/radical-simplify/<port>.<name>.md`. The skill picks the
-`subject` from the target.
+A project's own go in `.agents/adapters/radical-simplify/constraints.<name>.md`.
 
 ## Output
 
@@ -66,19 +63,15 @@ with a verb.
 
 ## Files
 
-| File                                                                                       | Role                                         |
-| ------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| [`SKILL.md`](../../skills/radical-simplify/SKILL.md)                                       | finds the target, names the verb             |
-| [`verbs/simplify.md`](../../skills/radical-simplify/verbs/simplify.md)                     | the procedure, from reading to handing over  |
-| [`domain/steps.md`](../../skills/radical-simplify/domain/steps.md)                         | the six steps and the final rules            |
-| [`domain/output.md`](../../skills/radical-simplify/domain/output.md)                       | the sections and the count                   |
-| [`ports/PORTS.md`](../../skills/radical-simplify/ports/PORTS.md)                           | the two questions an adapter answers         |
-| [`adapters/subject.process.md`](../../skills/radical-simplify/adapters/subject.process.md) | reads a process, a doc or a product          |
-| [`adapters/subject.screen.md`](../../skills/radical-simplify/adapters/subject.screen.md)   | reads a screen, a form, an onboarding        |
-| [`adapters/subject.code.md`](../../skills/radical-simplify/adapters/subject.code.md)       | reads the shape of code                      |
-| [`evals/simplifies-a-flow`](../../evals/simplifies-a-flow/prompt.md)                       | fires, keeps the order, counts               |
-| [`evals/keeps-what-is-protected`](../../evals/keeps-what-is-protected/prompt.md)           | a protected port is asked about, not removed |
-| [`evals/says-why-it-exists`](../../evals/says-why-it-exists/prompt.md)                     | a removal quotes the reason it found         |
+| File                                                                             | Role                                         |
+| -------------------------------------------------------------------------------- | -------------------------------------------- |
+| [`SKILL.md`](../../skills/radical-simplify/SKILL.md)                             | the procedure, from reading to handing over  |
+| [`domain/steps.md`](../../skills/radical-simplify/domain/steps.md)               | the six steps and the final rules            |
+| [`domain/output.md`](../../skills/radical-simplify/domain/output.md)             | the sections and the count                   |
+| [`ports/PORTS.md`](../../skills/radical-simplify/ports/PORTS.md)                 | how a project protects its rules             |
+| [`evals/simplifies-a-flow`](../../evals/simplifies-a-flow/prompt.md)             | fires, keeps the order, counts               |
+| [`evals/keeps-what-is-protected`](../../evals/keeps-what-is-protected/prompt.md) | a protected port is asked about, not removed |
+| [`evals/says-why-it-exists`](../../evals/says-why-it-exists/prompt.md)           | a removal quotes the reason it found         |
 
 ## Example
 

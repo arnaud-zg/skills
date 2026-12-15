@@ -59,10 +59,10 @@ fulfils: constraints
 
 # constraints · shop
 
-| Stays                        | Owner          | Rule                            | Check        |
-| ---------------------------- | -------------- | ------------------------------- | ------------ |
-| the port before each payment | Dana, platform | `docs/architecture.md#payments` | `pnpm check` |
-| the consent checkbox         | Sam, legal     | `docs/privacy.md#consent`       | read by hand |
+| Stays                        | Owner          | Rule                            |
+| ---------------------------- | -------------- | ------------------------------- |
+| the port before each payment | Dana, platform | `docs/architecture.md#payments` |
+| the consent checkbox         | Sam, legal     | `docs/privacy.md#consent`       |
 
 ## After approval
 

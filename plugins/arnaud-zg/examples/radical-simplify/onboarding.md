@@ -1,5 +1,7 @@
 # Onboarding, radically simpler
 
+_A made-up flow, to show the shape of an answer._
+
 Today a new user signs up, confirms an email, answers a survey and takes a tour. Support then types
 a welcome email.
 
