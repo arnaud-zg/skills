@@ -27,6 +27,7 @@ and how to call it are in the [plugin's skills table](./plugins/arnaud-zg/README
 | Get a sceptical review of a doc, plan or PR, with comments ready to paste              | [`glance-audit`](./plugins/arnaud-zg/docs/glance-audit/README.md)                       |
 | Write any output in plain language, after Simplified Technical English (STE)           | [`plain-language`](./plugins/arnaud-zg/docs/plain-language/README.md)                   |
 | Explain anything so a manager and an engineer both get it: the value first, then climb | [`explain-climb`](./plugins/arnaud-zg/docs/explain-climb/README.md)                     |
+| Turn ideas you talk through into an article you wrote yourself                         | [`article-blueprint`](./plugins/arnaud-zg/docs/article-blueprint/README.md)             |
 | After a session, find what made the skills slow or costly and fix them                 | [`skill-retro`](./plugins/arnaud-zg/docs/skill-retro/README.md)                         |
 | Commit, open and stack pull requests by your project's rules, never force-pushing      | [`stack-and-ship`](./plugins/arnaud-zg/docs/stack-and-ship/README.md)                   |
 
