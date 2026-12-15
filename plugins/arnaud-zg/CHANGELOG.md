@@ -1,5 +1,13 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.22.1
+
+### Fixes
+
+- [#133](https://github.com/arnaud-zg/skills/pull/133)
+  [`1234156`](https://github.com/arnaud-zg/skills/commit/1234156ee47947190a3a8de2cd7eb0c54f9b9e5c)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Ship with shiplane 0.6.0-rc.16.
+
 ## 0.22.0
 
 ### Minor Changes
