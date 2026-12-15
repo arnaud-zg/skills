@@ -12,6 +12,7 @@ One recipe per kind of target. For a first run, see the [Tutorial](tutorial.md).
 - [Simplify a flow that spans several files](#simplify-a-flow-that-spans-several-files)
 - [Simplify a process written in a doc](#simplify-a-process-written-in-a-doc)
 - [Keep a constraint that must stay](#keep-a-constraint-that-must-stay)
+- [Protect a project's rules on every run](#protect-a-projects-rules-on-every-run)
 - [Get it to fire without the slash command](#get-it-to-fire-without-the-slash-command)
 
 ## Simplify a screen or a component in code
@@ -43,8 +44,33 @@ Point it at the doc, or paste the steps:
 
 ## Keep a constraint that must stay
 
-Say so in the request: "the legal consent checkbox stays". The skill still questions it, but marks
-it kept and names who owns it, instead of removing it.
+For one run, say so in the request: "the legal consent checkbox stays". The skill still questions
+it, but never removes it: the verdict is "keep", or "ask its owner" when removing it would gain
+something.
+
+## Protect a project's rules on every run
+
+Drop `.agents/adapters/radical-simplify/constraints.<name>.md` at the root of the project:
+
+```markdown
+---
+fulfils: constraints
+---
+
+# constraints · shop
+
+| Stays                        | Owner    | Rule                            | Check        |
+| ---------------------------- | -------- | ------------------------------- | ------------ |
+| the port before each payment | platform | `docs/architecture.md#payments` | `pnpm check` |
+| the consent checkbox         | legal    | `docs/privacy.md#consent`       | read by hand |
+
+## After approval
+
+Make the change with the team's code conventions skill, then run its review.
+```
+
+Link each rule, never copy it: the page that states it stays its only home. The skill finds the file
+on its next run and names it in the **Protected** line.
 
 ## Get it to fire without the slash command
 
@@ -56,3 +82,6 @@ the steps_, _make it 10x simpler_, _rethink this from first principles_.
 [`examples/radical-simplify/onboarding.md`](../../examples/radical-simplify/onboarding.md): an
 onboarding flow walked through the six steps.
 [`examples.integration.test.ts`](../../examples/examples.integration.test.ts) runs it.
+
+[`constraints.shop.md`](../../examples/radical-simplify/adapters/constraints.shop.md): a project's
+constraints, ready to copy.

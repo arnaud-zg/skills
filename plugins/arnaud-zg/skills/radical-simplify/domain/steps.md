@@ -13,8 +13,9 @@ each, ask:
 - What happens if we remove it?
 - Is it a real constraint or legacy complexity?
 
-**Assume nothing is sacred.** Name who owns a constraint that looks real (law, security, money);
-mark the rest as legacy.
+**Question everything, and protect what has an owner.** An element a `constraints` adapter or the
+request protects is still questioned, but its verdict is "keep" or "ask its owner", never "remove".
+So is one that looks like law, security or money. Mark the rest as legacy.
 
 ## 2. Remove
 
@@ -23,8 +24,8 @@ screens, settings, rules, notifications, complexity.
 
 **Prefer eliminating a step over making it faster.**
 
-When the target is code, an interface with one implementation and no second in view is a step too:
-see [the port smells](../../hexagonal-architecture/domain/smells.md) if installed.
+**Say why it existed before it goes**: the reason found, quoted with its source, or the places
+searched. A reason that still holds turns the removal into a question for its owner.
 
 ## 3. Simplify
 
@@ -63,6 +64,7 @@ work from the user without adding complexity.
 
 ## Final rules
 
+- Never remove what a constraint protects. Ask its owner.
 - Never optimize something that should be removed.
 - Never automate something that should be simplified.
 - Never add complexity unless it creates clear user value.

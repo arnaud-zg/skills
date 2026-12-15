@@ -13,7 +13,7 @@ simplified.
 ## At a glance
 
 - **What is it?** A first-principles method Claude follows, with a fixed output: one section per
-  step, then a before → after count
+  step, opened by a before → after count
 - **What does it work on?** A described process, a product, a screen, a form, an onboarding, or a
   flow in the code
 - **How do I install it?** `/plugin install arnaud-zg --marketplace arnaud-zg/skills`, or

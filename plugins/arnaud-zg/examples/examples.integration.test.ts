@@ -131,11 +131,19 @@ describe("the examples the docs show", () => {
     ]);
   });
 
-  test("given radical-simplify/onboarding.md, then it gives each element a verdict and closes on a count", () => {
+  test("given radical-simplify/onboarding.md, then it opens on the count and gives each element a verdict", () => {
     const text = readFileSync(example("radical-simplify/onboarding.md"), "utf8");
     expect(text).toMatch(/\| Element +\| Why it exists +\| Verdict +\|/);
-    expect(text).toMatch(/\*\*Before → after\*\*: \d+ .+ → \d+/);
-    expect(text).toContain("**First change**:");
+    const answer = text.slice(0, text.indexOf("## Question"));
+    expect(answer).toMatch(/\*\*Before → after\*\*: \d+ .+ → \d+/);
+    expect(answer).toContain("**First change**:");
+    expect(answer).toContain("**Protected**:");
+  });
+
+  test("given radical-simplify/adapters/constraints.shop.md, then it is a constraints adapter that names what stays and its owner", () => {
+    const text = readFileSync(example("radical-simplify/adapters/constraints.shop.md"), "utf8");
+    expect(text).toMatch(/^---\nfulfils: constraints\n---/);
+    expect(text).toMatch(/\| Stays +\| Owner +\| Rule +\| Check +\|/);
   });
 
   test("given radical-simplify/onboarding.md, then its output holds the plain-language standard level", () => {

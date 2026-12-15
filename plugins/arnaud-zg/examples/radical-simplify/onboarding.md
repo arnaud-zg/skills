@@ -3,19 +3,25 @@
 Today a new user signs up, confirms an email, answers a survey and takes a tour. Support then types
 a welcome email.
 
+**Before → after**: 4 steps → 3 steps, and 4 steps before the product → 0.
+
+**First change**: remove the survey.
+
+**Protected**: the email check, by the person who asked. Security owns it.
+
 ## Question
 
-| Element       | Why it exists                 | Verdict                     |
-| ------------- | ----------------------------- | --------------------------- |
-| Account form  | It saves the user's work      | Keep, but ask for it later  |
-| Email check   | It proves the address is real | Challenge: security owns it |
-| Survey        | Marketing wanted segments     | Remove                      |
-| Tour          | The first screen was unclear  | Remove                      |
-| Welcome email | It brings the user back       | Keep                        |
+| Element       | Why it exists                                     | Verdict                                   |
+| ------------- | ------------------------------------------------- | ----------------------------------------- |
+| Account form  | "Save your work", says its title                  | Keep, but ask for it later                |
+| Email check   | "Stops fake accounts", in the security notes      | Ask security: can it wait until the save? |
+| Survey        | Not found in the docs or the history              | Remove                                    |
+| Tour          | "The first screen confuses people", in its commit | Remove, the sample replaces it            |
+| Welcome email | "Brings people back", in the growth plan          | Keep                                      |
 
 ## Remove
 
-- Drop the survey. Marketing loses its segments.
+- Drop the survey. Nothing breaks: no report reads its answers.
 - Drop the tour. Nothing breaks.
 
 ## Simplify
@@ -30,12 +36,10 @@ The account form keeps one field: the email address.
 
 ## Accelerate
 
-Check the email address after the save, so the user never waits for it.
+Check the email address after the save, if security agrees. The user never waits for it.
 
 ## Automate
 
 Send the welcome email when the user saves. Support no longer types it.
 
-**Before → after**: 4 steps → 3 steps, and 4 steps before the product → 0.
-
-**First change**: remove the survey.
+Next: ask for the change, starting with the survey.

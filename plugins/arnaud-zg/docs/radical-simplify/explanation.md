@@ -30,12 +30,18 @@ Most complexity mirrors how an organisation is built, one screen per team, one a
 department. The Simplify and Reimagine steps redraw the flow around what the user is trying to do.
 This is why the skill favours defaults, context and one primary action over options.
 
+## Why a removal needs a reason
+
+A step that looks useless is sometimes there because something once went wrong. So the skill looks
+for why each element exists before it removes it, and shows the words it found or the places it
+searched. A project can also protect its own rules in a constraints file. A protected rule is still
+questioned, but the question goes to its owner.
+
 ## Why a fixed output
 
 A model asked to "simplify" tends to polish what is there. A section per step makes each one
-visible, so you can see what was questioned and removed, not only the final design. The closing
-count is read from the original and the proposal, never estimated, so the claimed gain can be
-checked.
+visible, so you can see what was questioned and removed, not only the final design. The count is
+read from the original and the proposal, never estimated, so the claimed gain can be checked.
 
 The output used to close on "obvious, effortless, exceptionally well designed". Those words carry no
 fact, and the words a skill asks for are the words its output carries. The count replaces them: it
