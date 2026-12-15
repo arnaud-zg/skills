@@ -24,7 +24,15 @@ gets a manager signature, scans it, emails it to finance, finance re-types it, a
 approves anything over 50 euros, and the employee hears back about three weeks later.
 ```
 
-## 3. Read the six sections in order
+## 3. Read the answer at the top
+
+The result opens on three lines:
+
+- **Before → after**: counted from your description and from the proposal.
+- **First change**: the one to make first. Start there.
+- **Protected**: "none given" here. A project can [list its own](how-to.md).
+
+## 4. Read the six sections in order
 
 The answer has one section per step:
 
@@ -40,11 +48,6 @@ The answer has one section per step:
    rule.
 
 Notice that automation comes last. Nothing that was removed in step 2 gets automated in step 6.
-
-## 4. Check the count and pick the first change
-
-The answer ends with a **before → after** line, counted from your description and from the proposal.
-It also names the one change to make first. Start there.
 
 ## Next
 

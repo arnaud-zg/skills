@@ -6,14 +6,15 @@
 a better organiser.**
 
 A skill that rebuilds a process, product or UI into its simplest, fastest, clearest version. It
-works strictly in six steps: Question, Remove, Simplify, Reimagine, Accelerate, Automate. So nothing
-gets optimized that should have been removed, and nothing gets automated that should have been
-simplified.
+follows [The Algorithm](https://www.dvx.ventures/the-algorithm), the five steps used at Tesla and
+SpaceX, plus one for the experience. It works strictly in this order: Question, Remove, Simplify,
+Reimagine, Accelerate, Automate. So nothing gets optimized that should have been removed, and
+nothing gets automated that should have been simplified.
 
 ## At a glance
 
 - **What is it?** A first-principles method Claude follows, with a fixed output: one section per
-  step, then a before → after count
+  step, opened by a before → after count
 - **What does it work on?** A described process, a product, a screen, a form, an onboarding, or a
   flow in the code
 - **How do I install it?** `/plugin install arnaud-zg --marketplace arnaud-zg/skills`, or
@@ -38,5 +39,5 @@ simplified.
 - **It proposes and does not edit.** The result is a written redesign. It changes code only if you
   ask for that afterwards.
 
-Read [`SKILL.md`](../../skills/radical-simplify/SKILL.md) before installing it. Claude reads
-`SKILL.md`, not this page.
+Read [`SKILL.md`](../../skills/radical-simplify/SKILL.md) and the pages it links before installing
+it. Claude reads those, not this page.
