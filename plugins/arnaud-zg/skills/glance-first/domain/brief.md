@@ -117,3 +117,4 @@ still open, what they decide.
 - Every number and quote comes from something read, and the line above the picture says so; in a
   chart, a number nobody read is left out.
 - Judgement says it is judgement.
+- A ticket key, pull request number or commit is a link to its source.
