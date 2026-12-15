@@ -34,18 +34,18 @@ cp -R templates/plugin-template plugins/<name>
 3. Delete the component directories the plugin does not use.
 4. Delete the two `metadata: internal: true` lines from each copied `SKILL.md`. They keep the
    template out of `npx skills add` listings, and would hide your skill the same way.
-5. Add an entry to `.claude-plugin/marketplace.json` with `"source": "<name>"` and no `version`:
-   `plugin.json` carries it. Add the same plugin to `.agents/plugins/marketplace.json` (Codex,
-   `"source": { "source": "local", "path": "./plugins/<name>" }`) and to
+5. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"` and no
+   `version`: `plugin.json` carries it. Add the same plugin to `.agents/plugins/marketplace.json`
+   (Codex, `"source": { "source": "local", "path": "./plugins/<name>" }`) and to
    `.cursor-plugin/marketplace.json` (Cursor, `"source": "<name>"`).
 6. Set the heading of `plugins/<name>/CHANGELOG.md` to the package name. Say what the plugin does
    under `## 0.1.0`. That is its first release's notes. Once this PR merges, `pnpm release` tags it.
-7. `claude plugin validate . --strict`
+7. `pnpm lint:plugins`
 8. Run `pnpm test`. `marketplace.unit.test.ts` fails in these cases:
    - The package name, the manifest name and the directory disagree.
    - The versions drift apart.
    - `shiplane.unit.yml` is missing.
-   - The catalogue entry carries a version.
+   - The catalogue entry carries a version, or its `source` is not `./plugins/<name>`.
    - The plugin is missing from the catalogue.
    - Its changelog has no section for its version.
 

@@ -69,6 +69,13 @@ describe("a plugin added to the marketplace", () => {
     expect([...pluginDirs].sort()).toEqual([...marketplace.plugins.map((p) => p.name)].sort());
   });
 
+  test("is listed by its full path, the only form the Claude docs describe", () => {
+    // A bare name needs metadata.pluginRoot, which those docs do not mention.
+    for (const entry of marketplace.plugins) {
+      expect(entry.source).toBe(`./plugins/${entry.name}`);
+    }
+  });
+
   test("keeps its version out of the catalogue entry, so plugin.json is the only place it lives", () => {
     // Claude Code reads plugin.json's version before the entry's, so a version here is ignored at
     // install time and can only go stale.

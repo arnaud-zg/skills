@@ -5,7 +5,7 @@
 ## Test locally before pushing
 
 ```sh
-claude plugin validate . --strict            # marketplace + every listed plugin
+pnpm lint:plugins                            # marketplace + every plugin
 claude plugin marketplace add ./             # from the repo root
 claude plugin install <plugin>@arnaud-zg-skills
 claude plugin details <plugin>               # inventory + projected token cost

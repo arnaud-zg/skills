@@ -35,7 +35,7 @@ To add a plugin or a skill, follow [docs/how-to.md](./docs/how-to.md).
 
 ```sh
 pnpm typecheck && pnpm lint && pnpm lint:md && pnpm format:check && pnpm test
-claude plugin validate . --strict
+pnpm lint:plugins
 ```
 
 All must pass; CI runs the same checks.

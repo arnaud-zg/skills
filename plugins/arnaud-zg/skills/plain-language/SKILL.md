@@ -1,6 +1,6 @@
 ---
 name: plain-language
-description:
+description: >-
   Writes or rewrites any text in plain language, after ASD-STE100 (Simplified Technical English):
   short sentences, one idea each, active voice, numbered steps that start with a verb, no filler. A
   script checks the text before it is shown. Levels: strict for steps, standard for reports, light

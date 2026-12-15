@@ -26,5 +26,5 @@ should release a plugin carries a changeset from `pnpm changeset`, its bump matc
 
 Run
 `pnpm typecheck && pnpm lint && pnpm lint:md && pnpm lint:context && pnpm lint:docs && pnpm format:check && pnpm test`
-and `claude plugin validate . --strict`. `pnpm test:e2e` installs every skill through the real
-skills CLI and needs the network.
+and `pnpm lint:plugins`. `pnpm test:e2e` installs every skill through the real skills CLI and needs
+the network.

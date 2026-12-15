@@ -95,15 +95,15 @@ metadata. Fix anything it reports before continuing.
 
 ## 5. List it in the marketplace
 
-Add an entry to `.claude-plugin/marketplace.json`. Because `metadata.pluginRoot` is `./plugins`, the
-`source` can be the bare directory name:
+Add an entry to `.claude-plugin/marketplace.json`. The `source` is the plugin's path from the
+repository root:
 
 ```jsonc
 {
   "plugins": [
     {
       "name": "hello-tools",
-      "source": "hello-tools",
+      "source": "./plugins/hello-tools",
       "description": "Scratch plugin used to learn the workflow.",
       "category": "development",
     },
