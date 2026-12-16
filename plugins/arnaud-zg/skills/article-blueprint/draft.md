@@ -41,17 +41,39 @@ Say it in one short message, with the link to the Draft tab:
 ## Make the visuals while they read
 
 Take the visuals of workbook section 4 that you can make: diagrams, and charts of the pasted data. A
-photo or a screenshot is theirs, so its placeholder stays and you tell them.
+photo or a screenshot is theirs, so its placeholder stays and you tell them. Use the `impeccable`
+skill for the design if it is installed; these rules hold with or without it.
 
-1. Save an SVG and a PNG of each in the article's `assets/` folder.
-2. **Look at the rendered PNG.** Fix text that overlaps, is cut or is too small, and look again.
-   Never use one you have not seen.
-3. Upload the PNG by the connector's guide, and put it in place of its placeholder, with a text that
-   describes it. Change that block only: they are editing around it.
+- **One style for the whole article.** A project in it already has a diagram? Take its fonts,
+  colours and card style, and redraw the others to match.
+- **For a phone first**: about 1080 px wide, and taller than wide when the content allows. Text is
+  34 px or more, so it still reads at 360 px wide. A wide README diagram usually needs a taller
+  version.
+- **Colour never carries the meaning alone**: add a label or an icon.
+- **The caption is article text**, highlighted, under the picture and never inside it. The alt text
+  says what the picture shows.
 
-**Without a terminal**, draw it in the Draft tab by the connector's guide on diagrams or charts, and
-look at it the same way. If that or the upload is not possible, keep the placeholder, and hand over
-the file or say what is missing.
+Then, for each one:
+
+1. Save an SVG, with its fonts embedded, and a PNG in the article's `assets/` folder.
+2. **Look at the PNG at full size and at 360 px wide.** Fix text that overlaps, is cut or is too
+   small, lines that touch text, and arrow tips that miss their target. Look again, and never use
+   one you have not seen.
+3. Upload the PNG by the connector's guide, and put it in place of its placeholder, then its
+   caption. Touch nothing else: they are editing around it.
+
+**Without a terminal**, draw it in the Draft tab by the connector's guide on diagrams or charts,
+with the same rules where the tool allows, and look at it. If that or the upload is not possible,
+keep the placeholder, and hand over the file or say what is missing.
+
+## Polish the wording
+
+Read the tab again first, so that no edit of theirs is overwritten. Then touch **only the headings
+and your highlighted lines**: never an accepted sentence, nor a line they edited.
+
+- **A heading says what its section gives**: "Cut the wait from 9 minutes to 2", not "Results". No
+  two are the same.
+- A line you change stays highlighted. Tell them which headings changed.
 
 ## When they type `Read`
 

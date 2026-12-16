@@ -70,7 +70,8 @@ click the **Next** link at the top to land on what is yours to do.
    there word for word. Every paragraph and bullet Claude wrote is highlighted.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count.
 3. Read it out loud. Edit any line, or leave a note. Meanwhile, Claude replaces the image
-   placeholders with the visuals it can make.
+   placeholders with the visuals it can make, in one style and readable on a phone, and polishes the
+   headings and its own lines. It uses the `impeccable` skill if you have it.
 4. Say "Read". Claude reads the tab again, says what changed and handles your notes.
 5. Agree to the highlighted lines. Only then does Claude remove the highlights.
 6. Say "Save the final version": the Draft tab becomes `article.md`.
