@@ -51,15 +51,31 @@ Not OK, and may add a note beside it. Never ask OK or Not OK box by box in the c
 When they say `Reviewed`, read the doc again and collect every dropdown and note in one pass:
 
 1. **OK**: the correction is now their text.
-2. **Not OK**: say what is wrong, from their note, or by your own reading marked "my guess". Write a
-   new version and set the box back to To review. Ask a question only when you cannot tell what to
-   change.
-3. **To review**: list it as not reviewed yet. Never count it as accepted.
+2. **Not OK**: they say what is wrong, in [the next part](#go-through-the-not-ok-boxes).
+3. **To review**: not reviewed yet. Never count it as accepted.
 4. They rewrote the box instead? Grade it again, and correct it only if it still needs it.
 
-In the conversation, report only the Not OK boxes and the ones not reviewed yet. Then update the
-[scoreboard](scoreboard.md), the status line and its Next link, which goes to the first box To
-review. When the same remark comes back ("simpler"), apply it to every box still waiting.
+Report the three counts first: "6 OK, 2 Not OK, 1 still To review".
+
+## Go through the Not OK boxes
+
+**Never guess what is wrong: ask.** Take the boxes one at a time in the conversation, and finish one
+before you open the next:
+
+1. Show the current correction and ask one short question: "What is wrong with it?" A clear note
+   beside the dropdown already answers it, so skip the question. A vague one ("meh") does not.
+2. Take the answer as new raw material, however long or dictated. Rebuild the passage from their
+   points and their words, by [voice.md](voice.md): fix the grammar, keep it simple, add no facts.
+3. Check it against the pass bar. If what they added no longer fits, such as 5 sentences for a bar
+   of 3, **keep their material and say so**. Never cut it silently.
+4. Write the new version in the doc in place of the old correction, highlighted, with a new
+   estimate. Set the dropdown back to To review, never to OK: that choice is theirs, in the doc.
+5. Go to the next Not OK box. If they stop halfway, the boxes left stay Not OK for next time.
+
+After the last one, update the [scoreboard](scoreboard.md), the status line and its Next link, which
+goes to the first box To review. Then give that link as the single next action.
+
+When the same remark comes back ("simpler"), apply it to every box still To review.
 
 **Nothing is final until they pick OK.** When every correction is OK and every paste zone holds its
 JSON, set the writing quests and the exam to Done together.

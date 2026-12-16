@@ -69,8 +69,8 @@ link, then [save it](save.md) before any writing starts.
 
 It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise
 follow [exam.md](exam.md): a grade out of 10 above each box, a highlighted correction under it, and
-the [scoreboard](scoreboard.md) at the top. They pick OK or Not OK in the doc, then you fix the Not
-OK ones. A workbook found In review resumes here.
+the [scoreboard](scoreboard.md) at the top. They pick OK or Not OK in the doc, then tell you what is
+wrong with each Not OK. A workbook found In review resumes here.
 
 ## 5. Fill the gaps
 
