@@ -23,14 +23,14 @@ can read it.
    paste zone.
 7. Leave every box and paste zone on its placeholder. Never fill one for them.
 8. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
-   under the "Saved" line.
+   under the "Numbers counted" line. No terminal? Leave that line as it is, with no scoreboard.
 
 9. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
-   OK is half of its low end. Say once that these are editorial defaults, theirs to change on that
-   line.
+   OK is half of its low end. Say once that these, and the Human-checked line, are editorial
+   defaults, theirs to change there.
 
-An older workbook keeps its own layout. Do not rebuild it; read it as it is, and only add the two
-lines under its status line if they are missing.
+An older workbook keeps its own layout. Do not rebuild it: only
+[add what is missing](review.md#upgrade-an-older-workbook).
 
 ## Resume
 
@@ -70,6 +70,7 @@ and from the read-aloud step on, in the step's row:
 | Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook`      |
 | Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`               |
 | Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`         |
+| Challenge  | the passage in question   | Answer Claude's questions, then pick OK or Not OK.             | their answers            |
 | Publish    | the Draft tab             | Save the final version, publish it, then give Claude its link. | `Save the final version` |
 | Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers            |
 
@@ -95,8 +96,8 @@ The person edits the doc while you work, and another session may have changed it
 3. Update the status line: the count, the minutes left and the Next link. Update the
    [scoreboard](scoreboard.md) with it, each time a step changes, In review included.
 4. **"Save and publish" has no Done.** It goes to Ready
-   [when they say they are satisfied](feedback.md#when-they-say-they-are-satisfied), and that is not
-   finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from then on
-   it counts as a done step.
+   [when the script says so](review.md#ready-to-publish), or they decide to publish anyway, and that
+   is not finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from
+   then on it counts as a done step.
 5. [Sync](save.md) the articles repo. In chat, leave the "Saved" line as it is.
 6. Say the next action, one only: what you do now, or what the person does, with its link.

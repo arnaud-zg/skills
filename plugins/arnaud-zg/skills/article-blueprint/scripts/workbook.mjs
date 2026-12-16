@@ -26,7 +26,8 @@ const RELEASE = /save and publish/i;
 const LIVE = /^\W*Live:/;
 const QUEST = /^### (Quest \d+|Example openers)/;
 const MINUTES = /\((\d+) min\)\s*$/;
-const ANSWER = /^\*\*Your answer\.\*\*/;
+// The first workbooks label the openers' box "Example openers." under a heading of its own.
+const ANSWER = /^\*\*(?:Your answer|(Example openers))\.\*\*/;
 const EMPTY_BOX = /^(Example \d+: )?write here\.$/i;
 const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
@@ -42,8 +43,9 @@ const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 /**
  * @typedef {{ name: string, state: string, live?: boolean }} Step
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
+ * @typedef {{ name: string, own: string, accepted: string }} Text A box's words as markdown: theirs, and the accepted version, empty until there is one.
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
- * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[], length?: import("./length.mjs").Length }} Workbook
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length }} Workbook
  */
 
 /** @type {Record<string, string>} */
@@ -53,7 +55,7 @@ const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " }
  * Undoes the export's escaping in one pass. `\"` stays: it belongs to the JSON.
  * @param {string} text
  */
-const unescape = (text) =>
+export const unescape = (text) =>
   text.replace(
     /\\([!#-/:-@[-`{-~])|&#(\d+);|&#x([\da-f]+);|&(amp|lt|gt|quot|apos|nbsp);/gi,
     (_, mark, decimal, hex, name) =>
@@ -73,9 +75,9 @@ const cells = (row) =>
 
 /**
  * The lines of text in the box under a label, quoted, in a code block or plain.
- * @param {string[]} lines @param {number} label
+ * @param {string[]} lines @param {number} label @param {(line: string) => string} [read]
  */
-function box(lines, label) {
+function box(lines, label, read = unescape) {
   const content = [];
   let fence = "";
   for (const line of lines.slice(label + 1)) {
@@ -86,7 +88,7 @@ function box(lines, label) {
     } else if (mark) fence = mark;
     else if (END.test(line) || CORRECTED.test(line)) break;
     else if (GRADE.test(line)) continue;
-    else content.push(unescape(line.replace(/^> ?/, "")));
+    else content.push(read(line.replace(/^> ?/, "")));
   }
   return content.map((line) => line.trim()).filter(Boolean);
 }
@@ -113,6 +115,43 @@ function exam(lines, label) {
     estimate: estimate === undefined ? undefined : Number(estimate),
     note: line?.slice(review?.length).replace(/^[\s·:,-]+/, "") || undefined,
   };
+}
+
+/**
+ * The words in and under a box, as markdown.
+ * @param {string[]} lines @param {number} label @param {Quest} quest @returns {Text}
+ */
+function texts(lines, label, { name, filled, grade = 0, review }) {
+  /** @param {number} at */
+  const read = (at) => box(lines, at, (line) => line).join("\n");
+  const own = filled ? read(label) : "";
+  const under = lines.slice(label + 1).findIndex((line) => END.test(line) || CORRECTED.test(line));
+  const correction = under < 0 ? "" : lines[label + 1 + under];
+  if (review === "OK") {
+    const corrected = CORRECTED.test(correction) ? read(label + 1 + under) : "";
+    return { name, own, accepted: corrected || own };
+  }
+  return { name, own, accepted: review === undefined && grade >= PASS_MARK ? own : "" };
+}
+
+/** What a box counts for: see `score`. @param {Quest} quest */
+export const countsFor = ({ grade = 0, review, estimate }) =>
+  review === "OK" ? (estimate ?? Math.max(grade, PASS_MARK)) : grade;
+
+/**
+ * The markdown of a section, by its title: older workbooks number the same sections otherwise.
+ * @param {string} text @param {string} title
+ */
+export function section(text, title) {
+  const titles = SECTIONS.map((one) => one.replace(/^\d+\. /, ""));
+  const lines = text.split(/\r?\n/);
+  /** @param {string} line */
+  const heading = (line) => /^## \d+\. (.+?)\s*$/.exec(line)?.[1];
+  const start = lines.findIndex((line) => heading(line) === title);
+  if (start < 0) return undefined;
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => titles.includes(heading(line) ?? ""));
+  return (end < 0 ? rest : rest.slice(0, end)).join("\n");
 }
 
 /**
@@ -167,7 +206,7 @@ function zone(prompt, content) {
 export function parseWorkbook(text) {
   const lines = text.split(/\r?\n/);
   /** @type {Workbook} */
-  const found = { steps: [], quests: [], zones: [], layout: [] };
+  const found = { steps: [], quests: [], zones: [], texts: [], layout: [] };
   /** @type {string[]} */
   const headings = [];
   let quest = "";
@@ -207,14 +246,17 @@ export function parseWorkbook(text) {
       }
     } else if (cells(line).join("|") === COLUMNS.join("|")) table = columns = true;
 
-    if (quest && ANSWER.test(line)) {
+    const label = ANSWER.exec(line);
+    const name = label?.[1] ?? quest;
+    if (label && name) {
       const answer = box(lines, at);
       const filled = answer.length > 0 && !answer.some((part) => EMPTY_BOX.test(part));
       const marks = exam(lines, at);
       const { review } = marks;
-      found.quests.push({ name: quest, filled, ...marks });
+      found.quests.push({ name, filled, ...marks });
+      found.texts.push(texts(lines, at, { name, filled, ...marks }));
       if (review !== undefined && !REVIEWS.some((known) => known === review)) {
-        found.layout.push(`the review of ${quest} is "${review}", not ${REVIEWS.join(", ")}`);
+        found.layout.push(`the review of ${name} is "${review}", not ${REVIEWS.join(", ")}`);
       }
     }
     const prompt = ZONE.exec(line)?.[1];

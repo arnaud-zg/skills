@@ -23,8 +23,9 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    exports. Without an article folder it saves nothing, and only lists the next step and the boxes
    and zones to fill.
 
-   Both end on the `Scoreboard:` line, with the words counted from the saved `article.md`. Save the
-   workbook first, then the Draft: the last line printed is the one to use.
+   Save the workbook first, then the Draft. Both end on the article's level and the first thing
+   missing to publish. Then [update the scoreboard](scoreboard.md#fill-it-in), and add the codes the
+   script asks for.
 
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
    output again. On exit 2 there was no export of that tab to read: export it, then run again.
@@ -41,9 +42,10 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
 
 ## Without a terminal
 
-**A step set to Done in chat is not synced: leave the "Saved" line as it is**, so that the next
-Claude Code session sees what is missing. Offer the export of the workbook, and of the Draft when
-there is one, and say: "In Claude Code, say `Sync my article` with this doc's link."
+**A step set to Done in chat is not synced: leave the "Saved" line, the scoreboard and its date as
+they are**, so that the next Claude Code session sees what is missing. Offer the export of the
+workbook, and of the Draft when there is one, and say: "In Claude Code, say `Sync my article` with
+this doc's link."
 
 Save each answer of the lessons as a row of the Feedback table, so that the next sync can add it to
 `LESSONS.md`.

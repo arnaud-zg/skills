@@ -42,7 +42,8 @@ correction between the box and its Next link:
   after an OK: the quest grade is counted from it.
 
 Then set the writing quests to **In review**, [change the instructions](workbook.md#link-it) to the
-review ones, and [update the scoreboard](scoreboard.md).
+review ones, and [update the scoreboard](scoreboard.md). **Every box has a grade line**: without
+one, the script stops rather than guess.
 
 ## Review
 

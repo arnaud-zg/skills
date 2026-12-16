@@ -27,10 +27,9 @@ that holds this file.
    the link again. "Sync my article": [sync](save.md).
 3. **An idea**: run the pre-flight, then the interview.
 
-Then run the steps one by one. Do yours without waiting to be asked, and stop only when it is the
-person's turn. End every step the same way: check its "Done when",
-[mark it done](workbook.md#mark-a-step-done), [sync](save.md), and say the **one** next action, with
-its link.
+Then run the steps one by one, and stop only when it is the person's turn. End every step the same
+way: check its "Done when", [mark it done](workbook.md#mark-a-step-done), [sync](save.md), and say
+the **one** next action, with its link.
 
 ## Rules for every phase
 
@@ -39,11 +38,11 @@ its link.
 - **The doc holds the state**, never only the conversation: they switch between chat and Claude
   Code.
 - **Change the workbook, never the Draft tab**: the draft is generated from it.
-- **Show, don't tell.** Status is big, coloured and short. In chat: the result, then one link.
+- **Show, don't tell.** In chat: the result, then one link. A script counts every number.
 - **One short question at a time**, above all in voice: they may be walking or running.
 - **Challenge, don't guide.** When they can't answer, ask from another angle, with a concrete
   scenario from their own material.
-- **Protect ownership.** They write first. Corrections use their words, and wait for their OK.
+- **Protect ownership.** They write first. Corrections wait for their OK.
 - **Flag contradictions and vague claims.** Ask for the real number and its source, or label it an
   estimate. Name a person or a private project only with their yes.
 
@@ -82,6 +81,7 @@ Start as soon as the last box is accepted, without waiting to be asked:
 1. [Write the linking text](draft.md) in the workbook, then generate the **Draft** tab.
 2. [Make the visuals](visuals.md) while they read it aloud.
 3. [Take their feedback](feedback.md), and repeat until they say they are satisfied.
+4. [Review and challenge](review.md) until it is ready to publish.
 
 ## 6. Lessons
 

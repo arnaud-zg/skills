@@ -17,7 +17,11 @@ section 7, **Linking text**: the whole article in order, by the blueprint's sect
 
 Most of that wait was the same setup, run again for each test.
 
+**Review:** To review
+
 [Prompt A: table]
+
+**Review:** To review
 
 [Visual: the feedback loop]
 ```
@@ -29,10 +33,13 @@ Most of that wait was the same setup, run again for each test.
 - **A line in brackets stands for what another section holds**: an accepted passage, the numbers of
   a paste zone with how to show them, or a picture with its caption. Never copy it here, so that
   each text has one home.
+- **Each paragraph, list and table you write has its own `**Review:**` line under it**, a dropdown
+  like the quest boxes: To review, OK, Not OK. It starts on To review, and
+  [only they set OK](review.md#what-counts-as-reviewed). Headings and captions follow their passage.
 - Put what they must check in section 6, Still to verify.
 
-An older workbook has no such section? Add it at the end, from the [template](template.md). A draft
-already exists? Copy its linking text there first.
+An older workbook has no such section, or no Review lines?
+[Upgrade it](review.md#upgrade-an-older-workbook).
 
 ## Where facts come from
 
@@ -57,11 +64,11 @@ already exists? Copy its linking text there first.
    - each picture and its caption from section 4, or `[Image to add: <what it shows>]` until there
      is one. Waiting for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again
      first.
-4. **Highlight every paragraph, bullet and caption you wrote**, and each accepted passage that a
-   Feedback row says you rewrote. No highlight available? Start each with `[Claude]`. Once Read
-   aloud is Done, highlight nothing.
+4. **Highlight every passage whose review is not OK**, and each accepted passage that a Feedback row
+   says you rewrote. No highlight available? Start each with `[Claude]`. Never copy a Review line.
+   For the final version, highlight nothing.
 5. Read the tab once against the workbook: the text is the same, and nothing is missing.
-6. Update the [scoreboard](scoreboard.md): the words and the reading time have changed.
+6. Save both tabs and update the [scoreboard](scoreboard.md): its numbers have changed.
 
 Generating again may replace only the blocks that differ. The result is the same: no sentence lives
 in the Draft tab alone.
@@ -71,12 +78,10 @@ in the Draft tab alone.
 After the first draft, set its step to Done and link the status line to the Draft tab. Then say it
 in one short message, with that link:
 
-- **What is yours**: the highlighted text, and also the headings, tables and code, which carry no
-  highlight.
+- **What is Claude's**: the highlighted text, until they pick OK under it in the Linking text.
 - **What to check**, as a short list: passages that contradict each other, numbers that are weak or
   uncertain, and the word count with its verdict. **Never pad to reach a level.**
 - **What to do**: read it aloud, then tell you all they think, in any order, as one long message if
-  they like. You make every change. "I am satisfied" ends the loop, and means the highlighted lines
-  are theirs too.
+  they like. You make every change. "I am satisfied" ends the reading; it approves no passage.
 
 While they read, [make the visuals](visuals.md). Then [take their feedback](feedback.md).

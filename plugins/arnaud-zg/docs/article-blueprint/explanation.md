@@ -41,7 +41,7 @@ analogies and takeaways stay in everyday words, and the details wait for the exa
 
 You read an article aloud from top to bottom, with no grades or boxes in the way. The workbook stays
 next to it, so you can check any line against what you wrote. The highlights show which lines still
-need your yes.
+need your OK.
 
 ## The draft is generated, never edited
 
@@ -61,11 +61,19 @@ is kept in your words, so you can check that none was lost. A remark on one pass
 passage; a remark on the writing becomes a rule, so you do not repeat it in the next article. Only
 you can say the article is ready.
 
+## An OK is worth something only passage by passage
+
+After one reading, "looks good" is easy to say about lines you would never write. So at least 60% of
+the words must be yours or carry your OK, and Claude asks a question that tests each passage instead
+of asking if it is fine. The share says who checked the text, not how good it is. You can still
+publish below it: the workbook only keeps your reason.
+
 ## Status is a picture
 
 Coming back to a long page, you want to know: is it good enough, how far along is it, and is it long
-enough? Four big coloured boxes say so before you read a word. The length has levels rather than one
-goal, because a shorter article can be good enough. It informs you, and is never a reason to pad.
+enough? One level and five big coloured boxes say so before you read a word. The length has levels
+rather than one goal, because a shorter article can be good enough. It informs you, and is never a
+reason to pad.
 
 ## The workbook never changes shape
 

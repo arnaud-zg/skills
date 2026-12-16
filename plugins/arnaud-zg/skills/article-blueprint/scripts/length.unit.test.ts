@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { countWords, lengthArgument, minutes, parseLength, verdict } from "./length.mjs";
+import { countWords, minutes, parseLength, verdict } from "./length.mjs";
 
 describe("given the blueprint's Length line", () => {
   test.each([
@@ -18,13 +18,6 @@ describe("given the blueprint's Length line", () => {
     "when it says %j, then there is no length rather than a wrong one",
     (line) => expect(parseLength(line)).toBeUndefined(),
   );
-
-  test("when it is passed to the scoreboard, then no level is lost", () => {
-    expect(lengthArgument({ ok: 1500, great: 3000, most: 4000 })).toBe(
-      "--length 3000-4000 --ok 1500",
-    );
-    expect(lengthArgument({ ok: 400, great: 800 })).toBe("--length 800 --ok 400");
-  });
 });
 
 describe("given an article", () => {
@@ -39,6 +32,7 @@ describe("given an article", () => {
       2,
     ],
     ["a placeholder", "\\[Image to add: the loop, from a repo\\]\n\nText.\n", 1],
+    ["a placeholder of an older export", "&#91;Image: cover photo. A loop.]\n\nText.\n", 1],
     ["a link's address", "See [the docs](https://example.com/a-b) or https://example.com.\n", 4],
     ["lists and quotes, without their marks", "1. One\n2. Two\n\n- Three\n\n> Four\n", 4],
     ["tags and escapes", '<img alt="a b > c" src="x.png"> a \\< b&nbsp;c <br>\n', 3],

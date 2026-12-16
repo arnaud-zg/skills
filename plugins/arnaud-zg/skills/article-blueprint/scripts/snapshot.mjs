@@ -10,15 +10,17 @@
 // One doc has a workbook tab and a Draft tab, and an export is named "<doc> – <tab>.md": the article
 // is read from the Draft tab only, and the workbook never is.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
-// workbook. With none it only reports. The scoreboard's line counts the words of the saved article.md,
-// so save the workbook first, then the Draft tab: the last line printed is the right one. Exit 0 when it holds, 1 when a paste zone is not valid JSON
-// (nothing is written), 2 when there is no export to read. Node only, no dependencies.
+// workbook. With none it only reports. Then it says the level and the first thing missing to publish,
+// from the two saved files: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
+// a paste zone is not valid JSON (nothing is written), 2 when there is no export to read. Node only,
+// no dependencies.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { countWords, lengthArgument, shown } from "./length.mjs";
-import { isDone, parseWorkbook, PASS_MARK, score, SECTIONS } from "./workbook.mjs";
+import { readArticle, Unreadable } from "./article.mjs";
+import { countWords, shown } from "./length.mjs";
+import { isDone, parseWorkbook, PASS_MARK, SECTIONS } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -125,29 +127,20 @@ function save(name, content) {
   console.info(`✓ saved ${path}`);
 }
 
-/** @param {string} name */
-function saved(name) {
-  const path = folder && join(folder, name);
-  return path && existsSync(path) ? readFileSync(path, "utf8") : undefined;
-}
-
-/**
- * Prints the arguments of scoreboard.mjs.
- * @param {import("./workbook.mjs").Workbook} plan @param {string} [article]
- */
-function scoreboard(plan, article) {
-  const now = score(plan);
-  if (!now.steps) return;
-  const exam =
-    now.grade === undefined ? "" : ` --grade ${now.grade} --pass ${now.passing}/${now.boxes}`;
-  const pending = now.pending === undefined ? "" : ` --pending ${now.pending}`;
-  const words = article === undefined ? "" : ` --words ${countWords(article)}`;
-  const length = plan.length ? ` ${lengthArgument(plan.length)}` : "";
-  if (!length) console.info('! length: none such as "3,000-4,000 words" in the blueprint');
-  if (!words && plan.steps.some((step) => /full draft/i.test(step.name) && isDone(step))) {
-    console.info("! words: the draft is not counted → save the Draft tab in the article folder");
+/** Prints where the saved article stands, or the line that keeps its numbers from being read. */
+async function numbers() {
+  if (!folder) return;
+  try {
+    const { level, publish, warnings } = await readArticle(folder);
+    console.info(`Level: ${level.line}`);
+    console.info(`Ready to publish: ${publish.ready ? "yes" : `no, ${publish.missing[0].fix}`}`);
+    for (const warning of warnings.filter((one) => !one.startsWith("layout"))) {
+      console.info(`! ${warning}`);
+    }
+  } catch (error) {
+    if (!(error instanceof Unreadable)) throw error;
+    console.info(`! numbers: ${error.message}`);
   }
-  console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}${pending}${words}${length}`);
 }
 
 const filled = zones.filter((zone) => zone.state === "filled");
@@ -183,12 +176,11 @@ if (values.as === "workbook") {
       `! grade: no estimate beside the OK of ${names} → counted as ${PASS_MARK} at least`,
     );
   }
-  scoreboard(workbook, saved("article.md"));
+  await numbers();
   const next = steps.find((step) => !isDone(step));
   if (next) console.info(`Next step: ${next.name} (${next.state})`);
   else if (steps.length) console.info("Next step: none, all are done");
 } else {
   console.info(`Words: ${shown(countWords(text))}`);
-  const plan = saved("workbook.md");
-  if (plan) scoreboard(parseWorkbook(plan), text);
+  if (folder && existsSync(join(folder, "workbook.md"))) await numbers();
 }

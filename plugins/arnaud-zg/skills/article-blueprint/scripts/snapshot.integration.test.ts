@@ -157,7 +157,7 @@ test("given --as article and the workbook's markdown, then it asks for the Draft
   expect(existsSync(article)).toBe(false);
 });
 
-test("given a reviewed workbook, then it lists the Not OK boxes with their note, the ones not reviewed, and the scoreboard's values", () => {
+test("given a reviewed workbook, then it lists the Not OK boxes with their note, and the ones not reviewed", () => {
   const graded = (review: string) =>
     `**Your grade: 6/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** ${review}\n\n> Wait.`;
   const reviewed = TEMPLATE.replace(
@@ -168,10 +168,9 @@ test("given a reviewed workbook, then it lists the Not OK boxes with their note,
   expect(stdout).toContain("Boxes to fill: none");
   expect(stdout).toContain("Not OK: Quest 1 (too formal)");
   expect(stdout).toContain("Not reviewed yet: Example openers");
-  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2 --pending 7.5");
 });
 
-test("given a passed exam whose OKs kept no estimate, then the grade is a pass and the boxes are named", () => {
+test("given a passed exam whose OKs kept no estimate, then the boxes are named", () => {
   const passed = (own: number) =>
     `**Your grade: ${own}/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** OK Round 2, shorter.\n\n> Wait.`;
   const text = TEMPLATE.replace("> Write here.", passed(3)).replace(
@@ -179,23 +178,23 @@ test("given a passed exam whose OKs kept no estimate, then the grade is a pass a
     passed(5),
   );
   const { stdout } = snapshot(file("doc.md", text));
-  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 8 --pass 2/2\n");
   expect(stdout).toContain("no estimate beside the OK of Quest 1, Example openers");
 });
 
-test("given a workbook with its length and a saved draft, then the scoreboard's line counts the draft's words", () => {
+test("given the workbook, then the draft, then each one ends on the level and the first thing missing to publish", () => {
   const planned = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
   const before = snapshot(file("doc.md", planned), article).stdout;
-  expect(before).toContain("Scoreboard: --done 1/10 --length 3000-4000 --ok 1500\n");
-  const draft = file("draft.md", "# Trains\n\nI waited.\n\n```sh\nnot counted\n```\n");
-  const line = "Scoreboard: --done 1/10 --words 3 --length 3000-4000 --ok 1500\n";
-  expect(snapshot(draft, article, "--as", "article").stdout).toContain(line);
-  expect(snapshot(file("doc.md", planned), article).stdout).toContain(line);
+  expect(before).toContain("Level: 🥚 Draft ▱▱▱▱ 0/4 · next: Quest grade");
+  const draft = file("draft.md", "# Trains\n\nI waited.\n");
+  const { stdout } = snapshot(draft, article, "--as", "article");
+  expect(stdout).toContain("Words: 3\n");
+  expect(stdout).toContain("Ready to publish: no, ");
+  expect(stdout).toContain('! in the draft, but not in the workbook: "I waited."');
 });
 
-test("given a finished draft that is not saved, then it says the words are not counted", () => {
-  const drafted = TEMPLATE.replace(/To do( *\| 7\.)/, "Done$1");
-  const { stdout } = snapshot(file("doc.md", drafted));
-  expect(stdout).toContain("! words:");
-  expect(stdout).toContain("! length:");
+test("given a line the numbers need that cannot be read, then it still saves, and names the line", () => {
+  const { status, stdout } = snapshot(file("doc.md", TEMPLATE), article);
+  expect(status).toBe(0);
+  expect(saved("workbook.md")).toBe(TEMPLATE);
+  expect(stdout).toContain("! numbers: no length on the blueprint's line");
 });

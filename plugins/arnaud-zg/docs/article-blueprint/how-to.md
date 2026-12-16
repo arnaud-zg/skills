@@ -13,6 +13,7 @@ Start with the [Tutorial](tutorial.md).
 - [Sync an article](#sync-an-article)
 - [Go through the exam](#go-through-the-exam)
 - [Read the draft aloud](#read-the-draft-aloud)
+- [Get it ready to publish](#get-it-ready-to-publish)
 - [Sign the main picture](#sign-the-main-picture)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
@@ -79,7 +80,7 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 ## Read the draft aloud
 
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
-   there word for word. Every paragraph and bullet Claude wrote is highlighted.
+   there word for word. The passages Claude wrote are highlighted until you pick OK for them.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
    scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
 3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
@@ -94,10 +95,24 @@ and when. To save without Claude Code, ask for the markdown export in chat.
    article changes that passage in the workbook. A point about how Claude writes becomes a rule for
    all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
    generates the draft again.
-6. Read again, and repeat as many times as you need. The passages Claude wrote stay highlighted.
-7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
-   **Done**, and "Save and publish" turns **Ready**.
-8. Say "Save the final version": the Draft tab becomes `article.md`.
+6. Read again, and repeat as many times as you need.
+7. Say "I am satisfied" once nothing is left to change. The step turns **Done**.
+
+## Get it ready to publish
+
+1. Claude shows the passages you have not reviewed, the ones that matter most first, and asks one
+   question about each: "When was that not true?"
+2. Agree? Pick **OK** under that passage, in section 7. Would you say it another way? Say it: Claude
+   puts your words in and fixes only the English. Don't believe it? Claude cuts it. Only you pick
+   OK, and a change after an OK asks for a new one.
+3. Stop when the scoreboard shows 60%, or go on to 70%.
+4. Once every [rule to publish](reference.md#ready-to-publish) holds, "Save and publish" turns
+   **Ready**. Until then, Claude gives you the shortest fix first. Want to publish anyway? Say why,
+   and Claude writes your decision in section 6.
+5. Say "Save the final version": the Draft tab becomes `article.md`.
+
+**A workbook from an earlier version?** Say "Continue this workbook" in Claude Code. Claude adds the
+To review, OK, Not OK dropdowns under its passages, and the few missing lines. Nothing else moves.
 
 ## Sign the main picture
 

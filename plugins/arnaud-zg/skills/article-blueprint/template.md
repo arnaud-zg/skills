@@ -15,7 +15,10 @@ Follow the **Next** links. Claude does the rest.
 
 **Saved in the articles repo:** nothing yet.
 
-<the scoreboard: four big boxes, quest grade, article progress, words and reading time>
+**Numbers counted:** not yet. A script counts them at each sync in Claude Code.
+
+<the scoreboard: the level, then quest grade, article progress, words, reading time and
+human-checked>
 
 | Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
 | --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -38,6 +41,7 @@ Follow the **Next** links. Claude does the rest.
 - **Platform:** <platform, and what it allows>
 - **Audience:** <who it is for, and who it is not for>
 - **Length:** <low>-<high> words (OK from <half of low>)
+- **Human-checked:** ready from 60%, great from 70%
 - **Pictures signed:** <GitHub login, on the main picture>
 - **Voice:** <tone, I or we>
 - **Core line (yours):** <the one sentence they would say to a friend>
@@ -120,13 +124,17 @@ Output ONLY this JSON:
 
 ## 6. Still to verify
 
+- **Numbers have a source or say estimate:** To check
+- **Example pictures match their repos:** To check
+- **Publish anyway:** No
 - <a claim still labelled an estimate, an impression or a Claude suggestion>
 
 ---
 
 ## 7. Linking text
 
-The whole article in order. Claude writes it here, and the Draft tab is generated from it.
+The whole article in order. Claude writes it here, and the Draft tab is generated from it. Under
+each passage, pick OK only if you would say it yourself.
 
 Nothing yet.
 

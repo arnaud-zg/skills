@@ -153,7 +153,7 @@ describe("the examples the docs show", () => {
 
   test("given article-blueprint/workbook.md, then its quest and its prompt hold every field of the template, and are left to fill", () => {
     const fields = (text: string, kind: string) => {
-      const block = text.split(/^### /m).find((part) => part.startsWith(`${kind} `)) ?? "";
+      const block = text.split(/^#{2,3} /m).find((part) => part.startsWith(`${kind} `)) ?? "";
       return [...block.matchAll(/\*\*([^*]+?)[:.]\*\*/g)].map((match) => match[1]);
     };
     const template = readFileSync(path.join(SKILLS, "article-blueprint", "template.md"), "utf8");
