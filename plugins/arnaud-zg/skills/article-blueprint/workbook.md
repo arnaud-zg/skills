@@ -1,42 +1,102 @@
 # The workbook
 
-**One Claude Doc the person can finish alone, in this order.** Use their words from the interview,
-and leave every box and paste zone empty.
+**Every new workbook is one Claude Doc built from [template.md](template.md), and from nothing
+else.** Same format each time: the person jumps from link to link without thinking, and the scripts
+can read it.
 
-1. **Plan**: the steps, each with a time that fits the time box and a "done when".
-2. **Blueprint**: title, platform, audience, length, voice, and the order of the sections.
-3. **What you said**: their own words, sorted by section.
-4. **Writing quests**: one for each key sentence or passage they must write.
-5. **Visuals**: for each one, what it shows, its format, and the platform's limits.
-6. **Measurement prompts**: one for each number the article needs.
-7. **To verify**: every claim still labelled an estimate, an impression or a Claude suggestion.
+## Build it
 
-## A writing quest
+1. Copy the template into a new Claude Doc in the same order, with their words from the interview.
+   Leave no `<placeholder>` behind, and keep every instruction as short as it is.
+2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the nine `##` headings,
+   the five columns, "Quest N", "Example openers", "Your answer.", "Write here.", "Paste zone:
+   Prompt X output (JSON)", "Paste here." and "Next:".
+3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
+   Pre-flight starts on Done: it passed before the workbook existed. "Save and publish" has its own
+   dropdown with only two: **Not ready**, where it starts, and **Ready**. The Feedback table starts
+   empty; its "About" dropdown holds **This article** and **How Claude writes**.
+4. Make the times add up to the time box, and the quest timers to the time of their step.
+5. **Check that each pass bar can be met**, against the quest's constraint and material. "12 words
+   per bullet" and "one bullet is your core line, word for word" clash when that line has 17.
+6. Repeat the block of Quest 1 for each key passage they must write. Repeat the block of Prompt A,
+   with the next letter, for each number the article needs. A prompt that makes a visual has no
+   paste zone.
+7. Leave every box and paste zone on its placeholder. Never fill one for them.
+8. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
+   under the "Saved" line.
 
-```markdown
-### Quest <n>: <the passage to write>
+9. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
+   OK is half of its low end. Say once that these are editorial defaults, theirs to change on that
+   line.
 
-- **Raw material**: <their words from the interview>
-- **Mission**: <what the passage must do for the reader>
-- **Constraint**: <one limit, such as "3 sentences, no jargon">
-- **Timer**: <minutes>
-- **Pass bar**: <what the exam checks, answerable by yes or no>
+An older workbook keeps its own layout. Do not rebuild it; read it as it is, and only add the two
+lines under its status line if they are missing.
 
-**Your answer**:
-```
+## Resume
 
-## A measurement prompt
+The person moves between Claude chat and Claude Code, and comes back days later. So **everything a
+new session needs is in the doc**: the statuses, the status line, the Feedback table, the Linking
+text and the pictures. Never leave a decision or an open question only in the conversation.
 
-The person runs it where the data lives, and pastes the result back.
+`Use article-blueprint. Continue this workbook: <link>` works in both:
 
-```markdown
-### Measure <n>: <the question the number answers>
+1. Read the whole doc. The "How Claude writes" rows of the Feedback table are your standing rules.
+2. Say in one line where things stand: "6 of 10 steps done, next is reading the draft aloud."
+3. **In Claude Code, is a done step missing from the "Saved" line?** [Sync](save.md) first.
+4. A visual waits for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again.
+5. Go on from the status line. Never redo a finished step. A Feedback row with no "What Claude did"
+   is yours to finish first. The status line and the dropdowns disagree? The dropdowns win: fix the
+   line.
 
-- **Prompt**: <what to count, from which data, over which period, what to leave out for privacy, and
-  to say "not measured" rather than guess>
-- **Output**: only JSON in this shape: <the exact fields, with the source and the period>
-- **Shown as**: <the table or chart>
-- **Pass bar**: <valid JSON, every field filled or "not measured">
+## Link it
 
-**Paste here**:
-```
+A link inside the doc is `[text](#<heading id>)`. The ids come from the reply to the write that made
+the headings, or from an outline read: so write the headings first, then set the links, and replace
+every `#` link of the template, which only stands for its heading.
+
+- **Under each box**: `**Next:**` and the next quest, by its number and title. The last quest links
+  to Example openers, and Example openers gives the words to say for the exam.
+- **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
+- **On the status line**: `**Next:**` and a link to the next thing to do, true after every change.
+
+A link to another tab, such as [Draft](draft.md), is a mention of that tab, by the connector's guide
+on tabs.
+
+The instructions follow the phase. Change all three at once. The words to say go under the last box,
+and from the read-aloud step on, in the step's row:
+
+| Phase      | Status line links to      | The step's row says                                            | Words to say             |
+| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------------ |
+| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook`      |
+| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`               |
+| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`         |
+| Publish    | the Draft tab             | Save the final version, publish it, then give Claude its link. | `Save the final version` |
+| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers            |
+
+## Write while they write
+
+The person edits the doc while you work, and another session may have changed it since.
+
+- **Read again before each write**, only what changed since your last read, and send the guards the
+  connector asks for. A write refused because a block changed: read that block, and their edit wins.
+- **Never touch text inside their boxes.** Add around it.
+- **A link inside a sentence takes two operations**: replace the words as plain text, then format
+  them as a link. A whole new line can carry its link.
+- **Group the changes of one step in one call**, so they never see half of it.
+- A table cell holds paragraphs and lists only: no heading, so no large text.
+
+## Mark a step done
+
+1. Check its "Done when" yourself: read the box, the zone or the commit. If it is not met, say what
+   is left and leave the row as it is.
+2. Set that row's dropdown. Pick the option by its **name**, read from the doc: the order of the
+   options differs between workbooks. If the write is refused because the doc changed, read the row
+   again: their edit wins.
+3. Update the status line: the count, the minutes left and the Next link. Update the
+   [scoreboard](scoreboard.md) with it, each time a step changes, In review included.
+4. **"Save and publish" has no Done.** It goes to Ready
+   [when they say they are satisfied](feedback.md#when-they-say-they-are-satisfied), and that is not
+   finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from then on
+   it counts as a done step.
+5. [Sync](save.md) the articles repo. In chat, leave the "Saved" line as it is.
+6. Say the next action, one only: what you do now, or what the person does, with its link.

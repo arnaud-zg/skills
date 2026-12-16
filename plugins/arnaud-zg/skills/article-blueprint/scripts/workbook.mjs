@@ -1,0 +1,244 @@
+// Reads a workbook exported as markdown. The headings, columns and labels below are the ones
+// `template.md` uses: the two share one contract, and workbook.unit.test.ts runs this on the
+// template so that neither can change alone.
+
+import { parseLength } from "./length.mjs";
+
+export const SECTIONS = [
+  "0. Game plan",
+  "1. Article blueprint",
+  "2. What you said, section by section",
+  "3. Writing quests",
+  "4. Visuals",
+  "5. Prompts to run",
+  "6. Still to verify",
+  "7. Linking text",
+  "8. Feedback",
+];
+export const COLUMNS = ["Done?", "Step", "Time", "Exactly what to do", "Done when"];
+export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
+// "Save and publish" is ready or not. It counts as done once its "Done when" starts with "Live:".
+export const RELEASES = /** @type {const} */ (["Not ready", "Ready"]);
+export const REVIEWS = /** @type {const} */ (["To review", "OK", "Not OK"]);
+export const PASS_MARK = 8;
+
+const RELEASE = /save and publish/i;
+const LIVE = /^\W*Live:/;
+const QUEST = /^### (Quest \d+|Example openers)/;
+const MINUTES = /\((\d+) min\)\s*$/;
+const ANSWER = /^\*\*Your answer\.\*\*/;
+const EMPTY_BOX = /^(Example \d+: )?write here\.$/i;
+const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
+const EMPTY_ZONE = "Paste here.";
+const LENGTH = /^[-*] \*\*Length:\*\*(.*)$/;
+const FENCE = /^(`{3,}|~{3,})/;
+// What the exam adds around a box: exam.md spells both labels.
+const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
+const ESTIMATE = /·?\s*(\d+(?:\.\d+)?)\/10 if accepted/;
+const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
+// What closes a quest: its "Next" link, a heading or a rule. A correction closes the box too.
+const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
+
+/**
+ * @typedef {{ name: string, state: string, live?: boolean }} Step
+ * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
+ * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[], length?: import("./length.mjs").Length }} Workbook
+ */
+
+/** @type {Record<string, string>} */
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+/**
+ * Undoes the export's escaping in one pass. `\"` stays: it belongs to the JSON.
+ * @param {string} text
+ */
+const unescape = (text) =>
+  text.replace(
+    /\\([!#-/:-@[-`{-~])|&#(\d+);|&#x([\da-f]+);|&(amp|lt|gt|quot|apos|nbsp);/gi,
+    (_, mark, decimal, hex, name) =>
+      mark ??
+      (name
+        ? ENTITIES[name.toLowerCase()]
+        : String.fromCodePoint(decimal ? Number(decimal) : parseInt(hex, 16))),
+  );
+
+/** @param {string} row */
+const cells = (row) =>
+  row
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((cell) => cell.trim());
+
+/**
+ * The lines of text in the box under a label, quoted, in a code block or plain.
+ * @param {string[]} lines @param {number} label
+ */
+function box(lines, label) {
+  const content = [];
+  let fence = "";
+  for (const line of lines.slice(label + 1)) {
+    const mark = FENCE.exec(line)?.[1];
+    if (fence) {
+      if (mark?.startsWith(fence)) fence = "";
+      else content.push(line);
+    } else if (mark) fence = mark;
+    else if (END.test(line) || CORRECTED.test(line)) break;
+    else if (GRADE.test(line)) continue;
+    else content.push(unescape(line.replace(/^> ?/, "")));
+  }
+  return content.map((line) => line.trim()).filter(Boolean);
+}
+
+/**
+ * What the exam wrote around the box under a label.
+ * @param {string[]} lines @param {number} label
+ */
+function exam(lines, label) {
+  const rest = lines.slice(label + 1);
+  const end = rest.findIndex((line) => END.test(line));
+  const around = end < 0 ? rest : rest.slice(0, end);
+  /** @param {RegExp} mark */
+  const read = (mark) => around.map((line) => mark.exec(line)?.[1]).find(Boolean);
+  const grade = read(GRADE);
+  const corrected = read(CORRECTED)?.trim();
+  // The person may write a note on the same line, after the dropdown.
+  const estimate = ESTIMATE.exec(corrected ?? "")?.[1];
+  const line = corrected?.replace(ESTIMATE, " ").trim();
+  const review = REVIEWS.find((known) => line?.startsWith(known)) ?? line;
+  return {
+    grade: grade === undefined ? undefined : Number(grade),
+    review,
+    estimate: estimate === undefined ? undefined : Number(estimate),
+    note: line?.slice(review?.length).replace(/^[\s·:,-]+/, "") || undefined,
+  };
+}
+
+/**
+ * Whether a step needs nothing more: Ready says the article may go out, not that it is out.
+ * @param {Step} step
+ */
+export const isDone = ({ state, live }) => state === "Done" || (state === "Ready" && live === true);
+
+/**
+ * The scoreboard's numbers. A box counts for its own grade until its correction is OK, then for
+ * that correction's estimate. An OK whose estimate is gone counts for the pass mark at least: the
+ * grade above the box is the one of the old text. `pending` is the average if every correction To
+ * review became OK.
+ * @param {Pick<Workbook, "steps" | "quests">} workbook
+ */
+export function score({ steps, quests }) {
+  const graded = quests.filter((quest) => quest.grade !== undefined);
+  /** @param {string[]} accepted */
+  const average = (accepted) => {
+    const total = graded.reduce((sum, { grade = 0, review = "", estimate }) => {
+      const floor = review === "OK" ? Math.max(grade, PASS_MARK) : grade;
+      return sum + (accepted.includes(review) ? (estimate ?? floor) : grade);
+    }, 0);
+    return graded.length ? Math.round((total / graded.length) * 10) / 10 : undefined;
+  };
+  const waiting = graded.some(
+    ({ review, estimate }) => review === "To review" && estimate !== undefined,
+  );
+  return {
+    grade: average(["OK"]),
+    pending: waiting ? average(["OK", "To review"]) : undefined,
+    passing: quests.filter(({ grade = 0, review }) => grade >= PASS_MARK || review === "OK").length,
+    boxes: quests.length,
+    done: steps.filter(isDone).length,
+    steps: steps.length,
+  };
+}
+
+/** @param {string} prompt @param {string[]} content @returns {Zone} */
+function zone(prompt, content) {
+  // A terminal wraps long strings when they are copied, so a line break is a space again.
+  const text = content.join(" ");
+  if (!text || text === EMPTY_ZONE) return { prompt, state: "empty" };
+  try {
+    return { prompt, state: "filled", json: JSON.parse(text) };
+  } catch (error) {
+    return { prompt, state: "invalid", error: /** @type {Error} */ (error).message };
+  }
+}
+
+/** @param {string} text @returns {Workbook} */
+export function parseWorkbook(text) {
+  const lines = text.split(/\r?\n/);
+  /** @type {Workbook} */
+  const found = { steps: [], quests: [], zones: [], layout: [] };
+  /** @type {string[]} */
+  const headings = [];
+  let quest = "";
+  let questMinutes = 0;
+  let stepMinutes = 0;
+  let table = false;
+  let columns = false;
+  let fence = "";
+
+  lines.forEach((line, at) => {
+    const mark = FENCE.exec(line)?.[1];
+    if (fence) {
+      if (mark?.startsWith(fence)) fence = "";
+      return;
+    }
+    if (mark) {
+      fence = mark;
+      return;
+    }
+    const length = LENGTH.exec(line)?.[1];
+    if (length) found.length ??= parseLength(unescape(length));
+    if (line.startsWith("## ")) headings.push(line.slice(3).trim());
+    if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
+    if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);
+
+    if (!line.startsWith("|")) table = false;
+    else if (table) {
+      const [state, name, time, , doneWhen = ""] = cells(line);
+      if (!/^:?-+:?$/.test(state)) {
+        const release = RELEASE.test(name);
+        found.steps.push(release ? { name, state, live: LIVE.test(doneWhen) } : { name, state });
+        if (/writing quests/i.test(name)) stepMinutes = parseInt(time, 10) || 0;
+        const states = release ? RELEASES : STATES;
+        if (!states.some((known) => known === state)) {
+          found.layout.push(`"${name}" is "${state}", not ${states.join(", ")}`);
+        }
+      }
+    } else if (cells(line).join("|") === COLUMNS.join("|")) table = columns = true;
+
+    if (quest && ANSWER.test(line)) {
+      const answer = box(lines, at);
+      const filled = answer.length > 0 && !answer.some((part) => EMPTY_BOX.test(part));
+      const marks = exam(lines, at);
+      const { review } = marks;
+      found.quests.push({ name: quest, filled, ...marks });
+      if (review !== undefined && !REVIEWS.some((known) => known === review)) {
+        found.layout.push(`the review of ${quest} is "${review}", not ${REVIEWS.join(", ")}`);
+      }
+    }
+    const prompt = ZONE.exec(line)?.[1];
+    if (prompt) found.zones.push(zone(prompt, box(lines, at)));
+  });
+
+  const missing = SECTIONS.filter((section) => !headings.includes(section));
+  found.layout.push(...missing.map((section) => `no "## ${section}" heading`));
+  const known = headings.filter((heading) => SECTIONS.includes(heading));
+  if (!missing.length && known.join() !== SECTIONS.join()) {
+    found.layout.push("the sections are repeated or out of order");
+  }
+  if (stepMinutes && questMinutes > stepMinutes) {
+    found.layout.push(`the quests take ${questMinutes} min, but their step gives ${stepMinutes}`);
+  }
+  if (!columns) found.layout.push(`no table with the columns ${COLUMNS.join(" | ")}`);
+
+  const seen = new Set();
+  for (const one of found.zones) {
+    if (seen.has(one.prompt)) {
+      one.state = "invalid";
+      one.error = "two paste zones carry this letter";
+    }
+    seen.add(one.prompt);
+  }
+  return found;
+}

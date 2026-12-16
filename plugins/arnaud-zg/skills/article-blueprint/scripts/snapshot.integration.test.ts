@@ -1,0 +1,201 @@
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, expect, test } from "vitest";
+
+// The script as a person runs it, on exports written to a temporary folder. The docs are invented.
+
+const SNAPSHOT = path.join(import.meta.dirname, "snapshot.mjs");
+const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
+const FILLED = TEMPLATE.replace("> Paste here.", '> {\n>\n> &#32;&#32;"cold\\_starts": 4\n>\n> }');
+
+let home: string;
+let article: string;
+beforeEach(() => {
+  home = mkdtempSync(path.join(os.tmpdir(), "article-snapshot-"));
+  article = path.join(home, "articles", "2030-01-trains");
+});
+afterEach(() => rmSync(home, { recursive: true, force: true }));
+
+function snapshot(...args: string[]) {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [SNAPSHOT, ...args], {
+    encoding: "utf8",
+  });
+  return { status, stdout, stderr };
+}
+
+function file(name: string, text: string) {
+  const full = path.join(home, name);
+  mkdirSync(path.dirname(full), { recursive: true });
+  writeFileSync(full, text);
+  return full;
+}
+
+/** What the connector answers to a markdown export. */
+const result = (text: string, doc = "DocOne", bytes = Buffer.byteLength(text)) =>
+  JSON.stringify({
+    verdict: "allow",
+    data: { format: "markdown", bytes, bytes_b64: Buffer.from(text).toString("base64") },
+    frame: { slug: doc, url: `https://claude.ai/artifact/${doc}` },
+  });
+
+/** The same, named after its tab the way the connector names it. */
+const tabResult = (text: string, tab: string) =>
+  result(text).replace(
+    '"format":"markdown"',
+    `"name":"Trains: \\"why\\" – ${tab}.md","mime":"text/markdown","format":"markdown"`,
+  );
+
+const transcript = (...results: string[]) =>
+  results
+    .map((text) =>
+      JSON.stringify({ message: { content: [{ type: "tool_result", content: text }] } }),
+    )
+    .join("\n");
+
+const saved = (name: string) => readFileSync(path.join(article, name), "utf8");
+
+test("given the connector's result in a file, then it saves the exact markdown and the pasted JSON, and names the next step", () => {
+  const { status, stdout } = snapshot(file("result.json", result(FILLED)), article);
+  expect(status).toBe(0);
+  expect(saved("workbook.md")).toBe(FILLED);
+  expect(JSON.parse(saved("data/prompt-a.json"))).toEqual({ cold_starts: 4 });
+  expect(stdout).toContain("Paste zones to fill: none");
+  expect(stdout).toContain("Next step: 2. First snapshot (To do)");
+});
+
+test("given a folder of transcripts with exports of two docs, then it saves the last export of the doc asked for", () => {
+  file("log/a.jsonl", transcript(result("old"), result(TEMPLATE), result("other", "DocTwo")));
+  const link = "https://claude.ai/artifact/DocOne#tab";
+  expect(snapshot(path.join(home, "log"), article, "--doc", link).status).toBe(0);
+  expect(saved("workbook.md")).toBe(TEMPLATE);
+  expect(existsSync(path.join(article, "data"))).toBe(false);
+});
+
+test("given a transcript and no doc, then it asks for the link rather than guess", () => {
+  const { status, stderr } = snapshot(file("a.jsonl", transcript(result(TEMPLATE))), article);
+  expect(status).toBe(2);
+  expect(stderr).toContain("--doc");
+});
+
+test("given a paste zone that is not JSON, then it names the prompt and writes nothing", () => {
+  const broken = TEMPLATE.replace("> Paste here.", '> { "cold_starts": ');
+  const { status, stderr } = snapshot(file("doc.md", broken), article);
+  expect(status).toBe(1);
+  expect(stderr).toContain("Prompt A");
+  expect(existsSync(article)).toBe(false);
+});
+
+test("given an export cut short, then it stops and writes nothing", () => {
+  const cut = file("result.json", result(TEMPLATE, "DocOne", 999_999));
+  const { status, stderr } = snapshot(cut, article);
+  expect(status).toBe(2);
+  expect(stderr).toContain("cut short");
+  expect(existsSync(article)).toBe(false);
+});
+
+test("given a workbook in review and no article folder, then it resumes at the review and writes nothing", () => {
+  const review = TEMPLATE.replace(/To do( *\| 2\.)/, "Done$1")
+    .replace(/To do( *\| 3\.)/, "Done$1")
+    .replace(/To do( *\| 4\.)/, "In review$1");
+  const { status, stdout } = snapshot(file("doc.md", review));
+  expect(status).toBe(0);
+  expect(stdout).toContain("Next step: 4. Writing quests (In review)");
+  expect(readdirSync(home)).toEqual(["doc.md"]);
+});
+
+test("given --as article, then it saves article.md and reads no paste zone", () => {
+  const { status } = snapshot(file("doc.md", "# Trains\n"), article, "--as", "article");
+  expect(status).toBe(0);
+  expect(readdirSync(article)).toEqual(["article.md"]);
+});
+
+test("given a doc with a workbook tab and a Draft tab, then each one is saved from its own tab, whichever was exported last", () => {
+  const draft = "# Trains\n\nI waited.\n";
+  const workbook = tabResult(TEMPLATE, "Workbook");
+  const orders = [
+    [workbook, tabResult(draft, "Draft")],
+    [tabResult(draft, "Draft"), workbook],
+  ];
+  for (const [at, results] of orders.entries()) {
+    const log = file(`log-${at}.jsonl`, transcript(...results));
+    expect(snapshot(log, article, "--doc", "DocOne").status).toBe(0);
+    expect(snapshot(log, article, "--doc", "DocOne", "--as", "article").status).toBe(0);
+    expect(saved("workbook.md")).toBe(TEMPLATE);
+    expect(saved("article.md")).toBe(draft);
+    rmSync(article, { recursive: true });
+  }
+});
+
+test.each([
+  ["workbook", "Draft", "# Trains\n"],
+  ["article", "Workbook", TEMPLATE],
+])(
+  "given --as %s and only the %s tab exported, then it stops and writes nothing",
+  (as, tab, text) => {
+    const only = file("result.json", tabResult(text, tab));
+    const { status, stderr } = snapshot(only, article, "--as", as);
+    expect(status).toBe(2);
+    expect(stderr).toContain("export that tab first");
+    expect(existsSync(article)).toBe(false);
+  },
+);
+
+test("given --as article and the workbook's markdown, then it asks for the Draft tab", () => {
+  const { status, stderr } = snapshot(file("doc.md", TEMPLATE), article, "--as", "article");
+  expect(status).toBe(2);
+  expect(stderr).toContain("export the Draft tab");
+  expect(existsSync(article)).toBe(false);
+});
+
+test("given a reviewed workbook, then it lists the Not OK boxes with their note, the ones not reviewed, and the scoreboard's values", () => {
+  const graded = (review: string) =>
+    `**Your grade: 6/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** ${review}\n\n> Wait.`;
+  const reviewed = TEMPLATE.replace(
+    "> Write here.",
+    graded("Not OK · 9/10 if accepted too formal"),
+  ).replace(/> Example 1: write here\.[^]*?write here\./, graded("To review · 9/10 if accepted"));
+  const { stdout } = snapshot(file("doc.md", reviewed));
+  expect(stdout).toContain("Boxes to fill: none");
+  expect(stdout).toContain("Not OK: Quest 1 (too formal)");
+  expect(stdout).toContain("Not reviewed yet: Example openers");
+  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2 --pending 7.5");
+});
+
+test("given a passed exam whose OKs kept no estimate, then the grade is a pass and the boxes are named", () => {
+  const passed = (own: number) =>
+    `**Your grade: ${own}/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** OK Round 2, shorter.\n\n> Wait.`;
+  const text = TEMPLATE.replace("> Write here.", passed(3)).replace(
+    /> Example 1: write here\.[^]*?write here\./,
+    passed(5),
+  );
+  const { stdout } = snapshot(file("doc.md", text));
+  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 8 --pass 2/2\n");
+  expect(stdout).toContain("no estimate beside the OK of Quest 1, Example openers");
+});
+
+test("given a workbook with its length and a saved draft, then the scoreboard's line counts the draft's words", () => {
+  const planned = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
+  const before = snapshot(file("doc.md", planned), article).stdout;
+  expect(before).toContain("Scoreboard: --done 1/10 --length 3000-4000 --ok 1500\n");
+  const draft = file("draft.md", "# Trains\n\nI waited.\n\n```sh\nnot counted\n```\n");
+  const line = "Scoreboard: --done 1/10 --words 3 --length 3000-4000 --ok 1500\n";
+  expect(snapshot(draft, article, "--as", "article").stdout).toContain(line);
+  expect(snapshot(file("doc.md", planned), article).stdout).toContain(line);
+});
+
+test("given a finished draft that is not saved, then it says the words are not counted", () => {
+  const drafted = TEMPLATE.replace(/To do( *\| 7\.)/, "Done$1");
+  const { stdout } = snapshot(file("doc.md", drafted));
+  expect(stdout).toContain("! words:");
+  expect(stdout).toContain("! length:");
+});

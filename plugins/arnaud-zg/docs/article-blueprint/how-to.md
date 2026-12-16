@@ -4,22 +4,26 @@
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
-**Use it in Claude chat, resume an article, and carry lessons to the next one.** New here? Start
-with the [Tutorial](tutorial.md).
+**Use it in Claude chat, continue anywhere, sync, and carry lessons to the next article.** New here?
+Start with the [Tutorial](tutorial.md).
 
 - [Set it up in Claude Code](#set-it-up-in-claude-code)
 - [Use it in Claude chat](#use-it-in-claude-chat)
-- [Resume an article](#resume-an-article)
-- [Save an article started in chat](#save-an-article-started-in-chat)
+- [Continue from anywhere](#continue-from-anywhere)
+- [Sync an article](#sync-an-article)
+- [Go through the exam](#go-through-the-exam)
+- [Read the draft aloud](#read-the-draft-aloud)
+- [Sign the main picture](#sign-the-main-picture)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
 ## Set it up in Claude Code
 
 1. Run `/plugin install arnaud-zg --marketplace arnaud-zg/skills`.
 2. Connect the Claude Docs connector, by its own setup instructions.
-3. Start Claude Code in your articles repo, and ask "Run the article-blueprint pre-flight".
+3. Start Claude Code in your articles repo, and type `/arnaud-zg:article-blueprint`.
 
-Every check comes back ready.
+Claude asks for your workbook's link or a new idea, then checks the rest. No articles folder yet? It
+offers to create one by your repo's rules.
 
 ## Use it in Claude chat
 
@@ -35,31 +39,88 @@ Every check comes back ready.
 
 Upload a new zip to update it.
 
-## Resume an article
+## Continue from anywhere
 
-Give the link to its workbook:
+Start in Claude chat, go on in Claude Code, and come back days later. Say this in either one. The
+line is in your workbook, under the status line:
 
 ```text
-/arnaud-zg:article-blueprint <link to the Claude Doc>
+Use article-blueprint. Continue this workbook: <link to the Claude Doc>
 ```
 
-Claude picks up at the first phase not done.
+Claude reads the doc, says in one line where things stand, and picks up at the first step that is
+not finished. In the doc, click the **Next** link at the top to land on what is yours to do.
 
-## Save an article started in chat
+## Sync an article
 
-1. Ask for the markdown export at the end of the chat.
-2. In Claude Code, inside your articles repo, ask Claude to save it as the article's `workbook.md`
-   or `article.md`.
+In Claude Code, each step that turns **Done** is saved to your articles repo: the workbook, the
+draft, the pictures and the data. Claude commits and pushes by your repo's rules, never to its main
+branch.
+
+Chat cannot do that. Back in Claude Code, say "Sync my article" with the link, or continue the
+workbook: Claude syncs first. The **Saved in the articles repo** line says which steps are saved,
+and when. To save without Claude Code, ask for the markdown export in chat.
+
+## Go through the exam
+
+1. Fill the boxes, following the **Next** link under each one.
+2. Say "Grade my workbook". The writing quests go to **In review**.
+3. Click the **Next** link at the top. Each box shows your grade out of 10 and the reason above it,
+   and a highlighted correction under it. Your own text has not moved.
+4. Pick **OK** or **Not OK** under each correction. For a Not OK, add a note beside it if you like,
+   or rewrite your box.
+5. Say "Reviewed". Claude reads the whole doc and counts the OK, the Not OK and the ones left.
+6. Claude takes the Not OK boxes one at a time and asks what is wrong, unless your note already says
+   it. Answer as you like, dictation included: it rebuilds the passage from your words and sets the
+   box back to **To review**.
+7. Review those boxes again. Repeat as many times as you need. Once every correction is OK, the step
+   is **Done**, and Claude goes straight on to the draft.
+
+## Read the draft aloud
+
+1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
+   there word for word. Every paragraph and bullet Claude wrote is highlighted.
+2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
+   scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
+3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
+   glance on a phone. It uses the `glance-first` and `impeccable` skills if you have them. For an
+   example that refers to a repo, it takes the repo's own picture, unchanged, even from a pull
+   request that is still open. The repo has none yet? A placeholder waits for it, and Claude looks
+   again each time.
+4. Say everything you think, in one long message and in any order, dictation included. The step goes
+   to **In review**. Do not rewrite lines in the Draft tab: it is generated from the workbook. If
+   you did, Claude copies your edit into the workbook first.
+5. Claude saves each point in the workbook's **Feedback** section, in your words. A point about this
+   article changes that passage in the workbook. A point about how Claude writes becomes a rule for
+   all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
+   generates the draft again.
+6. Read again, and repeat as many times as you need. The passages Claude wrote stay highlighted.
+7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
+   **Done**, and "Save and publish" turns **Ready**.
+8. Say "Save the final version": the Draft tab becomes `article.md`.
+
+## Sign the main picture
+
+Give Claude your GitHub login once. In Claude Code, it builds a watermark into the article's main
+diagram: one huge, very pale GitHub logo behind the drawing, made of rows of your login, and your
+signature at the bottom right. Every word keeps a clear margin, and Claude measures the contrast. A
+diagram made in chat gets it at the next sync.
+
+A picture from a repo is used unchanged. If a picture in one of your repos lacks your credit, Claude
+opens a pull request there to add it, and takes the picture from that branch. You merge it.
+
+The drawings stay in the article's `sources/` folder. In a public repo, anyone can open that folder,
+so leave it out of git if that matters to you. The watermark makes your name harder to remove, never
+impossible.
 
 ## Carry lessons to the next article
 
 After publishing, say "article published, run the lessons". Claude asks three questions and adds
-your answers to `LESSONS.md`. In chat, paste the lines there yourself. The next pre-flight reads
-them.
+your answers to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud.
+In chat, they wait in the workbook for the next sync. The next pre-flight reads them.
 
 ## Example
 
-[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one measurement prompt,
-before anyone fills them.
-[`examples.integration.test.ts`](../../examples/examples.integration.test.ts) checks that each holds
-every field of the template.
+[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one prompt, before
+anyone fills them. [`examples.integration.test.ts`](../../examples/examples.integration.test.ts)
+checks that each holds every field of the template.

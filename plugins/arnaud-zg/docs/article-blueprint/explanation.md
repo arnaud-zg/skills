@@ -8,8 +8,8 @@ Explanation**
 
 An article written for you reads like anyone's. What makes it worth reading is what only you have:
 the story, the number, the opinion someone pushed back on. So the skill spends its effort getting
-those out of you, and writes only what joins them. To get something done, see the
-[How-to guides](how-to.md).
+those out of you. You write first; it corrects and joins, and you approve. To get something done,
+see the [How-to guides](how-to.md).
 
 ## It challenges, because a guided answer is not yours
 
@@ -23,9 +23,55 @@ abstract questions.
 Those sessions were often by voice, while walking or running. Nobody can hold a list of five
 questions in their head on a run.
 
-## The exam never rewrites
+## The exam corrects, and you decide
 
-A grader who fixes the answer becomes its author. The exam gives a reason and hands the box back.
+A reason alone sends you back to a blank box, and rounds of redo are where articles stall. So each
+box gets a grade, a reason and a corrected version made of your own words. Your text stays beside
+it, untouched, and nothing replaces it until you pick OK. The risk is approving lines that are not
+quite yours, which is why the correction is highlighted, says where the wording is mostly Claude's,
+and is read aloud before publishing.
+
+## Simple first, deeper later
+
+An opening full of terms loses the manager; a story with no detail loses the engineer. So stories,
+analogies and takeaways stay in everyday words, and the details wait for the examples, by the
+[explain-climb](../explain-climb/README.md) skill.
+
+## The draft has its own tab
+
+You read an article aloud from top to bottom, with no grades or boxes in the way. The workbook stays
+next to it, so you can check any line against what you wrote. The highlights show which lines still
+need your yes.
+
+## The draft is generated, never edited
+
+With the same sentence in two places, a fix made in one is lost in the other. So the workbook holds
+every sentence and every picture, and the Draft tab is made from it. You can trust the workbook
+alone.
+
+## The doc remembers, not the conversation
+
+You may talk on your phone and finish at your desk. A conversation does not follow you there, but
+the doc does. The statuses, your feedback and the rules you gave are all in it.
+
+## Feedback comes raw, and stays
+
+Reading aloud, you notice things in any order. Sorting them is Claude's work, not yours. Each point
+is kept in your words, so you can check that none was lost. A remark on one passage fixes that
+passage; a remark on the writing becomes a rule, so you do not repeat it in the next article. Only
+you can say the article is ready.
+
+## Status is a picture
+
+Coming back to a long page, you want to know: is it good enough, how far along is it, and is it long
+enough? Four big coloured boxes say so before you read a word. The length has levels rather than one
+goal, because a shorter article can be good enough. It informs you, and is never a reason to pad.
+
+## The workbook never changes shape
+
+You come back to it between two meetings, so the next thing to do must be one click away, not a
+decision. A fixed layout also lets a script read it: what is filled, what is left, and the numbers
+you pasted, copied exactly rather than retyped by a model.
 
 ## Lessons live with your articles, not in the skill
 

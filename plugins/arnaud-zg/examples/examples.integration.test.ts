@@ -151,19 +151,19 @@ describe("the examples the docs show", () => {
     expect(status).toBe(0);
   });
 
-  test("given article-blueprint/workbook.md, then its quest and its measurement hold every field of the template, and are left to fill", () => {
+  test("given article-blueprint/workbook.md, then its quest and its prompt hold every field of the template, and are left to fill", () => {
     const fields = (text: string, kind: string) => {
       const block = text.split(/^### /m).find((part) => part.startsWith(`${kind} `)) ?? "";
-      return [...block.matchAll(/\*\*([^*]+)\*\*:/g)].map((match) => match[1]);
+      return [...block.matchAll(/\*\*([^*]+?)[:.]\*\*/g)].map((match) => match[1]);
     };
-    const template = readFileSync(path.join(SKILLS, "article-blueprint", "workbook.md"), "utf8");
+    const template = readFileSync(path.join(SKILLS, "article-blueprint", "template.md"), "utf8");
     const text = readFileSync(example("article-blueprint/workbook.md"), "utf8");
-    for (const kind of ["Quest", "Measure"]) {
+    for (const kind of ["Quest", "Prompt"]) {
       expect(fields(template, kind).length).toBeGreaterThan(0);
       expect(fields(text, kind)).toEqual(fields(template, kind));
     }
-    expect(text).toMatch(/\*\*Your answer\*\*:\n\n###/);
-    expect(text).toMatch(/\*\*Paste here\*\*:\s*$/);
+    expect(text).toMatch(/^> Write here\.$/m);
+    expect(text).toMatch(/^> Paste here\.$/m);
   });
 
   test("given explain-climb/migration-preflight.md, then it opens on the value and labels no level", () => {

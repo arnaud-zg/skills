@@ -1,0 +1,52 @@
+export default () => {
+  const grade = __GRADE__, done = __DONE__, steps = __STEPS__;
+  const bw = 356, bh = 224, y0 = 12, xa = 12, xb = 392, pad = 28, inner = bw - 2 * pad, barY = y0 + 148, yb = 260, barB = yb + 148;
+  const tone = 'var(--cds-chart-__TONE__)', blue = 'var(--cds-chart-categorical-1)', ink = 'var(--cds-text-primary)';
+  const seg = (inner - (steps - 1) * 6) / steps, passX = xa + pad + inner * 0.8;
+  const violet = 'var(--cds-chart-categorical-5)', amber = 'var(--cds-chart-categorical-3)';
+  const full = inner * Math.min(1, __WORDS__ / __END__);
+  const greatX = Math.min(inner * __GREAT__ / __END__, inner - 22), okX = Math.max(8, Math.min(inner * __OK__ / __END__, greatX - 88));
+  return <svg viewBox='0 0 760 496' role='img' aria-label='Quest grade __GRADE_TEXT__, article progress __PERCENT__%, __WORDS_TEXT__ words, __MINUTES__ min to read' fontSize='14'>
+    <g data-claude-anchor='quest-grade'>
+      <rect x={xa} y={y0} width={bw} height={bh} rx='12' fill={tone} fillOpacity='0.16' stroke={tone} strokeWidth='2'/>
+      <text data-claude-text-id='grade-name' x={xa + pad} y={y0 + 38} fontSize='17' fontWeight='600' fill={ink}>Quest grade</text>
+      <text data-claude-text-id='grade-value' x={xa + pad} y={y0 + 100} fontSize='64' fontWeight='700' fill={ink}>__GRADE_TEXT__</text>
+      <rect x={xa + pad} y={barY} width={inner} height='16' rx='8' fill={tone} fillOpacity='0.2'/>
+      <text data-claude-text-id='grade-pending' x={xa + bw - pad} y={y0 + 38} textAnchor='end' fontSize='14' fontWeight='600' fill={ink}>Pending: __PENDING__/10</text>
+      <rect x={xa + pad} y={barY} width={inner * __PENDING__ / 10} height='16' rx='8' fill='var(--cds-chart-status-good)' fillOpacity='0.45'/>
+      <rect x={xa + pad} y={barY} width={inner * grade / 10} height='16' rx='8' fill={tone}/>
+      <line x1={passX} x2={passX} y1={barY - 6} y2={barY + 22} stroke={ink} strokeWidth='2.5'/>
+      <text data-claude-text-id='grade-pass' x={passX} y={barY - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>pass: 8</text>
+      <text data-claude-text-id='grade-note' x={xa + pad} y={y0 + 198} fill={ink}>__NOTE__</text>
+    </g>
+    <g data-claude-anchor='article-progress'>
+      <rect x={xb} y={y0} width={bw} height={bh} rx='12' fill={blue} fillOpacity='0.16' stroke={blue} strokeWidth='2'/>
+      <text data-claude-text-id='progress-name' x={xb + pad} y={y0 + 38} fontSize='17' fontWeight='600' fill={ink}>Article progress</text>
+      <text data-claude-text-id='progress-value' x={xb + pad} y={y0 + 100} fontSize='64' fontWeight='700' fill={ink}>__PERCENT__%</text>
+      {Array.from({length: steps}, (_, i) => <rect key={i} x={xb + pad + i * (seg + 6)} y={barY} width={seg} height='16' rx='4' fill={blue} fillOpacity={i < done ? 1 : 0.2}/>)}
+      <text data-claude-text-id='progress-note' x={xb + pad} y={y0 + 198} fill={ink}>__DONE__ of __STEPS__ steps done</text>
+    </g>
+    <g data-claude-anchor='words'>
+      <rect x={xa} y={yb} width={bw} height={bh} rx='12' fill={violet} fillOpacity='0.16' stroke={violet} strokeWidth='2'/>
+      <text data-claude-text-id='words-name' x={xa + pad} y={yb + 38} fontSize='17' fontWeight='600' fill={ink}>Words</text>
+      <text data-claude-text-id='words-value' x={xa + pad} y={yb + 100} fontSize='64' fontWeight='700' fill={ink}>__WORDS_TEXT__</text>
+      <rect x={xa + pad} y={barB} width={inner} height='16' rx='8' fill={violet} fillOpacity='0.2'/>
+      <rect x={xa + pad} y={barB} width={full} height='16' rx='8' fill={violet}/>
+      <path d={`M${xa + pad + inner * __OK__ / __END__} ${barB - 6}v28M${xa + pad + inner * __GREAT__ / __END__} ${barB - 6}v28`} stroke={ink} strokeWidth='2.5'/>
+      <text data-claude-text-id='words-ok' x={xa + pad + okX} y={barB - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>OK: __OK_TEXT__</text>
+      <text data-claude-text-id='words-great' x={xa + pad + greatX} y={barB - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>great: __GREAT_TEXT__</text>
+      <text data-claude-text-id='words-note' x={xa + pad} y={yb + 198} fill={ink}>__WORDS_NOTE__</text>
+    </g>
+    <g data-claude-anchor='reading-time'>
+      <rect x={xb} y={yb} width={bw} height={bh} rx='12' fill={amber} fillOpacity='0.16' stroke={amber} strokeWidth='2'/>
+      <text data-claude-text-id='reading-time-name' x={xb + pad} y={yb + 38} fontSize='17' fontWeight='600' fill={ink}>Reading time</text>
+      <text data-claude-text-id='reading-time-value' x={xb + pad} y={yb + 100} fontSize='64' fontWeight='700' fill={ink}>__MINUTES__ min</text>
+      <rect x={xb + pad} y={barB} width={inner} height='16' rx='8' fill={amber} fillOpacity='0.2'/>
+      <rect x={xb + pad} y={barB} width={full} height='16' rx='8' fill={amber}/>
+      <path d={`M${xb + pad + inner * __OK__ / __END__} ${barB - 6}v28M${xb + pad + inner * __GREAT__ / __END__} ${barB - 6}v28`} stroke={ink} strokeWidth='2.5'/>
+      <text data-claude-text-id='reading-time-ok' x={xb + pad + okX} y={barB - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>OK: __OK_MINUTES__ min</text>
+      <text data-claude-text-id='reading-time-great' x={xb + pad + greatX} y={barB - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>great: __GREAT_MINUTES__ min</text>
+      <text data-claude-text-id='reading-time-note' x={xb + pad} y={yb + 198} fill={ink}>__MINUTES_NOTE__</text>
+    </g>
+  </svg>;
+};
