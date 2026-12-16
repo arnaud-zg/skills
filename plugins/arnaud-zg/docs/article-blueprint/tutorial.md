@@ -19,8 +19,8 @@ Open Claude Code in the git repo that holds your articles, with the Claude Docs 
 /arnaud-zg:article-blueprint why short feedback loops matter
 ```
 
-Claude reports each check as ready or missing. If one is missing, it says what to set up and waits.
-Then agree on a time box.
+Claude reports each check as ready or missing. If one is missing, it says what to set up, or offers
+to create your articles folder. Then agree on a time box.
 
 ## 2. Answer the interview
 
@@ -29,11 +29,12 @@ it asks again from another angle, with a scenario from your own material.
 
 ## 3. Open the workbook
 
-Claude builds one Claude Doc and commits a copy to your repo. Find the first writing quest. It holds
-your own words, a mission, a timer and an empty box.
+Claude builds one Claude Doc and commits a copy to your repo. Click the **Next** link at the top. It
+leads to what is yours to do. A writing quest holds your own words, a mission, a timer and an empty
+box, with a link to the next one under it.
 
-Fill the boxes at your pace, then say "I'm done". Claude grades each one, and drafts the connecting
-text once all of them pass.
+Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one, and drafts the
+connecting text once all of them pass.
 
 ## What you learned
 

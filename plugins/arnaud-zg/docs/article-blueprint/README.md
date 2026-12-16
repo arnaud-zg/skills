@@ -14,8 +14,8 @@ you write, then drafts only the text that connects your sentences.
 - **What does it work on?** An idea you can talk about, or a workbook you already started
 - **How do I install it?** `/plugin install arnaud-zg --marketplace arnaud-zg/skills`, or
   [upload it to Claude chat](how-to.md#use-it-in-claude-chat)
-- **How do I call it?** `/arnaud-zg:article-blueprint <idea>`, or ask Claude to _interview me for an
-  article_
+- **How do I call it?** `/arnaud-zg:article-blueprint <link or idea>`, or ask Claude to _interview
+  me for an article_
 - **What does it need?** The Claude Docs connector, and a git repo for your articles in Claude Code
 
 ## Which page do I need?
@@ -29,7 +29,10 @@ you write, then drafts only the text that connects your sentences.
 
 ## 🔒 Know what you're installing
 
-- **It is instructions only.** No script, no hook, no MCP server, no `allowed-tools`.
+- **It holds instructions and two scripts.** `preflight.mjs` reads your repo and changes nothing.
+  `snapshot.mjs` writes the article's files, in the folder it is given. To find the doc's export, it
+  can read this session's transcript. Its `allowed-tools` lets only the skill's own scripts run
+  without asking. No hook, no MCP server.
 - **It writes to two places**: one Claude Doc, and your articles repo, where it commits the
   article's files. It never pushes or publishes.
 

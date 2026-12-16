@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Saves a Claude Doc export into an article's folder, then says what is left to do in it.
+//
+// Usage: node snapshot.mjs <export> [<article folder>] [--doc <link or id>] [--as workbook|article]
+//
+// <export> is where the markdown export landed: the .md itself, a file holding the connector's
+// result, or the session's transcript (.jsonl, or the folder of transcripts, read newest first).
+// The base64 is decoded from there because a model that retypes it gets it wrong. A transcript can
+// hold exports of several docs, so it needs `--doc`; the last export of that doc wins.
+// With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
+// workbook. With none it only reports. Exit 0 when it holds, 1 when a paste zone is not valid JSON
+// (nothing is written), 2 when there is no export to read. Node only, no dependencies.
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+
+import { parseWorkbook } from "./workbook.mjs";
+
+/** @param {string} message @returns {never} */
+function stop(message) {
+  console.error(`✗ ${message}`);
+  process.exit(2);
+}
+
+function options() {
+  try {
+    return parseArgs({
+      allowPositionals: true,
+      options: { doc: { type: "string" }, as: { type: "string", default: "workbook" } },
+    });
+  } catch (error) {
+    return stop(/** @type {Error} */ (error).message);
+  }
+}
+
+/** The last markdown export in a text, escaped or not. @param {string} text @param {string} [doc] */
+function exported(text, doc) {
+  const parts = text.split(/bytes_b64\\*":\s*\\*"/);
+  for (let at = parts.length - 1; at > 0; at--) {
+    const before = parts[at - 1];
+    const about = before.slice(Math.max(0, before.lastIndexOf("verdict")));
+    const base64 = /^[A-Za-z0-9+/=]*/.exec(parts[at])?.[0] ?? "";
+    // The doc's own id follows the bytes; stop at the next result, which may be another doc's.
+    const after = parts[at].slice(base64.length).split("verdict")[0];
+    if (!/format\\*":\s*\\*"markdown/.test(about) || (doc && !after.includes(doc))) continue;
+    const bytes = Buffer.from(base64, "base64");
+    const size = Number(/"bytes\\*":\s*(\d+)/.exec(about)?.[1]);
+    if (bytes.length !== size) {
+      stop(
+        `the export is cut short: ${bytes.length} of ${size} bytes → give the full result's file`,
+      );
+    }
+    return bytes.toString("utf8");
+  }
+  return undefined;
+}
+
+/** @param {string} path @param {string} [doc] */
+function markdown(path, doc) {
+  if (!existsSync(path)) stop(`${path} does not exist`);
+  const folder = statSync(path).isDirectory();
+  if (path.endsWith(".md") && !folder) return readFileSync(path, "utf8");
+  if (!doc && (folder || path.endsWith(".jsonl"))) {
+    stop("a transcript can hold several docs → add --doc <link>");
+  }
+  const files = folder
+    ? readdirSync(path)
+        .filter((name) => name.endsWith(".jsonl"))
+        .map((name) => join(path, name))
+        .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
+    : [path];
+  for (const file of files) {
+    const text = exported(readFileSync(file, "utf8"), doc);
+    if (text !== undefined) return text;
+  }
+  return stop(`no markdown export${doc ? ` of ${doc}` : ""} in ${path} → export the doc first`);
+}
+
+const { values, positionals } = options();
+const [source, folder] = positionals;
+if (!source) stop("usage: snapshot.mjs <export> [<article folder>] [--doc <link>] [--as article]");
+if (values.as !== "workbook" && values.as !== "article") stop("--as is workbook or article");
+
+const id = values.doc
+  ?.replace(/[?#].*$/, "")
+  .replace(/\/$/, "")
+  .split("/")
+  .pop();
+const text = markdown(source, id);
+const { steps, quests, zones, layout } =
+  values.as === "workbook" ? parseWorkbook(text) : { steps: [], quests: [], zones: [], layout: [] };
+
+const invalid = zones.filter((zone) => zone.state === "invalid");
+if (invalid.length) {
+  for (const { prompt, error } of invalid) console.error(`✗ Prompt ${prompt}: ${error}`);
+  console.error("Nothing was saved → paste the whole JSON output again, then export again");
+  process.exit(1);
+}
+
+/** @param {string} name @param {string} content */
+function save(name, content) {
+  if (!folder) return;
+  const path = join(folder, name);
+  writeFileSync(path, content);
+  console.info(`✓ saved ${path}`);
+}
+
+const filled = zones.filter((zone) => zone.state === "filled");
+if (folder) mkdirSync(filled.length ? join(folder, "data") : folder, { recursive: true });
+save(`${values.as}.md`, text);
+for (const { prompt, json } of filled) {
+  save(join("data", `prompt-${prompt.toLowerCase()}.json`), `${JSON.stringify(json, null, 2)}\n`);
+}
+
+if (values.as === "workbook") {
+  for (const problem of layout) console.info(`! layout: ${problem}`);
+  const boxes = quests.filter((quest) => !quest.filled).map((quest) => quest.name);
+  const empty = zones
+    .filter((zone) => zone.state === "empty")
+    .map((zone) => `Prompt ${zone.prompt}`);
+  console.info(`Boxes to fill: ${boxes.join(", ") || "none"}`);
+  console.info(`Paste zones to fill: ${empty.join(", ") || "none"}`);
+  const next = steps.find((step) => step.state !== "Done");
+  if (next) console.info(`Next step: ${next.name} (${next.state})`);
+  else if (steps.length) console.info("Next step: none, all are done");
+}

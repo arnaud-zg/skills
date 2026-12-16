@@ -3,17 +3,33 @@ name: article-blueprint
 description:
   Interviews a person until their spoken ideas become a tech article they wrote themselves. It
   challenges them one question at a time, builds a workbook of writing quests and measurement
-  prompts in a Claude Doc, grades the answers, then fills the gaps. Works in Claude chat and Claude
-  Code. Use when asked to "write an article", "turn my ideas into an article", "interview me for a
-  blog post", "challenge my article idea", "grade my workbook", to resume an article workbook, or
-  when "/arnaud-zg:article-blueprint" is typed.
-argument-hint: "[article idea, or link to its workbook]"
+  prompts in a Claude Doc, then runs it step by step from the doc's link, saving it, grading the
+  answers and filling the gaps. Works in Claude chat and Claude Code. Use when asked to "write an
+  article", "turn my ideas into an article", "interview me for a blog post", "challenge my article
+  idea", "grade my workbook", to resume an article workbook, or when "/arnaud-zg:article-blueprint"
+  is typed.
+argument-hint: "[link to the workbook, or article idea]"
+allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/*.mjs *)
 ---
 
 # Article Blueprint
 
-**The person writes the sentences that matter. Claude asks, grades and connects.** The target is the
-argument, or the idea in the conversation. Given a workbook, resume at the first phase not done.
+**The person writes the sentences that matter. Claude asks, grades and connects.**
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder. Claude Code sets it; in another agent, use the folder
+that holds this file.
+
+## Start
+
+1. **No link and no idea given?** Ask one thing: "Paste the link to your workbook's Claude Doc, or
+   tell me the idea for a new article."
+2. **A link**: read the doc, run the [pre-flight](#1-pre-flight), then go to the first step of its
+   game plan that is not Done. Never ask for the link again.
+3. **An idea**: run the pre-flight, then the interview.
+
+Then run the steps one by one. Do yours without waiting to be asked, and stop only when it is the
+person's turn. End every step the same way: check its "Done when",
+[mark it done](workbook.md#mark-a-step-done), and say the **one** next action, with its link.
 
 ## Rules for every phase
 
@@ -28,39 +44,36 @@ argument, or the idea in the conversation. Given a workbook, resume at the first
 
 ## 1. Pre-flight
 
-Report each item as ready or missing. If one is missing, say exactly what to set up, and stop until
-it is fixed.
+Report each item as ready or missing, in one list.
 
-1. The Claude Docs connector answers a read.
-2. With a terminal: this is the articles git repo, its working tree is clean, and its rules
-   (`README.md`, `CLAUDE.md`) are read.
-3. A time box is agreed: 60 to 120 minutes by default.
+1. The Claude Docs connector answers a read: the workbook, or any doc.
+2. With a terminal: `node ${CLAUDE_SKILL_DIR}/scripts/preflight.mjs .` reports the repo. Read the
+   rules and the lessons it names, and apply them. Without one, ask for `LESSONS.md` to be pasted.
+3. A time box is agreed: what the workbook says is left, or 60 to 120 minutes.
 
-Then read `LESSONS.md` in the articles folder, if there is one, and apply it. Without a terminal,
-ask the person to paste it.
+**No articles folder?** Offer to create it the way the repo's rules add a folder. On a yes, create
+and commit it, then carry on. For anything else missing, say exactly what to set up, and wait.
 
 ## 2. Interview
 
-Cover these in the order the conversation takes, within the time box. Keep a running list of gaps,
-and go through it before closing.
-
-- **Reader**: audience and platform.
-- **Thesis**: one sentence, and the line they would say to a friend.
-- **Theory and examples**: the split, and a story or picture for each idea.
-- **Examples**: the origin story, how it works, its limits, and what others said, pushback included.
-- **Evidence**: what can be measured, from which data, and what must stay private.
-- **Visuals**: images, diagrams, charts, and what the platform allows.
-- **Form**: tone, I or we, length, title, opening, transition, closing, call to action.
+Cover the seven subjects of [interview.md](interview.md), and close once the list of gaps is empty
+or the time box is over.
 
 ## 3. Workbook
 
-Build one Claude Doc by [workbook.md](workbook.md), then [save](#save) it before any writing starts.
+Build one Claude Doc by [workbook.md](workbook.md), always in the format of its template. Give its
+link, then [save it](save.md) before any writing starts.
 
 ## 4. Exam
 
-When the person says they are done, grade every answer box and paste zone against its pass bar:
-**pass**, or **redo** with one specific reason. List all the redos at once, and repeat until
-everything passes. Never rewrite an answer.
+It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise set
+the writing quests to **In review**, and grade every box and paste zone against its pass bar:
+**pass**, or **redo** with one specific reason. List all the redos at once, each with a link to its
+quest. Never rewrite an answer.
+
+Repeat for as many rounds as it takes, grading only the redos. When everything passes, set the
+writing quests and the exam to Done together. A workbook found In review resumes here, never at the
+first quest.
 
 ## 5. Fill the gaps
 
@@ -68,18 +81,10 @@ everything passes. Never rewrite an answer.
 2. Draft the connecting text, and highlight every passage you wrote, or mark it `[Claude]`.
 3. Copy each number from its paste zone into the chosen table or chart.
 4. Ask them to read it aloud, and to rewrite any highlighted line that doesn't sound like them.
-5. Remove the highlights once they agree, then [save](#save) again.
+5. Remove the highlights once they agree, then [save it](save.md) as the article.
 
 ## 6. Lessons
 
 After publishing, ask one at a time: what slowed you down, which question unlocked the most, what
 would you skip next time? Add the answers to `LESSONS.md` in the articles folder, never to this
 skill: an update would erase them. Without a terminal, hand over the lines to paste there.
-
-## Save
-
-- **With a terminal**: export the doc to markdown into the article's folder, by the repo's rules, or
-  `articles/<yyyy-mm>-<slug>/` when it has none: `workbook.md` after phase 3, `article.md` after
-  phase 5. Visuals go in its `assets/`, pasted JSON results in its `data/`. Show the diff, then
-  commit those files only.
-- **Without one**: export the doc as markdown, and tell the person to have Claude Code save it.

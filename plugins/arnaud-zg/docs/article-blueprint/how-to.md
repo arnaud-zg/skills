@@ -10,6 +10,7 @@ with the [Tutorial](tutorial.md).
 - [Set it up in Claude Code](#set-it-up-in-claude-code)
 - [Use it in Claude chat](#use-it-in-claude-chat)
 - [Resume an article](#resume-an-article)
+- [Go through the exam](#go-through-the-exam)
 - [Save an article started in chat](#save-an-article-started-in-chat)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
@@ -17,9 +18,10 @@ with the [Tutorial](tutorial.md).
 
 1. Run `/plugin install arnaud-zg --marketplace arnaud-zg/skills`.
 2. Connect the Claude Docs connector, by its own setup instructions.
-3. Start Claude Code in your articles repo, and ask "Run the article-blueprint pre-flight".
+3. Start Claude Code in your articles repo, and type `/arnaud-zg:article-blueprint`.
 
-Every check comes back ready.
+Claude asks for your workbook's link or a new idea, then checks the rest. No articles folder yet? It
+offers to create one by your repo's rules.
 
 ## Use it in Claude chat
 
@@ -43,7 +45,15 @@ Give the link to its workbook:
 /arnaud-zg:article-blueprint <link to the Claude Doc>
 ```
 
-Claude picks up at the first phase not done.
+Claude picks up at the first step that is not Done, and marks each step as it goes. In the doc,
+click the **Next** link at the top to land on what is yours to do.
+
+## Go through the exam
+
+1. Fill the boxes, following the **Next** link under each one.
+2. Say "Grade my workbook". The writing quests go to **In review**.
+3. Click each redo Claude lists, and rewrite that box only.
+4. Say it again, as many times as you need. Once every box passes, the step is **Done**.
 
 ## Save an article started in chat
 
@@ -59,7 +69,6 @@ them.
 
 ## Example
 
-[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one measurement prompt,
-before anyone fills them.
-[`examples.integration.test.ts`](../../examples/examples.integration.test.ts) checks that each holds
-every field of the template.
+[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one prompt, before
+anyone fills them. [`examples.integration.test.ts`](../../examples/examples.integration.test.ts)
+checks that each holds every field of the template.

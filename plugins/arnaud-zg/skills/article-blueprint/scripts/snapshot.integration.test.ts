@@ -1,0 +1,113 @@
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, expect, test } from "vitest";
+
+// The script as a person runs it, on exports written to a temporary folder. The docs are invented.
+
+const SNAPSHOT = path.join(import.meta.dirname, "snapshot.mjs");
+const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
+const FILLED = TEMPLATE.replace("> Paste here.", '> {\n>\n> &#32;&#32;"cold\\_starts": 4\n>\n> }');
+
+let home: string;
+let article: string;
+beforeEach(() => {
+  home = mkdtempSync(path.join(os.tmpdir(), "article-snapshot-"));
+  article = path.join(home, "articles", "2030-01-trains");
+});
+afterEach(() => rmSync(home, { recursive: true, force: true }));
+
+function snapshot(...args: string[]) {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [SNAPSHOT, ...args], {
+    encoding: "utf8",
+  });
+  return { status, stdout, stderr };
+}
+
+function file(name: string, text: string) {
+  const full = path.join(home, name);
+  mkdirSync(path.dirname(full), { recursive: true });
+  writeFileSync(full, text);
+  return full;
+}
+
+/** What the connector answers to a markdown export. */
+const result = (text: string, doc = "DocOne", bytes = Buffer.byteLength(text)) =>
+  JSON.stringify({
+    verdict: "allow",
+    data: { format: "markdown", bytes, bytes_b64: Buffer.from(text).toString("base64") },
+    frame: { slug: doc, url: `https://claude.ai/artifact/${doc}` },
+  });
+
+const transcript = (...results: string[]) =>
+  results
+    .map((text) =>
+      JSON.stringify({ message: { content: [{ type: "tool_result", content: text }] } }),
+    )
+    .join("\n");
+
+const saved = (name: string) => readFileSync(path.join(article, name), "utf8");
+
+test("given the connector's result in a file, then it saves the exact markdown and the pasted JSON, and names the next step", () => {
+  const { status, stdout } = snapshot(file("result.json", result(FILLED)), article);
+  expect(status).toBe(0);
+  expect(saved("workbook.md")).toBe(FILLED);
+  expect(JSON.parse(saved("data/prompt-a.json"))).toEqual({ cold_starts: 4 });
+  expect(stdout).toContain("Paste zones to fill: none");
+  expect(stdout).toContain("Next step: 2. First snapshot (To do)");
+});
+
+test("given a folder of transcripts with exports of two docs, then it saves the last export of the doc asked for", () => {
+  file("log/a.jsonl", transcript(result("old"), result(TEMPLATE), result("other", "DocTwo")));
+  const link = "https://claude.ai/artifact/DocOne#tab";
+  expect(snapshot(path.join(home, "log"), article, "--doc", link).status).toBe(0);
+  expect(saved("workbook.md")).toBe(TEMPLATE);
+  expect(existsSync(path.join(article, "data"))).toBe(false);
+});
+
+test("given a transcript and no doc, then it asks for the link rather than guess", () => {
+  const { status, stderr } = snapshot(file("a.jsonl", transcript(result(TEMPLATE))), article);
+  expect(status).toBe(2);
+  expect(stderr).toContain("--doc");
+});
+
+test("given a paste zone that is not JSON, then it names the prompt and writes nothing", () => {
+  const broken = TEMPLATE.replace("> Paste here.", '> { "cold_starts": ');
+  const { status, stderr } = snapshot(file("doc.md", broken), article);
+  expect(status).toBe(1);
+  expect(stderr).toContain("Prompt A");
+  expect(existsSync(article)).toBe(false);
+});
+
+test("given an export cut short, then it stops and writes nothing", () => {
+  const cut = file("result.json", result(TEMPLATE, "DocOne", 999_999));
+  const { status, stderr } = snapshot(cut, article);
+  expect(status).toBe(2);
+  expect(stderr).toContain("cut short");
+  expect(existsSync(article)).toBe(false);
+});
+
+test("given a workbook in review and no article folder, then it resumes at the review and writes nothing", () => {
+  const review = TEMPLATE.replace(/To do( *\| 2\.)/, "Done$1")
+    .replace(/To do( *\| 3\.)/, "Done$1")
+    .replace(/To do( *\| 4\.)/, "In review$1");
+  const { status, stdout } = snapshot(file("doc.md", review));
+  expect(status).toBe(0);
+  expect(stdout).toContain("Next step: 4. Writing quests (In review)");
+  expect(readdirSync(home)).toEqual(["doc.md"]);
+});
+
+test("given --as article, then it saves article.md and reads no paste zone", () => {
+  const { status } = snapshot(file("doc.md", "# Trains\n"), article, "--as", "article");
+  expect(status).toBe(0);
+  expect(readdirSync(article)).toEqual(["article.md"]);
+});

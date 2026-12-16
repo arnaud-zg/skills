@@ -6,14 +6,14 @@
 
 **The call, the six phases, the workbook and the files.** Source of truth:
 [`SKILL.md`](../../skills/article-blueprint/SKILL.md) and
-[`workbook.md`](../../skills/article-blueprint/workbook.md).
+[`template.md`](../../skills/article-blueprint/template.md).
 
 ## Call
 
 | Form                                           | Where                    |
 | ---------------------------------------------- | ------------------------ |
-| `/arnaud-zg:article-blueprint <idea or link>`  | Claude Code plugin       |
-| `/article-blueprint <idea or link>`            | installed via skills CLI |
+| `/arnaud-zg:article-blueprint <link or idea>`  | Claude Code plugin       |
+| `/article-blueprint <link or idea>`            | installed via skills CLI |
 | "Use article-blueprint", then the idea or link | Claude chat              |
 
 ## Phases
@@ -26,6 +26,35 @@
 | 4. Exam          | every answer box and paste zone passes             |               |
 | 5. Fill the gaps | you agree with every line marked `[Claude]`        | `article.md`  |
 | 6. Lessons       | your three answers are recorded                    | `LESSONS.md`  |
+
+## Workbook
+
+Every new workbook has the same seven sections, in this order:
+
+| Section                              | Holds                                               |
+| ------------------------------------ | --------------------------------------------------- |
+| 0. Game plan                         | the status line, its Next link, and the ten steps   |
+| 1. Article blueprint                 | title, platform, audience, voice, section order     |
+| 2. What you said, section by section | your own words                                      |
+| 3. Writing quests                    | one box per key passage, each ending on a Next link |
+| 4. Visuals                           | what each one shows, and its format                 |
+| 5. Prompts to run                    | one prompt per number, each with its paste zone     |
+| 6. Still to verify                   | claims with no proof yet                            |
+
+| "Done?"   | Means                                                                 |
+| --------- | --------------------------------------------------------------------- |
+| To do     | not finished                                                          |
+| In review | the quests are written, and the exam goes back and forth on the redos |
+| Done      | its "Done when" is met                                                |
+
+## Scripts
+
+Both need Node 22 or later, and nothing else.
+
+| Command                                                                    | Does                                                      | Exit codes                                              |
+| -------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                 | reports the repo's checks as ready, missing or note       | 0 ready, 1 something missing, 2 no such folder          |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]` | saves the export and its pasted JSON, names the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
 
 ## Marks
 
@@ -51,7 +80,6 @@ articles/
 
 ## Example
 
-[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one measurement prompt,
-before anyone fills them.
-[`examples.integration.test.ts`](../../examples/examples.integration.test.ts) checks that each holds
-every field of the template.
+[`workbook.md`](../../examples/article-blueprint/workbook.md): one quest and one prompt, before
+anyone fills them. [`examples.integration.test.ts`](../../examples/examples.integration.test.ts)
+checks that each holds every field of the template.

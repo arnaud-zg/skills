@@ -1,0 +1,129 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+
+import { COLUMNS, parseWorkbook, SECTIONS, STATES } from "./workbook.mjs";
+
+const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
+const TEMPLATE = page("template.md");
+
+const table = (...rows: string[][]) =>
+  [COLUMNS, COLUMNS.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
+const zone = (...lines: string[]) =>
+  `**Paste zone: Prompt A output (JSON)**\n\n${lines.join("\n>\n")}\n`;
+
+describe("given the template every new workbook is built from", () => {
+  const { steps, quests, zones, layout } = parseWorkbook(TEMPLATE);
+
+  test("when it is read, then the headings, columns and states are the ones the scripts know", () => {
+    expect(layout).toEqual([]);
+    expect(steps).toHaveLength(10);
+    expect(steps.map((step) => step.state)).toEqual(["Done", ...Array(9).fill("To do")]);
+  });
+
+  test("when it is read, then every box and paste zone is there and empty", () => {
+    expect(quests).toEqual([
+      { name: "Quest 1", filled: false },
+      { name: "Example openers", filled: false },
+    ]);
+    expect(zones).toEqual([{ prompt: "A", state: "empty" }]);
+  });
+
+  test("when its boxes are followed, then each one ends on a Next link or the words to say", () => {
+    const boxes = TEMPLATE.split(/^\*\*(?:Your answer|Paste zone)/m).slice(1);
+    expect(boxes).toHaveLength(3);
+    for (const box of boxes) expect(box.split(/^#|^---/m)[0]).toMatch(/^\*\*Next:\*\* /m);
+  });
+
+  test("when workbook.md lists what to keep, then it names every state", () => {
+    for (const state of STATES) expect(page("workbook.md")).toContain(`**${state}**`);
+  });
+
+  test.each(SECTIONS)("when the heading %s is gone, then the layout says so", (section) => {
+    const { layout: problems } = parseWorkbook(TEMPLATE.replace(`## ${section}`, "## Other"));
+    expect(problems).toEqual([`no "## ${section}" heading`]);
+  });
+});
+
+describe("given a game plan", () => {
+  test("when its steps are in each of the three states, then each state is read by its name", () => {
+    const { steps } = parseWorkbook(
+      table(
+        ["Done", "1. Pre-flight", "", "", ""],
+        ["In review", "2. Writing", "", "", ""],
+        ["To do", "3. Exam", "", "", ""],
+      ),
+    );
+    expect(steps.map((step) => step.state)).toEqual(["Done", "In review", "To do"]);
+  });
+
+  test("when a state is none of the three, then the layout names the step", () => {
+    const { layout } = parseWorkbook(table(["Maybe", "1. Pre-flight", "", "", ""]));
+    expect(layout).toContain('"1. Pre-flight" is "Maybe", not To do, In review, Done');
+  });
+});
+
+describe("given a quest whose box", () => {
+  const quest = (answer: string) =>
+    parseWorkbook(`### Quest 2: x\n\n**Your answer.** Pass bar: y\n\n${answer}\n`).quests[0];
+
+  test("holds text, then it is filled", () => {
+    expect(quest("> I waited.\n\n**Next:** [Quest 3](#q3)").filled).toBe(true);
+  });
+
+  test("lost its quote while being written in, then the text still counts", () => {
+    expect(quest("I waited.\n\n**Next:** [Quest 3](#q3)").filled).toBe(true);
+  });
+
+  test("was emptied, then the Next link does not count as an answer", () => {
+    expect(quest("**Next:** [Quest 3](#q3)").filled).toBe(false);
+  });
+
+  test("holds one opener of two, then it is not filled", () => {
+    expect(quest("> Example 1: Trains.\n>\n> Example 2: write here.").filled).toBe(false);
+  });
+});
+
+describe("given a paste zone that holds", () => {
+  const read = (...lines: string[]) =>
+    parseWorkbook(`${zone(...lines)}\n**Next:** [Quest 1](#q1)\n`).zones[0];
+
+  test("JSON escaped and wrapped by the export, then it reads the JSON that was pasted", () => {
+    expect(
+      read(
+        "> {",
+        '> &#32;&#32;"lost\\_minutes": 12,',
+        '> &#32;&#32;"notes": \\["one long note that',
+        '> &#32;&#32;wraps \\*here\\*", "a \\\\"quoted\\\\" word &amp; more"\\]',
+        "> }",
+      ),
+    ).toEqual({
+      prompt: "A",
+      state: "filled",
+      json: {
+        lost_minutes: 12,
+        notes: ["one long note that wraps *here*", 'a "quoted" word & more'],
+      },
+    });
+  });
+
+  test("JSON in a code block, then it is read as it is", () => {
+    expect(read('```json\n{ "path": "a\\\\b" }\n```').json).toEqual({ path: "a\\b" });
+  });
+
+  test("its placeholder or nothing, then it is empty and not an error", () => {
+    expect(read("> Paste here.").state).toBe("empty");
+    expect(read(">").state).toBe("empty");
+  });
+
+  test("JSON cut short, then it is invalid, with the reason", () => {
+    const { state, error } = read('> { "runs": 3,');
+    expect(state).toBe("invalid");
+    expect(error).toBeTruthy();
+  });
+});
+
+test("given two paste zones with the same letter, then the second is invalid rather than overwriting the first", () => {
+  const { zones } = parseWorkbook(`${zone("> {}")}\n---\n\n${zone("> {}")}`);
+  expect(zones.map((one) => one.state)).toEqual(["filled", "invalid"]);
+});

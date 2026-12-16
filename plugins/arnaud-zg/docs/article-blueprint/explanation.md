@@ -27,6 +27,12 @@ questions in their head on a run.
 
 A grader who fixes the answer becomes its author. The exam gives a reason and hands the box back.
 
+## The workbook never changes shape
+
+You come back to it between two meetings, so the next thing to do must be one click away, not a
+decision. A fixed layout also lets a script read it: what is filled, what is left, and the numbers
+you pasted, copied exactly rather than retyped by a model.
+
 ## Lessons live with your articles, not in the skill
 
 An installed skill is replaced at each update, so a lesson written into it would be lost. In your

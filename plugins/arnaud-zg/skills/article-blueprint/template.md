@@ -1,0 +1,114 @@
+# <Title>: article workbook
+
+Follow the **Next** links. Claude does the rest.
+
+**Legend.** Everything is from you unless it is marked _(Claude suggestion)_.
+
+---
+
+## 0. Game plan
+
+**Status today.** <n> of 10 steps done, about <n> minutes left. **Next:**
+[2. First snapshot](#0-game-plan)
+
+| Done? | Step                   | Time    | Exactly what to do                                                                       | Done when                                                            |
+| ----- | ---------------------- | ------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Done  | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                       | Every check says ready.                                              |
+| To do | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                     | The commit is in the repo.                                           |
+| To do | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.             | Every prompt runs.                                                   |
+| To do | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it. | In review: every box has your text. Done: every box passes the exam. |
+| To do | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                      | Every zone has JSON.                                                 |
+| To do | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Rewrite only the boxes it links.                     | Every box passes.                                                    |
+| To do | 7. Full draft          | <n> min | Nothing. Claude fills the gaps and highlights its own text.                              | The full draft is in the doc.                                        |
+| To do | 8. Read aloud          | <n> min | Read it out loud. Rewrite each highlighted line that does not sound like you.            | No highlight is left.                                                |
+| To do | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Then publish it on <platform>.                  | The post is live and saved in the repo.                              |
+| To do | 10. Lessons            | <n> min | Answer Claude's three questions.                                                         | Your answers are in LESSONS.md.                                      |
+
+---
+
+## 1. Article blueprint
+
+- **Title:** <title> (backup: <second title>)
+- **Platform:** <platform, and what it allows>
+- **Audience:** <who it is for, and who it is not for>
+- **Length:** <words>
+- **Voice:** <tone, I or we>
+- **Core line (yours):** <the one sentence they would say to a friend>
+- **Split:** <share of theory and of examples>
+
+**Section order**
+
+1. <section>
+
+---
+
+## 2. What you said, section by section
+
+**<Section>.** <their own words from the interview>
+
+---
+
+## 3. Writing quests
+
+Timer on. No editing. Write as you talk to a friend.
+
+### Quest 1: <passage> (<n> min)
+
+- **Raw material:** <their words from the interview>
+- **Mission:** <what the passage must do for the reader>
+- **Constraint:** <one limit, such as "3 sentences, no jargon">
+- **Win:** <how a reader reacts when it works>
+
+**Your answer.** Pass bar: <what the exam checks, answerable by yes or no>
+
+> Write here.
+
+**Next:** [Example openers](#example-openers)
+
+### Example openers
+
+- **Mission:** the first sentence of each example, in your words.
+
+**Your answer.** Pass bar: one sentence per example.
+
+> Example 1: write here.
+>
+> Example 2: write here.
+
+**Next:** say to Claude: `Grade my workbook`
+
+---
+
+## 4. Visuals
+
+- **<Visual>:** <what it shows, its format, and the platform's limits>
+
+---
+
+## 5. Prompts to run
+
+Run each prompt where its data lives.
+
+### Prompt A: <the question the number answers>
+
+```text
+<what to count, from which data, over which period>
+Leave out <what must stay private>. Write "not measured" rather than guess.
+
+Output ONLY this JSON:
+{ "<field>": 0, "period": "", "source": "" }
+```
+
+**Shown as:** <the table or chart>. Pass bar: valid JSON, every field filled or "not measured".
+
+**Paste zone: Prompt A output (JSON)**
+
+> Paste here.
+
+**Next:** [3. Writing quests](#3-writing-quests), or say to Claude: `Grade my workbook`
+
+---
+
+## 6. Still to verify
+
+- <a claim still labelled an estimate, an impression or a Claude suggestion>
