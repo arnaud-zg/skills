@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { parseWorkbook } from "./workbook.mjs";
+import { parseWorkbook, score } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -120,6 +120,18 @@ if (values.as === "workbook") {
     .map((zone) => `Prompt ${zone.prompt}`);
   console.info(`Boxes to fill: ${boxes.join(", ") || "none"}`);
   console.info(`Paste zones to fill: ${empty.join(", ") || "none"}`);
+  const review = quests.filter((quest) => quest.review && quest.review !== "OK");
+  if (review.length) {
+    console.info(
+      `Corrections left: ${review.map((quest) => `${quest.name} (${quest.review})`).join(", ")}`,
+    );
+  }
+  const now = score({ steps, quests });
+  if (now.steps) {
+    const exam =
+      now.grade === undefined ? "" : ` --grade ${now.grade} --pass ${now.passing}/${now.boxes}`;
+    console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}`);
+  }
   const next = steps.find((step) => step.state !== "Done");
   if (next) console.info(`Next step: ${next.name} (${next.state})`);
   else if (steps.length) console.info("Next step: none, all are done");

@@ -8,8 +8,8 @@ Explanation**
 
 An article written for you reads like anyone's. What makes it worth reading is what only you have:
 the story, the number, the opinion someone pushed back on. So the skill spends its effort getting
-those out of you, and writes only what joins them. To get something done, see the
-[How-to guides](how-to.md).
+those out of you. You write first; it corrects and joins, and you approve. To get something done,
+see the [How-to guides](how-to.md).
 
 ## It challenges, because a guided answer is not yours
 
@@ -23,9 +23,18 @@ abstract questions.
 Those sessions were often by voice, while walking or running. Nobody can hold a list of five
 questions in their head on a run.
 
-## The exam never rewrites
+## The exam corrects, and you decide
 
-A grader who fixes the answer becomes its author. The exam gives a reason and hands the box back.
+A reason alone sends you back to a blank box, and rounds of redo are where articles stall. So each
+box gets a grade, a reason and a corrected version made of your own words. Your text stays beside
+it, untouched, and nothing replaces it until you pick OK. The risk is approving lines that are not
+quite yours, which is why the correction is highlighted, says where the wording is mostly Claude's,
+and is read aloud before publishing.
+
+## Status is a picture
+
+Coming back to a long page, you want two answers: is it good enough, and how far along is it? Two
+big coloured boxes say both before you read a word.
 
 ## The workbook never changes shape
 

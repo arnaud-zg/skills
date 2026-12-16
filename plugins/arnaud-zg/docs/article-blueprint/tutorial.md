@@ -33,16 +33,16 @@ Claude builds one Claude Doc and commits a copy to your repo. Click the **Next**
 leads to what is yours to do. A writing quest holds your own words, a mission, a timer and an empty
 box, with a link to the next one under it.
 
-Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one, and drafts the
-connecting text once all of them pass.
+Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one and proposes a
+correction. You pick OK or Not OK, and it drafts the connecting text once all of them are OK.
 
 ## What you learned
 
-- The questions come from Claude. The content comes from you.
+- The questions and the corrections come from Claude. The content and the last word are yours.
 - The workbook is yours to fill, away from the conversation.
 
 ## Next
 
 - 🛠️ [How-to guides](how-to.md): use it in Claude chat, or resume a workbook.
 - 📖 [Reference](reference.md): the six phases and the files.
-- 💡 [Explanation](explanation.md): why it won't write for you.
+- 💡 [Explanation](explanation.md): why you write first.

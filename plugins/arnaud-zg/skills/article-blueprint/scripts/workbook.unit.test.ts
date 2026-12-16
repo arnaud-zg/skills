@@ -2,7 +2,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
-import { COLUMNS, parseWorkbook, SECTIONS, STATES } from "./workbook.mjs";
+import {
+  COLUMNS,
+  parseWorkbook,
+  PASS_MARK,
+  REVIEWS,
+  score,
+  SECTIONS,
+  STATES,
+} from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
 const TEMPLATE = page("template.md");
@@ -126,4 +134,81 @@ describe("given a paste zone that holds", () => {
 test("given two paste zones with the same letter, then the second is invalid rather than overwriting the first", () => {
   const { zones } = parseWorkbook(`${zone("> {}")}\n---\n\n${zone("> {}")}`);
   expect(zones.map((one) => one.state)).toEqual(["filled", "invalid"]);
+});
+
+describe("given the exam's marks around a box", () => {
+  const graded = (text: string, grade: string, review: string) =>
+    `### Quest 1: x (5 min)\n\n**Your answer.** Pass bar: y\n\n**Your grade: ${grade}/10 (pass is 8/10).** Too long.\n\n> ${text}\n\n**Corrected by Claude:** ${review}\n\n> Shorter.\n\n**Next:** [Quest 2](#q2)\n`;
+
+  test("when exam.md's own sample is read, then the scripts know its labels", () => {
+    const sample = /^```markdown\n([\s\S]*?)^```$/m.exec(page("exam.md"))?.[1];
+    const { quests, layout } = parseWorkbook(`### Quest 1: x\n\n${sample}`);
+    expect(quests).toEqual([{ name: "Quest 1", filled: true, grade: 5, review: "To review" }]);
+    expect(layout.join()).not.toContain("the review of");
+    for (const state of REVIEWS) expect(page("exam.md")).toContain(`**${state}**`);
+    expect(page("exam.md")).toContain(`The pass mark is ${PASS_MARK}/10.`);
+  });
+
+  test("when the box itself is empty, then neither the grade nor the correction fills it", () => {
+    expect(parseWorkbook(graded("Write here.", "1", "To review")).quests[0].filled).toBe(false);
+    expect(parseWorkbook(graded("", "1", "To review")).quests[0].filled).toBe(false);
+  });
+
+  test.each(REVIEWS)("when the review is %s, then it is read by its name", (review) => {
+    expect(parseWorkbook(graded("I waited.", "6.5", review)).quests[0]).toEqual({
+      name: "Quest 1",
+      filled: true,
+      grade: 6.5,
+      review,
+    });
+  });
+
+  test("when only the next quest is graded, then its grade is not read as this one's", () => {
+    const first =
+      "### Quest 1: x\n\n**Your answer.** Pass bar: y\n\n> Text.\n\n**Next:** [2](#q)\n\n";
+    const { quests } = parseWorkbook(
+      first + graded("Text.", "9", "OK").replace("Quest 1", "Quest 2"),
+    );
+    expect(quests.map((quest) => quest.grade)).toEqual([undefined, 9]);
+  });
+});
+
+describe("given the scoreboard's numbers", () => {
+  const steps = [
+    { name: "1", state: "Done" },
+    { name: "2", state: "In review" },
+    { name: "3", state: "To do" },
+  ];
+  const quest = (grade?: number, review?: string) => ({
+    name: "Quest",
+    filled: true,
+    grade,
+    review,
+  });
+
+  test("when boxes are graded, then it averages the person's answers, and an OK correction passes its box", () => {
+    const quests = [quest(4, "OK"), quest(8, "To review"), quest(5, "Not OK")];
+    expect(score({ steps, quests })).toEqual({
+      grade: 5.7,
+      passing: 2,
+      boxes: 3,
+      done: 1,
+      steps: 3,
+    });
+  });
+
+  test("when nothing is graded, then there is no grade rather than a zero", () => {
+    expect(score({ steps, quests: [quest()] }).grade).toBeUndefined();
+  });
+});
+
+test("given quest timers longer than their step, then the layout says so", () => {
+  const plan = table(["To do", "4. Writing quests", "6 min", "", ""]);
+  const quests = "\n\n### Quest 1: x (5 min)\n\n### Quest 2: y (4 min)\n";
+  expect(parseWorkbook(plan + quests).layout).toContain(
+    "the quests take 9 min, but their step gives 6",
+  );
+  expect(parseWorkbook(plan.replace("6 min", "9 min") + quests).layout.join()).not.toContain(
+    "take",
+  );
 });

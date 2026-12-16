@@ -1,0 +1,50 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { expect, test } from "vitest";
+
+// The script as a person runs it, on the code that scoreboard.md ships.
+
+function scoreboard(...args: string[]) {
+  const script = path.join(import.meta.dirname, "scoreboard.mjs");
+  const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], {
+    encoding: "utf8",
+  });
+  return { status, stdout, stderr };
+}
+
+test("given a grade under the pass mark, then the box is red and says how many boxes pass", () => {
+  const { status, stdout } = scoreboard("--grade", "6.5", "--pass", "1/4", "--done", "3/10");
+  expect(status).toBe(0);
+  expect(stdout).toMatch(/^export default \(\) => \{/);
+  expect(stdout).not.toMatch(/__[A-Z]/);
+  expect(stdout).toContain(">6.5/10</text>");
+  expect(stdout).toContain("--cds-chart-status-critical");
+  expect(stdout).toContain("Not good enough yet: 1 of 4 boxes pass");
+  expect(stdout).toContain(">30%</text>");
+  expect(stdout).toContain(">3 of 10 steps done</text>");
+});
+
+test("given a grade at the pass mark, then the box is green", () => {
+  const { stdout } = scoreboard("--grade", "8", "--pass", "4/4", "--done", "6/10");
+  expect(stdout).toContain("--cds-chart-status-good");
+  expect(stdout).toContain("All 4 boxes pass");
+});
+
+test("given no grade yet, then it says so in a neutral colour rather than show a zero", () => {
+  const { stdout } = scoreboard("--done", "1/10");
+  expect(stdout).toContain("Not graded yet");
+  expect(stdout).not.toContain("0/10<");
+  expect(stdout).not.toContain("status-critical");
+});
+
+test.each([
+  [["--done", "11/10"]],
+  [["--done", "1/10", "--grade", "12", "--pass", "1/2"]],
+  [["--done", "1/10", "--grade", "7"]],
+  [[]],
+])("given %j, then it stops and prints no code", (args) => {
+  const { status, stdout, stderr } = scoreboard(...args);
+  expect(status).toBe(2);
+  expect(stdout).toBe("");
+  expect(stderr).toContain("✗");
+});

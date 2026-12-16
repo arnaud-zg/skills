@@ -52,8 +52,11 @@ click the **Next** link at the top to land on what is yours to do.
 
 1. Fill the boxes, following the **Next** link under each one.
 2. Say "Grade my workbook". The writing quests go to **In review**.
-3. Click each redo Claude lists, and rewrite that box only.
-4. Say it again, as many times as you need. Once every box passes, the step is **Done**.
+3. Click the **Next** link at the top. Each box shows your grade out of 10 and the reason above it,
+   and a highlighted correction under it. Your own text has not moved.
+4. Pick **OK** or **Not OK** under each correction. For a Not OK, say why in a few words, or rewrite
+   your box.
+5. Say "Reviewed", as many times as you need. Once every correction is OK, the step is **Done**.
 
 ## Save an article started in chat
 
@@ -64,8 +67,8 @@ click the **Next** link at the top to land on what is yours to do.
 ## Carry lessons to the next article
 
 After publishing, say "article published, run the lessons". Claude asks three questions and adds
-your answers to `LESSONS.md`. In chat, paste the lines there yourself. The next pre-flight reads
-them.
+your answers to `LESSONS.md`, with the changes you asked for along the way. In chat, paste the lines
+there yourself. The next pre-flight reads them.
 
 ## Example
 

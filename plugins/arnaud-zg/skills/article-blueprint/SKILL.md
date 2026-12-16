@@ -1,7 +1,7 @@
 ---
 name: article-blueprint
 description:
-  Interviews a person until their spoken ideas become a tech article they wrote themselves. It
+  Interviews a person until their spoken ideas become a tech article in their own words. It
   challenges them one question at a time, builds a workbook of writing quests and measurement
   prompts in a Claude Doc, then runs it step by step from the doc's link, saving it, grading the
   answers and filling the gaps. Works in Claude chat and Claude Code. Use when asked to "write an
@@ -34,13 +34,15 @@ person's turn. End every step the same way: check its "Done when",
 ## Rules for every phase
 
 - **Never invent content.** Everything comes from the person, or carries "(Claude suggestion)".
-- **One short question at a time, and short replies**, above all in voice: they may be walking or
-  running.
-- **Challenge, don't guide.** When they can't answer, ask again from another angle, with a concrete
-  scenario from their own material. Never answer for them.
-- **Protect ownership.** They write the key sentences. You fill the gaps between them.
+- **Do the work, ask only for a decision.** They write, then say OK or Not OK.
+- **Show, don't tell.** Status is big, coloured and short. In chat: the result, then one link.
+- **One short question at a time**, above all in voice: they may be walking or running.
+- **Challenge, don't guide.** When they can't answer, ask from another angle, with a concrete
+  scenario from their own material.
+- **Protect ownership.** They write first. Your corrections use their words, and stay highlighted
+  beside the original until they pick OK.
 - **Flag contradictions and vague claims.** Ask for the real number and its source, or label it an
-  estimate or an impression.
+  estimate. Name a person or a private project only with their yes.
 
 ## 1. Pre-flight
 
@@ -66,18 +68,14 @@ link, then [save it](save.md) before any writing starts.
 
 ## 4. Exam
 
-It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise set
-the writing quests to **In review**, and grade every box and paste zone against its pass bar:
-**pass**, or **redo** with one specific reason. List all the redos at once, each with a link to its
-quest. Never rewrite an answer.
-
-Repeat for as many rounds as it takes, grading only the redos. When everything passes, set the
-writing quests and the exam to Done together. A workbook found In review resumes here, never at the
-first quest.
+It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise
+follow [exam.md](exam.md): a grade out of 10 above each box, a highlighted correction under it, and
+the [scoreboard](scoreboard.md) at the top. They pick OK or Not OK, round after round. A workbook
+found In review resumes here, never at the first quest.
 
 ## 5. Fill the gaps
 
-1. Keep their sentences word for word.
+1. Keep word for word the text they settled on: their own, or the correction they OK'd.
 2. Draft the connecting text, and highlight every passage you wrote, or mark it `[Claude]`.
 3. Copy each number from its paste zone into the chosen table or chart.
 4. Ask them to read it aloud, and to rewrite any highlighted line that doesn't sound like them.
@@ -86,5 +84,7 @@ first quest.
 ## 6. Lessons
 
 After publishing, ask one at a time: what slowed you down, which question unlocked the most, what
-would you skip next time? Add the answers to `LESSONS.md` in the articles folder, never to this
-skill: an update would erase them. Without a terminal, hand over the lines to paste there.
+would you skip next time? Add each change they asked for along the way in how this works.
+
+Write it all to `LESSONS.md` in the articles folder, never to this skill: an update would erase it.
+If they maintain this skill, offer a pull request too. Without a terminal, hand over the lines.

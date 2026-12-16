@@ -111,3 +111,14 @@ test("given --as article, then it saves article.md and reads no paste zone", () 
   expect(status).toBe(0);
   expect(readdirSync(article)).toEqual(["article.md"]);
 });
+
+test("given a graded workbook, then it lists the corrections left and the scoreboard's values", () => {
+  const graded = TEMPLATE.replace(
+    "> Write here.",
+    "**Your grade: 6/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** Not OK\n\n> Wait.",
+  );
+  const { stdout } = snapshot(file("doc.md", graded));
+  expect(stdout).toContain("Boxes to fill: Example openers");
+  expect(stdout).toContain("Corrections left: Quest 1 (Not OK)");
+  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2");
+});

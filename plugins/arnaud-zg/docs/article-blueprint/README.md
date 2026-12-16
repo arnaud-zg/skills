@@ -3,10 +3,10 @@
 [📚 Docs home](../../../../docs/README.md) › [arnaud-zg](../../README.md) › **🎙️ article-blueprint**
 
 **Talk through an idea and end with an article that is yours, like a good editor who asks the hard
-questions and never holds the pen.**
+questions and lets you have the last word.**
 
-A skill that interviews you, turns your answers into a workbook of short writing quests, grades what
-you write, then drafts only the text that connects your sentences.
+A skill that interviews you, turns your answers into a workbook of short writing quests, grades and
+corrects what you write, then drafts the text that connects it. Nothing is final until you say OK.
 
 ## At a glance
 
@@ -20,19 +20,19 @@ you write, then drafts only the text that connects your sentences.
 
 ## Which page do I need?
 
-| If you want to…                       | Go to                            | It gives you                        |
-| ------------------------------------- | -------------------------------- | ----------------------------------- |
-| start a first article, step by step   | 🚀 [Tutorial](tutorial.md)       | a workbook ready to fill            |
-| use it in chat, resume, keep lessons  | 🛠️ [How-to guides](how-to.md)    | one recipe per task                 |
-| look up the phases and the files      | 📖 [Reference](reference.md)     | the phases, the workbook, the files |
-| understand why it won't write for you | 💡 [Explanation](explanation.md) | the reasons and the trade-offs      |
+| If you want to…                      | Go to                            | It gives you                        |
+| ------------------------------------ | -------------------------------- | ----------------------------------- |
+| start a first article, step by step  | 🚀 [Tutorial](tutorial.md)       | a workbook ready to fill            |
+| use it in chat, resume, keep lessons | 🛠️ [How-to guides](how-to.md)    | one recipe per task                 |
+| look up the phases and the files     | 📖 [Reference](reference.md)     | the phases, the workbook, the files |
+| understand why you write first       | 💡 [Explanation](explanation.md) | the reasons and the trade-offs      |
 
 ## 🔒 Know what you're installing
 
-- **It holds instructions and two scripts.** `preflight.mjs` reads your repo and changes nothing.
-  `snapshot.mjs` writes the article's files, in the folder it is given. To find the doc's export, it
-  can read this session's transcript. Its `allowed-tools` lets only the skill's own scripts run
-  without asking. No hook, no MCP server.
+- **It holds instructions and three scripts.** `preflight.mjs` reads your repo and changes nothing.
+  `scoreboard.mjs` only prints code. `snapshot.mjs` writes the article's files, in the folder it is
+  given. To find the doc's export, it can read this session's transcript. Its `allowed-tools` lets
+  only the skill's own scripts run without asking. No hook, no MCP server.
 - **It writes to two places**: one Claude Doc, and your articles repo, where it commits the
   article's files. It never pushes or publishes.
 

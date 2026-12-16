@@ -13,11 +13,14 @@ can read it.
    Prompt X output (JSON)", "Paste here." and "Next:".
 3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
    Pre-flight starts on Done: it passed before the workbook existed.
-4. Make the times add up to the time box.
-5. Repeat the block of Quest 1 for each key passage they must write. Repeat the block of Prompt A,
+4. Make the times add up to the time box, and the quest timers to the time of their step.
+5. **Check that each pass bar can be met**, against the quest's constraint and material. "12 words
+   per bullet" and "one bullet is your core line, word for word" clash when that line has 17.
+6. Repeat the block of Quest 1 for each key passage they must write. Repeat the block of Prompt A,
    with the next letter, for each number the article needs. A prompt that makes a visual has no
    paste zone.
-6. Leave every box and paste zone on its placeholder. Never fill one for them.
+7. Leave every box and paste zone on its placeholder. Never fill one for them.
+8. Put the [scoreboard](scoreboard.md) under the status line.
 
 An older workbook keeps its own layout. Do not rebuild it; read it as it is.
 
@@ -30,8 +33,27 @@ every `#` link of the template, which only stands for its heading.
 - **Under each box**: `**Next:**` and the next quest, by its number and title. The last quest links
   to Example openers, and Example openers gives the words to say for the exam.
 - **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
-- **On the status line**: `**Next:**` and a link to the first thing not done. That is the first
-  empty box during the quests, and the first redo during the review.
+- **On the status line**: `**Next:**` and a link to the first thing not done.
+
+The instructions follow the phase. Change all three at once:
+
+| Phase      | Status line links to      | The step's row says                                            | Under the last box  |
+| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------- |
+| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook` |
+| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`          |
+| Read aloud | the first highlight left  | Read it out loud. Rewrite each line that is not you.           | `Done reading`      |
+
+## Write while they write
+
+The person edits the doc while you work.
+
+- **Read again before each write**, only what changed since your last read, and send the guards the
+  connector asks for. A write refused because a block changed: read that block, and their edit wins.
+- **Never touch text inside their boxes.** Add around it.
+- **A link inside a sentence takes two operations**: replace the words as plain text, then format
+  them as a link. A whole new line can carry its link.
+- **Group the changes of one step in one call**, so they never see half of it.
+- A table cell holds paragraphs and lists only: no heading, so no large text.
 
 ## Mark a step done
 
@@ -40,5 +62,6 @@ every `#` link of the template, which only stands for its heading.
 2. Set that row's dropdown. Pick the option by its **name**, read from the doc: the order of the
    options differs between workbooks. If the write is refused because the doc changed, read the row
    again: their edit wins.
-3. Update the status line: the count, the minutes left and the Next link.
+3. Update the status line: the count, the minutes left and the Next link. Update the
+   [scoreboard](scoreboard.md) with it.
 4. Say the next action, one only: what you do now, or what the person does, with its link.

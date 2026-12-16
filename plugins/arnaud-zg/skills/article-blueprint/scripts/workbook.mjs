@@ -13,19 +13,25 @@ export const SECTIONS = [
 ];
 export const COLUMNS = ["Done?", "Step", "Time", "Exactly what to do", "Done when"];
 export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
+export const REVIEWS = /** @type {const} */ (["To review", "OK", "Not OK"]);
+export const PASS_MARK = 8;
 
 const QUEST = /^### (Quest \d+|Example openers)/;
+const MINUTES = /\((\d+) min\)\s*$/;
 const ANSWER = /^\*\*Your answer\.\*\*/;
 const EMPTY_BOX = /^(Example \d+: )?write here\.$/i;
 const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
 const FENCE = /^(`{3,}|~{3,})/;
-// What closes a box: its "Next" link, a heading or a rule.
+// What the exam adds around a box: exam.md spells both labels.
+const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
+const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
+// What closes a quest: its "Next" link, a heading or a rule. A correction closes the box too.
 const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 
 /**
  * @typedef {{ name: string, state: string }} Step
- * @typedef {{ name: string, filled: boolean }} Quest
+ * @typedef {{ name: string, filled: boolean, grade?: number, review?: string }} Quest
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
  * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[] }} Workbook
  */
@@ -68,10 +74,44 @@ function box(lines, label) {
       if (mark?.startsWith(fence)) fence = "";
       else content.push(line);
     } else if (mark) fence = mark;
-    else if (END.test(line)) break;
+    else if (END.test(line) || CORRECTED.test(line)) break;
+    else if (GRADE.test(line)) continue;
     else content.push(unescape(line.replace(/^> ?/, "")));
   }
   return content.map((line) => line.trim()).filter(Boolean);
+}
+
+/**
+ * What the exam wrote around the box under a label.
+ * @param {string[]} lines @param {number} label
+ */
+function exam(lines, label) {
+  const rest = lines.slice(label + 1);
+  const end = rest.findIndex((line) => END.test(line));
+  const around = end < 0 ? rest : rest.slice(0, end);
+  /** @param {RegExp} mark */
+  const read = (mark) => around.map((line) => mark.exec(line)?.[1]).find(Boolean);
+  const grade = read(GRADE);
+  return {
+    grade: grade === undefined ? undefined : Number(grade),
+    review: read(CORRECTED)?.trim(),
+  };
+}
+
+/**
+ * The scoreboard's numbers. A box passes on its own grade, or once its correction is OK.
+ * @param {Pick<Workbook, "steps" | "quests">} workbook
+ */
+export function score({ steps, quests }) {
+  const grades = quests.flatMap(({ grade }) => (grade === undefined ? [] : [grade]));
+  const total = grades.reduce((sum, grade) => sum + grade, 0);
+  return {
+    grade: grades.length ? Math.round((total / grades.length) * 10) / 10 : undefined,
+    passing: quests.filter(({ grade = 0, review }) => grade >= PASS_MARK || review === "OK").length,
+    boxes: quests.length,
+    done: steps.filter((step) => step.state === "Done").length,
+    steps: steps.length,
+  };
 }
 
 /** @param {string} prompt @param {string[]} content @returns {Zone} */
@@ -94,6 +134,8 @@ export function parseWorkbook(text) {
   /** @type {string[]} */
   const headings = [];
   let quest = "";
+  let questMinutes = 0;
+  let stepMinutes = 0;
   let table = false;
   let columns = false;
   let fence = "";
@@ -110,12 +152,14 @@ export function parseWorkbook(text) {
     }
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
     if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
+    if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);
 
     if (!line.startsWith("|")) table = false;
     else if (table) {
-      const [state, name] = cells(line);
+      const [state, name, time] = cells(line);
       if (!/^:?-+:?$/.test(state)) {
         found.steps.push({ name, state });
+        if (/writing quests/i.test(name)) stepMinutes = parseInt(time, 10) || 0;
         if (!STATES.some((known) => known === state)) {
           found.layout.push(`"${name}" is "${state}", not ${STATES.join(", ")}`);
         }
@@ -125,7 +169,11 @@ export function parseWorkbook(text) {
     if (quest && ANSWER.test(line)) {
       const answer = box(lines, at);
       const filled = answer.length > 0 && !answer.some((part) => EMPTY_BOX.test(part));
-      found.quests.push({ name: quest, filled });
+      const { grade, review } = exam(lines, at);
+      found.quests.push({ name: quest, filled, grade, review });
+      if (review !== undefined && !REVIEWS.some((known) => known === review)) {
+        found.layout.push(`the review of ${quest} is "${review}", not ${REVIEWS.join(", ")}`);
+      }
     }
     const prompt = ZONE.exec(line)?.[1];
     if (prompt) found.zones.push(zone(prompt, box(lines, at)));
@@ -136,6 +184,9 @@ export function parseWorkbook(text) {
   const known = headings.filter((heading) => SECTIONS.includes(heading));
   if (!missing.length && known.join() !== SECTIONS.join()) {
     found.layout.push("the sections are repeated or out of order");
+  }
+  if (stepMinutes && questMinutes > stepMinutes) {
+    found.layout.push(`the quests take ${questMinutes} min, but their step gives ${stepMinutes}`);
   }
   if (!columns) found.layout.push(`no table with the columns ${COLUMNS.join(" | ")}`);
 

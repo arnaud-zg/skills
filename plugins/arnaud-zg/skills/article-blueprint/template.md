@@ -11,6 +11,8 @@ Follow the **Next** links. Claude does the rest.
 **Status today.** <n> of 10 steps done, about <n> minutes left. **Next:**
 [2. First snapshot](#0-game-plan)
 
+<the scoreboard: two big boxes, quest grade and article progress>
+
 | Done? | Step                   | Time    | Exactly what to do                                                                       | Done when                                                            |
 | ----- | ---------------------- | ------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Done  | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                       | Every check says ready.                                              |
@@ -18,7 +20,7 @@ Follow the **Next** links. Claude does the rest.
 | To do | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.             | Every prompt runs.                                                   |
 | To do | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it. | In review: every box has your text. Done: every box passes the exam. |
 | To do | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                      | Every zone has JSON.                                                 |
-| To do | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Rewrite only the boxes it links.                     | Every box passes.                                                    |
+| To do | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.        | Every box passes.                                                    |
 | To do | 7. Full draft          | <n> min | Nothing. Claude fills the gaps and highlights its own text.                              | The full draft is in the doc.                                        |
 | To do | 8. Read aloud          | <n> min | Read it out loud. Rewrite each highlighted line that does not sound like you.            | No highlight is left.                                                |
 | To do | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Then publish it on <platform>.                  | The post is live and saved in the repo.                              |

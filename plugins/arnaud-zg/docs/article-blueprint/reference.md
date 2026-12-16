@@ -23,7 +23,7 @@
 | 1. Pre-flight    | the connector, the repo and the time box are ready |               |
 | 2. Interview     | the list of gaps has been gone through             |               |
 | 3. Workbook      | the Claude Doc is built                            | `workbook.md` |
-| 4. Exam          | every answer box and paste zone passes             |               |
+| 4. Exam          | every correction is OK and every paste zone passes |               |
 | 5. Fill the gaps | you agree with every line marked `[Claude]`        | `article.md`  |
 | 6. Lessons       | your three answers are recorded                    | `LESSONS.md`  |
 
@@ -33,7 +33,7 @@ Every new workbook has the same seven sections, in this order:
 
 | Section                              | Holds                                               |
 | ------------------------------------ | --------------------------------------------------- |
-| 0. Game plan                         | the status line, its Next link, and the ten steps   |
+| 0. Game plan                         | the status line, the scoreboard and the ten steps   |
 | 1. Article blueprint                 | title, platform, audience, voice, section order     |
 | 2. What you said, section by section | your own words                                      |
 | 3. Writing quests                    | one box per key passage, each ending on a Next link |
@@ -41,28 +41,38 @@ Every new workbook has the same seven sections, in this order:
 | 5. Prompts to run                    | one prompt per number, each with its paste zone     |
 | 6. Still to verify                   | claims with no proof yet                            |
 
-| "Done?"   | Means                                                                 |
-| --------- | --------------------------------------------------------------------- |
-| To do     | not finished                                                          |
-| In review | the quests are written, and the exam goes back and forth on the redos |
-| Done      | its "Done when" is met                                                |
+| "Done?"   | Means                                                         |
+| --------- | ------------------------------------------------------------- |
+| To do     | not finished                                                  |
+| In review | the quests are written, and you are reviewing the corrections |
+| Done      | its "Done when" is met                                        |
+
+| Scoreboard       | Shows                                            | Colour                    |
+| ---------------- | ------------------------------------------------ | ------------------------- |
+| Quest grade      | the average grade of your own answers, out of 10 | red under 8, green from 8 |
+| Article progress | the share of steps that are Done                 | blue                      |
+
+A box passes when your own grade is 8 or more, or when you picked OK for its correction.
 
 ## Scripts
 
-Both need Node 22 or later, and nothing else.
+They need Node 22 or later, and nothing else.
 
-| Command                                                                    | Does                                                      | Exit codes                                              |
-| -------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                 | reports the repo's checks as ready, missing or note       | 0 ready, 1 something missing, 2 no such folder          |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]` | saves the export and its pasted JSON, names the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
+| Command                                                                    | Does                                                                                  | Exit codes                                              |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                 | reports the repo's checks as ready, missing or note                                   | 0 ready, 1 something missing, 2 no such folder          |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]` | saves the export and its pasted JSON, names the scoreboard's values and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
+| `scoreboard.mjs --done <n>/<n> [--grade <n> --pass <n>/<n>]`               | prints the scoreboard's code                                                          | 0 printed, 2 a wrong value                              |
 
 ## Marks
 
-| Mark                  | Means                                          |
-| --------------------- | ---------------------------------------------- |
-| `(Claude suggestion)` | an idea that did not come from you             |
-| `[Claude]`            | a passage Claude wrote, removed once you agree |
-| estimate, impression  | a claim with no measured number behind it      |
+| Mark                   | Means                                               |
+| ---------------------- | --------------------------------------------------- |
+| `(Claude suggestion)`  | an idea that did not come from you                  |
+| `Your grade: 5/10`     | the exam's grade of your own text, with the reason  |
+| `Corrected by Claude:` | a highlighted proposal, final only once you pick OK |
+| `[Claude]`             | a passage Claude wrote, removed once you agree      |
+| estimate, impression   | a claim with no measured number behind it           |
 
 ## Files
 

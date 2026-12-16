@@ -16,21 +16,21 @@ See [Install](#install) to pin a version or enable the plugin for a whole team.
 
 ## Skills
 
-| Skill                                                                  | What it does                                                  | Call it                                                 | Needs                      |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------- | -------------------------- |
-| [🧩 `hexagonal-skill-builder`](docs/hexagonal-skill-builder/README.md) | Writes and lints skills: named, small, resolves, tested       | _check the skills_                                      | Node, read-only            |
-| [⬡ `hexagonal-architecture`](docs/hexagonal-architecture/README.md)    | Keeps the core free of its tools, flags outward imports       | _use hexagonal architecture_                            | Node, read-only            |
-| [🧭 `doc-compass`](docs/doc-compass/README.md)                         | Writes Diataxis docs, checks links and stale decisions        | _check the docs_, `/arnaud-zg:doc-compass audit docs`   | Node, read-only            |
-| [✂️ `radical-simplify`](docs/radical-simplify/README.md)               | Rebuilds a process, product or UI in six steps                | _make this radically simpler_                           | Nothing, instructions only |
-| [⚡ `big-o-optimizer`](docs/big-o-optimizer/README.md)                 | Lowers the Big O, proven by your tests                        | _make this O(n)_                                        | Nothing, instructions only |
-| [👁️ `glance-first`](docs/glance-first/README.md)                       | Any work in a minute: answer, key numbers, diagrams           | _give me a TLDR_, _write the PR description_            | Node, reads one file       |
-| [🔍 `glance-audit`](docs/glance-audit/README.md)                       | Challenges a doc, plan or PR: a verdict and comments to paste | _audit this_, _poke holes_, `/arnaud-zg:glance-audit`   | Node, never posts          |
-| [✍️ `plain-language`](docs/plain-language/README.md)                   | Writes output after STE: short, active, no filler             | _write this plainly_                                    | Node, reads one file       |
-| [🔁 `skill-retro`](docs/skill-retro/README.md)                         | Finds what slowed a session, books each fix as a draft PR     | _retro_, _improve the skills_, `/arnaud-zg:skill-retro` | Node, `gh` for the stack   |
-| [🚢 `stack-and-ship`](docs/stack-and-ship/README.md)                   | Commits and stacks PRs by your rules, no force-push           | _ship this_, `/arnaud-zg:stack-and-ship`                | Node, `gh`                 |
-| [🏆 `testing-trophy`](docs/testing-trophy/README.md)                   | Plans, writes and audits tests by the testing trophy          | _audit the tests_, `/arnaud-zg:testing-trophy`          | Node, read-only            |
-| [🪜 `explain-climb`](docs/explain-climb/README.md)                     | Explains anything, from its value to the details              | _explain this simply_, `/arnaud-zg:explain-climb`       | Nothing, instructions only |
-| [🎙️ `article-blueprint`](docs/article-blueprint/README.md)             | Interviews you until your ideas become an article you wrote   | _interview me for an article_                           | Claude Docs connector      |
+| Skill                                                                  | What it does                                                        | Call it                                                 | Needs                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------- |
+| [🧩 `hexagonal-skill-builder`](docs/hexagonal-skill-builder/README.md) | Writes and lints skills: named, small, resolves, tested             | _check the skills_                                      | Node, read-only            |
+| [⬡ `hexagonal-architecture`](docs/hexagonal-architecture/README.md)    | Keeps the core free of its tools, flags outward imports             | _use hexagonal architecture_                            | Node, read-only            |
+| [🧭 `doc-compass`](docs/doc-compass/README.md)                         | Writes Diataxis docs, checks links and stale decisions              | _check the docs_, `/arnaud-zg:doc-compass audit docs`   | Node, read-only            |
+| [✂️ `radical-simplify`](docs/radical-simplify/README.md)               | Rebuilds a process, product or UI in six steps                      | _make this radically simpler_                           | Nothing, instructions only |
+| [⚡ `big-o-optimizer`](docs/big-o-optimizer/README.md)                 | Lowers the Big O, proven by your tests                              | _make this O(n)_                                        | Nothing, instructions only |
+| [👁️ `glance-first`](docs/glance-first/README.md)                       | Any work in a minute: answer, key numbers, diagrams                 | _give me a TLDR_, _write the PR description_            | Node, reads one file       |
+| [🔍 `glance-audit`](docs/glance-audit/README.md)                       | Challenges a doc, plan or PR: a verdict and comments to paste       | _audit this_, _poke holes_, `/arnaud-zg:glance-audit`   | Node, never posts          |
+| [✍️ `plain-language`](docs/plain-language/README.md)                   | Writes output after STE: short, active, no filler                   | _write this plainly_                                    | Node, reads one file       |
+| [🔁 `skill-retro`](docs/skill-retro/README.md)                         | Finds what slowed a session, books each fix as a draft PR           | _retro_, _improve the skills_, `/arnaud-zg:skill-retro` | Node, `gh` for the stack   |
+| [🚢 `stack-and-ship`](docs/stack-and-ship/README.md)                   | Commits and stacks PRs by your rules, no force-push                 | _ship this_, `/arnaud-zg:stack-and-ship`                | Node, `gh`                 |
+| [🏆 `testing-trophy`](docs/testing-trophy/README.md)                   | Plans, writes and audits tests by the testing trophy                | _audit the tests_, `/arnaud-zg:testing-trophy`          | Node, read-only            |
+| [🪜 `explain-climb`](docs/explain-climb/README.md)                     | Explains anything, from its value to the details                    | _explain this simply_, `/arnaud-zg:explain-climb`       | Nothing, instructions only |
+| [🎙️ `article-blueprint`](docs/article-blueprint/README.md)             | Interviews you until your ideas become an article in your own words | _interview me for an article_                           | Claude Docs connector      |
 
 The checkers print each finding with its file, line and fix, and exit `1` on one: they gate CI as
 they are.
