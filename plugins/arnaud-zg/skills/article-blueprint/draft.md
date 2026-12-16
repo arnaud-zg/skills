@@ -76,7 +76,8 @@ in one short message, with that link:
   [they say it their way or approve it](review.md).
 - **What to check**, as a short list: passages that contradict each other, numbers that are weak or
   uncertain, and the word count with its verdict. **Never pad to reach a level.**
-- **What to do**: read it aloud, then tell you all they think, in any order, as one long message if
-  they like. You make every change. "I am satisfied" ends the reading; it approves no passage.
 
-While they read, [make the visuals](visuals.md). Then [take their feedback](feedback.md).
+End on the [next step](next-step.md): most often the first question of
+[You talk, I write](review.md). The reading aloud comes after it, once the words are theirs.
+
+While they answer, [make the visuals](visuals.md).

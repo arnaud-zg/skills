@@ -1,7 +1,8 @@
 # Their feedback on the draft
 
-**They read aloud and say what they think; you sort it, change the workbook and generate the draft
-again.** Each message after a reading is one round. Expect it long, spoken and in any order.
+**Once [the words are theirs](review.md), they read aloud and say what they think; you sort it,
+change the workbook and generate the draft again.** Each message after a reading is one round.
+Expect it long, spoken and in any order.
 
 ## One round
 
@@ -24,8 +25,8 @@ again.** Each message after a reading is one round. Expect it long, spoken and i
 4. **Unclear point?** Save it, ask one short question about it, and fill the rest of its row from
    the answer.
 5. [Generate the Draft tab](draft.md#generate-the-draft-tab), and link the status line to it.
-6. Report in a few lines: what changed, and the image placeholders left. Then give the one next
-   action: read it again, and say "I am satisfied" once nothing is left to change.
+6. Report in a few lines: what changed, and the image placeholders left. End on the
+   [next step](next-step.md): most often, read it again.
 
 They only say they have read it? Ask: "Are you satisfied, or what would you change?" Praise or
 silence is not a yes.
@@ -46,7 +47,7 @@ silence is not a yes.
 2. A placeholder left? Look again in the repo it names. Still none: it waits or goes, by their
    choice. A point with no answer yet? Ask.
 3. Set the read-aloud step to **Done**. "Save and publish" stays on **Not ready**.
-4. [You talk, I write](review.md): reading aloud, or "looks good", approves no passage. The script
-   says when the article is ready.
+4. Reading aloud, or "looks good", approves no passage. The script says if something is left, or if
+   the article is [ready](review.md#ready-to-publish).
 5. A picture came from an open pull request? [Compare it](visuals.md#a-picture-from-a-repo) first.
 6. Update the status line and the [scoreboard](scoreboard.md), then [sync](save.md).

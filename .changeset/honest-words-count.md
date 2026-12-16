@@ -7,4 +7,7 @@ Claude asks a few open questions, at most 7, and turns your spoken answers into 
 written. Then it checks at most 5 of its own claims with you. The scoreboard splits the words into
 your exact words, your answers reworded by AI, AI text you reviewed and the rest. A script counts
 every number from the saved files and checks the rules to publish, and the levels follow
-maturity-score. You can still publish anyway: your reason is kept in the workbook.
+maturity-score. You can still publish anyway: your reason is kept in the workbook. Every reply now
+ends on one next step, picked by the script: what to do, where, and what to write back. A photo's
+credit no longer counts as AI text, and an older workbook loses the "To review" dropdowns that ask
+nothing of you.

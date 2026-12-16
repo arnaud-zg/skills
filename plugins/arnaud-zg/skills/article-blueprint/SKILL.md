@@ -27,14 +27,15 @@ that holds this file.
    the link again. "Sync my article": [sync](save.md).
 3. **An idea**: run the pre-flight, then the interview.
 
-Then run the steps one by one, and stop only when it is the person's turn. End every step the same
-way: check its "Done when", [mark it done](workbook.md#mark-a-step-done), [sync](save.md), and say
-the **one** next action, with its link.
+Then run the steps one by one, and stop only when it is the person's turn. After each step: check
+its "Done when", [mark it done](workbook.md#mark-a-step-done) and [sync](save.md).
 
 ## Rules for every phase
 
+- **End every reply on exactly one [next step](next-step.md)**, the last thing in it: what to do,
+  where, and what to write back. After a fix, a status or a side question too. No menu. A script
+  picks it, not you. Is it yours? Do it, then end on theirs.
 - **Never invent content.** Everything comes from the person, or carries "(Claude suggestion)".
-- **Do the work, ask only for a decision.**
 - **The doc holds the state**, never only the conversation: they switch between chat and Claude
   Code.
 - **Change the workbook, never the Draft tab**: the draft is generated from it.
@@ -57,7 +58,7 @@ Report each item as ready or missing, in one list.
 3. A time box is agreed: what the workbook says is left, or 60 to 120 minutes.
 
 **No articles folder?** Offer to create it the way the repo's rules add a folder. On a yes, create
-and commit it, then carry on. For anything else missing, say exactly what to set up, and wait.
+and commit it, then carry on. Anything else missing? The next step is to set up the first one.
 
 ## 2. Interview
 
@@ -70,18 +71,18 @@ Build one Claude Doc by [workbook.md](workbook.md), then give its link.
 
 ## 4. Exam
 
-It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise
-follow [exam.md](exam.md): a grade and a highlighted correction for each box. They pick OK or Not OK
-in the doc.
+It starts once every box and paste zone is filled. Follow [exam.md](exam.md): a grade and a
+highlighted correction for each box. They pick OK or Not OK in the doc.
 
 ## 5. Fill the gaps
 
 Start as soon as the last box is accepted, without waiting to be asked:
 
 1. [Write the linking text](draft.md) in the workbook, then generate the **Draft** tab.
-2. [Make the visuals](visuals.md) while they read it aloud.
-3. [Take their feedback](feedback.md), and repeat until they say they are satisfied.
-4. [You talk, I write](review.md), until it is ready to publish.
+2. [You talk, I write](review.md): their words, then your claims. Meanwhile,
+   [make the visuals](visuals.md).
+3. They read it aloud. [Take their feedback](feedback.md) until they are satisfied.
+4. [Ready to publish](review.md#ready-to-publish)? They publish it.
 
 ## 6. Lessons
 

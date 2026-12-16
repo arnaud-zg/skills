@@ -36,7 +36,15 @@ test("given an article's folder, then numbers.mjs prints its numbers, level, rul
   const { status, stdout } = run("numbers.mjs", folder);
   expect(status).toBe(0);
   const read = JSON.parse(stdout);
-  expect(Object.keys(read)).toEqual(["numbers", "level", "publish", "talk", "review", "warnings"]);
+  expect(Object.keys(read)).toEqual([
+    "next",
+    "numbers",
+    "level",
+    "publish",
+    "talk",
+    "review",
+    "warnings",
+  ]);
   expect(read.numbers.fromYou.percent).toBe(60);
   expect(run("numbers.mjs", folder).stdout).toBe(stdout);
 });
@@ -94,15 +102,26 @@ test.each([
   ["a missing grade", () => save({ grade: "" }), "Your grade"],
   ["a draft that is not saved", () => save({}, false), "article.md"],
   ["no workbook", () => {}, "workbook.md"],
-])("given %s, then both scripts stop, print nothing and name it", (_, prepare, line) => {
-  prepare();
-  for (const script of ["numbers.mjs", "scoreboard.mjs"]) {
-    const { status, stdout, stderr } = run(script, folder);
-    expect(status).toBe(2);
-    expect(stdout).toBe("");
-    expect(stderr).toContain(line);
-  }
-});
+])(
+  "given %s, then both scripts stop, print no number and name it, and the next step is to fix it",
+  (_, prepare, line) => {
+    prepare();
+    for (const script of ["numbers.mjs", "scoreboard.mjs"]) {
+      const { status, stdout, stderr } = run(script, folder);
+      expect(status).toBe(2);
+      expect(stderr).toContain(line);
+      if (script === "scoreboard.mjs") expect(stdout).toBe("");
+      else {
+        const next = {
+          who: "Claude",
+          action: expect.stringContaining(line),
+          where: "the Claude Doc",
+        };
+        expect(JSON.parse(stdout)).toEqual({ next });
+      }
+    }
+  },
+);
 
 test("given a number typed by hand, then it is refused", () => {
   save();

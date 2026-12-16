@@ -16,7 +16,12 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 
 const SNAPSHOT = path.join(import.meta.dirname, "snapshot.mjs");
 const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
-const FILLED = TEMPLATE.replace("> Paste here.", '> {\n>\n> &#32;&#32;"cold\\_starts": 4\n>\n> }');
+const planned = (text: string) =>
+  text.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
+const FILLED = planned(TEMPLATE).replace(
+  "> Paste here.",
+  '> {\n>\n> &#32;&#32;"cold\\_starts": 4\n>\n> }',
+);
 
 let home: string;
 let article: string;
@@ -70,7 +75,7 @@ test("given the connector's result in a file, then it saves the exact markdown a
   expect(saved("workbook.md")).toBe(FILLED);
   expect(JSON.parse(saved("data/prompt-a.json"))).toEqual({ cold_starts: 4 });
   expect(stdout).toContain("Paste zones to fill: none");
-  expect(stdout).toContain("Next step: 2. First snapshot (To do)");
+  expect(stdout).toContain('Next step: Claude: Do "2. First snapshot"');
 });
 
 test("given a folder of transcripts with exports of two docs, then it saves the last export of the doc asked for", () => {
@@ -103,13 +108,16 @@ test("given an export cut short, then it stops and writes nothing", () => {
   expect(existsSync(article)).toBe(false);
 });
 
-test("given a workbook in review and no article folder, then it resumes at the review and writes nothing", () => {
-  const review = TEMPLATE.replace(/To do( *\| 2\.)/, "Done$1")
+test("given a workbook in review and no article folder, then it resumes at the first empty box and writes nothing", () => {
+  const review = planned(TEMPLATE)
+    .replace(/To do( *\| 2\.)/, "Done$1")
     .replace(/To do( *\| 3\.)/, "Done$1")
     .replace(/To do( *\| 4\.)/, "In review$1");
   const { status, stdout } = snapshot(file("doc.md", review));
   expect(status).toBe(0);
-  expect(stdout).toContain("Next step: 4. Writing quests (In review)");
+  expect(stdout).toContain(
+    'Next step: you: Write your answer, then the 1 after it by the Next links · where: the box of "Quest 1"',
+  );
   expect(readdirSync(home)).toEqual(["doc.md"]);
 });
 
@@ -182,13 +190,15 @@ test("given a passed exam whose OKs kept no estimate, then the boxes are named",
 });
 
 test("given the workbook, then the draft, then each one ends on the level and the first thing missing to publish", () => {
-  const planned = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
-  const before = snapshot(file("doc.md", planned), article).stdout;
+  const before = snapshot(file("doc.md", planned(TEMPLATE)), article).stdout;
   expect(before).toContain("Level: 🥚 Draft ▱▱▱▱ 0/4 · next: Quest grade");
   const draft = file("draft.md", "# Trains\n\nI waited.\n");
   const { stdout } = snapshot(draft, article, "--as", "article");
   expect(stdout).toContain("Words: 3\n");
-  expect(stdout).toContain("Ready to publish: no, ");
+  expect(stdout).toContain("Ready to publish: no, rules left: ");
+  const numbers = path.join(import.meta.dirname, "numbers.mjs");
+  const read = spawnSync(process.execPath, [numbers, article], { encoding: "utf8" });
+  expect(stdout).toContain(`: ${JSON.parse(read.stdout).next.action} · `);
   expect(stdout).toContain('! in the draft, but not in the workbook: "I waited."');
 });
 
@@ -197,4 +207,5 @@ test("given a line the numbers need that cannot be read, then it still saves, an
   expect(status).toBe(0);
   expect(saved("workbook.md")).toBe(TEMPLATE);
   expect(stdout).toContain("! numbers: no length on the blueprint's line");
+  expect(stdout).toContain("Next step: Claude: Fix this");
 });

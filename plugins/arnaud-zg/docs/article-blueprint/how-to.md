@@ -12,8 +12,9 @@ Start with the [Tutorial](tutorial.md).
 - [Continue from anywhere](#continue-from-anywhere)
 - [Sync an article](#sync-an-article)
 - [Go through the exam](#go-through-the-exam)
+- [Make it yours](#make-it-yours)
 - [Read the draft aloud](#read-the-draft-aloud)
-- [Get it ready to publish](#get-it-ready-to-publish)
+- [Publish it](#publish-it)
 - [Sign the main picture](#sign-the-main-picture)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
@@ -77,6 +78,21 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 7. Review those boxes again. Repeat as many times as you need. Once every correction is OK, the step
    is **Done**, and Claude goes straight on to the draft.
 
+## Make it yours
+
+1. **You talk, Claude writes.** Claude asks a few open questions about your experience, at most 7,
+   one at a time: "1 of 5, 33% from you. What happened on staging?" Two or three spoken sentences
+   are enough. Claude fixes the English, shows the result and asks "Keep it?"
+2. Stop when you like, and come back to the next question. At 60%, this part is done.
+3. **Check what Claude claimed**: at most 5 passages, one question each. Agree and pick OK, say it
+   your way, or cut it.
+
+Meanwhile, Claude makes the pictures. Then you [read the draft aloud](#read-the-draft-aloud).
+
+**A workbook from an earlier version?** Say "Continue this workbook" in Claude Code. Claude adds the
+few missing lines, removes the "To review" dropdowns that ask nothing of you, and asks the first
+question.
+
 ## Read the draft aloud
 
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
@@ -99,21 +115,12 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 6. Read again, and repeat as many times as you need.
 7. Say "I am satisfied" once nothing is left to change. The step turns **Done**.
 
-## Get it ready to publish
+## Publish it
 
-1. **You talk, Claude writes.** Claude asks a few open questions about your experience, at most 7,
-   one at a time: "1 of 5, 33% from you. What happened on staging?" Two or three spoken sentences
-   are enough. Claude fixes the English, shows the result and asks "Keep it?"
-2. Stop when you like, and come back to the next question. At 60%, this part is done.
-3. **Check what Claude claimed**: at most 5 passages, one question each. Agree and pick OK, say it
-   your way, or cut it.
-4. Once every [rule to publish](reference.md#ready-to-publish) holds, "Save and publish" turns
-   **Ready**. Until then, Claude gives you the shortest fix first. Want to publish anyway? Say why,
-   and Claude writes your decision in section 6.
-5. Say "Save the final version": the Draft tab becomes `article.md`.
-
-**A workbook from an earlier version?** Say "Continue this workbook" in Claude Code. Claude adds the
-few missing lines and asks the first question. You never go through the dropdowns.
+1. Once every [rule to publish](reference.md#ready-to-publish) holds, Claude saves the final version
+   as `article.md` and turns "Save and publish" to **Ready**. Until then, it gives you the one thing
+   to do next. Want to publish anyway? Say why, and Claude writes your decision in section 6.
+2. Publish the Draft tab on your platform, and give Claude the link of the post.
 
 ## Sign the main picture
 
@@ -131,9 +138,9 @@ impossible.
 
 ## Carry lessons to the next article
 
-After publishing, say "article published, run the lessons". Claude asks three questions and adds
-your answers to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud.
-In chat, they wait in the workbook for the next sync. The next pre-flight reads them.
+Once Claude has the link of your post, it asks three questions, one at a time, and adds your answers
+to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud. In chat,
+they wait in the workbook for the next sync. The next pre-flight reads them.
 
 ## Example
 

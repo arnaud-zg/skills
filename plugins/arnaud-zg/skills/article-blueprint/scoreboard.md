@@ -32,6 +32,8 @@ words**:
 3. **AI text they reviewed.** It does not count as from them.
 4. **AI text not reviewed yet.**
 
+A photo's credit, "Photo by … on …", is in none of them. The rest of its caption counts.
+
 ## Levels
 
 They follow the npm package `maturity-score`: a level is reached when its quests and those of the

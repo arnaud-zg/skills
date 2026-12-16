@@ -1,11 +1,14 @@
 // Whose words the article is made of, and which of them the person has checked. Every word of
-// article.md goes into one of four parts, which add up to the word count of the Words box:
+// article.md goes into one of four parts, which add up to the word count of the Words box, photo
+// credits aside:
 //
 //   exact       accepted quest text, in runs of 3 or more words the person typed
 //   reworded    the rest of the accepted quest text: their ideas, in Claude's English
 //   reviewed    Claude's text, on a passage whose own review is OK
 //               (exact and reworded also hold what the person said for a passage, once they kept it)
 //   unreviewed  everything else
+//
+// A photo's credit is in none of them: nobody has to say it in their own words.
 //
 // Exported markdown has no highlights, so the workbook's sections tell the parts apart. `exact` is a
 // lower bound: what the person said by voice or in chat is in no box.
@@ -78,6 +81,17 @@ export function blocks(text, { items = false } = {}) {
     return { kind, text: whole, words: plainWords(whole) };
   });
 }
+
+// "Photo by Jo Doe on Flickr.", with its links already read as text. The site starts with a capital
+// or a number, so "a photo by the window on a cold day" is no credit.
+const SITE = String.raw`[\p{Lu}\p{N}][\p{L}\p{N}-]*(?:\.[\p{L}\p{N}]+)*`;
+const CREDIT = new RegExp(
+  String.raw`(?<!\p{L})[Pp]hoto\s+by\s[^]{1,80}?\son\s+${SITE}(?: +\p{Lu}[\p{L}\p{N}-]*)*\.?`,
+  "gu",
+);
+
+/** The words of a caption that say something: all but the photo's credit. @param {string} text */
+const uncredited = (text) => plainWords(text.replace(CREDIT, " "));
 
 /** @param {string[]} all @param {string[]} part */
 const contains = (all, part) =>
@@ -181,8 +195,14 @@ export function authorship(article, workbook, texts) {
     .filter((block) => block.words.length)
     .map(
       /** @returns {Part} */ (block) => {
+        const said = uncredited(block.text);
+        // A credit is a caption even when nothing marks it.
+        const caption =
+          !said.length ||
+          /^([*_])(?!\1).*[^*_]\1$/s.test(block.text) ||
+          contains(captions, block.words);
         /** @type {Part} */
-        const part = { words: block.words, kind: block.kind };
+        const part = { words: caption ? said : block.words, kind: block.kind };
         if (block.kind === "heading") {
           const title = /^# /.test(block.text)
             ? undefined
@@ -195,7 +215,7 @@ export function authorship(article, workbook, texts) {
         const quest =
           block.kind !== "table" && accepted.some((text) => contains(text, block.words));
         if (quest && (!part.from || block.words.length >= PASSAGE_RUN)) {
-          return { ...part, from: undefined, mine: block.words.map(() => true) };
+          return { ...part, from: undefined, mine: part.words.map(() => true) };
         }
         if (part.from) return part;
         if (block.kind === "table" && tables.length) {
@@ -205,12 +225,12 @@ export function authorship(article, workbook, texts) {
           part.from.block = { ...part.from.block, kind: "table" };
           return part;
         }
-        const caption = /^([*_])(?!\1).*[^*_]\1$/s.test(block.text);
-        if (caption || contains(captions, block.words)) return { ...part, kind: "caption" };
+        if (caption) return { ...part, kind: "caption" };
         unknown.push(excerpt(block.text));
         return { ...part, mine: inRuns(block.words, accepted, PASSAGE_RUN) };
       },
-    );
+    )
+    .filter((part) => part.words.length);
 
   // A heading follows the passage under it, and a caption the one above it.
   /** @param {number} at */

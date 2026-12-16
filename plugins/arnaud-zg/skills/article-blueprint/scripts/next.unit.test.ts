@@ -1,0 +1,189 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+
+import { articleNumbers } from "./article.mjs";
+import { codeOf } from "./authorship.mjs";
+import { nextLine, repair } from "./next.mjs";
+import { CHECKS } from "./publish.mjs";
+import { ACCEPTED, sample } from "./sample.mjs";
+
+const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
+
+type Options = Parameters<typeof sample>[0] & { draft?: string };
+/** The next step of the invented article, whose OK already has its code. */
+const next = async (options: Options = {}) => {
+  const { workbook, article } = sample({
+    review: `OK · code ${sample(options).code}`,
+    ...options,
+  });
+  return (await articleNumbers(workbook, article + (options.draft ?? ""))).next;
+};
+
+const READING = ["Done", "In review", "Not ready"];
+const checks = Object.values(CHECKS).map((label) => `- **${label}:** Checked`);
+const claim = "\nA train is always late.\n";
+
+describe("given a draft", () => {
+  test.each<[string, Options, string, RegExp]>([
+    ["an OK with no code", { review: "OK" }, "Claude", /code/],
+    [
+      "a passage edited after its OK",
+      { review: `OK · code ${codeOf("No.")}` },
+      "Claude",
+      /To review/,
+    ],
+    ["a correction To review", { correction: "To review · 9/10 if accepted" }, "person", /Pick OK/],
+    ["a correction Not OK", { correction: "Not OK · 9/10 if accepted" }, "person", /what is wrong/],
+    [
+      "a Not OK with its note",
+      { correction: "Not OK · 9/10 if accepted too long" },
+      "Claude",
+      /"too long"/,
+    ],
+    ["an accepted correction under 8", { correction: "OK · 7/10 if accepted" }, "Claude", /8\/10/],
+    ["a draft step not done", { steps: ["To do", "To do", "Not ready"] }, "Claude", /Draft tab/],
+    ["a passage Not OK", { review: "Not OK" }, "person", /what is wrong with the passage "kepta/],
+    ["an answer to keep", { review: "To review" }, "person", /Read your answer/],
+    ["less than 60% from them", { said: 39 }, "person", /question 2 of 2.*"the opening"/],
+    [
+      "a claim to review",
+      { said: 60, extra: claim, draft: claim },
+      "person",
+      /A train is always late/,
+    ],
+    ["a placeholder", { visuals: "- **Picture:** not made yet." }, "Claude", /not made yet/],
+    ["a number not checked", { verify: checks.slice(1) }, "Claude", /Numbers have a source/],
+    [
+      "a line to verify",
+      { verify: [...checks, "- Was it the last train?"] },
+      "person",
+      /Was it the last/,
+    ],
+    ["only the reading left", {}, "person", /Read the draft aloud/],
+    ["every rule met", { steps: ["Done", "Done", "Not ready"] }, "Claude", /to Ready/],
+    ["a release that is Ready", { steps: ["Done", "Done", "Ready"] }, "person", /Publish/],
+  ])(
+    "when there is %s, then that is the next step, before the reading",
+    async (_, options, who, action) => {
+      const step = await next({ steps: READING, ...options });
+      expect(step).toMatchObject({ who, action: expect.stringMatching(action) });
+      expect(step.where).toBeTruthy();
+      expect(Boolean(step.reply)).toBe(who === "person");
+    },
+  );
+
+  test("when several things wait, then their words come first, then the claims, then the reading", async () => {
+    const mess = { steps: READING, extra: claim, draft: claim, visuals: "not made yet" };
+    expect((await next({ ...mess, said: 10 })).action).toContain("Answer question");
+    expect((await next({ ...mess, said: 60 })).action).toContain("A train is always late");
+    expect((await next({ ...mess, said: 60, extra: "", draft: "" })).action).toContain(
+      "not made yet",
+    );
+  });
+
+  test("when they decided to publish anyway, then nothing else comes first", async () => {
+    const verify = ["- **Publish anyway:** Yes, 2030-01-15: the event is tonight"];
+    expect((await next({ said: 10, verify, steps: READING })).action).toContain("to Ready");
+    const step = await next({ said: 10, verify, steps: ["Done", "To do", "Ready"] });
+    expect(step.action).toContain("Publish");
+  });
+
+  test("when no passage is left to ask about, then it asks for one more real moment", async () => {
+    const { workbook } = sample({
+      steps: READING,
+      blueprint: "- **From you:** ready from 90%, great from 95%",
+      said: 0,
+      extra: "\n[Prompt A: table]\n",
+    });
+    const table = `\n| a | b |\n| --- | --- |\n| ${"one ".repeat(40)} | two |\n`;
+    const read = await articleNumbers(
+      workbook.replace(/\n(?:opena)[^]*?\*\*Review:\*\* To review\n/, "\n"),
+      `${ACCEPTED}\n${table}`,
+    );
+    expect(read.talk.topics).toEqual([]);
+    expect(read.next).toMatchObject({
+      who: "person",
+      action: expect.stringContaining("real moment"),
+    });
+  });
+});
+
+describe("given a post that is live", () => {
+  const live = (lessons?: string) =>
+    next({ steps: ["Done", "Done", "Done", ...(lessons ? [lessons] : [])] });
+
+  test("when the lessons are not done, then they are the next step", async () => {
+    expect(await live("To do")).toMatchObject({
+      who: "person",
+      action: expect.stringContaining("how this article went"),
+    });
+  });
+
+  test("when the lessons are done, then it says that everything is done", async () => {
+    expect(await live("Done")).toEqual({
+      who: "nobody",
+      action: expect.stringContaining("Everything is done"),
+    });
+  });
+
+  test("when an older game plan has no lessons row, then Claude adds it rather than say all is done", async () => {
+    expect(await live()).toMatchObject({
+      who: "Claude",
+      action: expect.stringContaining('"Lessons"'),
+    });
+  });
+});
+
+test("given an older game plan with no read-aloud row, then Claude adds it", async () => {
+  const { workbook, article, code } = sample({ steps: READING });
+  const older = workbook
+    .replace(/\| In review \| 8\..*\n/, "")
+    .replace("**Review:** OK", `**Review:** OK · code ${code}`);
+  const { next: step } = await articleNumbers(older, article);
+  expect(step).toMatchObject({ who: "Claude", action: expect.stringContaining('"Read aloud"') });
+});
+
+describe("given the template, filled step by step", () => {
+  const done = (text: string, ...steps: number[]) =>
+    steps.reduce((all, at) => all.replace(new RegExp(`To do( +\\| ${at}\\.)`), "Done$1"), text);
+  const started = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 60-120 words");
+  const filled = started
+    .replace("> Write here.", "> I waited.")
+    .replace(/> Example 1: write here\.[^]*?write here\./, "> Trains.");
+  const pasted = filled.replace("> Paste here.", '> { "runs": 3 }');
+  const graded = pasted.replace(
+    /> (I waited|Trains)\./g,
+    "**Your grade: 9/10 (pass is 8/10).** Good.\n\n> $1.",
+  );
+
+  test.each([
+    ["new", started, "Claude", "First snapshot"],
+    ["saved", done(started, 2), "person", "Start each prompt"],
+    [
+      "with its prompts running",
+      done(started, 2, 3),
+      "person",
+      "Write your answer, then the 1 after it",
+    ],
+    ["with its boxes filled", done(filled, 2, 3), "person", "Paste the JSON output of Prompt A"],
+    ["with its data", done(pasted, 2, 3), "Claude", "Grade every box"],
+    ["graded, every box passing", done(graded, 2, 3), "Claude", "Write the linking text"],
+    [
+      "with no box",
+      done(started, 2, 3).replace(/^\*\*Your answer\.\*\*/gm, ""),
+      "Claude",
+      "Add the quest boxes",
+    ],
+  ])("when it is %s, then the next step is the one of that phase", async (_, text, who, action) => {
+    const { next: step } = await articleNumbers(text);
+    expect(step).toMatchObject({ who, action: expect.stringContaining(action) });
+  });
+});
+
+test("given a next step, then its line says who, what, where and what to write back", async () => {
+  expect(nextLine(await next({ steps: READING }))).toBe(
+    "Next step: you: Read the draft aloud, from the title to the last line · where: the Draft tab · write back: all you would change, or `I am satisfied`",
+  );
+  expect(nextLine(repair("no length"))).toMatch(/^Next step: Claude: Fix this.*no length/);
+});

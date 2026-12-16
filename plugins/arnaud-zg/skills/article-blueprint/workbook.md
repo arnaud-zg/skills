@@ -41,12 +41,12 @@ text and the pictures. Never leave a decision or an open question only in the co
 `Use article-blueprint. Continue this workbook: <link>` works in both:
 
 1. Read the whole doc. The "How Claude writes" rows of the Feedback table are your standing rules.
-2. Say in one line where things stand: "6 of 10 steps done, next is reading the draft aloud."
+2. Say in one line where things stand: "6 of 10 steps done."
 3. **In Claude Code, is a done step missing from the "Saved" line?** [Sync](save.md) first.
 4. A visual waits for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again.
-5. Go on from the status line. Never redo a finished step. A Feedback row with no "What Claude did"
-   is yours to finish first. The status line and the dropdowns disagree? The dropdowns win: fix the
-   line.
+5. Go on with the [next step](next-step.md). Never redo a finished step. A Feedback row with no
+   "What Claude did" is yours to finish first. The status line and the dropdowns disagree? The
+   dropdowns win: fix the line.
 
 ## Link it
 
@@ -57,22 +57,23 @@ every `#` link of the template, which only stands for its heading.
 - **Under each box**: `**Next:**` and the next quest, by its number and title. The last quest links
   to Example openers, and Example openers gives the words to say for the exam.
 - **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
-- **On the status line**: `**Next:**` and a link to the next thing to do, true after every change.
+- **On the status line**: `**Next:**` and a link to the [next step](next-step.md), after every
+  change.
 
 A link to another tab, such as [Draft](draft.md), is a mention of that tab, by the connector's guide
 on tabs.
 
 The instructions follow the phase. Change all three at once. The words to say go under the last box,
-and from the read-aloud step on, in the step's row:
+and from the draft on, in the step's row:
 
-| Phase      | Status line links to      | The step's row says                                            | Words to say             |
-| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------------ |
-| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook`      |
-| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`               |
-| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`         |
-| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers            |
-| Publish    | the Draft tab             | Save the final version, publish it, then give Claude its link. | `Save the final version` |
-| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers            |
+| Phase      | Status line links to      | The step's row says                                            | Words to say        |
+| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------- |
+| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook` |
+| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`          |
+| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers       |
+| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`    |
+| Publish    | the Draft tab             | Publish it, then give Claude its link.                         | the post's link     |
+| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers       |
 
 ## Write while they write
 
@@ -100,4 +101,4 @@ The person edits the doc while you work, and another session may have changed it
    is not finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from
    then on it counts as a done step.
 5. [Sync](save.md) the articles repo. In chat, leave the "Saved" line as it is.
-6. Say the next action, one only: what you do now, or what the person does, with its link.
+6. End on the [next step](next-step.md).

@@ -10,17 +10,18 @@
 // One doc has a workbook tab and a Draft tab, and an export is named "<doc> – <tab>.md": the article
 // is read from the Draft tab only, and the workbook never is.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
-// workbook. With none it only reports. Then it says the level and the first thing missing to publish,
-// from the two saved files: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
+// workbook. With none it only reports. Then it says the level, how many rules to publish are left and
+// the next step, the same as numbers.mjs: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
 // a paste zone is not valid JSON (nothing is written), 2 when there is no export to read. Node only,
 // no dependencies.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { readArticle, Unreadable } from "./article.mjs";
+import { articleNumbers, readArticle, Unreadable } from "./article.mjs";
 import { countWords, shown } from "./length.mjs";
-import { isDone, parseWorkbook, PASS_MARK, SECTIONS } from "./workbook.mjs";
+import { nextLine, repair } from "./next.mjs";
+import { parseWorkbook, PASS_MARK, SECTIONS } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -110,7 +111,7 @@ if (values.as === "article" && text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`)
   stop("this export is the workbook, not the article → export the Draft tab");
 }
 const workbook = parseWorkbook(values.as === "workbook" ? text : "");
-const { steps, quests, zones, layout } = workbook;
+const { quests, zones, layout } = workbook;
 
 const invalid = zones.filter((zone) => zone.state === "invalid");
 if (invalid.length) {
@@ -127,19 +128,25 @@ function save(name, content) {
   console.info(`✓ saved ${path}`);
 }
 
-/** Prints where the saved article stands, or the line that keeps its numbers from being read. */
+/** Prints where the article stands, or the line that keeps its numbers from being read. */
 async function numbers() {
-  if (!folder) return;
   try {
-    const { level, publish, warnings } = await readArticle(folder);
-    console.info(`Level: ${level.line}`);
-    console.info(`Ready to publish: ${publish.ready ? "yes" : `no, ${publish.missing[0].fix}`}`);
-    for (const warning of warnings.filter((one) => !one.startsWith("layout"))) {
-      console.info(`! ${warning}`);
+    const { level, publish, warnings, next } = await (folder
+      ? readArticle(folder)
+      : articleNumbers(text));
+    if (folder) {
+      const left = publish.missing.length;
+      console.info(`Level: ${level.line}`);
+      console.info(`Ready to publish: ${left ? `no, rules left: ${left}` : "yes"}`);
+      for (const warning of warnings.filter((one) => !one.startsWith("layout"))) {
+        console.info(`! ${warning}`);
+      }
     }
+    console.info(nextLine(next));
   } catch (error) {
     if (!(error instanceof Unreadable)) throw error;
     console.info(`! numbers: ${error.message}`);
+    console.info(nextLine(repair(error.message)));
   }
 }
 
@@ -176,11 +183,7 @@ if (values.as === "workbook") {
       `! grade: no estimate beside the OK of ${names} → counted as ${PASS_MARK} at least`,
     );
   }
-  await numbers();
-  const next = steps.find((step) => !isDone(step));
-  if (next) console.info(`Next step: ${next.name} (${next.state})`);
-  else if (steps.length) console.info("Next step: none, all are done");
 } else {
   console.info(`Words: ${shown(countWords(text))}`);
-  if (folder && existsSync(join(folder, "workbook.md"))) await numbers();
 }
+if (folder || values.as === "workbook") await numbers();

@@ -1,11 +1,12 @@
 # You talk, I write, then publish
 
-**Two short parts, both led by you in the conversation.** First at least 60% of the words come from
-the person, then they check what you claimed. Never send them through the passages or the dropdowns
-on their own.
+**Two short parts, both led by you in the conversation, before they read it aloud.** First at least
+60% of the words come from the person, then they check what you claimed. Never send them through the
+passages or the dropdowns on their own.
 
 Save both tabs, then run `node ${CLAUDE_SKILL_DIR}/scripts/numbers.mjs <article folder>`. Run it
-again after each answer: it says what is next, so they can stop at any time and come back.
+again after each answer: its `next` is the [next step](next-step.md), so they can stop at any time
+and come back.
 
 ## Part 1: You talk, I write
 
@@ -30,7 +31,7 @@ would bring. Take the first one:
 4. Run the script again. `talk.answered` and `talk.of` give the next "2 of 5". A shorter answer can
    add a question. `talk.toKeep` names an answer that still waits for its "Keep it?": start there.
 
-At 60%, say so and go to Part 2. The topics then aim for 70%: offer them, never push.
+At 60%, say so and go to Part 2. The topics then aim for 70%: do them only if they ask.
 
 ## Part 2: What to review
 
@@ -43,7 +44,8 @@ come from?", "When was that not true?", "Would you say this to a colleague who k
 - **They don't believe it**: cut it, and leave `**Checked with you:** cut` in its place.
 
 **Never answer for them.** Two passages disagree, or a text and its picture? Quote both, and ask
-which one is true. Then list `review.readOnce` once, as "read it once aloud". It blocks nothing.
+which one is true. `review.readOnce` is what the [reading aloud](feedback.md) covers. It blocks
+nothing.
 
 ## The record in the doc
 
@@ -61,20 +63,24 @@ in section 6: each number has a source or says it is an estimate, and each examp
 repo's current one.
 
 - **Ready**: set "Save and publish" to Ready, generate the Draft tab with no highlight, and sync.
-- **Not ready**: give the first fix of `publish.missing`, the shortest one.
+  Then their next step is to publish it and give you the link of the post.
+- **Not ready**: `next` is what to do first. Never list all of `publish.missing` as tasks.
 - **They want to publish anyway?** Say once what is missing, then do it, and record their words in
   section 6: `**Publish anyway:** Yes, 2030-01-15: <their reason>`. Never block them.
 
 ## Upgrade an older workbook
 
-Nothing is rebuilt, and no dropdown is added in advance. Those already there can stay.
+Nothing is rebuilt, and no dropdown is added in advance.
 
 1. No Linking text section? Add it at the end, from the [template](template.md), with your passages
    from the draft. Text named in `warnings` goes there too.
 2. Add the template's missing lines: From you in the blueprint (it may say Human-checked), "Numbers
    counted" under the status line, and the first three of "Still to verify". "Save and publish" has
-   no Ready? Give that row its [dropdown](workbook.md#build-it).
-3. Start Part 1.
+   no Ready? Give that row its [dropdown](workbook.md#build-it). No Lessons row? Add it.
+3. **Remove the `**Review:** To review` dropdowns that `review.check` does not name**, in the
+   article's passages only: left there, they look like work. It changes no number. Keep every OK and
+   Not OK, and the dropdowns under the quest boxes.
+4. Go on with `next`.
 
 ## Without a terminal
 

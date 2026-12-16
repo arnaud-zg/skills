@@ -29,7 +29,7 @@ Follow the **Next** links. Claude does the rest.
 | To do     | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.                                      | Every box passes.                                                    |
 | To do     | 7. Full draft          | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                            | The full draft is in its tab.                                        |
 | To do     | 8. Read aloud          | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.                                           |
-| Not ready | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Publish it on <platform>, then give Claude the post's link.                   | The post is live.                                                    |
+| Not ready | 9. Save and publish    | <n> min | Publish the Draft tab on <platform>, then give Claude the post's link.                                                 | The post is live.                                                    |
 | To do     | 10. Lessons            | <n> min | Answer Claude's three questions.                                                                                       | Your answers are saved.                                              |
 
 ---

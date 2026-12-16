@@ -11,18 +11,25 @@ export const CHECKS = /** @type {const} */ ({
   pictures: "Example pictures match their repos",
 });
 const DECISION = "Publish anyway";
+export const PLACEHOLDERS = "No placeholder is left";
+export const TO_VERIFY = "Nothing is left to verify";
 
 const PLACEHOLDER = /(?<!!)\[(?:Image|Cover|Picture|Credit)\b[^\]]*\](?!\()/gi;
 const WAITING = /not made yet|not written yet|waiting for a picture|\bto sign\b/gi;
 const CLOSED = /^[-*+]\s+(?:\[x\]|\**Checked:|~~|Nothing\b)|^Nothing\b/i;
 
 /**
- * @typedef {{ rule: string, met: boolean, by: "script" | "Claude or the person", fix: string, effort: number }} Rule
+ * @typedef {{ rule: string, met: boolean, by: "script" | "Claude or the person", fix: string, effort: number, items: string[] }} Rule
+ * `items` are what the rule found, when it names them.
  * `effort` is a rough number of minutes, only used to put the shortest fix first.
  */
 
 /** @param {number} count @param {string} one */
 const many = (count, one) => `${count} ${one}${count === 1 ? "" : "s"}`;
+
+/** The boxes not accepted at 8 or more. @param {import("./workbook.mjs").Quest[]} quests */
+export const weakBoxes = (quests) =>
+  quests.filter((quest) => (quest.review ?? "OK") !== "OK" || countsFor(quest) < PASS_MARK);
 
 /**
  * @param {{ workbook: import("./workbook.mjs").Workbook, text: string, article?: string, percent: number, ready: number, toReady: number, topics: number, check: string[], refused: string[] }} input
@@ -38,14 +45,13 @@ export function publishRules({
   check,
   refused,
 }) {
-  const weak = workbook.quests.filter(
-    (quest) => (quest.review ?? "OK") !== "OK" || countsFor(quest) < PASS_MARK,
-  );
+  const weak = weakBoxes(workbook.quests);
   const readAloud = workbook.steps.find(({ name }) => /read aloud/i.test(name));
   const placeholders = [
     ...(unescape(withoutCode(article ?? "")).match(PLACEHOLDER) ?? []),
     ...(unescape(section(text, "Visuals") ?? "").match(WAITING) ?? []),
   ];
+  const named = [...new Set(placeholders)];
   const verify = blocks(readable(section(text, "Still to verify") ?? ""), { items: true }).map(
     (block) => unescape(block.text),
   );
@@ -56,14 +62,23 @@ export function publishRules({
       ?.split(":**")[1]
       .trim();
   const labels = [...Object.values(CHECKS), DECISION];
-  const open = verify.filter(
-    (line) =>
-      /[\p{L}\p{N}]/u.test(line) &&
-      !CLOSED.test(line) &&
-      !labels.some((label) => line.replace(/^[-*+] /, "").startsWith(`**${label}:**`)),
-  );
-  /** @param {string} rule @param {boolean} met @param {number} effort @param {string} fix @returns {Rule} */
-  const script = (rule, met, effort, fix) => ({ rule, met, by: "script", fix, effort });
+  const open = verify
+    .filter(
+      (line) =>
+        /[\p{L}\p{N}]/u.test(line) &&
+        !CLOSED.test(line) &&
+        !labels.some((label) => line.replace(/^[-*+] /, "").startsWith(`**${label}:**`)),
+    )
+    .map((line) => excerpt(line.replace(/^[-*+] /, "")));
+  /** @param {string} rule @param {boolean} met @param {number} effort @param {string} fix @param {string[]} [items] @returns {Rule} */
+  const script = (rule, met, effort, fix, items = []) => ({
+    rule,
+    met,
+    by: "script",
+    fix,
+    effort,
+    items,
+  });
   /** @param {string} rule @param {number} effort @returns {Rule} */
   const read = (rule, effort) => ({
     rule,
@@ -71,6 +86,7 @@ export function publishRules({
     by: "Claude or the person",
     fix: `check them, then write Checked beside "${rule}" in section 6`,
     effort,
+    items: [],
   });
 
   /** @type {Rule[]} */
@@ -108,16 +124,18 @@ export function publishRules({
       "read the draft aloud",
     ),
     script(
-      "No placeholder is left",
+      PLACEHOLDERS,
       !placeholders.length,
       placeholders.length * 5,
-      `replace ${many(placeholders.length, "placeholder")}: ${[...new Set(placeholders)].join(", ")}`,
+      `replace ${many(placeholders.length, "placeholder")}: ${named.join(", ")}`,
+      named,
     ),
     script(
-      "Nothing is left to verify",
+      TO_VERIFY,
       !open.length,
       open.length * 4,
-      `close ${many(open.length, "line")} of section 6: ${open.map((one) => `"${excerpt(one.replace(/^[-*+] /, ""))}"`).join(", ")}`,
+      `close ${many(open.length, "line")} of section 6: ${open.map((one) => `"${one}"`).join(", ")}`,
+      open,
     ),
     read(CHECKS.sources, 5),
     read(CHECKS.pictures, 3),
@@ -131,6 +149,6 @@ export function publishRules({
     missing: rules
       .filter(({ met }) => !met)
       .sort((one, other) => one.effort - other.effort)
-      .map(({ rule, by, fix }) => ({ rule, by, fix })),
+      .map(({ rule, by, fix, items }) => ({ rule, by, fix, items })),
   };
 }

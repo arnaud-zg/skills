@@ -19,7 +19,7 @@ const CHECKED = [
   "- **Numbers have a source or say estimate:** Checked",
   "- **Example pictures match their repos:** Checked",
 ];
-const NAMES = ["7. Full draft", "8. Read aloud", "9. Save and publish"];
+const NAMES = ["7. Full draft", "8. Read aloud", "9. Save and publish", "10. Lessons"];
 
 /** @param {Options} [options] */
 export function sample({

@@ -83,7 +83,7 @@ chat, the numbers keep the date of the last sync.
 
 **From you** is your exact words and your answers reworded by AI. The bar also shows the AI text you
 reviewed, which does not count, and the rest. The exact words are a lower bound: what you said by
-voice or in chat is in no box.
+voice or in chat is in no box. A photo's credit, "Photo by … on …", counts on neither side.
 
 | Level          | Asks, on top of the level before                                            |
 | -------------- | --------------------------------------------------------------------------- |
@@ -111,20 +111,26 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 | every number has its source or says it is an estimate | Claude, or you |
 | each example picture is its repo's current one        | Claude, or you |
 
+## The next step
+
+Every reply ends on one next step: what to do, where, and what to write back. A script picks it from
+the saved files, always in the [same order](../../skills/article-blueprint/next-step.md#the-order).
+When it is Claude's, Claude does it first.
+
 ## Scripts
 
 They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.2.0, it
 plays the levels; otherwise a built-in rule does, and tests hold the two to the same answers.
 
-| Command                                                                      | Does                                                                             | Exit codes                                              |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                              | 0 ready, 1 something missing, 2 no such folder          |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the level and the next step          | 0 done, 1 a paste zone is not JSON, 2 no export to read |
-| `numbers.mjs <folder>`                                                       | prints the numbers, the level, the rules to publish and what to ask you, as JSON | 0 printed, 2 a line is missing                          |
-| `scoreboard.mjs <folder>`                                                    | prints the scoreboard's code                                                     | 0 printed, 2 a line is missing                          |
-| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>` | prints the main picture's watermark and signature, to build into its SVG         | 0 printed, 2 a wrong value                              |
-| `watermark.mjs <source.png> <signed.png> --login <login>`                    | for a finished picture with no source: adds both to a copy                       | 0 signed, 2 nothing written                             |
-| `contrast.mjs text:<#colour>:<#background> ...`                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`               | 0 all hold, 1 one is too weak, 2 a wrong value          |
+| Command                                                                      | Does                                                                               | Exit codes                                                 |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                                | 0 ready, 1 something missing, 2 no such folder             |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the level and the next step            | 0 done, 1 a paste zone is not JSON, 2 no export to read    |
+| `numbers.mjs <folder>`                                                       | prints the one next step, the numbers, the level and the rules to publish, as JSON | 0 printed, 2 a line is missing: the next step is to fix it |
+| `scoreboard.mjs <folder>`                                                    | prints the scoreboard's code                                                       | 0 printed, 2 a line is missing                             |
+| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>` | prints the main picture's watermark and signature, to build into its SVG           | 0 printed, 2 a wrong value                                 |
+| `watermark.mjs <source.png> <signed.png> --login <login>`                    | for a finished picture with no source: adds both to a copy                         | 0 signed, 2 nothing written                                |
+| `contrast.mjs text:<#colour>:<#background> ...`                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`                 | 0 all hold, 1 one is too weak, 2 a wrong value             |
 
 To sign a finished picture, `watermark.mjs` also needs an installed Chrome, Chromium or Edge, and a
 PNG of 8 bits a channel.

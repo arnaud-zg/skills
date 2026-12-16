@@ -20,12 +20,12 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
 
    It writes `workbook.md`, and `data/prompt-<letter>.json` for each filled paste zone. Run it again
    with `--as article` for the Draft tab: it writes `article.md`. Each one skips the other tab's
-   exports. Without an article folder it saves nothing, and only lists the next step and the boxes
-   and zones to fill.
+   exports. Without an article folder it saves nothing, and only lists the boxes and zones to fill
+   and the next step.
 
-   Save the workbook first, then the Draft. Both end on the article's level and the first thing
-   missing to publish. Then [update the scoreboard](scoreboard.md#fill-it-in), and add the codes the
-   script asks for.
+   Save the workbook first, then the Draft. Both end on the article's level and the
+   [next step](next-step.md). Then [update the scoreboard](scoreboard.md#fill-it-in), and add the
+   codes the script asks for.
 
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
    output again. On exit 2 there was no export of that tab to read: export it, then run again.

@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { authorship, talk, toReview, wordsTo } from "./authorship.mjs";
 import { countWords, minutes, verdict } from "./length.mjs";
 import { levelLine, play } from "./levels.mjs";
+import { nextStep } from "./next.mjs";
 import { publishRules } from "./publish.mjs";
 import {
   countsFor,
@@ -130,7 +131,23 @@ export async function articleNumbers(text, article, folder = ".") {
   if (release?.state === "Ready" && !publish.ready && !publish.decision && !release.live) {
     warnings.push(`"${release.name}" says Ready, but ${publish.missing.length} rules are not met`);
   }
+  const changedAfterOk = passages.filter(({ state }) => state === "changed").map((one) => one.text);
+  const stamp = passages
+    .filter(({ code }) => code)
+    .map((one) => ({ passage: one.text, code: one.code }));
   return {
+    next: nextStep({
+      workbook,
+      words,
+      belowReady: counted.percent < levels.ready,
+      publish,
+      talk: topics,
+      check: review.check,
+      stamp,
+      changedAfterOk,
+      refused,
+      unknown,
+    }),
     numbers: {
       grade: { value: now.grade, pending: now.pending, passing: now.passing, boxes: now.boxes },
       progress: {
@@ -153,10 +170,8 @@ export async function articleNumbers(text, article, folder = ".") {
     talk: topics,
     review: {
       ...review,
-      changedAfterOk: passages.filter(({ state }) => state === "changed").map((one) => one.text),
-      stamp: passages
-        .filter(({ code }) => code)
-        .map((one) => ({ passage: one.text, code: one.code })),
+      changedAfterOk,
+      stamp,
     },
     warnings,
     by,
@@ -180,8 +195,9 @@ export async function readArticle(folder) {
 /**
  * Runs a script's work on the folder it is given. Exit 2 when a value cannot be read.
  * @param {(article: ArticleNumbers) => string} print
+ * @param {(message: string) => string} [otherwise] What to print then; nothing when left out.
  */
-export async function run(print) {
+export async function run(print, otherwise = () => "") {
   const folder = process.argv[2];
   try {
     if (!folder || process.argv.length > 3) {
@@ -190,6 +206,7 @@ export async function run(print) {
     process.stdout.write(print(await readArticle(folder)));
   } catch (error) {
     if (!(error instanceof Unreadable)) throw error;
+    process.stdout.write(otherwise(error.message));
     console.error(`✗ ${error.message}`);
     process.exitCode = 2;
   }

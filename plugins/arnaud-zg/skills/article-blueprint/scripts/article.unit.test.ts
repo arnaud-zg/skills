@@ -202,6 +202,36 @@ test("given headings, a caption, a list and a table from a prompt, then each one
   expect(publish.missing.map(({ rule }) => rule)).toContain("No passage is Not OK");
 });
 
+describe("given a picture's credit", () => {
+  const credit = "Photo by [Jo Doe](https://example.com/@jo) on [Unsplash](https://example.com/p).";
+  const parts = async (caption: string, visuals = "") => {
+    const { numbers, warnings } = await read({ visuals, draft: `\n![x](a.png)\n\n${caption}\n` });
+    expect(warnings.join()).not.toContain("not in the workbook");
+    return { ...numbers.fromYou, words: numbers.words.value };
+  };
+
+  test.each([`*${credit}*`, credit, "_Photo by Jo Doe on Wikimedia Commons_"])(
+    "when the caption is only %j, then the share does not change",
+    async (caption) => {
+      expect(await parts(caption)).toMatchObject({ percent: 60, total: 100, unreviewed: 40 });
+    },
+  );
+
+  test("when the caption says more, then only the rest counts, and the Words box keeps every word", async () => {
+    const all = await parts(`*Every night has its trains. ${credit}*`);
+    expect(all).toMatchObject({ total: 105, unreviewed: 45, words: 111 });
+  });
+
+  test("when the caption is known from the Visuals only, then its credit is left out too", async () => {
+    const caption = `A cold bench. ${credit}`;
+    expect(await parts(caption, caption)).toMatchObject({ total: 103 });
+  });
+
+  test("when a caption talks about a photo with no credit, then every word counts", async () => {
+    expect(await parts("*A photo by the window on a cold day*")).toMatchObject({ total: 109 });
+  });
+});
+
 describe("given Claude's passages that claim something", () => {
   const claims = ["a", "b", "c", "d", "e", "f"].map((id) => `It took ${id.repeat(3)} 9 hours.`);
   const check = async (marks: string[] = []) => {
