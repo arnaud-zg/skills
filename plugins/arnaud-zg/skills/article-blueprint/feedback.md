@@ -28,8 +28,8 @@ Expect it long, spoken and in any order.
 6. Report in a few lines: what changed, and the image placeholders left. End on the
    [next step](next-step.md): most often, read it again.
 
-They only say they have read it? Ask: "Are you satisfied, or what would you change?" Praise or
-silence is not a yes.
+They picked Not OK in [a row](chapters.md#prefill)? It is a point too. They only say they have read
+it? Ask: "Are you satisfied, or what would you change?" Praise or silence is not a yes.
 
 ## When it is about the shape
 
@@ -56,7 +56,7 @@ the length of the paragraphs.
 - **A rule stands for good**: every "How Claude writes" row holds for all you write next, in any
   session, and is offered for LESSONS.md in the last step.
 
-## When they say they are satisfied
+## When every part is OK, or they say they are satisfied
 
 1. Feedback in the same message? Do one more round first.
 2. A placeholder left? Look again in the repo it names. Still none: it waits or goes, by their

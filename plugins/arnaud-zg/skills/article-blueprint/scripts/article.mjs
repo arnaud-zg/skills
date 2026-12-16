@@ -93,6 +93,7 @@ export async function articleNumbers(text, article, folder = ".") {
     article ?? "",
     text,
     workbook.texts,
+    workbook.answers,
   );
   if (problems.length) throw new Unreadable(problems[0]);
 

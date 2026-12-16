@@ -18,3 +18,6 @@ The workbook is now a dashboard and one tab per chapter, with only one chapter o
 say "Chapter done", Claude corrects it, closes it and opens the next. A navigation bar on top of
 every tab leads to each chapter and to the draft. For a how-to article, a fresh agent that has only
 the article tries your method before your last reading, and Claude asks you for each rule it missed.
+Claude can also prefill a chapter from your own words, for you to pick OK or Not OK. The article's
+words taken from an answer you approved count as yours, and a rule marked "(Claude suggestion)"
+never does.

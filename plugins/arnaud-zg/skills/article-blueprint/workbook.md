@@ -23,7 +23,8 @@ can read it.
 6. Repeat the block of Quest 1 for each key passage they must write. Repeat the block of Prompt A,
    with the next letter, for each number the article needs. A prompt that makes a visual has no
    paste zone.
-7. Leave every box and paste zone on its placeholder. Never fill one for them.
+7. Leave every box and paste zone on its placeholder, or [prefill](chapters.md#prefill) it from
+   their own words.
 8. Fill the [section map](shape.md#the-section-map), and make each quest serve the job of its
    section.
 9. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
@@ -70,14 +71,14 @@ on tabs.
 The instructions follow the phase. Change all three at once. The words to say go under the last box,
 and from the draft on, in the step's row:
 
-| Phase      | Do this next links to     | The step's row says                                            | Words to say     |
-| ---------- | ------------------------- | -------------------------------------------------------------- | ---------------- |
-| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Chapter done`   |
-| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Chapter done`   |
-| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers    |
-| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied` |
-| Publish    | the Draft tab             | Publish it, then give Claude its link.                         | the post's link  |
-| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers    |
+| Phase      | Do this next links to     | The step's row says                                            | Words to say    |
+| ---------- | ------------------------- | -------------------------------------------------------------- | --------------- |
+| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Chapter done`  |
+| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Chapter done`  |
+| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers   |
+| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `Chapter done`  |
+| Publish    | the Draft tab             | Publish it, then give Claude its link.                         | the post's link |
+| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers   |
 
 ## Write while they write
 

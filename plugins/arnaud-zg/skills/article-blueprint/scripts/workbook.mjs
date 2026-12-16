@@ -39,6 +39,15 @@ const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
 const LENGTH = /^[-*] \*\*Length:\*\*(.*)$/;
 const MAP_AGREED = /^\**Section map agreed:\**\s*(.*)$/;
+/** The line under a passage, or under a prefilled answer. */
+export const REVIEW = /^\**Review:\**\s*(.*)$/;
+// What Claude proposes on its own. An OK makes it reviewed text, never the person's.
+const SUGGESTION = /Claude suggestion/i;
+// The tables of the read-aloud chapter: one row per part of the draft, one per claim.
+export const ROWS = /** @type {const} */ ({
+  part: ["Part of the draft", "Review", "What is wrong"],
+  claim: ["What the article says", "Review", "What is wrong"],
+});
 const CHAPTER = /^#{1,2} (?:\d+\. )?Chapter (\d+)\b/;
 // The navigation bar on the first line of every tab, such as "**🏠 Workbook** · Chapter 1".
 const BAR = /^\s*[[*_]*🏠 .*(?:\r?\n\s*)*/u;
@@ -55,8 +64,10 @@ const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string, chapter?: number }} Quest
  * @typedef {{ name: string, own: string, accepted: string }} Text A box's words as markdown: theirs, and the accepted version, empty until there is one.
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string, chapter?: number }} Zone
+ * @typedef {{ name: string, text: string, suggested: boolean, review: string, note?: string, chapter?: number }} Answer Prefilled by Claude, for the person to review.
+ * @typedef {{ kind: "part" | "claim", name: string, review: string, note?: string }} Row
  * @typedef {{ open: number, wrong?: { chapter: number, status: string }, missing: number[] }} Chapters `open` is the first not closed, one more than the last when all are. `missing` have no text.
- * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean, chapters?: Chapters }} Workbook `mapAgreed` is left out when there is no section map.
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], answers: Answer[], rows: Row[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean, chapters?: Chapters }} Workbook `mapAgreed` is left out when there is no section map.
  */
 
 /** @type {Record<string, string>} */
@@ -210,6 +221,101 @@ export function score({ steps, quests }) {
   };
 }
 
+/** @param {string} text */
+const stateOf = (text) => REVIEWS.find((known) => text.startsWith(known)) ?? text;
+
+/**
+ * The prefilled answers: a quote with a Review line under it, anywhere but in the linking text.
+ * @param {string[]} lines @returns {Answer[]}
+ */
+function prefilled(lines) {
+  /** @type {Answer[]} */
+  const found = [];
+  /** @type {string[]} */
+  let quote = [];
+  /** @type {Answer | undefined} */
+  let refused;
+  /** @type {number | undefined} */
+  let chapter;
+  let name = "";
+  let fence = "";
+  let linking = false;
+  // The level of the heading that says "(Claude suggestion)": it holds for all that is under it.
+  let under = 0;
+  let suggested = false;
+  let quoting = false;
+  for (const raw of lines) {
+    const mark = FENCE.exec(raw)?.[1];
+    if (fence || mark) {
+      if (!fence) fence = mark ?? "";
+      else if (mark?.startsWith(fence)) fence = "";
+      continue;
+    }
+    const line = raw.trim();
+    const level = /^#{1,6}(?= )/.exec(line)?.[0].length;
+    if (level) {
+      name = unescape(line.slice(level + 1));
+      const tab = CHAPTER.exec(line)?.[1];
+      if (tab) chapter = Number(tab);
+      if (level <= 2) linking = /^## \d+\. Linking text$/.test(line);
+      if (level <= under) under = 0;
+      if (!under && SUGGESTION.test(name)) under = level;
+      [quote, suggested, quoting, refused] = [[], false, false, undefined];
+      continue;
+    }
+    if (linking || !line) continue;
+    const review = REVIEW.exec(line)?.[1];
+    if (SUGGESTION.test(line)) suggested = true;
+    if (line.startsWith(">")) {
+      if (!quoting) quote = [];
+      quote.push(line.replace(/^> ?/, ""));
+      refused = undefined;
+    } else if (review !== undefined && quote.length) {
+      const text = unescape(review).trim();
+      const state = stateOf(text);
+      const rest = text.slice(state.length).replace(/^[\s·:,-]+/, "");
+      const answer = {
+        name,
+        text: quote.join("\n"),
+        suggested: suggested || under > 0,
+        review: state,
+        // "from Quest 4" is where the answer comes from, not what is wrong with it.
+        note: /^from\b/i.test(rest) ? undefined : rest || undefined,
+        ...(chapter && { chapter }),
+      };
+      found.push(answer);
+      refused = state === "Not OK" ? answer : undefined;
+      [quote, suggested] = [[], false];
+    } else if (END.test(line) || CORRECTED.test(line)) {
+      [quote, suggested, refused] = [[], false, undefined];
+    } else if (refused) refused.note ??= unescape(line);
+    quoting = line.startsWith(">");
+  }
+  return found;
+}
+
+/** The rows of the read-aloud chapter's two tables. @param {string[]} lines @returns {Row[]} */
+function readRows(lines) {
+  /** @type {Row[]} */
+  const found = [];
+  /** @type {Row["kind"] | undefined} */
+  let kind;
+  for (const line of lines) {
+    if (!line.startsWith("|")) {
+      kind = undefined;
+      continue;
+    }
+    const [name, review = "", note] = cells(line);
+    const head = cells(line).join("|");
+    if (head === ROWS.part.join("|")) kind = "part";
+    else if (head === ROWS.claim.join("|")) kind = "claim";
+    else if (kind && !/^:?-+:?$/.test(name)) {
+      found.push({ kind, name: unescape(name), review, note: unescape(note ?? "") || undefined });
+    }
+  }
+  return found;
+}
+
 /** @param {string} prompt @param {string[]} content @returns {Zone} */
 function zone(prompt, content) {
   // A terminal wraps long strings when they are copied, so a line break is a space again.
@@ -226,7 +332,19 @@ function zone(prompt, content) {
 export function parseWorkbook(text) {
   const lines = text.split(/\r?\n/);
   /** @type {Workbook} */
-  const found = { steps: [], quests: [], zones: [], texts: [], layout: [] };
+  const found = {
+    steps: [],
+    quests: [],
+    zones: [],
+    texts: [],
+    answers: prefilled(lines),
+    rows: readRows(lines),
+    layout: [],
+  };
+  for (const { name, review } of [...found.answers, ...found.rows]) {
+    if (REVIEWS.some((known) => known === review)) continue;
+    found.layout.push(`the review of "${name}" is "${review}", not ${REVIEWS.join(", ")}`);
+  }
   /** @type {string[]} */
   const headings = [];
   let quest = "";

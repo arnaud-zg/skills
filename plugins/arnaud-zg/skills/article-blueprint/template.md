@@ -169,10 +169,26 @@ Output ONLY this JSON:
 
 # Chapter 5: read aloud and approve
 
-| Done? | Step          | Time    | Exactly what to do                                                                                                     | Done when                     |
-| ----- | ------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| To do | 8. Full draft | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                            | The full draft is in its tab. |
-| To do | 9. Read aloud | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.    |
+| Done? | Step          | Time    | Exactly what to do                                                                                                   | Done when                     |
+| ----- | ------------- | ------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| To do | 8. Full draft | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                          | The full draft is in its tab. |
+| To do | 9. Read aloud | <n> min | Read the Draft tab out loud and pick OK or Not OK for each part below. Then tell Claude all you think, in any order. | Every part is OK.             |
+
+### Does it sound like you?
+
+Read the Draft aloud, one part at a time. Not OK? Write what is wrong beside it.
+
+| Part of the draft | Review    | What is wrong |
+| ----------------- | --------- | ------------- |
+| <section>         | To review |               |
+
+### Is it true?
+
+| What the article says    | Review    | What is wrong |
+| ------------------------ | --------- | ------------- |
+| <one claim Claude wrote> | To review |               |
+
+**Next:** say to Claude: `Chapter done`
 
 ## 6. Still to verify
 

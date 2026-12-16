@@ -17,8 +17,9 @@ Run it after the claims are reviewed and before the last reading aloud, when the
 4. **Ask the person for each missing rule, one question at a time.** Never invent it, and never take
    the tester's guess: "When do you stop improving?" They have no rule? The article says so, or the
    step goes.
-5. Write their answers into the golden path, [in the workbook](feedback.md#where-a-change-goes),
-   generate the draft again, and test once more with a **new** subagent.
+5. Write their answers into the golden path chapter,
+   [in the workbook](feedback.md#where-a-change-goes), generate the draft again, and test once more
+   with a **new** subagent.
 6. Nothing left to decide, or they accept the gaps left? Write it in section 6:
    `**Golden path tested blind:** Checked, 2030-01-15: 8/10 self-judged, 1 gap accepted`.
 

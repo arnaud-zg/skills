@@ -6,6 +6,7 @@ import { articleNumbers } from "./article.mjs";
 import { codeOf } from "./authorship.mjs";
 import { CHECKS } from "./publish.mjs";
 import { ACCEPTED, sample } from "./sample.mjs";
+import { parseWorkbook } from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
 const read = (options?: Parameters<typeof sample>[0] & { draft?: string }) => {
@@ -366,4 +367,127 @@ test("given the template, then it holds the lines the scripts read", () => {
   for (const line of ["**Your words:**", "**Review:** OK", "**Checked with you:** cut"]) {
     expect(page("review.md")).toContain(line);
   }
+});
+
+describe("given a golden path prefilled from their words", () => {
+  const said = "I measure first so that I have a baseline to compare with later";
+  const idea = "run every new check ten times before you trust it on the team";
+  const more = "then write it down";
+  const list = `- ${said}, ${more}.\n- ${idea}.`;
+  const answer = (text: string, review: string) => `> ${text}.\n\n**Review:** ${review}\n`;
+  /** The answers come last, in their own chapter. */
+  const golden = async (answers: string, options: Parameters<typeof sample>[0] = {}) => {
+    const { workbook, article } = sample({ ...options, extra: `\n${list}\n` });
+    const chapter = `\n# Chapter 4: your golden path\n\n### 1. When?\n\n${answers}`;
+    return articleNumbers(workbook + chapter, `${article}\n${list}\n`);
+  };
+  const before = { exact: 51, reworded: 9, reviewed: 0, unreviewed: 70 };
+
+  test.each([
+    ["OK · from Quest 1", { ...before, reworded: 22, unreviewed: 57 }],
+    ["To review · from Quest 1", before],
+    ["Not OK", before],
+  ])(
+    "when the answer is %s, then only an OK makes its words theirs, and the rest stays Claude's",
+    async (review, parts) => {
+      expect((await golden(answer(said, review))).numbers.fromYou).toMatchObject(parts);
+    },
+  );
+
+  test.each([
+    ["its heading", `### Rules (Claude suggestion)\n\n${answer(idea, "OK")}`],
+    ["a heading above", `### Rules (Claude suggestion)\n\n#### One\n\n${answer(idea, "OK")}`],
+    ["a line above", `_(Claude suggestion)_\n\n${answer(idea, "OK")}`],
+    ["its review", answer(idea, "OK (Claude suggestion)")],
+  ])(
+    "when %s says it is a suggestion, then an OK makes it reviewed, never theirs",
+    async (_, text) => {
+      const { numbers } = await golden(text);
+      expect(numbers.fromYou).toMatchObject({ ...before, reviewed: 13, unreviewed: 57 });
+    },
+  );
+
+  test("when a suggestion comes before an answer, then it does not mark the answer", async () => {
+    const both = `### Rules (Claude suggestion)\n\n${answer(idea, "OK")}\n### 2. What?\n\n${answer(said, "OK")}`;
+    const { fromYou } = (await golden(both)).numbers;
+    expect(fromYou).toMatchObject({ ...before, reworded: 22, reviewed: 13, unreviewed: 44 });
+  });
+
+  test("when fewer than 8 words in a row are shared, then they stay Claude's", async () => {
+    const short = said.split(" ").slice(0, 7).join(" ");
+    expect((await golden(answer(short, "OK"))).numbers.fromYou).toMatchObject(before);
+  });
+
+  test("when an answer waits, or is Not OK, then it is the next step", async () => {
+    const reviewed = { review: `OK · code ${sample().code}` };
+    expect((await golden(answer(said, "To review"), reviewed)).next).toMatchObject({
+      who: "person",
+      action: expect.stringContaining("under each answer, 1 left"),
+    });
+    expect((await golden(answer(said, "Not OK"), reviewed)).next.who).toBe("person");
+    const noted = await golden(`${answer(said, "Not OK")}\nToo formal.\n`, reviewed);
+    expect(noted.next).toMatchObject({
+      who: "Claude",
+      action: expect.stringContaining('"Too formal."'),
+    });
+  });
+
+  test("when a review is no known state, then it stops and names the answer", async () => {
+    await expect(golden(answer(said, "Maybe"))).rejects.toThrow('the review of "1. When?"');
+  });
+});
+
+describe("given the read-aloud chapter's rows", () => {
+  const step = async (part: string, claim: string, note = "") => {
+    const row = (head: string, name: string, review: string) =>
+      `| ${head} | Review | What is wrong |\n| --- | --- | --- |\n| ${name} | ${review} | ${note} |\n`;
+    const { workbook, article } = sample({
+      steps: ["Done", "In review", "Not ready"],
+      review: `OK · code ${sample().code}`,
+    });
+    const rows = `\n${row("Part of the draft", "Opening", part)}\n${row("What the article says", "It was late", claim)}`;
+    return (await articleNumbers(workbook + rows, article)).next;
+  };
+
+  test.each([
+    ["To review", "To review", "", "person", "each claim is true"],
+    ["To review", "OK", "", "person", "one part at a time"],
+    ["OK", "OK", "", "Claude", "set the read-aloud step to Done"],
+    ["Not OK", "OK", "too long", "Claude", '"too long"'],
+    ["OK", "Not OK", "", "person", "what is wrong"],
+  ])(
+    "when the part is %s and the claim %s, with the note %j, then the next step is %s's",
+    async (part, claim, note, who, action) => {
+      expect(await step(part, claim, note)).toMatchObject({
+        who,
+        action: expect.stringContaining(action),
+      });
+    },
+  );
+});
+
+test("given a claims table all OK and a claim still open in the article, then Claude copies the OK", async () => {
+  const claim = "\nA train is always late.\n";
+  const { workbook, article } = sample({ said: 60, extra: claim, review: "OK" });
+  const { code } = sample({ said: 60 });
+  const table = `\n| What the article says | Review | What is wrong |\n| --- | --- | --- |\n| It is late | OK | |\n`;
+  const coded = workbook.replace("**Review:** OK", `**Review:** OK · code ${code}`);
+  expect((await articleNumbers(coded + table, article + claim)).next).toMatchObject({
+    who: "Claude",
+    action: expect.stringContaining("Copy each OK"),
+  });
+});
+
+test("given the samples of chapters.md and the template, then the script reads their answers and rows", () => {
+  const sampled = /^```markdown\n([\s\S]*?)^```$/m.exec(page("chapters.md"))?.[1] ?? "";
+  const { answers } = parseWorkbook(sampled);
+  expect(answers.map(({ review, suggested }) => [review, suggested])).toEqual([
+    ["To review", false],
+    ["To review", true],
+  ]);
+  const { rows } = parseWorkbook(page("template.md"));
+  expect(rows.map(({ kind, review }) => [kind, review])).toEqual([
+    ["part", "To review"],
+    ["claim", "To review"],
+  ]);
 });

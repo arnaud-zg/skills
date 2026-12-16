@@ -4,7 +4,9 @@
 //
 //   exact       accepted quest text, in runs of 3 or more words the person typed
 //   reworded    the rest of the accepted quest text: their ideas, in Claude's English
-//   reviewed    Claude's text, on a passage whose own review is OK
+//               and what reuses, in runs of 8 or more words, a prefilled answer they picked OK for
+//   reviewed    Claude's text, on a passage whose own review is OK, and a "(Claude suggestion)" they
+//               picked OK for: it is never theirs
 //               (exact and reworded also hold what the person said for a passage, once they kept it)
 //   unreviewed  everything else
 //
@@ -15,9 +17,8 @@
 import { createHash } from "node:crypto";
 
 import { readable, words } from "./length.mjs";
-import { REVIEWS, section, unescape } from "./workbook.mjs";
+import { REVIEW, REVIEWS, section, unescape } from "./workbook.mjs";
 
-const REVIEW = /^\**Review:\**\s*(.*)$/;
 const THEIR_WORDS = /^\**Your words:\**\s*(.*)$/;
 const SETTLED = /^\**Checked with you:\**\s*(your way|cut)\b/i;
 const CODE = /\bcode ([\da-f]{8})\b/;
@@ -30,7 +31,7 @@ const PASSAGE_RUN = 8;
  * @typedef {"heading" | "table" | "list" | "text"} Kind
  * @typedef {{ kind: Kind, text: string, words: string[] }} Block
  * @typedef {"OK" | "Not OK" | "To review" | "changed"} State `changed`: edited after its OK.
- * @typedef {{ text: string, state: State, words: number, kind: Kind, section: string, personal: boolean, theirs: boolean, checked: boolean, why?: string, rank: number, code?: string }} Passage
+ * @typedef {{ text: string, state: State, words: number, kind: Kind, section: string, personal: boolean, theirs: boolean, checked: boolean, why?: string, rank: number, code?: string }} Passage `words` leaves out those of an answer they approved.
  * @typedef {{ exact: number, reworded: number, reviewed: number, unreviewed: number, total: number, percent: number }} Parts
  */
 
@@ -131,7 +132,7 @@ function claim(text) {
   return BOLD_CLAIM.test(text) ? { rank: 2, why: "a reader could contradict it" } : { rank: 3 };
 }
 
-/** @typedef {{ block: Block, review?: string, code?: string, theirs: string[], checked: boolean, used: number, section: string, text: string }} Linked */
+/** @typedef {{ block: Block, review?: string, code?: string, theirs: string[], checked: boolean, used: number, own: number, section: string, text: string }} Linked */
 
 /** @param {string} markdown @returns {{ linked: Linked[], problems: string[], settled: number }} */
 function linkedPassages(markdown) {
@@ -158,7 +159,15 @@ function linkedPassages(markdown) {
       settled += 1;
       if (last && /your way/i.test(line)) last.checked = true;
     } else if (block.kind !== "heading") {
-      linked.push({ block, theirs: [], checked: false, used: 0, section: "", text: block.text });
+      linked.push({
+        block,
+        theirs: [],
+        checked: false,
+        used: 0,
+        own: 0,
+        section: "",
+        text: block.text,
+      });
     }
   }
   return { linked, problems, settled };
@@ -181,8 +190,16 @@ function stateOf({ review, code, text }) {
 
 /**
  * @param {string} article @param {string} workbook @param {import("./workbook.mjs").Text[]} texts
+ * @param {import("./workbook.mjs").Answer[]} [answers]
  */
-export function authorship(article, workbook, texts) {
+export function authorship(article, workbook, texts, answers = []) {
+  /** @param {boolean} suggestion */
+  const approved = (suggestion) =>
+    answers
+      .filter(({ review, suggested }) => review === "OK" && suggested === suggestion)
+      .map(({ text }) => plainWords(readable(text)));
+  const answered = approved(false);
+  const suggestions = approved(true);
   const accepted = texts.map((text) => plainWords(readable(text.accepted)));
   const captions = plainWords(readable(section(workbook, "Visuals") ?? ""));
   const { linked, problems, settled } = linkedPassages(section(workbook, "Linking text") ?? "");
@@ -226,8 +243,9 @@ export function authorship(article, workbook, texts) {
           return part;
         }
         if (caption) return { ...part, kind: "caption" };
-        unknown.push(excerpt(block.text));
-        return { ...part, mine: inRuns(block.words, accepted, PASSAGE_RUN) };
+        const mine = inRuns(block.words, [...accepted, ...answered], PASSAGE_RUN);
+        if (!mine.every(Boolean)) unknown.push(excerpt(block.text));
+        return { ...part, mine };
       },
     )
     .filter((part) => part.words.length);
@@ -256,9 +274,23 @@ export function authorship(article, workbook, texts) {
         lead.from.section ||= under;
         lead.from.used += size;
       }
-      if (stateOf(lead.from) !== "OK") unreviewed += size;
-      else if (!follows && lead.from.theirs.length) theirs.push(...part.words);
-      else reviewed += size;
+      const state = stateOf(lead.from);
+      if (follows || state === "Not OK") {
+        if (state === "OK") reviewed += size;
+        else unreviewed += size;
+      } else if (state === "OK" && lead.from.theirs.length) theirs.push(...part.words);
+      else {
+        const mine = inRuns(part.words, answered, PASSAGE_RUN);
+        const agreed = inRuns(part.words, suggestions, PASSAGE_RUN);
+        const own = part.words.filter((_, word) => mine[word]);
+        const read = part.words.filter(
+          (_, word) => !mine[word] && (state === "OK" || agreed[word]),
+        );
+        theirs.push(...own);
+        lead.from.own += own.length;
+        reviewed += read.length;
+        unreviewed += size - own.length - read.length;
+      }
     } else if (follows) {
       if (lead?.mine?.every(Boolean)) reviewed += size;
       else unreviewed += size;
@@ -292,7 +324,7 @@ export function authorship(article, workbook, texts) {
       const passage = {
         text: excerpt(one.text),
         state: stateOf(one),
-        words: one.used,
+        words: one.used - one.own,
         kind: one.block.kind,
         section: one.section,
         personal: FIRST_PERSON.test(unescape(one.text)),
@@ -351,7 +383,9 @@ export function talk(parts, passages, target) {
   const answered = passages.filter(
     ({ theirs, checked, state }) => theirs && !checked && state === "OK",
   );
-  const open = passages.filter(({ theirs, kind }) => !theirs && kind !== "table");
+  const open = passages.filter(
+    ({ theirs, kind, words: left }) => !theirs && left > 0 && kind !== "table",
+  );
   const room = Math.max(1, MOST_TOPICS - answered.length);
   /** @type {Omit<Topic, "share">[]} */
   let chosen = [];
@@ -389,7 +423,7 @@ export function talk(parts, passages, target) {
  * @param {Passage[]} passages @param {number} settled
  */
 export function toReview(passages, settled) {
-  const claims = passages.filter(({ theirs, why }) => !theirs && why);
+  const claims = passages.filter(({ theirs, why, words: left }) => !theirs && left > 0 && why);
   const agreed = claims.filter(({ state }) => state === "OK").length;
   const check = claims
     .filter(({ state }) => state !== "OK")
@@ -403,7 +437,7 @@ export function toReview(passages, settled) {
       why,
     })),
     readOnce: passages
-      .filter((one) => !one.theirs && one.state !== "OK" && !check.includes(one))
+      .filter((one) => !one.theirs && one.words > 0 && one.state !== "OK" && !check.includes(one))
       .map(({ text }) => text),
   };
 }

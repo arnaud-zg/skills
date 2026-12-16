@@ -54,6 +54,10 @@ their status. Each chapter is a tab under it, and only one is open at a time:
 The first line of every tab is a navigation bar:
 `🏠 Workbook · Chapter 1 · **Chapter 2** · 📄 Draft`. It is never saved, counted or published.
 
+Claude can prefill a chapter from what you already said. Each answer names its source and waits for
+your OK. Once OK, the words that the article takes from it count as yours. What you never said is
+marked `(Claude suggestion)`, and never counts as yours.
+
 Once every box is accepted, the same doc gets one more tab, **Draft**, with the full article. It is
 generated from the workbook, so every change goes into the workbook first.
 

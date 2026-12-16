@@ -41,6 +41,37 @@ that is not closed is the open one, and the script stops on any other mix.
 and you make the change there, by the rules of [their feedback](feedback.md#where-a-change-goes).
 The draft is still generated from every chapter, closed ones included.
 
+## Prefill
+
+They have already said it, in a quest, the interview or the conversation? **Prefill the chapter's
+answers from their own words, for them to review**, in place of an empty box:
+
+```markdown
+### 1. How do you decide that you can skip something?
+
+> If it has the same contract and it was tested before, I can skip it.
+
+**Review:** To review · from Quest 4
+
+### Rules you never said (Claude suggestion)
+
+> If a shortcut saves no time, undo it.
+
+**Review:** To review
+```
+
+- **Name the source of each answer.** No source? It is a suggestion, or a question to ask.
+- **What they never said goes in its own block**, under a heading with "(Claude suggestion)".
+- The review is a dropdown: To review, OK, Not OK. A Not OK needs a word on what is wrong, under it.
+  **You never set OK.**
+- **Counting**: the script counts as theirs the words of the article in a run of 8 or more that an
+  OK'd answer also holds. An OK'd suggestion is reviewed text, never theirs. The rest counts for
+  nothing.
+
+**The read-aloud chapter works the same way**, with two tables: one row per part of the draft, and
+one per claim to confirm, from `review.check`. An OK on a claim is their OK on its passage: copy it
+to that passage's Review line. You changed a part? Set its row back to To review.
+
 ## The navigation bar
 
 The first line of every tab, Workbook and Draft included: home, every chapter in order, then the

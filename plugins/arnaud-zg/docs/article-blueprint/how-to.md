@@ -121,7 +121,8 @@ question.
    generates the draft again. Is the order wrong, or an idea told twice? Say so: Claude goes back to
    the section map and reworks the whole article, rather than one passage.
 6. Read again, and repeat as many times as you need.
-7. Say "I am satisfied" once nothing is left to change. The step turns **Done**.
+7. Pick **OK** or **Not OK** for each part of the draft and each claim, in chapter 5, then say
+   "Chapter done". Once every part is OK, the step turns **Done**.
 
 ## Publish it
 

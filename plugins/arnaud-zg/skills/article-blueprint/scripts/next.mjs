@@ -40,11 +40,17 @@ export const nextLine = ({ who, action, where, reply }) =>
     ...(reply ? [`write back: ${reply}`] : []),
   ].join(" · ");
 
+/** Something they picked Not OK for. @param {{ note?: string }} one @param {string} where */
+const rebuild = ({ note }, where) =>
+  note
+    ? claude(`Write it again from their note, "${note}", then set it back to To review`, where)
+    : person("Say what is wrong with it", where, "what you would change");
+
 /**
  * What the quest boxes still need. @param {import("./workbook.mjs").Workbook} workbook
  * @param {boolean} draft @returns {Next | undefined}
  */
-function boxes({ quests, zones, chapters }, draft) {
+function boxes({ quests, zones, answers, chapters }, draft) {
   /** @param {string} words */
   const reply = (words) => (chapters ? DONE : words);
   if (!quests.length) return claude("Add the quest boxes", 'the "Writing quests" section');
@@ -89,6 +95,17 @@ function boxes({ quests, zones, chapters }, draft) {
     );
   }
   if (weak.length) return claude("Write a correction that reaches 8/10", box(weak[0].name));
+  const asked = answers.filter(({ chapter = 0 }) => chapter <= open);
+  const wrong = asked.find(({ review }) => review === "Not OK");
+  if (wrong) return rebuild(wrong, `the answer under "${wrong.name}"`);
+  const unread = asked.filter(({ review }) => review === "To review");
+  if (unread.length) {
+    return person(
+      `Pick OK or Not OK under each answer, ${unread.length} left`,
+      `"${unread[0].name}"`,
+      DONE,
+    );
+  }
   return undefined;
 }
 
@@ -201,6 +218,9 @@ export function nextStep({
       "what you would change",
     );
   }
+  const rows = workbook.rows;
+  const wrong = rows.find(({ review }) => review === "Not OK");
+  if (wrong) return rebuild(wrong, `the row "${wrong.name}"`);
   if (talk.toKeep.length) {
     return person(
       `Read your answer as Claude wrote it, "${talk.toKeep[0]}"`,
@@ -219,6 +239,16 @@ export function nextStep({
         : "Tell one more real moment that the article does not hold yet",
       CHAT,
       "two or three spoken sentences",
+    );
+  }
+  const claims = rows.filter(({ kind }) => kind === "claim");
+  if (claims.some(({ review }) => review === "To review")) {
+    return person("Say if each claim is true: pick OK or Not OK", 'the table "Is it true?"', DONE);
+  }
+  if (claims.length && check.length) {
+    return claude(
+      "Copy each OK of the claims table to its passage, and add a row for each claim left",
+      LINKING,
     );
   }
   if (check.length) {
@@ -249,6 +279,15 @@ export function nextStep({
   }
   if (!step(/read aloud/i)) return addRow("Read aloud");
   if (left(/read aloud/i)) {
+    const parts = rows.filter(({ kind }) => kind === "part");
+    if (parts.some(({ review }) => review === "To review")) {
+      return person(
+        "Read the draft aloud, one part at a time, and pick OK or Not OK for each",
+        'the Draft tab, then the table "Does it sound like you?"',
+        DONE,
+      );
+    }
+    if (parts.length) return claude("Every part is OK: set the read-aloud step to Done", PLAN);
     return person(
       "Read the draft aloud, from the title to the last line",
       DRAFT,
