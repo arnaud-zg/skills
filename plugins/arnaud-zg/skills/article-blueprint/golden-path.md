@@ -15,8 +15,8 @@ Run it after the claims are reviewed and before the last reading aloud, when the
 3. **Each thing it could not decide is a gap in the article**, not a fault of the tester. Drop only
    what the article says it leaves out.
 4. **Ask the person for each missing rule, one question at a time.** Never invent it, and never take
-   the tester's guess: "When do you stop improving?" They have no rule? The article says so, or the
-   step goes.
+   the tester's guess: "How late can the train be before you take the bus?" They have no rule? The
+   article says so, or the step goes.
 5. Write their answers into the golden path chapter,
    [in the workbook](feedback.md#where-a-change-goes), generate the draft again, and test once more
    with a **new** subagent.

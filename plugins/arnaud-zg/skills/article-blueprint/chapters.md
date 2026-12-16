@@ -57,15 +57,15 @@ They have already said it, in a quest, the interview or the conversation? **Pref
 answers from their own words, for them to review**, in place of an empty box:
 
 ```markdown
-### 1. How do you decide that you can skip something?
+### 1. How do you choose a night train?
 
-> If it has the same contract and it was tested before, I can skip it.
+> I look at the arrival time first, because a cheap train that lands at 4 am costs me a day.
 
 **Review:** To review · from Quest 4
 
 ### Rules you never said (Claude suggestion)
 
-> If a shortcut saves no time, undo it.
+> Book the lower bunk.
 
 **Review:** To review
 ```

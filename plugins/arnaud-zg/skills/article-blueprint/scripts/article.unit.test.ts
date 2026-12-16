@@ -370,8 +370,8 @@ test("given the template, then it holds the lines the scripts read", () => {
 });
 
 describe("given a golden path prefilled from their words", () => {
-  const said = "I measure first so that I have a baseline to compare with later";
-  const idea = "run every new check ten times before you trust it on the team";
+  const said = "I pack my bag the evening before so that nothing is left behind";
+  const idea = "keep one warm jumper near you because the carriage gets cold at night";
   const more = "then write it down";
   const list = `- ${said}, ${more}.\n- ${idea}.`;
   const answer = (text: string, review: string) => `> ${text}.\n\n**Review:** ${review}\n`;
