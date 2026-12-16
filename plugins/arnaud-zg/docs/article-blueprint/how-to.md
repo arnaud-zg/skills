@@ -54,9 +54,11 @@ click the **Next** link at the top to land on what is yours to do.
 2. Say "Grade my workbook". The writing quests go to **In review**.
 3. Click the **Next** link at the top. Each box shows your grade out of 10 and the reason above it,
    and a highlighted correction under it. Your own text has not moved.
-4. Pick **OK** or **Not OK** under each correction. For a Not OK, say why in a few words, or rewrite
-   your box.
-5. Say "Reviewed", as many times as you need. Once every correction is OK, the step is **Done**.
+4. Pick **OK** or **Not OK** under each correction. For a Not OK, add a few words beside it if you
+   like, or rewrite your box.
+5. Say "Reviewed". Claude reads the whole doc, says what is wrong with each Not OK, and writes a new
+   version of those boxes only. Repeat as many times as you need. Once every correction is OK, the
+   step is **Done**.
 
 ## Save an article started in chat
 

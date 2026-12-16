@@ -143,7 +143,9 @@ describe("given the exam's marks around a box", () => {
   test("when exam.md's own sample is read, then the scripts know its labels", () => {
     const sample = /^```markdown\n([\s\S]*?)^```$/m.exec(page("exam.md"))?.[1];
     const { quests, layout } = parseWorkbook(`### Quest 1: x\n\n${sample}`);
-    expect(quests).toEqual([{ name: "Quest 1", filled: true, grade: 5, review: "To review" }]);
+    expect(quests).toEqual([
+      { name: "Quest 1", filled: true, grade: 5, review: "To review", estimate: 9 },
+    ]);
     expect(layout.join()).not.toContain("the review of");
     for (const state of REVIEWS) expect(page("exam.md")).toContain(`**${state}**`);
     expect(page("exam.md")).toContain(`The pass mark is ${PASS_MARK}/10.`);
@@ -163,6 +165,26 @@ describe("given the exam's marks around a box", () => {
     });
   });
 
+  test.each([
+    ["Not OK · 8.5/10 if accepted", undefined],
+    ["Not OK · 8.5/10 if accepted too formal", "too formal"],
+    ["Not OK: too formal · 8.5/10 if accepted", "too formal"],
+  ])(
+    "when the line is %j, then the review, the estimate and the note are read apart",
+    (line, note) => {
+      const { quests, layout } = parseWorkbook(graded("Text.", "5", line));
+      expect(quests[0]).toEqual({
+        name: "Quest 1",
+        filled: true,
+        grade: 5,
+        review: "Not OK",
+        estimate: 8.5,
+        note,
+      });
+      expect(layout.join()).not.toContain("the review of");
+    },
+  );
+
   test("when only the next quest is graded, then its grade is not read as this one's", () => {
     const first =
       "### Quest 1: x\n\n**Your answer.** Pass bar: y\n\n> Text.\n\n**Next:** [2](#q)\n\n";
@@ -179,22 +201,30 @@ describe("given the scoreboard's numbers", () => {
     { name: "2", state: "In review" },
     { name: "3", state: "To do" },
   ];
-  const quest = (grade?: number, review?: string) => ({
+  const quest = (grade?: number, review?: string, estimate?: number) => ({
     name: "Quest",
     filled: true,
     grade,
     review,
+    estimate,
   });
 
-  test("when boxes are graded, then it averages the person's answers, and an OK correction passes its box", () => {
-    const quests = [quest(4, "OK"), quest(8, "To review"), quest(5, "Not OK")];
+  test("when corrections wait, then the grade counts only the accepted ones, and pending adds those To review", () => {
+    const quests = [quest(4, "OK", 9), quest(6, "To review", 9), quest(5, "Not OK", 9)];
     expect(score({ steps, quests })).toEqual({
-      grade: 5.7,
-      passing: 2,
+      grade: 6.7,
+      pending: 7.7,
+      passing: 1,
       boxes: 3,
       done: 1,
       steps: 3,
     });
+  });
+
+  test("when no correction is To review, then nothing is pending", () => {
+    const { grade, pending } = score({ steps, quests: [quest(4, "OK", 9), quest(8)] });
+    expect(grade).toBe(8.5);
+    expect(pending).toBeUndefined();
   });
 
   test("when nothing is graded, then there is no grade rather than a zero", () => {

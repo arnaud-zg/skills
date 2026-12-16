@@ -120,17 +120,20 @@ if (values.as === "workbook") {
     .map((zone) => `Prompt ${zone.prompt}`);
   console.info(`Boxes to fill: ${boxes.join(", ") || "none"}`);
   console.info(`Paste zones to fill: ${empty.join(", ") || "none"}`);
-  const review = quests.filter((quest) => quest.review && quest.review !== "OK");
-  if (review.length) {
-    console.info(
-      `Corrections left: ${review.map((quest) => `${quest.name} (${quest.review})`).join(", ")}`,
-    );
-  }
+  /** @param {string} label @param {string} state */
+  const list = (label, state) => {
+    const found = quests.filter((quest) => quest.review === state);
+    const names = found.map(({ name, note }) => (note ? `${name} (${note})` : name));
+    if (names.length) console.info(`${label}: ${names.join(", ")}`);
+  };
+  list("Not OK", "Not OK");
+  list("Not reviewed yet", "To review");
   const now = score({ steps, quests });
   if (now.steps) {
     const exam =
       now.grade === undefined ? "" : ` --grade ${now.grade} --pass ${now.passing}/${now.boxes}`;
-    console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}`);
+    const pending = now.pending === undefined ? "" : ` --pending ${now.pending}`;
+    console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}${pending}`);
   }
   const next = steps.find((step) => step.state !== "Done");
   if (next) console.info(`Next step: ${next.name} (${next.state})`);

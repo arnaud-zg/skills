@@ -31,6 +31,12 @@ it, untouched, and nothing replaces it until you pick OK. The risk is approving 
 quite yours, which is why the correction is highlighted, says where the wording is mostly Claude's,
 and is read aloud before publishing.
 
+## Simple first, deeper later
+
+An opening full of terms loses the manager; a story with no detail loses the engineer. So stories,
+analogies and takeaways stay in everyday words, and the details wait for the examples, by the
+[explain-climb](../explain-climb/README.md) skill.
+
 ## Status is a picture
 
 Coming back to a long page, you want two answers: is it good enough, and how far along is it? Two

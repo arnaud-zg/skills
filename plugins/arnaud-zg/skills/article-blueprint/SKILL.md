@@ -14,7 +14,7 @@ allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/*.mjs *)
 
 # Article Blueprint
 
-**The person writes the sentences that matter. Claude asks, grades and connects.**
+**The person writes the sentences that matter. Claude asks, grades, corrects and connects.**
 
 `${CLAUDE_SKILL_DIR}` is this skill's folder. Claude Code sets it; in another agent, use the folder
 that holds this file.
@@ -34,13 +34,12 @@ person's turn. End every step the same way: check its "Done when",
 ## Rules for every phase
 
 - **Never invent content.** Everything comes from the person, or carries "(Claude suggestion)".
-- **Do the work, ask only for a decision.** They write, then say OK or Not OK.
+- **Do the work, ask only for a decision.**
 - **Show, don't tell.** Status is big, coloured and short. In chat: the result, then one link.
 - **One short question at a time**, above all in voice: they may be walking or running.
 - **Challenge, don't guide.** When they can't answer, ask from another angle, with a concrete
   scenario from their own material.
-- **Protect ownership.** They write first. Your corrections use their words, and stay highlighted
-  beside the original until they pick OK.
+- **Protect ownership.** They write first. Corrections use their words, and wait for their OK.
 - **Flag contradictions and vague claims.** Ask for the real number and its source, or label it an
   estimate. Name a person or a private project only with their yes.
 
@@ -70,13 +69,14 @@ link, then [save it](save.md) before any writing starts.
 
 It starts when they ask for it. An empty box or paste zone? Link to it and stop there. Otherwise
 follow [exam.md](exam.md): a grade out of 10 above each box, a highlighted correction under it, and
-the [scoreboard](scoreboard.md) at the top. They pick OK or Not OK, round after round. A workbook
-found In review resumes here, never at the first quest.
+the [scoreboard](scoreboard.md) at the top. They pick OK or Not OK in the doc, then you fix the Not
+OK ones. A workbook found In review resumes here.
 
 ## 5. Fill the gaps
 
 1. Keep word for word the text they settled on: their own, or the correction they OK'd.
-2. Draft the connecting text, and highlight every passage you wrote, or mark it `[Claude]`.
+2. Draft the connecting text by [voice.md](voice.md), and highlight every passage you wrote, or mark
+   it `[Claude]`.
 3. Copy each number from its paste zone into the chosen table or chart.
 4. Ask them to read it aloud, and to rewrite any highlighted line that doesn't sound like them.
 5. Remove the highlights once they agree, then [save it](save.md) as the article.

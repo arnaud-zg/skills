@@ -112,13 +112,16 @@ test("given --as article, then it saves article.md and reads no paste zone", () 
   expect(readdirSync(article)).toEqual(["article.md"]);
 });
 
-test("given a graded workbook, then it lists the corrections left and the scoreboard's values", () => {
-  const graded = TEMPLATE.replace(
+test("given a reviewed workbook, then it lists the Not OK boxes with their note, the ones not reviewed, and the scoreboard's values", () => {
+  const graded = (review: string) =>
+    `**Your grade: 6/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** ${review}\n\n> Wait.`;
+  const reviewed = TEMPLATE.replace(
     "> Write here.",
-    "**Your grade: 6/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** Not OK\n\n> Wait.",
-  );
-  const { stdout } = snapshot(file("doc.md", graded));
-  expect(stdout).toContain("Boxes to fill: Example openers");
-  expect(stdout).toContain("Corrections left: Quest 1 (Not OK)");
-  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2");
+    graded("Not OK · 9/10 if accepted too formal"),
+  ).replace(/> Example 1: write here\.[^]*?write here\./, graded("To review · 9/10 if accepted"));
+  const { stdout } = snapshot(file("doc.md", reviewed));
+  expect(stdout).toContain("Boxes to fill: none");
+  expect(stdout).toContain("Not OK: Quest 1 (too formal)");
+  expect(stdout).toContain("Not reviewed yet: Example openers");
+  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2 --pending 7.5");
 });

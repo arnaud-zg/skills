@@ -1,0 +1,29 @@
+# How simple each passage is
+
+**Simple first, then deeper, and the person's own phrasing before yours.** This page rules every
+sentence you write for the article: the corrections and the connecting text.
+
+## Write it so
+
+- **Short sentences**, one idea each. Cut what the passage can live without.
+- **A scene before the idea**: where they were and what happened, then what it means.
+- **Their phrasing wins** where they have one, even when yours is smoother.
+- **True details only**, from the interview and their boxes. Never invent a quote, an event or a
+  feeling. A scene that needs one more detail is a question to ask.
+- **Two versions they both like?** Offer a mix, with the best lines of each.
+
+## How far to climb
+
+Use [explain-climb](../explain-climb/SKILL.md) if installed: it holds the four steps. The part of
+the article says how far to go:
+
+| Part                                                   | Climb                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------- |
+| Opening, stories, analogies, takeaways, call to action | step 1 only: everyday words, one scene, one comparison      |
+| Theory, the paragraph that introduces a diagram        | steps 1 to 2: each term defined where it first appears      |
+| The first sentence of an example                       | step 1                                                      |
+| The body of an example                                 | steps 2 to 3: how it works, then how it fits and its limits |
+| Exact contracts, limits, edge cases                    | step 4: usually a link to the docs                          |
+
+Without it, keep the same order: what the reader gains, then how it works, then what it costs, then
+a link for the details. The steps never show on the page.

@@ -25,13 +25,14 @@ const EMPTY_ZONE = "Paste here.";
 const FENCE = /^(`{3,}|~{3,})/;
 // What the exam adds around a box: exam.md spells both labels.
 const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
+const ESTIMATE = /·?\s*(\d+(?:\.\d+)?)\/10 if accepted/;
 const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
 // What closes a quest: its "Next" link, a heading or a rule. A correction closes the box too.
 const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 
 /**
  * @typedef {{ name: string, state: string }} Step
- * @typedef {{ name: string, filled: boolean, grade?: number, review?: string }} Quest
+ * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
  * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[] }} Workbook
  */
@@ -92,21 +93,39 @@ function exam(lines, label) {
   /** @param {RegExp} mark */
   const read = (mark) => around.map((line) => mark.exec(line)?.[1]).find(Boolean);
   const grade = read(GRADE);
+  const corrected = read(CORRECTED)?.trim();
+  // The person may write a note on the same line, after the dropdown.
+  const estimate = ESTIMATE.exec(corrected ?? "")?.[1];
+  const line = corrected?.replace(ESTIMATE, " ").trim();
+  const review = REVIEWS.find((known) => line?.startsWith(known)) ?? line;
   return {
     grade: grade === undefined ? undefined : Number(grade),
-    review: read(CORRECTED)?.trim(),
+    review,
+    estimate: estimate === undefined ? undefined : Number(estimate),
+    note: line?.slice(review?.length).replace(/^[\s·:,-]+/, "") || undefined,
   };
 }
 
 /**
- * The scoreboard's numbers. A box passes on its own grade, or once its correction is OK.
+ * The scoreboard's numbers. A box counts for its own grade until its correction is OK, then for
+ * that correction's estimate. `pending` is the average if every correction To review became OK.
  * @param {Pick<Workbook, "steps" | "quests">} workbook
  */
 export function score({ steps, quests }) {
-  const grades = quests.flatMap(({ grade }) => (grade === undefined ? [] : [grade]));
-  const total = grades.reduce((sum, grade) => sum + grade, 0);
+  const graded = quests.filter((quest) => quest.grade !== undefined);
+  /** @param {string[]} accepted */
+  const average = (accepted) => {
+    const total = graded.reduce((sum, { grade = 0, review = "", estimate = grade }) => {
+      return sum + (accepted.includes(review) ? estimate : grade);
+    }, 0);
+    return graded.length ? Math.round((total / graded.length) * 10) / 10 : undefined;
+  };
+  const waiting = graded.some(
+    ({ review, estimate }) => review === "To review" && estimate !== undefined,
+  );
   return {
-    grade: grades.length ? Math.round((total / grades.length) * 10) / 10 : undefined,
+    grade: average(["OK"]),
+    pending: waiting ? average(["OK", "To review"]) : undefined,
     passing: quests.filter(({ grade = 0, review }) => grade >= PASS_MARK || review === "OK").length,
     boxes: quests.length,
     done: steps.filter((step) => step.state === "Done").length,
@@ -169,8 +188,9 @@ export function parseWorkbook(text) {
     if (quest && ANSWER.test(line)) {
       const answer = box(lines, at);
       const filled = answer.length > 0 && !answer.some((part) => EMPTY_BOX.test(part));
-      const { grade, review } = exam(lines, at);
-      found.quests.push({ name: quest, filled, grade, review });
+      const marks = exam(lines, at);
+      const { review } = marks;
+      found.quests.push({ name: quest, filled, ...marks });
       if (review !== undefined && !REVIEWS.some((known) => known === review)) {
         found.layout.push(`the review of ${quest} is "${review}", not ${REVIEWS.join(", ")}`);
       }

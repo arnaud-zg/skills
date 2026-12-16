@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { expect, test } from "vitest";
 
-// The script as a person runs it, on the code that scoreboard.md ships.
+// The script as a person runs it, on the code that scoreboard.txt ships.
 
 function scoreboard(...args: string[]) {
   const script = path.join(import.meta.dirname, "scoreboard.mjs");
@@ -30,6 +30,15 @@ test("given a grade at the pass mark, then the box is green", () => {
   expect(stdout).toContain("All 4 boxes pass");
 });
 
+test("given a pending grade, then a label and a lighter bar show it beside the grade", () => {
+  const args = ["--grade", "5", "--pass", "1/4", "--done", "3/10"];
+  const { stdout } = scoreboard(...args, "--pending", "8.6");
+  expect(stdout).toContain(">Pending: 8.6/10</text>");
+  expect(stdout).toContain("width={inner * 8.6 / 10}");
+  expect(stdout).toContain(">5/10</text>");
+  expect(scoreboard(...args).stdout).not.toMatch(/pending|status-good/i);
+});
+
 test("given no grade yet, then it says so in a neutral colour rather than show a zero", () => {
   const { stdout } = scoreboard("--done", "1/10");
   expect(stdout).toContain("Not graded yet");
@@ -41,6 +50,8 @@ test.each([
   [["--done", "11/10"]],
   [["--done", "1/10", "--grade", "12", "--pass", "1/2"]],
   [["--done", "1/10", "--grade", "7"]],
+  [["--done", "1/10", "--pending", "7"]],
+  [["--done", "1/10", "--grade", "7", "--pass", "1/2", "--pending", "11"]],
   [[]],
 ])("given %j, then it stops and prints no code", (args) => {
   const { status, stdout, stderr } = scoreboard(...args);

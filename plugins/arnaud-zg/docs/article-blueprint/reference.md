@@ -47,10 +47,11 @@ Every new workbook has the same seven sections, in this order:
 | In review | the quests are written, and you are reviewing the corrections |
 | Done      | its "Done when" is met                                        |
 
-| Scoreboard       | Shows                                            | Colour                    |
-| ---------------- | ------------------------------------------------ | ------------------------- |
-| Quest grade      | the average grade of your own answers, out of 10 | red under 8, green from 8 |
-| Article progress | the share of steps that are Done                 | blue                      |
+| Scoreboard       | Shows                                                                                 | Colour                    |
+| ---------------- | ------------------------------------------------------------------------------------- | ------------------------- |
+| Quest grade      | the average grade of your own text and the corrections you picked OK for              | red under 8, green from 8 |
+| Pending          | the same average if you picked OK for every correction left, by Claude's own estimate | a lighter green           |
+| Article progress | the share of steps that are Done                                                      | blue                      |
 
 A box passes when your own grade is 8 or more, or when you picked OK for its correction.
 
@@ -58,11 +59,11 @@ A box passes when your own grade is 8 or more, or when you picked OK for its cor
 
 They need Node 22 or later, and nothing else.
 
-| Command                                                                    | Does                                                                                  | Exit codes                                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                 | reports the repo's checks as ready, missing or note                                   | 0 ready, 1 something missing, 2 no such folder          |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]` | saves the export and its pasted JSON, names the scoreboard's values and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
-| `scoreboard.mjs --done <n>/<n> [--grade <n> --pass <n>/<n>]`               | prints the scoreboard's code                                                          | 0 printed, 2 a wrong value                              |
+| Command                                                                      | Does                                                                                  | Exit codes                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                                   | 0 ready, 1 something missing, 2 no such folder          |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the scoreboard's values and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
+| `scoreboard.mjs --done <n>/<n> [--grade <n> --pass <n>/<n> [--pending <n>]]` | prints the scoreboard's code                                                          | 0 printed, 2 a wrong value                              |
 
 ## Marks
 
