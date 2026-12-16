@@ -21,8 +21,8 @@ Follow the **Next** links. Claude does the rest.
 | To do | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it. | In review: every box has your text. Done: every box passes the exam. |
 | To do | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                      | Every zone has JSON.                                                 |
 | To do | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.        | Every box passes.                                                    |
-| To do | 7. Full draft          | <n> min | Nothing. Claude fills the gaps and highlights its own text.                              | The full draft is in the doc.                                        |
-| To do | 8. Read aloud          | <n> min | Read it out loud. Rewrite each highlighted line that does not sound like you.            | No highlight is left.                                                |
+| To do | 7. Full draft          | <n> min | Nothing. Claude writes it in the Draft tab and highlights its own text.                  | The full draft is in its tab.                                        |
+| To do | 8. Read aloud          | <n> min | Read the Draft tab out loud. Edit it or leave notes, then say to Claude: `Read`.         | No highlight is left.                                                |
 | To do | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Then publish it on <platform>.                  | The post is live and saved in the repo.                              |
 | To do | 10. Lessons            | <n> min | Answer Claude's three questions.                                                         | Your answers are in LESSONS.md.                                      |
 

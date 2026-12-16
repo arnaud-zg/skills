@@ -78,4 +78,5 @@ goes to the first box To review. Then give that link as the single next action.
 When the same remark comes back ("simpler"), apply it to every box still To review.
 
 **Nothing is final until they pick OK.** When every correction is OK and every paste zone holds its
-JSON, set the writing quests and the exam to Done together.
+JSON, set the writing quests and the exam to Done together, and go straight on to the
+[full draft](draft.md).

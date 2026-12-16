@@ -37,6 +37,12 @@ An opening full of terms loses the manager; a story with no detail loses the eng
 analogies and takeaways stay in everyday words, and the details wait for the examples, by the
 [explain-climb](../explain-climb/README.md) skill.
 
+## The draft has its own tab
+
+You read an article aloud from top to bottom, with no grades or boxes in the way. The workbook stays
+next to it, so you can check any line against what you wrote. The highlights show which lines still
+need your yes.
+
 ## Status is a picture
 
 Coming back to a long page, you want two answers: is it good enough, and how far along is it? Two

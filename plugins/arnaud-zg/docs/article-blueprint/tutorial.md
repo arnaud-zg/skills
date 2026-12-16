@@ -34,7 +34,8 @@ leads to what is yours to do. A writing quest holds your own words, a mission, a
 box, with a link to the next one under it.
 
 Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one and proposes a
-correction. You pick OK or Not OK, and it drafts the connecting text once all of them are OK.
+correction. You pick OK or Not OK, and once all of them are OK, it writes the full draft in a second
+tab, **Draft**, for you to read aloud.
 
 ## What you learned
 

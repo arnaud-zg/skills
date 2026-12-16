@@ -24,7 +24,7 @@
 | 2. Interview     | the list of gaps has been gone through             |               |
 | 3. Workbook      | the Claude Doc is built                            | `workbook.md` |
 | 4. Exam          | every correction is OK and every paste zone passes |               |
-| 5. Fill the gaps | you agree with every line marked `[Claude]`        | `article.md`  |
+| 5. Fill the gaps | you agree with every highlighted line              | `article.md`  |
 | 6. Lessons       | your three answers are recorded                    | `LESSONS.md`  |
 
 ## Workbook
@@ -40,6 +40,8 @@ Every new workbook has the same seven sections, in this order:
 | 4. Visuals                           | what each one shows, and its format                 |
 | 5. Prompts to run                    | one prompt per number, each with its paste zone     |
 | 6. Still to verify                   | claims with no proof yet                            |
+
+Once every box is accepted, the same doc gets a second tab, **Draft**, with the full article.
 
 | "Done?"   | Means                                                         |
 | --------- | ------------------------------------------------------------- |
@@ -65,6 +67,9 @@ They need Node 22 or later, and nothing else.
 | `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the scoreboard's values and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read |
 | `scoreboard.mjs --done <n>/<n> [--grade <n> --pass <n>/<n> [--pending <n>]]` | prints the scoreboard's code                                                          | 0 printed, 2 a wrong value                              |
 
+`snapshot.mjs` reads the Draft tab with `--as article`, and the workbook tab otherwise. It exits
+with 2 when only the other tab was exported.
+
 ## Marks
 
 | Mark                   | Means                                               |
@@ -72,7 +77,9 @@ They need Node 22 or later, and nothing else.
 | `(Claude suggestion)`  | an idea that did not come from you                  |
 | `Your grade: 5/10`     | the exam's grade of your own text, with the reason  |
 | `Corrected by Claude:` | a highlighted proposal, final only once you pick OK |
-| `[Claude]`             | a passage Claude wrote, removed once you agree      |
+| highlight, in Draft    | a paragraph or bullet Claude wrote, until you agree |
+| `[Claude]`             | the same, where a highlight is not possible         |
+| `[Image to add: …]`    | an image still missing from the draft               |
 | estimate, impression   | a claim with no measured number behind it           |
 
 ## Files

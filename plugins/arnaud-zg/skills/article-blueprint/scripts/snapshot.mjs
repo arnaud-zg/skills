@@ -7,6 +7,8 @@
 // result, or the session's transcript (.jsonl, or the folder of transcripts, read newest first).
 // The base64 is decoded from there because a model that retypes it gets it wrong. A transcript can
 // hold exports of several docs, so it needs `--doc`; the last export of that doc wins.
+// One doc has a workbook tab and a Draft tab, and an export is named "<doc> – <tab>.md": the article
+// is read from the Draft tab only, and the workbook never is.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
 // workbook. With none it only reports. Exit 0 when it holds, 1 when a paste zone is not valid JSON
 // (nothing is written), 2 when there is no export to read. Node only, no dependencies.
@@ -14,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { parseWorkbook, score } from "./workbook.mjs";
+import { parseWorkbook, score, SECTIONS } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -33,8 +35,17 @@ function options() {
   }
 }
 
-/** The last markdown export in a text, escaped or not. @param {string} text @param {string} [doc] */
-function exported(text, doc) {
+/** Whether a result's fields name the Draft tab; undefined when they name no file. @param {string} about */
+function isDraft(about) {
+  const name = /"name\\*":\s*\\*"(.*?)\\*",\s*\\*"mime/.exec(about)?.[1];
+  return name === undefined ? undefined : /(?:–|\\u2013) Draft\.md$/i.test(name);
+}
+
+/**
+ * The last markdown export of the tab asked for in a text, escaped or not.
+ * @param {string} text @param {boolean} draft @param {string} [doc]
+ */
+function exported(text, draft, doc) {
   const parts = text.split(/bytes_b64\\*":\s*\\*"/);
   for (let at = parts.length - 1; at > 0; at--) {
     const before = parts[at - 1];
@@ -43,6 +54,7 @@ function exported(text, doc) {
     // The doc's own id follows the bytes; stop at the next result, which may be another doc's.
     const after = parts[at].slice(base64.length).split("verdict")[0];
     if (!/format\\*":\s*\\*"markdown/.test(about) || (doc && !after.includes(doc))) continue;
+    if ((isDraft(about) ?? draft) !== draft) continue;
     const bytes = Buffer.from(base64, "base64");
     const size = Number(/"bytes\\*":\s*(\d+)/.exec(about)?.[1]);
     if (bytes.length !== size) {
@@ -55,8 +67,8 @@ function exported(text, doc) {
   return undefined;
 }
 
-/** @param {string} path @param {string} [doc] */
-function markdown(path, doc) {
+/** @param {string} path @param {boolean} draft @param {string} [doc] */
+function markdown(path, draft, doc) {
   if (!existsSync(path)) stop(`${path} does not exist`);
   const folder = statSync(path).isDirectory();
   if (path.endsWith(".md") && !folder) return readFileSync(path, "utf8");
@@ -70,10 +82,13 @@ function markdown(path, doc) {
         .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
     : [path];
   for (const file of files) {
-    const text = exported(readFileSync(file, "utf8"), doc);
+    const text = exported(readFileSync(file, "utf8"), draft, doc);
     if (text !== undefined) return text;
   }
-  return stop(`no markdown export${doc ? ` of ${doc}` : ""} in ${path} → export the doc first`);
+  const tab = draft ? "Draft" : "workbook";
+  return stop(
+    `no markdown export of the ${tab} tab${doc ? ` of ${doc}` : ""} in ${path} → export that tab first`,
+  );
 }
 
 const { values, positionals } = options();
@@ -86,7 +101,10 @@ const id = values.doc
   .replace(/\/$/, "")
   .split("/")
   .pop();
-const text = markdown(source, id);
+const text = markdown(source, values.as === "article", id);
+if (values.as === "article" && text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`)) {
+  stop("this export is the workbook, not the article → export the Draft tab");
+}
 const { steps, quests, zones, layout } =
   values.as === "workbook" ? parseWorkbook(text) : { steps: [], quests: [], zones: [], layout: [] };
 

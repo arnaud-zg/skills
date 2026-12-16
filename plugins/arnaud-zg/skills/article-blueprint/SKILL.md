@@ -74,12 +74,13 @@ wrong with each Not OK. A workbook found In review resumes here.
 
 ## 5. Fill the gaps
 
-1. Keep word for word the text they settled on: their own, or the correction they OK'd.
-2. Draft the connecting text by [voice.md](voice.md), and highlight every passage you wrote, or mark
-   it `[Claude]`.
-3. Copy each number from its paste zone into the chosen table or chart.
-4. Ask them to read it aloud, and to rewrite any highlighted line that doesn't sound like them.
-5. Remove the highlights once they agree, then [save it](save.md) as the article.
+Start as soon as the last box is accepted, without waiting to be asked. Follow [draft.md](draft.md):
+
+1. Write the full draft in its own **Draft** tab: their accepted text word for word, yours
+   highlighted. Say what to check in it.
+2. Make the visuals while they read it aloud and edit. They type `Read` when done.
+3. Handle their notes, remove the highlights once they agree, then [save it](save.md) as the
+   article.
 
 ## 6. Lessons
 

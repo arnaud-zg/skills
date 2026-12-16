@@ -48,6 +48,13 @@ const result = (text: string, doc = "DocOne", bytes = Buffer.byteLength(text)) =
     frame: { slug: doc, url: `https://claude.ai/artifact/${doc}` },
   });
 
+/** The same, named after its tab the way the connector names it. */
+const tabResult = (text: string, tab: string) =>
+  result(text).replace(
+    '"format":"markdown"',
+    `"name":"Trains: \\"why\\" – ${tab}.md","mime":"text/markdown","format":"markdown"`,
+  );
+
 const transcript = (...results: string[]) =>
   results
     .map((text) =>
@@ -110,6 +117,44 @@ test("given --as article, then it saves article.md and reads no paste zone", () 
   const { status } = snapshot(file("doc.md", "# Trains\n"), article, "--as", "article");
   expect(status).toBe(0);
   expect(readdirSync(article)).toEqual(["article.md"]);
+});
+
+test("given a doc with a workbook tab and a Draft tab, then each one is saved from its own tab, whichever was exported last", () => {
+  const draft = "# Trains\n\nI waited.\n";
+  const workbook = tabResult(TEMPLATE, "Workbook");
+  const orders = [
+    [workbook, tabResult(draft, "Draft")],
+    [tabResult(draft, "Draft"), workbook],
+  ];
+  for (const [at, results] of orders.entries()) {
+    const log = file(`log-${at}.jsonl`, transcript(...results));
+    expect(snapshot(log, article, "--doc", "DocOne").status).toBe(0);
+    expect(snapshot(log, article, "--doc", "DocOne", "--as", "article").status).toBe(0);
+    expect(saved("workbook.md")).toBe(TEMPLATE);
+    expect(saved("article.md")).toBe(draft);
+    rmSync(article, { recursive: true });
+  }
+});
+
+test.each([
+  ["workbook", "Draft", "# Trains\n"],
+  ["article", "Workbook", TEMPLATE],
+])(
+  "given --as %s and only the %s tab exported, then it stops and writes nothing",
+  (as, tab, text) => {
+    const only = file("result.json", tabResult(text, tab));
+    const { status, stderr } = snapshot(only, article, "--as", as);
+    expect(status).toBe(2);
+    expect(stderr).toContain("export that tab first");
+    expect(existsSync(article)).toBe(false);
+  },
+);
+
+test("given --as article and the workbook's markdown, then it asks for the Draft tab", () => {
+  const { status, stderr } = snapshot(file("doc.md", TEMPLATE), article, "--as", "article");
+  expect(status).toBe(2);
+  expect(stderr).toContain("export the Draft tab");
+  expect(existsSync(article)).toBe(false);
 });
 
 test("given a reviewed workbook, then it lists the Not OK boxes with their note, the ones not reviewed, and the scoreboard's values", () => {

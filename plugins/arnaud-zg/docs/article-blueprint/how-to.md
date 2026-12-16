@@ -11,6 +11,7 @@ with the [Tutorial](tutorial.md).
 - [Use it in Claude chat](#use-it-in-claude-chat)
 - [Resume an article](#resume-an-article)
 - [Go through the exam](#go-through-the-exam)
+- [Read the draft aloud](#read-the-draft-aloud)
 - [Save an article started in chat](#save-an-article-started-in-chat)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
@@ -61,7 +62,18 @@ click the **Next** link at the top to land on what is yours to do.
    it. Answer as you like, dictation included: it rebuilds the passage from your words and sets the
    box back to **To review**.
 7. Review those boxes again. Repeat as many times as you need. Once every correction is OK, the step
-   is **Done**.
+   is **Done**, and Claude goes straight on to the draft.
+
+## Read the draft aloud
+
+1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
+   there word for word. Every paragraph and bullet Claude wrote is highlighted.
+2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count.
+3. Read it out loud. Edit any line, or leave a note. Meanwhile, Claude replaces the image
+   placeholders with the visuals it can make.
+4. Say "Read". Claude reads the tab again, says what changed and handles your notes.
+5. Agree to the highlighted lines. Only then does Claude remove the highlights.
+6. Say "Save the final version": the Draft tab becomes `article.md`.
 
 ## Save an article started in chat
 

@@ -35,13 +35,17 @@ every `#` link of the template, which only stands for its heading.
 - **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
 - **On the status line**: `**Next:**` and a link to the first thing not done.
 
-The instructions follow the phase. Change all three at once:
+A link to another tab, such as [Draft](draft.md), is a mention of that tab, by the connector's guide
+on tabs.
+
+The instructions follow the phase. Change all three at once. While they read aloud, the words to say
+go in the step's row, not under a box:
 
 | Phase      | Status line links to      | The step's row says                                            | Under the last box  |
 | ---------- | ------------------------- | -------------------------------------------------------------- | ------------------- |
 | Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook` |
 | Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`          |
-| Read aloud | the first highlight left  | Read it out loud. Rewrite each line that is not you.           | `Done reading`      |
+| Read aloud | the Draft tab             | Read the Draft tab out loud. Edit or leave notes.              | `Read`              |
 
 ## Write while they write
 
