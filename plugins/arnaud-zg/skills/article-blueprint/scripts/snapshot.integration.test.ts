@@ -182,3 +182,20 @@ test("given a passed exam whose OKs kept no estimate, then the grade is a pass a
   expect(stdout).toContain("Scoreboard: --done 1/10 --grade 8 --pass 2/2\n");
   expect(stdout).toContain("no estimate beside the OK of Quest 1, Example openers");
 });
+
+test("given a workbook with its length and a saved draft, then the scoreboard's line counts the draft's words", () => {
+  const planned = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
+  const before = snapshot(file("doc.md", planned), article).stdout;
+  expect(before).toContain("Scoreboard: --done 1/10 --length 3000-4000 --ok 1500\n");
+  const draft = file("draft.md", "# Trains\n\nI waited.\n\n```sh\nnot counted\n```\n");
+  const line = "Scoreboard: --done 1/10 --words 3 --length 3000-4000 --ok 1500\n";
+  expect(snapshot(draft, article, "--as", "article").stdout).toContain(line);
+  expect(snapshot(file("doc.md", planned), article).stdout).toContain(line);
+});
+
+test("given a finished draft that is not saved, then it says the words are not counted", () => {
+  const drafted = TEMPLATE.replace(/To do( *\| 7\.)/, "Done$1");
+  const { stdout } = snapshot(file("doc.md", drafted));
+  expect(stdout).toContain("! words:");
+  expect(stdout).toContain("! length:");
+});

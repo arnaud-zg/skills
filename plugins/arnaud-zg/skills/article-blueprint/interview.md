@@ -8,5 +8,6 @@ within the time box. Keep a running list of gaps, and go through it before closi
 - **Theory and examples**: the split, and a story or picture for each idea.
 - **Examples**: the origin story, how it works, its limits, and what others said, pushback included.
 - **Evidence**: what can be measured, from which data, and what must stay private.
-- **Visuals**: images, diagrams, charts, and what the platform allows.
+- **Visuals**: images, diagrams, charts, what the platform allows, and the GitHub login that signs
+  the main one.
 - **Form**: tone, I or we, length, title, opening, transition, closing, call to action.

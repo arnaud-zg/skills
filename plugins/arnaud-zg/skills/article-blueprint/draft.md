@@ -61,6 +61,7 @@ already exists? Copy its linking text there first.
    Feedback row says you rewrote. No highlight available? Start each with `[Claude]`. Once Read
    aloud is Done, highlight nothing.
 5. Read the tab once against the workbook: the text is the same, and nothing is missing.
+6. Update the [scoreboard](scoreboard.md): the words and the reading time have changed.
 
 Generating again may replace only the blocks that differ. The result is the same: no sentence lives
 in the Draft tab alone.
@@ -73,7 +74,7 @@ in one short message, with that link:
 - **What is yours**: the highlighted text, and also the headings, tables and code, which carry no
   highlight.
 - **What to check**, as a short list: passages that contradict each other, numbers that are weak or
-  uncertain, and the real word count against the planned one. **Never pad to reach the length.**
+  uncertain, and the word count with its verdict. **Never pad to reach a level.**
 - **What to do**: read it aloud, then tell you all they think, in any order, as one long message if
   they like. You make every change. "I am satisfied" ends the loop, and means the highlighted lines
   are theirs too.

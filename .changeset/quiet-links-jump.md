@@ -13,4 +13,6 @@ section, changes the workbook, generates the draft again from it, and marks the 
 once you say you are satisfied. Stories stay in everyday words and examples go deeper, by
 explain-climb when installed. You can switch between Claude chat and Claude Code at any time with
 "Continue this workbook", and each step done in Claude Code is committed and pushed to your articles
-repo by its own rules.
+repo by its own rules. The scoreboard also shows the draft's words and reading time, with a verdict
+from "Not enough" to "Great" whose levels you can change. In Claude Code, the main diagram carries a
+pale watermark made of your GitHub login.

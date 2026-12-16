@@ -23,6 +23,11 @@ section 4 has one of three sources:
 4. **Look again on each resume, and each time you generate the draft.** Once the picture is there,
    use it.
 
+5. **No author credit on it**, the GitHub logo and their login at the bottom right? In a repo of
+   theirs, open a pull request that adds it through the repo's own generator and by its rules, never
+   merge it, and take the picture from that branch. Never sign a copy for the article. No generator,
+   or the repo is someone else's? Use the picture as it is, and tell them.
+
 You cannot open the repo? Ask for the picture. A private repo is named only with their yes.
 
 ## A picture you make
@@ -37,20 +42,56 @@ Use the `glance-first` and `impeccable` skills if they are installed. These rule
   diagram from a repo. That diagram itself never changes.
 - **For a phone first**: about 1080 px wide, and taller than wide when the content allows. Text is
   34 px or more, and the title much larger, so it still reads at 360 px wide.
-- **Colour never carries the meaning alone**: the emoji and its label do.
+- **Colour never carries the meaning alone**: the emoji and its label do. **Measure the contrast**,
+  against the colour behind:
+  `node ${CLAUDE_SKILL_DIR}/scripts/contrast.mjs text:#16181d:#ffffff graphic:#6f7684:#f7f5f0`. Text
+  needs 4.5:1; large text and graphics such as arrows need 3:1.
 - **The caption is article text**, under the picture and never inside it. The alt text says what the
   picture shows.
 
 Then, for each one:
 
-1. Save an SVG and a PNG in the article's `assets/` folder. **Publish the PNG, never the SVG**: each
-   reader's system draws the emoji of an SVG in its own way.
-2. **Look at the PNG at full size and at 360 px wide.** Fix text that overlaps, is cut or is too
+1. Is it the article's main picture? [Build the watermark in](#the-main-pictures-watermark).
+2. Save the SVG in the article's `sources/` folder and the PNG in `assets/`. **Publish only the
+   PNG**: each reader's system draws the emoji of an SVG in its own way.
+3. **Look at the PNG at full size and at 360 px wide.** Fix text that overlaps, is cut or is too
    small, lines that touch text, and arrow tips that miss their target. Look again, and never use
    one you have not seen.
-3. Upload the PNG by the connector's guide, into its place in **workbook section 4**, with its
+4. Upload the PNG by the connector's guide, into its place in **workbook section 4**, with its
    caption. Then [generate the Draft tab](draft.md#generate-the-draft-tab).
 
-**Without a terminal**, draw it in workbook section 4 by the connector's guide on diagrams or
-charts, with the same rules where the tool allows, and look at it. Not possible? Keep the
-placeholder, and say what is missing.
+## The main picture's watermark
+
+**Only the main picture, the article's own theory diagram, has one**: a huge, upright, very pale
+GitHub logo behind the drawing, filled with rows of the person's tiny login like the microprinting
+of a banknote, and a signature at the bottom right. The login is on the blueprint's "Pictures
+signed" line. None there? Ask once, and write it there.
+
+1. Print both parts for the drawing. The logo is a little wider than the drawing, centred on it, and
+   stays clear of the title:
+
+   ```sh
+   node ${CLAUDE_SKILL_DIR}/scripts/watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y> --background <#colour>
+   ```
+
+2. Put them in the SVG in this order: **cards, watermark, box outlines, arrows, words**, and the
+   signature last.
+3. **Give every word a clear margin** in the colour behind it, so that the tiny text never touches a
+   letter:
+   `style="paint-order:stroke;stroke:<colour behind>;stroke-width:14px;stroke-linejoin:round"`.
+4. Look at it: at 360 px wide, every word reads as before, and the logo is only a soft texture.
+
+**A finished PNG with no source?** Only then, sign a copy:
+`node ${CLAUDE_SKILL_DIR}/scripts/watermark.mjs <source.png> <signed.png> --login <login>`. Keep the
+clean one in `sources/`.
+
+**Say what it does**: it makes the name harder to remove, never impossible. Never publish what is in
+`sources/`. In a public repo anyone can open it: say so, and offer to leave it out of git.
+
+## Without a terminal
+
+Draw it in workbook section 4 by the connector's guide on diagrams or charts, with the same rules
+where the tool allows, and look at it. Not possible? Keep the placeholder, and say what is missing.
+
+Write `To sign` beside the main picture in section 4, and say: "The watermark is added in Claude
+Code, at the next sync."

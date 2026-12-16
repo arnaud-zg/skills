@@ -15,7 +15,7 @@ Follow the **Next** links. Claude does the rest.
 
 **Saved in the articles repo:** nothing yet.
 
-<the scoreboard: two big boxes, quest grade and article progress>
+<the scoreboard: four big boxes, quest grade, article progress, words and reading time>
 
 | Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
 | --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -37,7 +37,8 @@ Follow the **Next** links. Claude does the rest.
 - **Title:** <title> (backup: <second title>)
 - **Platform:** <platform, and what it allows>
 - **Audience:** <who it is for, and who it is not for>
-- **Length:** <words>
+- **Length:** <low>-<high> words (OK from <half of low>)
+- **Pictures signed:** <GitHub login, on the main picture>
 - **Voice:** <tone, I or we>
 - **Core line (yours):** <the one sentence they would say to a friend>
 - **Split:** <share of theory and of examples>

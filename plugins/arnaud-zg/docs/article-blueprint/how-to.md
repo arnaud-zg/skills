@@ -13,6 +13,7 @@ Start with the [Tutorial](tutorial.md).
 - [Sync an article](#sync-an-article)
 - [Go through the exam](#go-through-the-exam)
 - [Read the draft aloud](#read-the-draft-aloud)
+- [Sign the main picture](#sign-the-main-picture)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
 ## Set it up in Claude Code
@@ -79,7 +80,8 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
    there word for word. Every paragraph and bullet Claude wrote is highlighted.
-2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count.
+2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
+   scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
 3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
    glance on a phone. It uses the `glance-first` and `impeccable` skills if you have them. For an
    example that refers to a repo, it takes the repo's own picture, unchanged, even from a pull
@@ -96,6 +98,20 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
    **Done**, and "Save and publish" turns **Ready**.
 8. Say "Save the final version": the Draft tab becomes `article.md`.
+
+## Sign the main picture
+
+Give Claude your GitHub login once. In Claude Code, it builds a watermark into the article's main
+diagram: one huge, very pale GitHub logo behind the drawing, made of rows of your login, and your
+signature at the bottom right. Every word keeps a clear margin, and Claude measures the contrast. A
+diagram made in chat gets it at the next sync.
+
+A picture from a repo is used unchanged. If a picture in one of your repos lacks your credit, Claude
+opens a pull request there to add it, and takes the picture from that branch. You merge it.
+
+The drawings stay in the article's `sources/` folder. In a public repo, anyone can open that folder,
+so leave it out of git if that matters to you. The watermark makes your name harder to remove, never
+impossible.
 
 ## Carry lessons to the next article
 

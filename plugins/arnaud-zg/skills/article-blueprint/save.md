@@ -23,10 +23,15 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    exports. Without an article folder it saves nothing, and only lists the next step and the boxes
    and zones to fill.
 
+   Both end on the `Scoreboard:` line, with the words counted from the saved `article.md`. Save the
+   workbook first, then the Draft: the last line printed is the one to use.
+
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
    output again. On exit 2 there was no export of that tab to read: export it, then run again.
 6. Put the pictures in `assets/`, those made in chat too, and point each image of `article.md` to
-   its file there. Lessons answered in chat? Add them to `LESSONS.md`.
+   its file there. A main picture marked `To sign`?
+   [Add its watermark](visuals.md#the-main-pictures-watermark) first, then replace it in the doc.
+   Lessons answered in chat? Add them to `LESSONS.md`.
 7. Run the repo's checks, then commit those files only and push **by the repo's own rules**: its
    sync command if it has one, or else the article's branch. **Never push to the default branch,
    never force-push, never merge.** No remote, or the push fails? Say so, and keep the commit.

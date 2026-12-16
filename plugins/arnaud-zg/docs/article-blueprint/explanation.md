@@ -63,8 +63,9 @@ you can say the article is ready.
 
 ## Status is a picture
 
-Coming back to a long page, you want two answers: is it good enough, and how far along is it? Two
-big coloured boxes say both before you read a word.
+Coming back to a long page, you want to know: is it good enough, how far along is it, and is it long
+enough? Four big coloured boxes say so before you read a word. The length has levels rather than one
+goal, because a shorter article can be good enough. It informs you, and is never a reason to pad.
 
 ## The workbook never changes shape
 

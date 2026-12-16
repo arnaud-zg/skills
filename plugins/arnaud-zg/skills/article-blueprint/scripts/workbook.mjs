@@ -2,6 +2,8 @@
 // `template.md` uses: the two share one contract, and workbook.unit.test.ts runs this on the
 // template so that neither can change alone.
 
+import { parseLength } from "./length.mjs";
+
 export const SECTIONS = [
   "0. Game plan",
   "1. Article blueprint",
@@ -28,6 +30,7 @@ const ANSWER = /^\*\*Your answer\.\*\*/;
 const EMPTY_BOX = /^(Example \d+: )?write here\.$/i;
 const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
+const LENGTH = /^[-*] \*\*Length:\*\*(.*)$/;
 const FENCE = /^(`{3,}|~{3,})/;
 // What the exam adds around a box: exam.md spells both labels.
 const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
@@ -40,7 +43,7 @@ const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
  * @typedef {{ name: string, state: string, live?: boolean }} Step
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
- * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[] }} Workbook
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[], length?: import("./length.mjs").Length }} Workbook
  */
 
 /** @type {Record<string, string>} */
@@ -184,6 +187,8 @@ export function parseWorkbook(text) {
       fence = mark;
       return;
     }
+    const length = LENGTH.exec(line)?.[1];
+    if (length) found.length ??= parseLength(unescape(length));
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
     if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
     if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);

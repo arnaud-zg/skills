@@ -25,6 +25,10 @@ can read it.
 8. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
    under the "Saved" line.
 
+9. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
+   OK is half of its low end. Say once that these are editorial defaults, theirs to change on that
+   line.
+
 An older workbook keeps its own layout. Do not rebuild it; read it as it is, and only add the two
 lines under its status line if they are missing.
 
@@ -89,7 +93,7 @@ The person edits the doc while you work, and another session may have changed it
    options differs between workbooks. If the write is refused because the doc changed, read the row
    again: their edit wins.
 3. Update the status line: the count, the minutes left and the Next link. Update the
-   [scoreboard](scoreboard.md) with it.
+   [scoreboard](scoreboard.md) with it, each time a step changes, In review included.
 4. **"Save and publish" has no Done.** It goes to Ready
    [when they say they are satisfied](feedback.md#when-they-say-they-are-satisfied), and that is not
    finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from then on
