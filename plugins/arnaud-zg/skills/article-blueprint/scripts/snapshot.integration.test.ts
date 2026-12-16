@@ -168,7 +168,9 @@ describe("given a workbook with one tab per chapter", () => {
   const tabs = planned(TEMPLATE)
     .split(/^---$/m)
     .map((tab) => `${tab.trim()}\n`);
-  const names = tabs.map((_, at) => (at ? `Chapter ${at}` : "Workbook"));
+  const names = tabs.map((_, at) =>
+    at === 7 ? "📦 Material for Claude" : at ? `Chapter ${at}` : "Workbook",
+  );
   const exports = tabs.map((tab, at) => tabResult(tab, names[at]));
   const stale = tabResult(tabs[2].replace("Write here.", "An old answer."), names[2]);
 
@@ -182,7 +184,7 @@ describe("given a workbook with one tab per chapter", () => {
     expect(text.match(/^# .*/gm)).toHaveLength(tabs.length);
     const { layout, chapters } = parseWorkbook(text);
     expect(layout).toEqual([]);
-    expect(chapters).toEqual({ open: 1, missing: [] });
+    expect(chapters).toEqual({ open: 1, missing: [], material: true });
     expect(snapshot(log, article, "--doc", "DocOne", "--as", "article").stdout).toContain(
       "Words: 3\n",
     );
@@ -194,6 +196,24 @@ describe("given a workbook with one tab per chapter", () => {
     const { status } = snapshot(first, article, ...rest.flatMap((one) => ["--with", one]));
     expect(status).toBe(0);
     expect(parseWorkbook(saved("workbook.md")).layout).toEqual([]);
+  });
+
+  test("when an older tab was kept as the material, under its own title, then it is joined last", () => {
+    const kept = tabs[7].replace(/^# .*\n/, "").concat("\n# Trains: the old workbook\n");
+    const log = file("log.jsonl", transcript(tabResult(kept, "📦"), ...exports.slice(0, 7)));
+    expect(snapshot(log, article, "--doc", "DocOne").status).toBe(0);
+    expect(saved("workbook.md").trimEnd()).toMatch(/# Trains: the old workbook$/);
+    const { chapters, steps } = parseWorkbook(saved("workbook.md"));
+    expect(chapters?.material).toBe(true);
+    expect(steps).toHaveLength(11);
+  });
+
+  test("when Claude's material was not exported, then it asks for it", () => {
+    const log = file("log.jsonl", transcript(...exports.slice(0, 7)));
+    const { status, stderr } = snapshot(log, article, "--doc", "DocOne");
+    expect(status).toBe(2);
+    expect(stderr).toContain("no export of the Material for Claude");
+    expect(existsSync(article)).toBe(false);
   });
 
   test("when a chapter was not exported, then it names it and writes nothing", () => {

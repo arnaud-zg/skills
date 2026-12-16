@@ -44,7 +44,7 @@ Upload a new zip to update it.
 ## Continue from anywhere
 
 Start in Claude chat, go on in Claude Code, and come back days later. Say this in either one. The
-line is in chapter 1 of your workbook:
+line is also in the workbook's **Material for Claude** tab:
 
 ```text
 Use article-blueprint. Continue this workbook: <link to the Claude Doc>

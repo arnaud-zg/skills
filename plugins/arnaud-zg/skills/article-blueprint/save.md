@@ -10,8 +10,8 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
 2. Pick the folder by the repo's rules, or `articles/<yyyy-mm>-<slug>/` when it has none. Work on
    the article's branch; on the default branch, make one first.
 3. Export each tab as markdown with the Claude Docs connector: the **Workbook** tab, **every
-   chapter** tab, and the **Draft** tab when there is one. Never retype or decode the result
-   yourself.
+   chapter** tab, **📦 Material for Claude**, and the **Draft** tab when there is one. Never retype
+   or decode the result yourself.
 4. Give the script the place where the result landed: the file the host saved it to, or else the
    folder of this session's transcripts (in Claude Code, `~/.claude/projects/<project>/`).
 
@@ -19,7 +19,7 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    node ${CLAUDE_SKILL_DIR}/scripts/snapshot.mjs <export> <article folder> --doc <link>
    ```
 
-   It joins the chapters in order into `workbook.md`, without the
+   It joins them in order into `workbook.md`, without the
    [navigation bars](chapters.md#the-navigation-bar). The tabs landed in several files? Give the
    first, then each other one with `--with <export>`. It also writes `data/prompt-<letter>.json` for
    each filled paste zone. Run it again with `--as article` for the Draft tab: it writes

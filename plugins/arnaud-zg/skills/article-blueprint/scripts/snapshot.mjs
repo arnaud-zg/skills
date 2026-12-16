@@ -11,7 +11,8 @@
 // One doc has a workbook tab and a Draft tab, and an export is named "<doc> – <tab>.md": the article
 // is read from the Draft tab only, and the workbook never is.
 // A workbook in chapters has one export per tab: the last one of each is joined, the dashboard first,
-// then the chapters in order. Exports in several files? Give the others with --with <export>. The
+// then the chapters in order,
+// then Claude's material. Exports in several files? Give the others with --with <export>. The
 // navigation bar on top of each tab is not saved.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
 // workbook. With none it only reports. Then it says the level, how many rules to publish are left and
@@ -25,7 +26,14 @@ import { parseArgs } from "node:util";
 import { articleNumbers, readArticle, Unreadable } from "./article.mjs";
 import { countWords, shown } from "./length.mjs";
 import { nextLine, repair } from "./next.mjs";
-import { chapterOf, parseWorkbook, PASS_MARK, SECTIONS, withoutBar } from "./workbook.mjs";
+import {
+  chapterOf,
+  isMaterial,
+  parseWorkbook,
+  PASS_MARK,
+  SECTIONS,
+  withoutBar,
+} from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -55,7 +63,8 @@ function isDraft(about) {
 }
 
 const isDashboard = (/** @type {string} */ text) =>
-  text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`);
+  !isMaterial(text) &&
+  (text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`) || parseWorkbook(text).chapters !== undefined);
 
 /**
  * The markdown exports of the tabs asked for in a text, escaped or not, the last one first.
@@ -108,31 +117,40 @@ function markdown(paths, draft, doc) {
   let main;
   /** @type {Map<number, string>} */
   const chapters = new Map();
+  /** @type {string | undefined} */
+  let material;
   /** The chapters the dashboard lists and no export holds yet. */
-  const missing = () =>
-    (parseWorkbook(main ?? "").chapters?.missing ?? []).filter((at) => !chapters.has(at));
+  const missing = () => {
+    const listed = parseWorkbook(main ?? "").chapters;
+    return [
+      ...(listed?.missing ?? []).filter((at) => !chapters.has(at)).map((at) => `chapter ${at}`),
+      ...(listed && !listed.material && material === undefined ? ["the Material for Claude"] : []),
+    ];
+  };
   search: for (const path of paths) {
     for (const raw of found(path, draft, doc)) {
       const text = withoutBar(raw);
       const chapter = draft || isDashboard(text) ? undefined : chapterOf(text);
-      if (chapter === undefined) main ??= text;
+      if (!draft && isMaterial(text)) material ??= text;
+      else if (chapter === undefined) main ??= text;
       else if (!chapters.has(chapter)) chapters.set(chapter, text);
       if (main !== undefined && (draft || !missing().length)) break search;
     }
   }
   if (main === undefined) {
-    const tab = draft ? "Draft" : chapters.size ? "Workbook" : "workbook";
+    const tab = draft ? "Draft" : chapters.size || material ? "Workbook" : "workbook";
     return stop(
       `no markdown export of the ${tab} tab${doc ? ` of ${doc}` : ""} in ${paths.join(", ")} → export that tab first`,
     );
   }
   const left = draft ? [] : missing();
   if (left.length) {
-    stop(`no export of chapter ${left.join(", ")} → export every chapter tab, then run again`);
+    stop(`no export of ${left.join(", ")} → export every tab, then run again`);
   }
-  const listed = draft ? [] : (parseWorkbook(main).chapters?.missing ?? []);
-  if (!listed.length) return main;
-  const tabs = [main, ...listed.map((at) => chapters.get(at) ?? "")];
+  const listed = draft ? undefined : parseWorkbook(main).chapters;
+  if (!listed || (!listed.missing.length && listed.material)) return main;
+  const tabs = [main, ...listed.missing.map((at) => chapters.get(at) ?? "")];
+  if (!listed.material && material) tabs.push(material);
   return `${tabs.map((tab) => tab.trimEnd()).join("\n\n")}\n`;
 }
 
@@ -150,7 +168,10 @@ const id = values.doc
   .split("/")
   .pop();
 const text = markdown([source, ...values.with], values.as === "article", id);
-if (values.as === "article" && (isDashboard(text) || chapterOf(text) !== undefined)) {
+if (
+  values.as === "article" &&
+  (isDashboard(text) || isMaterial(text) || chapterOf(text) !== undefined)
+) {
   stop("this export is the workbook, not the article → export the Draft tab");
 }
 const workbook = parseWorkbook(values.as === "workbook" ? text : "");

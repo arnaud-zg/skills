@@ -11,7 +11,7 @@ import { isDone } from "./workbook.mjs";
 
 const LINKING = 'the "Linking text" section';
 const MAP = '"Section map", in the "Article blueprint" section';
-const PLAN = "the step table, in the game plan or in its chapter";
+const PLAN = 'the game plan: the "Material for Claude" tab, or the top of an older workbook';
 const CHAPTERS = "the table of chapters, in the Workbook tab";
 const DONE = "`Chapter done`";
 // What these steps need is in the rest of the order, not in boxes.
@@ -214,7 +214,7 @@ export function nextStep({
   if (refused.length) {
     return person(
       `Say what is wrong with the passage "${refused[0]}"`,
-      LINKING,
+      CHAT,
       "what you would change",
     );
   }
@@ -224,7 +224,7 @@ export function nextStep({
   if (talk.toKeep.length) {
     return person(
       `Read your answer as Claude wrote it, "${talk.toKeep[0]}"`,
-      LINKING,
+      CHAT,
       "`Keep it`, or what is wrong",
     );
   }
@@ -255,7 +255,7 @@ export function nextStep({
     const [{ passage, why }] = check;
     return person(
       `Answer Claude's question about "${passage}" (${why})`,
-      LINKING,
+      CHAT,
       "if it is true, in your own words",
     );
   }
@@ -271,11 +271,7 @@ export function nextStep({
   }
   const unsure = missing(TO_VERIFY);
   if (unsure) {
-    return person(
-      `Say if this is true: "${unsure.items[0]}"`,
-      'the "Still to verify" section',
-      "its source, or `estimate`",
-    );
+    return person(`Say if this is true: "${unsure.items[0]}"`, CHAT, "its source, or `estimate`");
   }
   if (!step(/read aloud/i)) return addRow("Read aloud");
   if (left(/read aloud/i)) {

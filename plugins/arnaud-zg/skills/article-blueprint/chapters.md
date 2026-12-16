@@ -1,17 +1,27 @@
 # The chapters
 
-**One tab per chapter, and only one open at a time.** The person always knows where to write, and
-what is closed stays closed.
+**One tab per chapter, only one open at a time, and in it only what the person must answer or
+review.** What is closed stays closed.
 
 ## The tabs
 
-| Tab         | Holds                                                                                                                               |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Workbook    | a dashboard, and nothing else: one "Do this next" link, the [scoreboard](scoreboard.md) and the table of chapters with their status |
-| Chapter 1…6 | one chapter each, nested under Workbook, from its `# Chapter N: title` line to the next one in the template                         |
-| Draft       | the article, [generated](draft.md#generate-the-draft-tab)                                                                           |
+| Tab         | Holds                                                                                                                                                                       |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workbook    | a dashboard, and nothing else: one "Do this next" link, the [scoreboard](scoreboard.md), the table of chapters with their status, and one last line that names the material |
+| Chapter 1…6 | one chapter each, nested under Workbook, from its `# Chapter N: title` line                                                                                                 |
+| Draft       | the article, [generated](draft.md#generate-the-draft-tab)                                                                                                                   |
 
 Never merge two chapters into one tab, and never put a chapter's content on the dashboard.
+
+**📦 Material for Claude** is the last tab under Workbook: the game plan, the checks of section 6,
+the linking text and the feedback log. It starts with "You have nothing to do here" and a link to
+the open chapter: move that link too. It is no chapter, so it is in no navigation bar and not in the
+table. Never send the person there: ask in the conversation, or with a row of the open chapter.
+
+**A review and your material share a tab?** Text cannot move between tabs, and typing it again can
+lose some. So leave the material where it is and rename that tab, put "You have nothing to do here"
+on its first line, and make a new tab for the chapter. Then point every bar, the dashboard and the
+table to the new tab.
 
 | Chapter                   | The person                                    |
 | ------------------------- | --------------------------------------------- |
@@ -33,8 +43,8 @@ that is not closed is the open one, and the script stops on any other mix.
 1. The person answers the open chapter, then says `Chapter done`.
 2. You correct it, by [the exam](exam.md) when it has boxes. Something is left for them, such as an
    OK to pick? Say so: they say `Chapter done` again after it.
-3. Nothing left? Set its steps to Done, close it, open the next one, and move the "Do this next"
-   link to it. One call for all.
+3. Nothing left? Set its steps to Done in the game plan, close it, open the next one, and move the
+   "Do this next" link to it. One call for all.
 4. [Sync](save.md), then end on the [next step](next-step.md).
 
 **The person never reopens a closed chapter.** A later remark about it is said in the conversation,
@@ -87,8 +97,9 @@ Draft. The current page is in bold, with no link:
 
 ## In the saved files
 
-`snapshot.mjs` joins the dashboard and the chapters, in order, into one `workbook.md`. So export
-**every** chapter tab at each sync, closed ones too. It stops when one is missing.
+`snapshot.mjs` joins the dashboard, the chapters in order, then the material, into one
+`workbook.md`. So export **every** tab at each sync, closed chapters too. It stops when one is
+missing.
 
 An older workbook split by hand? Give its dashboard a `| Chapter | Status |` table, and start each
 chapter tab with its bar, then `# Chapter N: title`.

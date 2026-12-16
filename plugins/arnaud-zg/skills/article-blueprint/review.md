@@ -39,7 +39,8 @@ At 60%, say so and go to Part 2. The topics then aim for 70%: do them only if th
 Show one at a time, with **one concrete question**, never "is this OK?": "Where does this number
 come from?", "When was that not true?", "Would you say this to a colleague who knows the subject?"
 
-- **They agree**: give the link, and they pick OK under it. Your text needs their own OK.
+- **They agree**: they pick OK in its [row of the open chapter](chapters.md#prefill), and you copy
+  it. Your text needs their own OK.
 - **They say it their way**: as in Part 1, plus the line `**Checked with you:** your way`.
 - **They don't believe it**: cut it, and leave `**Checked with you:** cut` in its place.
 

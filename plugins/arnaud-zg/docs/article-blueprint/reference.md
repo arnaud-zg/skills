@@ -36,14 +36,18 @@ Each step that turns Done is synced to your repo, when there is a terminal.
 The **Workbook** tab is a dashboard: one "Do this next" link, the scoreboard, and the chapters with
 their status. Each chapter is a tab under it, and only one is open at a time:
 
-| Chapter                   | Sections                                                                                                       | Steps                      |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 1. Your ideas             | 1. Article blueprint, with the section map · 2. What you said, section by section                              | Pre-flight, first snapshot |
-| 2. Your key sentences     | 3. Writing quests: one box per key passage                                                                     | Writing quests, exam       |
-| 3. Pictures and numbers   | 4. Visuals · 5. Prompts to run, each with its paste zone                                                       | Measurement prompts, data  |
-| 4. Your golden path       | your method, in one box; left out when the article teaches none                                                | Golden path                |
-| 5. Read aloud and approve | 6. Still to verify · 7. Linking text: the whole article in order · 8. Feedback: what you said, what Claude did | Full draft, read aloud     |
-| 6. Publish                |                                                                                                                | Save and publish, lessons  |
+| Chapter                   | Sections                                                                          | Steps                      |
+| ------------------------- | --------------------------------------------------------------------------------- | -------------------------- |
+| 1. Your ideas             | 1. Article blueprint, with the section map · 2. What you said, section by section | Pre-flight, first snapshot |
+| 2. Your key sentences     | 3. Writing quests: one box per key passage                                        | Writing quests, exam       |
+| 3. Pictures and numbers   | 4. Visuals · 5. Prompts to run, each with its paste zone                          | Measurement prompts, data  |
+| 4. Your golden path       | your method, in one box; left out when the article teaches none                   | Golden path                |
+| 5. Read aloud and approve | one row to review per part of the draft, and per claim                            | Full draft, read aloud     |
+| 6. Publish                |                                                                                   | Save and publish, lessons  |
+
+Claude's own working tab comes last, **📦 Material for Claude**. You have nothing to do there. It
+holds the steps (0. Game plan), 6. Still to verify, 7. Linking text, the whole article in order,
+and 8. Feedback, what you said and what Claude did.
 
 | Chapter status        | Means                                                                            |
 | --------------------- | -------------------------------------------------------------------------------- |

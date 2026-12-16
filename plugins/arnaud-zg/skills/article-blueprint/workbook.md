@@ -7,8 +7,8 @@ can read it.
 ## Build it
 
 1. Copy the template into a new Claude Doc, with their words from the interview: the dashboard in
-   the **Workbook** tab, and [one tab per chapter](chapters.md). Each `---` starts a new tab. Leave
-   no `<placeholder>` behind.
+   the **Workbook** tab, [one tab per chapter](chapters.md), then your material. Each `---` starts a
+   new tab. Leave no `<placeholder>` behind.
 2. Keep these word for word, because the scripts look for them: the `# Chapter N:` and nine `##`
    headings, the columns and statuses of both kinds of table, "Quest N", "Example openers", "Your
    answer.", "Write here.", "Paste zone: Prompt X output (JSON)", "Paste here.", "Section map
@@ -60,8 +60,7 @@ every `#` link of the template, which only stands for its heading.
 
 - **Under each box**: `**Next:**` and the next box of the chapter. The last one gives the words to
   say.
-- **In a chapter's step table**: the quests row links to Quest 1, the prompts and data rows to
-  Prompt A.
+- **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
 - **On the dashboard**: one "Do this next" link, to the [next step](next-step.md), after every
   change. An older workbook has it on its status line.
 
@@ -75,7 +74,7 @@ and from the draft on, in the step's row:
 | ---------- | ------------------------- | -------------------------------------------------------------- | --------------- |
 | Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Chapter done`  |
 | Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Chapter done`  |
-| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers   |
+| You talk   | the open chapter          | Answer Claude's questions in the conversation.                 | their answers   |
 | Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `Chapter done`  |
 | Publish    | the Draft tab             | Publish it, then give Claude its link.                         | the post's link |
 | Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers   |

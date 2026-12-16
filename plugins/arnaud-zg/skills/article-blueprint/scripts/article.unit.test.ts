@@ -491,3 +491,18 @@ test("given the samples of chapters.md and the template, then the script reads t
     ["claim", "To review"],
   ]);
 });
+
+test("given a linking text in Claude's material, then it is counted as in a workbook of one tab", async () => {
+  const { workbook, article } = sample();
+  const list = "# Trains\n\n| Chapter | Status |\n| --- | --- |\n| 1. All | Open |\n";
+  const at = workbook.indexOf("## 6. Still to verify");
+  const plan = workbook.slice(workbook.indexOf("## 0."), workbook.indexOf("## 1."));
+  const chapter = workbook.slice(workbook.indexOf("## 1."), at);
+  const material = `# 📦 Material for Claude\n\nYou have nothing to do here.\n\n${plan}${workbook.slice(at)}`;
+  const split = await articleNumbers(`${list}\n# Chapter 1: all\n\n${chapter}${material}`, article);
+  expect(split.numbers).toEqual((await articleNumbers(workbook, article)).numbers);
+  expect(split.warnings).toEqual([]);
+  await expect(
+    articleNumbers(`${list}\n# Chapter 1: all\n\n${workbook.slice(10)}`, article),
+  ).rejects.toThrow("Material for Claude");
+});

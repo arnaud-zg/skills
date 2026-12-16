@@ -20,4 +20,5 @@ every tab leads to each chapter and to the draft. For a how-to article, a fresh 
 the article tries your method before your last reading, and Claude asks you for each rule it missed.
 Claude can also prefill a chapter from your own words, for you to pick OK or Not OK. The article's
 words taken from an answer you approved count as yours, and a rule marked "(Claude suggestion)"
-never does.
+never does. A chapter shows only what you must answer or review: Claude's working material has its
+own tab.

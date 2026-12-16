@@ -48,6 +48,11 @@ export const ROWS = /** @type {const} */ ({
   part: ["Part of the draft", "Review", "What is wrong"],
   claim: ["What the article says", "Review", "What is wrong"],
 });
+// Claude's working tab, the last one: it is no chapter. Under its "### Chapter N" headings, the game
+// plan has the steps of each chapter.
+const MATERIAL = /^# 📦 /u;
+const NOTHING_TO_DO = /^You have nothing to do here\b/;
+const PLANNED = /^### Chapter (\d+)$/;
 const CHAPTER = /^#{1,2} (?:\d+\. )?Chapter (\d+)\b/;
 // The navigation bar on the first line of every tab, such as "**🏠 Workbook** · Chapter 1".
 const BAR = /^\s*[[*_]*🏠 .*(?:\r?\n\s*)*/u;
@@ -66,7 +71,7 @@ const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string, chapter?: number }} Zone
  * @typedef {{ name: string, text: string, suggested: boolean, review: string, note?: string, chapter?: number }} Answer Prefilled by Claude, for the person to review.
  * @typedef {{ kind: "part" | "claim", name: string, review: string, note?: string }} Row
- * @typedef {{ open: number, wrong?: { chapter: number, status: string }, missing: number[] }} Chapters `open` is the first not closed, one more than the last when all are. `missing` have no text.
+ * @typedef {{ open: number, wrong?: { chapter: number, status: string }, missing: number[], material: boolean }} Chapters `material`: Claude's working tab is there. `open` is the first not closed, one more than the last when all are. `missing` have no text.
  * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], answers: Answer[], rows: Row[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean, chapters?: Chapters }} Workbook `mapAgreed` is left out when there is no section map.
  */
 
@@ -95,6 +100,14 @@ export const chapterOf = (text) => {
   const found = /^# Chapter (\d+)\b/.exec(/^#{1,6} .*/m.exec(text)?.[0] ?? "")?.[1];
   return found === undefined ? undefined : Number(found);
 };
+
+/** Whether a tab is Claude's material, from its first lines. @param {string} text */
+export const isMaterial = (text) =>
+  text
+    .split(/\r?\n/)
+    .filter((line) => line.trim())
+    .slice(0, 3)
+    .some((line) => MATERIAL.test(line) || NOTHING_TO_DO.test(line));
 
 /** @param {string} row */
 const cells = (row) =>
@@ -181,7 +194,9 @@ export function section(text, title) {
   const start = lines.findIndex((line) => heading(line) === title);
   if (start < 0) return undefined;
   const rest = lines.slice(start + 1);
-  const end = rest.findIndex((line) => titles.includes(heading(line) ?? "") || CHAPTER.test(line));
+  const end = rest.findIndex(
+    (line) => titles.includes(heading(line) ?? "") || CHAPTER.test(line) || MATERIAL.test(line),
+  );
   return (end < 0 ? rest : rest.slice(0, end)).join("\n");
 }
 
@@ -256,7 +271,7 @@ function prefilled(lines) {
     if (level) {
       name = unescape(line.slice(level + 1));
       const tab = CHAPTER.exec(line)?.[1];
-      if (tab) chapter = Number(tab);
+      if (tab || level === 1) chapter = tab ? Number(tab) : undefined;
       if (level <= 2) linking = /^## \d+\. Linking text$/.test(line);
       if (level <= under) under = 0;
       if (!under && SUGGESTION.test(name)) under = level;
@@ -357,6 +372,9 @@ export function parseWorkbook(text) {
   let chapter;
   /** @type {string[] | undefined} */
   let statuses;
+  /** @type {number | undefined} */
+  let planned;
+  let material = false;
   let listing = false;
   const opened = new Set();
 
@@ -376,6 +394,9 @@ export function parseWorkbook(text) {
     if (agreed !== undefined) found.mapAgreed ??= /^Yes\b/i.test(agreed);
     const tab = CHAPTER.exec(line)?.[1];
     if (tab) opened.add((chapter = Number(tab)));
+    else if (line.startsWith("# ")) chapter = undefined;
+    if (MATERIAL.test(line) || NOTHING_TO_DO.test(line)) material = true;
+    if (line.startsWith("#")) planned = Number(PLANNED.exec(line)?.[1] ?? 0) || chapter;
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
     if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
     if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);
@@ -394,7 +415,7 @@ export function parseWorkbook(text) {
       const [state, name, time, , doneWhen = ""] = cells(line);
       if (!/^:?-+:?$/.test(state)) {
         const release = RELEASE.test(name);
-        const step = { name, state, ...(chapter && { chapter }) };
+        const step = { name, state, ...(planned && { chapter: planned }) };
         found.steps.push(release ? { ...step, live: LIVE.test(doneWhen) } : step);
         if (/writing quests|golden path/i.test(name)) stepMinutes += parseInt(time, 10) || 0;
         const states = release ? RELEASES : STATES;
@@ -426,13 +447,15 @@ export function parseWorkbook(text) {
     const first = list.findIndex((status) => status !== "Closed");
     const open = (first < 0 ? list.length : first) + 1;
     const wrong = list.findIndex((status, at) => status !== chapterStatus(at + 1, open));
-    found.chapters = { open, missing: list.map((_, at) => at + 1).filter((at) => !opened.has(at)) };
+    const tabs = list.map((_, at) => at + 1);
+    found.chapters = { open, missing: tabs.filter((at) => !opened.has(at)), material };
     if (wrong >= 0) {
       const status = chapterStatus(wrong + 1, open);
       found.chapters.wrong = { chapter: wrong + 1, status };
       found.layout.push(`chapter ${wrong + 1} is "${list[wrong]}", not "${status}"`);
     }
     found.layout.push(...found.chapters.missing.map((at) => `no "# Chapter ${at}" tab`));
+    if (!material) found.layout.push('no "# 📦 Material for Claude" tab');
   }
 
   // A workbook with no chapters may be an older one: it numbers the same sections otherwise, and
@@ -445,8 +468,9 @@ export function parseWorkbook(text) {
   );
   found.layout.push(...missing.map((section) => `no "## ${section}" heading`));
   const known = headings.filter((heading) => SECTIONS.includes(heading));
-  if (list && !missing.length && known.join() !== SECTIONS.join()) {
-    found.layout.push("the sections are repeated or out of order");
+  // The material is the last tab, so its sections come after those of the chapters.
+  if (list && !missing.length && known.length !== SECTIONS.length) {
+    found.layout.push("a section is there twice");
   }
   if (stepMinutes && questMinutes > stepMinutes) {
     found.layout.push(`the quests take ${questMinutes} min, but their step gives ${stepMinutes}`);

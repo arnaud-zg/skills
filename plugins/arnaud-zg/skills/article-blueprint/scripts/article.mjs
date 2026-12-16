@@ -70,6 +70,9 @@ export async function articleNumbers(text, article, folder = ".") {
   if (lost.length) {
     throw new Unreadable(`no chapter ${lost.join(", ")} in workbook.md: save every chapter tab`);
   }
+  if (workbook.chapters && !workbook.chapters.material) {
+    throw new Unreadable('no "📦 Material for Claude" in workbook.md: save that tab too');
+  }
   if (!steps.length) throw new Unreadable('no game plan: its table starts with "| Done? | Step |"');
   for (const { name, state } of steps) {
     if (![...STATES, ...RELEASES].some((known) => known === state)) {
