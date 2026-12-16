@@ -290,7 +290,7 @@ describe("given the rules to publish", () => {
     const { publish } = await read();
     expect(publish.ready).toBe(true);
     expect(publish.missing).toEqual([]);
-    expect(publish.rules).toHaveLength(9);
+    expect(publish.rules).toHaveLength(10);
   });
 
   test.each([
@@ -305,7 +305,8 @@ describe("given the rules to publish", () => {
     ["No placeholder is left", { visuals: "- **Picture:** not made yet." }],
     ["Nothing is left to verify", { verify: [...checks, "- Was it really the last train?"] }],
     [CHECKS.sources, { verify: checks.slice(1) }],
-    [CHECKS.pictures, { verify: [checks[0], `- **${CHECKS.pictures}:** To check`] }],
+    [CHECKS.pictures, { verify: [checks[0], `- **${CHECKS.pictures}:** To check`, checks[2]] }],
+    [CHECKS.shape, { verify: checks.slice(0, 2) }],
   ])("when %j does not hold, then only that one is missing", async (rule, options) => {
     const { publish } = await read({ ...options });
     expect(publish.ready).toBe(false);

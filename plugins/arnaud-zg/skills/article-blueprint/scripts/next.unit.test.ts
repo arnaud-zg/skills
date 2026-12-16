@@ -54,6 +54,13 @@ describe("given a draft", () => {
     ],
     ["a placeholder", { visuals: "- **Picture:** not made yet." }, "Claude", /not made yet/],
     ["a number not checked", { verify: checks.slice(1) }, "Claude", /Numbers have a source/],
+    ["a shape not checked", { verify: checks.slice(0, 2) }, "Claude", /read for its shape/],
+    [
+      "a map they asked to change",
+      { blueprint: "**Section map agreed:** No" },
+      "person",
+      /own job/,
+    ],
     [
       "a line to verify",
       { verify: [...checks, "- Was it the last train?"] },
@@ -147,7 +154,10 @@ test("given an older game plan with no read-aloud row, then Claude adds it", asy
 describe("given the template, filled step by step", () => {
   const done = (text: string, ...steps: number[]) =>
     steps.reduce((all, at) => all.replace(new RegExp(`To do( +\\| ${at}\\.)`), "Done$1"), text);
-  const started = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 60-120 words");
+  const started = TEMPLATE.replace(/\*\*Length:\*\*.*/, "**Length:** 60-120 words").replace(
+    "agreed:** No",
+    "agreed:** Yes, 2030-01-15",
+  );
   const filled = started
     .replace("> Write here.", "> I waited.")
     .replace(/> Example 1: write here\.[^]*?write here\./, "> Trains.");
@@ -165,6 +175,18 @@ describe("given the template, filled step by step", () => {
       done(started, 2, 3),
       "person",
       "Write your answer, then the 1 after it",
+    ],
+    [
+      "with a map they have not agreed to",
+      done(started, 2, 3).replace("agreed:** Yes", "agreed:** Not yet"),
+      "person",
+      "each section has its own job",
+    ],
+    [
+      "older, graded and with no map",
+      done(graded, 2, 3).replace(/^\*\*Section map agreed.*$/m, ""),
+      "Claude",
+      "Write the section map",
     ],
     ["with its boxes filled", done(filled, 2, 3), "person", "Paste the JSON output of Prompt A"],
     ["with its data", done(pasted, 2, 3), "Claude", "Grade every box"],

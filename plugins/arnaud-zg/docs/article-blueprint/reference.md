@@ -38,7 +38,7 @@ Every new workbook has the same nine sections, in this order:
 | Section                              | Holds                                                                             |
 | ------------------------------------ | --------------------------------------------------------------------------------- |
 | 0. Game plan                         | the status line, how to continue, what is saved, the scoreboard and the ten steps |
-| 1. Article blueprint                 | title, platform, audience, voice, section order                                   |
+| 1. Article blueprint                 | title, platform, audience, voice, section map                                     |
 | 2. What you said, section by section | your own words                                                                    |
 | 3. Writing quests                    | one box per key passage, each ending on a Next link                               |
 | 4. Visuals                           | what each one shows, then the final picture and its caption                       |
@@ -110,6 +110,7 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 | "Still to verify" has no open line                    | a script       |
 | every number has its source or says it is an estimate | Claude, or you |
 | each example picture is its repo's current one        | Claude, or you |
+| no idea is told twice, and the order holds            | Claude, or you |
 
 ## The next step
 

@@ -62,12 +62,13 @@ and commit it, then carry on. Anything else missing? The next step is to set up 
 
 ## 2. Interview
 
-Cover the seven subjects of [interview.md](interview.md), and close once the list of gaps is empty
+Cover the eight subjects of [interview.md](interview.md), and close once the list of gaps is empty
 or the time box is over.
 
 ## 3. Workbook
 
-Build one Claude Doc by [workbook.md](workbook.md), then give its link.
+Build one Claude Doc by [workbook.md](workbook.md), agree on its [section map](shape.md), then give
+its link.
 
 ## 4. Exam
 

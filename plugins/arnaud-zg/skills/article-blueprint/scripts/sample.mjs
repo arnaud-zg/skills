@@ -18,6 +18,7 @@ export const ACCEPTED = `${TYPED}, because nobody had told me that the timetable
 const CHECKED = [
   "- **Numbers have a source or say estimate:** Checked",
   "- **Example pictures match their repos:** Checked",
+  "- **Whole article read for its shape:** Checked",
 ];
 const NAMES = ["7. Full draft", "8. Read aloud", "9. Save and publish", "10. Lessons"];
 

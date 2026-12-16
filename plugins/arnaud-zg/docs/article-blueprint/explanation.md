@@ -23,6 +23,14 @@ abstract questions.
 Those sessions were often by voice, while walking or running. Nobody can hold a list of five
 questions in their head on a run.
 
+## The shape comes before the sentences
+
+Passages approved one at a time can each be good, and still repeat each other once read in a row. So
+you agree first on a map: the one job of each section, its example, and what another section tells.
+Inside a section, the text goes from wide to narrow: context, problem, numbers, example. Claude
+reads the whole article against the map before you read it aloud. The pattern and its sources are in
+[`shape.md`](../../skills/article-blueprint/shape.md).
+
 ## The exam corrects, and you decide
 
 A reason alone sends you back to a blank box, and rounds of redo are where articles stall. So each

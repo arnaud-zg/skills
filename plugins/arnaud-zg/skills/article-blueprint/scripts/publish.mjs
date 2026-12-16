@@ -1,5 +1,6 @@
 // Whether the article is ready to publish, rule by rule. A script can check most of them. Whether
-// each number has a source, and each example picture is its repo's current one, takes reading: Claude
+// each number has a source, each example picture is its repo's current one, and no idea is told twice
+// takes reading: Claude
 // or the person does that and writes `Checked` in workbook section 6, and the script reads it.
 import { blocks, excerpt } from "./authorship.mjs";
 import { minutes, readable, shown, withoutCode } from "./length.mjs";
@@ -9,6 +10,7 @@ import { countsFor, PASS_MARK, section, unescape } from "./workbook.mjs";
 export const CHECKS = /** @type {const} */ ({
   sources: "Numbers have a source or say estimate",
   pictures: "Example pictures match their repos",
+  shape: "Whole article read for its shape",
 });
 const DECISION = "Publish anyway";
 export const PLACEHOLDERS = "No placeholder is left";
@@ -139,6 +141,7 @@ export function publishRules({
     ),
     read(CHECKS.sources, 5),
     read(CHECKS.pictures, 3),
+    read(CHECKS.shape, 10),
   ];
   const decision = answer(DECISION);
   return {

@@ -31,13 +31,28 @@ Expect it long, spoken and in any order.
 They only say they have read it? Ask: "Are you satisfied, or what would you change?" Praise or
 silence is not a yes.
 
+## When it is about the shape
+
+"You say it twice", "I got lost", "it is all over the place", "every paragraph looks the same":
+**never patch the passages they quote.** Save the points as rows, then:
+
+1. Rework the [section map](shape.md#the-section-map), or write it if there is none, and ask for
+   their yes.
+2. Set the full draft step back to **To do**, and the shape line of section 6 to `To check`.
+3. Write the linking text again by the new map, then
+   [read the whole article](shape.md#read-the-whole-article).
+
+Their feedback only names words, round after round? Ask once about the order, what comes twice and
+the length of the paragraphs.
+
 ## Where a change goes
 
 - **Your passage or a heading**: the Linking text. **Any change sets its review back to To review**
   and removes its code. **A caption or a picture**: the Visuals.
 - **An accepted passage**: the correction under its box, never the box itself, and its dropdown
   stays on OK, with its estimate. No correction there? Add one, set to OK. **It changes only when a
-  point is about it, or when they edited it themselves.** A rule on how you write never touches it.
+  point is about it, or when they edited it themselves, or said yes to a
+  [move](shape.md#read-the-whole-article).** A rule on how you write never touches it.
 - **A rule stands for good**: every "How Claude writes" row holds for all you write next, in any
   session, and is offered for LESSONS.md in the last step.
 

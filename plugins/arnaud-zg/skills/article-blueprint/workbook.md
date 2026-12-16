@@ -10,7 +10,7 @@ can read it.
    Leave no `<placeholder>` behind, and keep every instruction as short as it is.
 2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the nine `##` headings,
    the five columns, "Quest N", "Example openers", "Your answer.", "Write here.", "Paste zone:
-   Prompt X output (JSON)", "Paste here." and "Next:".
+   Prompt X output (JSON)", "Paste here.", "Section map agreed:" and "Next:".
 3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
    Pre-flight starts on Done: it passed before the workbook existed. "Save and publish" has its own
    dropdown with only two: **Not ready**, where it starts, and **Ready**. The Feedback table starts
@@ -22,12 +22,13 @@ can read it.
    with the next letter, for each number the article needs. A prompt that makes a visual has no
    paste zone.
 7. Leave every box and paste zone on its placeholder. Never fill one for them.
-8. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
+8. Fill the [section map](shape.md#the-section-map), and make each quest serve the job of its
+   section.
+9. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
    under the "Numbers counted" line. No terminal? Leave that line as it is, with no scoreboard.
-
-9. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
-   OK is half of its low end. Say once that these, and the From you line, are editorial defaults,
-   theirs to change there.
+10. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
+    OK is half of its low end. Say once that these, and the From you line, are editorial defaults,
+    theirs to change there.
 
 An older workbook keeps its own layout. Do not rebuild it: only
 [add what is missing](review.md#upgrade-an-older-workbook).

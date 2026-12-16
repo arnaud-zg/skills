@@ -110,6 +110,7 @@ test("given an export cut short, then it stops and writes nothing", () => {
 
 test("given a workbook in review and no article folder, then it resumes at the first empty box and writes nothing", () => {
   const review = planned(TEMPLATE)
+    .replace("agreed:** No", "agreed:** Yes, 2030-01-15")
     .replace(/To do( *\| 2\.)/, "Done$1")
     .replace(/To do( *\| 3\.)/, "Done$1")
     .replace(/To do( *\| 4\.)/, "In review$1");

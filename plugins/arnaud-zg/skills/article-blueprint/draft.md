@@ -8,7 +8,9 @@ Start the moment the last box is accepted and every paste zone holds its JSON. N
 ## Write the linking text
 
 Set the writing quests and the exam to [Done](workbook.md#mark-a-step-done). Then fill workbook
-section 7, **Linking text**: the whole article in order, by the blueprint's sections.
+section 7, **Linking text**: the whole article in order, by the
+[section map](shape.md#the-section-map). Does the map still fit the accepted passages? If not,
+change it and ask again first.
 
 ```markdown
 ### Cut the wait from 9 minutes to 2
@@ -24,8 +26,8 @@ Most of that wait was the same setup, run again for each test.
 
 - **A heading says what its section gives**: "Cut the wait from 9 minutes to 2", not "Results". No
   two are the same.
-- **Your passages are written out in full**, by [voice.md](voice.md) and the rules of the Feedback
-  table, with every table and code block.
+- **Your passages are written out in full**, by [the funnel](shape.md#the-funnel),
+  [voice.md](voice.md) and the rules of the Feedback table, with every table and code block.
 - **A line in brackets stands for what another section holds**: an accepted passage, the numbers of
   a paste zone with how to show them, or a picture with its caption. Never copy it here, so that
   each text has one home.
@@ -62,7 +64,8 @@ An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-w
    says you rewrote. No highlight available? Start each with `[Claude]`. Never copy a Review line.
    For the final version, highlight nothing.
 5. Read the tab once against the workbook: the text is the same, and nothing is missing.
-6. Save both tabs and update the [scoreboard](scoreboard.md): its numbers have changed.
+6. A first draft, or a new order? [Read the whole article](shape.md#read-the-whole-article).
+7. Save both tabs and update the [scoreboard](scoreboard.md): its numbers have changed.
 
 Generating again may replace only the blocks that differ. The result is the same: no sentence lives
 in the Draft tab alone.

@@ -32,6 +32,7 @@ const EMPTY_BOX = /^(Example \d+: )?write here\.$/i;
 const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
 const LENGTH = /^[-*] \*\*Length:\*\*(.*)$/;
+const MAP_AGREED = /^\**Section map agreed:\**\s*(.*)$/;
 const FENCE = /^(`{3,}|~{3,})/;
 // What the exam adds around a box: exam.md spells both labels.
 const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
@@ -45,7 +46,7 @@ const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
  * @typedef {{ name: string, own: string, accepted: string }} Text A box's words as markdown: theirs, and the accepted version, empty until there is one.
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
- * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length }} Workbook
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean }} Workbook `mapAgreed` is left out when there is no section map.
  */
 
 /** @type {Record<string, string>} */
@@ -228,6 +229,8 @@ export function parseWorkbook(text) {
     }
     const length = LENGTH.exec(line)?.[1];
     if (length) found.length ??= parseLength(unescape(length));
+    const agreed = MAP_AGREED.exec(line)?.[1];
+    if (agreed !== undefined) found.mapAgreed ??= /^Yes\b/i.test(agreed);
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
     if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
     if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);

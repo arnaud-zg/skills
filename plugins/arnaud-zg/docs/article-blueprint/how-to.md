@@ -100,18 +100,20 @@ question.
    approve them.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
    scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
-3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
-   glance on a phone. It uses the `glance-first` and `impeccable` skills if you have them. For an
-   example that refers to a repo, it takes the repo's own picture, unchanged, even from a pull
-   request that is still open. The repo has none yet? A placeholder waits for it, and Claude looks
-   again each time.
+3. Read it out loud. Claude has already read it whole, for ideas told twice, the order and the
+   rhythm, and asked you before moving or cutting your words. Meanwhile, Claude makes the pictures
+   for the theory, each one understood at a glance on a phone. It uses the `glance-first` and
+   `impeccable` skills if you have them. For an example that refers to a repo, it takes the repo's
+   own picture, unchanged, even from a pull request that is still open. The repo has none yet? A
+   placeholder waits for it, and Claude looks again each time.
 4. Say everything you think, in one long message and in any order, dictation included. The step goes
    to **In review**. Do not rewrite lines in the Draft tab: it is generated from the workbook. If
    you did, Claude copies your edit into the workbook first.
 5. Claude saves each point in the workbook's **Feedback** section, in your words. A point about this
    article changes that passage in the workbook. A point about how Claude writes becomes a rule for
    all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
-   generates the draft again.
+   generates the draft again. Is the order wrong, or an idea told twice? Say so: Claude goes back to
+   the section map and reworks the whole article, rather than one passage.
 6. Read again, and repeat as many times as you need.
 7. Say "I am satisfied" once nothing is left to change. The step turns **Done**.
 

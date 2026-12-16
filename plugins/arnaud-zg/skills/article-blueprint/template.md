@@ -46,9 +46,13 @@ Follow the **Next** links. Claude does the rest.
 - **Core line (yours):** <the one sentence they would say to a friend>
 - **Split:** <share of theory and of examples>
 
-**Section order**
+**Section map**
 
-1. <section>
+| Section   | Its one job    | Its example or story | Not here: told in      |
+| --------- | -------------- | -------------------- | ---------------------- |
+| <section> | <one sentence> | <one, theirs>        | <an idea: its section> |
+
+**Section map agreed:** No
 
 ---
 
@@ -125,6 +129,7 @@ Output ONLY this JSON:
 
 - **Numbers have a source or say estimate:** To check
 - **Example pictures match their repos:** To check
+- **Whole article read for its shape:** To check
 - **Publish anyway:** No
 - <a claim still labelled an estimate, an impression or a Claude suggestion>
 

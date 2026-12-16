@@ -10,6 +10,7 @@ import { isDone } from "./workbook.mjs";
  */
 
 const LINKING = 'the "Linking text" section';
+const MAP = '"Section map", in the "Article blueprint" section';
 const PLAN = "the game plan, at the top of the workbook";
 const DRAFT = "the Draft tab";
 const CHAT = "here, in the conversation";
@@ -97,7 +98,7 @@ export function nextStep({
   refused,
   unknown,
 }) {
-  const { steps, zones } = workbook;
+  const { steps, zones, mapAgreed } = workbook;
   /** @param {RegExp} name */
   const step = (name) => steps.find((one) => name.test(one.name));
   /** @param {RegExp} name */
@@ -148,8 +149,20 @@ export function nextStep({
       );
     }
   }
+  // Each section's one job, agreed before anything is written for it. A draft made without a map
+  // goes on without one.
+  if (mapAgreed === false) {
+    return person(
+      "Say if each section has its own job, in the right order",
+      MAP,
+      "`Agreed`, or what to move",
+    );
+  }
   const open = boxes(workbook, draft);
   if (open) return open;
+  if (!draft && mapAgreed === undefined) {
+    return claude("Write the section map, and ask if they agree", MAP);
+  }
   if (!draft || left(/full draft/i)) {
     return claude("Write the linking text, generate the Draft tab, and save both tabs", LINKING);
   }

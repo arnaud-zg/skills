@@ -43,14 +43,15 @@ The first line that holds wins:
 2. They decided to publish anyway: publish.
 3. Codes to write, and passages edited after their OK.
 4. No draft yet: the pre-flight, the first snapshot, the prompts to start.
-5. The quest boxes: write, paste the data, grade, Not OK, To review.
-6. The draft itself.
-7. A passage that is Not OK, then an answer that waits for its "Keep it?"
-8. Under 60% from them: the next question.
-9. The claims to review.
-10. Placeholders, the two checks of section 6, then its open lines.
-11. The reading aloud. It comes late on purpose: they read the text that will go out, once.
-12. Set "Save and publish" to Ready, then publish.
+5. A section map they have not agreed to.
+6. The quest boxes: write, paste the data, grade, Not OK, To review.
+7. The draft itself, after a section map when an older workbook has none.
+8. A passage that is Not OK, then an answer that waits for its "Keep it?"
+9. Under 60% from them: the next question.
+10. The claims to review.
+11. Placeholders, the three checks of section 6, then its open lines.
+12. The reading aloud. It comes late on purpose: they read the text that will go out, once.
+13. Set "Save and publish" to Ready, then publish.
 
 A row of the game plan is missing in an older workbook? The next step is yours: add it.
 
