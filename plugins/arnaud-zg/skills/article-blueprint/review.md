@@ -48,6 +48,17 @@ come from?", "When was that not true?", "Would you say this to a colleague who k
 which one is true. `review.readOnce` is what the [reading aloud](feedback.md) covers. It blocks
 nothing.
 
+## The share if all is OK
+
+Never promise a share you have not counted. `numbers.mjs` prints `fromYou.ifAllOk`: the share if
+they pick OK for every passage and answer. **Say it before they review**: "33% is from you now, 48%
+if all is OK."
+
+A rewrite lowers it. An OK counts as theirs only for a passage with a `**Your words:**` line, or for
+the words of an approved [answer](chapters.md#prefill). Any other OK makes reviewed text. Is
+`ifAllOk` itself under 60%? Say that OKs alone will not reach it, and ask the next question. Quest
+boxes not accepted yet are not in that share.
+
 ## The record in the doc
 
 A passage with no `**Review:**` line counts as To review: add its dropdown only when you ask about

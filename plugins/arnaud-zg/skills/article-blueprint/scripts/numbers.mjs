@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Prints the one next step of an article as JSON (next: who does it, the action, where, and the reply
 // to wait for), then every number: quest grade, progress, words, reading time, the share that comes
-// from the person, its level, whether it is ready to publish, what to ask the person about (talk),
-// and what to review.
+// from the person (and `ifAllOk`, what it becomes if they pick OK everywhere), its level, whether it is
+// ready to publish, what to ask the person about (talk), and what to review.
 //
 // Usage: node numbers.mjs <article folder>
 //

@@ -98,7 +98,8 @@ chat, the numbers keep the date of the last sync.
 
 **From you** is your exact words and your answers reworded by AI. The bar also shows the AI text you
 reviewed, which does not count, and the rest. The exact words are a lower bound: what you said by
-voice or in chat is in no box. A photo's credit, "Photo by … on …", counts on neither side.
+voice or in chat is in no box. A photo's credit, "Photo by … on …", counts on neither side. Before
+you review, Claude says what the share becomes if you pick OK everywhere.
 
 | Level          | Asks, on top of the level before                                            |
 | -------------- | --------------------------------------------------------------------------- |

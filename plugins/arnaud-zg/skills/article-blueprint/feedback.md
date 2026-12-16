@@ -31,6 +31,20 @@ Expect it long, spoken and in any order.
 They picked Not OK in [a row](chapters.md#prefill)? It is a point too. They only say they have read
 it? Ask: "Are you satisfied, or what would you change?" Praise or silence is not a yes.
 
+## When they comment in the Draft tab
+
+A comment is a point too, so it gets its row.
+
+1. Read **every** open thread before you change anything.
+2. Fix the workbook first, then the same text in the Draft tab.
+3. Set each part whose text changed back to To review: its row of the open chapter, and its passage.
+   A paragraph was replaced? [Point its links](draft.md#link-the-review-chapter) to the new one.
+4. Then resolve the threads, one by one, **only if the person asked you to**. Not asked? Answer in
+   the thread what you changed, and leave it open.
+
+**Before they review again, say the share to expect**: `fromYou.ifAllOk`, from
+[the script](review.md#the-share-if-all-is-ok).
+
 ## When it is about the shape
 
 "You say it twice", "I got lost", "it is all over the place", "every paragraph looks the same":

@@ -21,4 +21,7 @@ the article tries your method before your last reading, and Claude asks you for 
 Claude can also prefill a chapter from your own words, for you to pick OK or Not OK. The article's
 words taken from an answer you approved count as yours, and a rule marked "(Claude suggestion)"
 never does. A chapter shows only what you must answer or review: Claude's working material has its
-own tab. In the read-aloud chapter, each part and each fact links to its place in the draft.
+own tab. In the read-aloud chapter, each part and each fact links to its place in the draft. Theory
+is told through stories anyone gets, and each example refers back to them. Your comments on the
+draft are fixed in the workbook first. Before you review, Claude says the share that would be yours
+if you picked OK everywhere.

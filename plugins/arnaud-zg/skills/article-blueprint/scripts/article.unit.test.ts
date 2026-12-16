@@ -437,6 +437,29 @@ describe("given a golden path prefilled from their words", () => {
   });
 });
 
+describe("given the share if every part is OK", () => {
+  const ifAllOk = async (options: Parameters<typeof sample>[0]) =>
+    (await read(options)).numbers.fromYou;
+
+  test.each(["To review", "Not OK", `OK · code ${codeOf("Another.")}`])(
+    "when their answer is %s, then it counts in that share only, and Claude's text in none",
+    async (review) => {
+      expect(await ifAllOk({ review })).toMatchObject({ percent: 20, ifAllOk: 60 });
+    },
+  );
+
+  test("when no passage has their words, then an OK everywhere changes nothing", async () => {
+    expect(await ifAllOk({ review: "To review", words: "" })).toMatchObject({
+      percent: 20,
+      ifAllOk: 20,
+    });
+  });
+
+  test("when all is OK already, then both shares are the same", async () => {
+    expect(await ifAllOk({})).toMatchObject({ percent: 60, ifAllOk: 60 });
+  });
+});
+
 describe("given the read-aloud chapter's rows", () => {
   const step = async (part: string, claim: string, note = "") => {
     const row = (head: string, name: string, review: string) =>

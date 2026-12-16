@@ -17,7 +17,8 @@ It sits in the blueprint, one row per section, in the article's order:
   one.
 - **One subject, one place.** A worked example tells its whole story there, from context to limits.
 - **One callback is allowed** when it has a purpose, such as the core line at the start and the end.
-  A second explanation is not.
+  A second explanation is not. An example that
+  [names the theory's story](voice.md#theory-is-a-story) to map its parts is no repetition.
 
 Fill it from the interview and show it in the conversation. On their yes, write
 `**Section map agreed:** Yes, <date>` under it. The script waits for that line before the quests and
@@ -35,6 +36,9 @@ Inside a section, go from wide to narrow, and never say again what a step above 
 **Adapt it, never force it.** No measurement? Skip step 3, and never invent a number. The opening
 and the closing keep their own form.
 
+**No jump between topics**: each section closes its own idea, then introduces the next one, in the
+body text. A heading alone is no transition.
+
 Vary the paragraphs: most have 3 to 5 sentences on one topic, a few are longer, and one sentence
 alone is for a point that must land.
 
@@ -46,8 +50,8 @@ aloud. Read from the title to the last line, never passage by passage, and look 
 1. **Overlap**: write each section's ideas in a few words. Is one there twice, or outside its row of
    the map?
 2. **Scattering**: one subject or example told in pieces, in several places.
-3. **Order**: each section needs only what came before it, and follows the funnel. An abstract rule
-   opens a section? Put its story first.
+3. **Order**: each section needs only what came before it, follows the funnel, and ends by leading
+   to the next. An abstract rule opens a section? Put its story first.
 4. **Rhythm**: paragraphs that all have the same length.
 5. **Details** that do not serve the section's job, such as a platform's name or a second number.
 

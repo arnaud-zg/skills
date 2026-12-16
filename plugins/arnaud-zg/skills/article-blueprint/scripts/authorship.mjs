@@ -191,12 +191,14 @@ function stateOf({ review, code, text }) {
 /**
  * @param {string} article @param {string} workbook @param {import("./workbook.mjs").Text[]} texts
  * @param {import("./workbook.mjs").Answer[]} [answers]
+ * @param {boolean} [allOk] Count as if the person picked OK for every passage and answer.
  */
-export function authorship(article, workbook, texts, answers = []) {
+export function authorship(article, workbook, texts, answers = [], allOk = false) {
+  const passageState = (/** @type {Linked} */ one) => (allOk ? "OK" : stateOf(one));
   /** @param {boolean} suggestion */
   const approved = (suggestion) =>
     answers
-      .filter(({ review, suggested }) => review === "OK" && suggested === suggestion)
+      .filter(({ review, suggested }) => (allOk || review === "OK") && suggested === suggestion)
       .map(({ text }) => plainWords(readable(text)));
   const answered = approved(false);
   const suggestions = approved(true);
@@ -274,7 +276,7 @@ export function authorship(article, workbook, texts, answers = []) {
         lead.from.section ||= under;
         lead.from.used += size;
       }
-      const state = stateOf(lead.from);
+      const state = passageState(lead.from);
       if (follows || state === "Not OK") {
         if (state === "OK") reviewed += size;
         else unreviewed += size;
@@ -323,7 +325,7 @@ export function authorship(article, workbook, texts, answers = []) {
       /** @type {Passage} */
       const passage = {
         text: excerpt(one.text),
-        state: stateOf(one),
+        state: passageState(one),
         words: one.used - one.own,
         kind: one.block.kind,
         section: one.section,
@@ -336,7 +338,9 @@ export function authorship(article, workbook, texts, answers = []) {
       return passage;
     });
   // A Not OK counts wherever it is, even on a passage the draft does not hold yet.
-  const refused = linked.filter((one) => stateOf(one) === "Not OK").map((one) => excerpt(one.text));
+  const refused = linked
+    .filter((one) => passageState(one) === "Not OK")
+    .map((one) => excerpt(one.text));
   // An answer is fixed, never stretched: a longer text holds ideas that are not theirs.
   const stretched = linked
     .filter((one) => one.used && one.theirs.length && one.used > one.theirs.length * 1.5)

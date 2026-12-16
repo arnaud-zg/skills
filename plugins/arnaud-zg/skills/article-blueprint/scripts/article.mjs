@@ -99,6 +99,9 @@ export async function articleNumbers(text, article, folder = ".") {
     workbook.answers,
   );
   if (problems.length) throw new Unreadable(problems[0]);
+  // What the share becomes if they pick OK everywhere: say it before they review.
+  const ifAllOk = authorship(article ?? "", text, workbook.texts, workbook.answers, true).counted
+    .percent;
 
   const now = score(workbook);
   const words = countWords(article ?? "");
@@ -180,7 +183,7 @@ export async function articleNumbers(text, article, folder = ".") {
         most: length.most && minutes(length.most),
         verdict: verdict(words, length).minutes,
       },
-      fromYou: { ...counted, ready: levels.ready, great: levels.great, toReady, toGreat },
+      fromYou: { ...counted, ifAllOk, ready: levels.ready, great: levels.great, toReady, toGreat },
     },
     level: { ...standing, line: levelLine(standing) },
     publish,

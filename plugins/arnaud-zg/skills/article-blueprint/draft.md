@@ -55,7 +55,8 @@ An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-w
 2. **Read the Draft tab again. Did they edit or note something there?** Copy it into the workbook
    first: an edit to the passage it belongs to, word for word, and a note to the
    [Feedback table](feedback.md). Not sure which version is newer? Ask.
-3. Make the tab say what the workbook says, in the order of the linking text:
+3. Make the tab say what the workbook says, in the order of the linking text, with the subtitle
+   right under the title:
    - an accepted passage **word for word**: the correction they picked OK for, or else their own
      text
    - the numbers copied from their paste zone
@@ -84,8 +85,8 @@ https://claude.ai/artifact/<doc slug>#<draft tab id>.<block id>
 
 - A part links to its heading. **The opening links to its first paragraph**, not to the title above
   the cover.
-- Read the ids from the Draft tab, never guess them. Generated again? Check every link: a replaced
-  block has a new id.
+- Read the ids from the Draft tab, never guess them. **A paragraph was replaced? Point its links to
+  the new one**: it has a new id. Check them all each time you generate.
 - **This format is not proven.** The connector's guide does not document it, and nobody has clicked
   such a link yet. Ask the person to try one first. It only opens the tab? Link every row to the
   Draft tab instead, and name the words to look for.

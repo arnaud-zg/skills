@@ -18,13 +18,32 @@ Feedback table, under "How Claude writes", wins over it on tone, length and styl
 Use [explain-climb](../explain-climb/SKILL.md) if installed: it holds the four steps. The part of
 the article says how far to go:
 
-| Part                                                   | Climb                                                       |
-| ------------------------------------------------------ | ----------------------------------------------------------- |
-| Opening, stories, analogies, takeaways, call to action | step 1 only: everyday words, one scene, one comparison      |
-| Theory, the paragraph that introduces a diagram        | steps 1 to 2: each term defined where it first appears      |
-| The first sentence of an example                       | step 1                                                      |
-| The body of an example                                 | steps 2 to 3: how it works, then how it fits and its limits |
-| Exact contracts, limits, edge cases                    | step 4: usually a link to the docs                          |
+| Part                                                   | Climb                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Opening, stories, analogies, takeaways, call to action | step 1 only: everyday words, one scene, one comparison                         |
+| Theory, the paragraph that introduces a diagram        | step 1, by [its story](#theory-is-a-story): a term only in the who-is-who list |
+| The first sentence of an example                       | step 1                                                                         |
+| The body of an example                                 | steps 2 to 3: how it works, then how it fits and its limits                    |
+| Exact contracts, limits, edge cases                    | step 4: usually a link to the docs                                             |
 
 Without it, keep the same order: what the reader gains, then how it works, then what it costs, then
 a link for the details. The steps never show on the page.
+
+## Theory is a story
+
+**Tell the theory only through stories that anyone gets**, with no job or tool to know first. Right
+after the story, say who is who, in a short list:
+
+```markdown
+The baker tastes one spoon of dough before she bakes forty loaves.
+
+- **The spoon of dough** = a quick check
+- **The forty loaves** = the slow, full run
+```
+
+**Each example then refers back to the story by name**, and maps its own parts to it: "Here, the
+form check is the spoon of dough." Its title can carry the story too: "A spoon of dough for the
+booking form". A story must be theirs, or a [suggestion](chapters.md#prefill) they approve.
+
+**Takeaways are short**: one bold line, then one sentence each. The full method stays in the
+workbook's golden path, so that a skill can still be built from it.
