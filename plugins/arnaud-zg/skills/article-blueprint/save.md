@@ -1,7 +1,8 @@
 # Save to the repo
 
 **The doc is where they write; the repo keeps its versions.** Save the workbook before any writing
-starts, and the article once they agree with every line.
+starts, and the article once "Save and publish" is Ready. Save the workbook again with the article:
+it now holds their feedback.
 
 ## With a terminal
 

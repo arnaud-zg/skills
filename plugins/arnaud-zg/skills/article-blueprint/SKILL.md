@@ -24,7 +24,7 @@ that holds this file.
 1. **No link and no idea given?** Ask one thing: "Paste the link to your workbook's Claude Doc, or
    tell me the idea for a new article."
 2. **A link**: read the doc, run the [pre-flight](#1-pre-flight), then go to the first step of its
-   game plan that is not Done. Never ask for the link again.
+   game plan that is not finished. Never ask for the link again.
 3. **An idea**: run the pre-flight, then the interview.
 
 Then run the steps one by one. Do yours without waiting to be asked, and stop only when it is the
@@ -78,14 +78,14 @@ Start as soon as the last box is accepted, without waiting to be asked. Follow [
 
 1. Write the full draft in its own **Draft** tab: their accepted text word for word, yours
    highlighted. Say what to check in it.
-2. Make the visuals while they read it aloud and edit. They type `Read` when done.
-3. Handle their notes, remove the highlights once they agree, then [save it](save.md) as the
-   article.
+2. Make the visuals while they read it aloud. Sort their feedback into its section, update the
+   draft, and repeat until they say they are satisfied.
+3. Only then, [save it](save.md) as the article.
 
 ## 6. Lessons
 
 After publishing, ask one at a time: what slowed you down, which question unlocked the most, what
-would you skip next time? Add each change they asked for along the way in how this works.
+would you skip next time? Offer each Feedback rule on how Claude writes.
 
 Write it all to `LESSONS.md` in the articles folder, never to this skill: an update would erase it.
 If they maintain this skill, offer a pull request too. Without a terminal, hand over the lines.

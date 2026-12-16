@@ -8,11 +8,13 @@ can read it.
 
 1. Copy the template into a new Claude Doc in the same order, with their words from the interview.
    Leave no `<placeholder>` behind, and keep every instruction as short as it is.
-2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the seven `##` headings,
+2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the eight `##` headings,
    the five columns, "Quest N", "Example openers", "Your answer.", "Write here.", "Paste zone:
    Prompt X output (JSON)", "Paste here." and "Next:".
 3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
-   Pre-flight starts on Done: it passed before the workbook existed.
+   Pre-flight starts on Done: it passed before the workbook existed. "Save and publish" has its own
+   dropdown with only two: **Not ready**, where it starts, and **Ready**. The Feedback table starts
+   empty; its "About" dropdown holds **This article** and **How Claude writes**.
 4. Make the times add up to the time box, and the quest timers to the time of their step.
 5. **Check that each pass bar can be met**, against the quest's constraint and material. "12 words
    per bullet" and "one bullet is your core line, word for word" clash when that line has 17.
@@ -33,19 +35,21 @@ every `#` link of the template, which only stands for its heading.
 - **Under each box**: `**Next:**` and the next quest, by its number and title. The last quest links
   to Example openers, and Example openers gives the words to say for the exam.
 - **In the game plan**: the quests row links to Quest 1, the prompts and data rows to Prompt A.
-- **On the status line**: `**Next:**` and a link to the first thing not done.
+- **On the status line**: `**Next:**` and a link to the next thing to do, true after every change.
 
 A link to another tab, such as [Draft](draft.md), is a mention of that tab, by the connector's guide
 on tabs.
 
-The instructions follow the phase. Change all three at once. While they read aloud, the words to say
-go in the step's row, not under a box:
+The instructions follow the phase. Change all three at once. The words to say go under the last box,
+and from the read-aloud step on, in the step's row:
 
-| Phase      | Status line links to      | The step's row says                                            | Under the last box  |
-| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------- |
-| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook` |
-| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`          |
-| Read aloud | the Draft tab             | Read the Draft tab out loud. Edit or leave notes.              | `Read`              |
+| Phase      | Status line links to      | The step's row says                                            | Words to say             |
+| ---------- | ------------------------- | -------------------------------------------------------------- | ------------------------ |
+| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook`      |
+| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`               |
+| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`         |
+| Publish    | the Draft tab             | Save the final version, publish it, then give Claude its link. | `Save the final version` |
+| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers            |
 
 ## Write while they write
 
@@ -68,4 +72,8 @@ The person edits the doc while you work.
    again: their edit wins.
 3. Update the status line: the count, the minutes left and the Next link. Update the
    [scoreboard](scoreboard.md) with it.
-4. Say the next action, one only: what you do now, or what the person does, with its link.
+4. **"Save and publish" has no Done.** It goes to Ready
+   [when they say they are satisfied](draft.md#when-they-say-they-are-satisfied), and that is not
+   finished yet. When the post is live and saved, start its "Done when" cell with `Live: <link>`:
+   from then on it counts as a done step.
+5. Say the next action, one only: what you do now, or what the person does, with its link.

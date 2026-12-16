@@ -10,12 +10,17 @@ export const SECTIONS = [
   "4. Visuals",
   "5. Prompts to run",
   "6. Still to verify",
+  "7. Feedback",
 ];
 export const COLUMNS = ["Done?", "Step", "Time", "Exactly what to do", "Done when"];
 export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
+// "Save and publish" is ready or not. It counts as done once its "Done when" starts with "Live:".
+export const RELEASES = /** @type {const} */ (["Not ready", "Ready"]);
 export const REVIEWS = /** @type {const} */ (["To review", "OK", "Not OK"]);
 export const PASS_MARK = 8;
 
+const RELEASE = /save and publish/i;
+const LIVE = /^\W*Live:/;
 const QUEST = /^### (Quest \d+|Example openers)/;
 const MINUTES = /\((\d+) min\)\s*$/;
 const ANSWER = /^\*\*Your answer\.\*\*/;
@@ -31,7 +36,7 @@ const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
 const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 
 /**
- * @typedef {{ name: string, state: string }} Step
+ * @typedef {{ name: string, state: string, live?: boolean }} Step
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
  * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], layout: string[] }} Workbook
@@ -107,6 +112,12 @@ function exam(lines, label) {
 }
 
 /**
+ * Whether a step needs nothing more: Ready says the article may go out, not that it is out.
+ * @param {Step} step
+ */
+export const isDone = ({ state, live }) => state === "Done" || (state === "Ready" && live === true);
+
+/**
  * The scoreboard's numbers. A box counts for its own grade until its correction is OK, then for
  * that correction's estimate. `pending` is the average if every correction To review became OK.
  * @param {Pick<Workbook, "steps" | "quests">} workbook
@@ -128,7 +139,7 @@ export function score({ steps, quests }) {
     pending: waiting ? average(["OK", "To review"]) : undefined,
     passing: quests.filter(({ grade = 0, review }) => grade >= PASS_MARK || review === "OK").length,
     boxes: quests.length,
-    done: steps.filter((step) => step.state === "Done").length,
+    done: steps.filter(isDone).length,
     steps: steps.length,
   };
 }
@@ -175,12 +186,14 @@ export function parseWorkbook(text) {
 
     if (!line.startsWith("|")) table = false;
     else if (table) {
-      const [state, name, time] = cells(line);
+      const [state, name, time, , doneWhen = ""] = cells(line);
       if (!/^:?-+:?$/.test(state)) {
-        found.steps.push({ name, state });
+        const release = RELEASE.test(name);
+        found.steps.push(release ? { name, state, live: LIVE.test(doneWhen) } : { name, state });
         if (/writing quests/i.test(name)) stepMinutes = parseInt(time, 10) || 0;
-        if (!STATES.some((known) => known === state)) {
-          found.layout.push(`"${name}" is "${state}", not ${STATES.join(", ")}`);
+        const states = release ? RELEASES : STATES;
+        if (!states.some((known) => known === state)) {
+          found.layout.push(`"${name}" is "${state}", not ${states.join(", ")}`);
         }
       }
     } else if (cells(line).join("|") === COLUMNS.join("|")) table = columns = true;

@@ -35,7 +35,7 @@ box, with a link to the next one under it.
 
 Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one and proposes a
 correction. You pick OK or Not OK, and once all of them are OK, it writes the full draft in a second
-tab, **Draft**, for you to read aloud.
+tab, **Draft**. You read it aloud and say what you think, until you are satisfied.
 
 ## What you learned
 

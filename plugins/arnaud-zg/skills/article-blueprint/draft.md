@@ -36,7 +36,9 @@ Say it in one short message, with the link to the Draft tab:
   highlight.
 - **What to check**, as a short list: passages that contradict each other, numbers that are weak or
   uncertain, and the real word count against the planned one. **Never pad to reach the length.**
-- **What to do**: read it aloud, edit any line or leave a note in the Draft tab, then type `Read`.
+- **What to do**: read it aloud, then say all they think, in any order, as one long message if they
+  like. They can also edit the tab or leave notes. "I am satisfied" ends the loop, and means the
+  highlighted lines are theirs too.
 
 ## Make the visuals while they read
 
@@ -75,14 +77,43 @@ and your highlighted lines**: never an accepted sentence, nor a line they edited
   two are the same.
 - A line you change stays highlighted. Tell them which headings changed.
 
-## When they type `Read`
+## Take their feedback
 
-1. Read the whole Draft tab again and compare it with what you wrote. Their edits win.
-2. Report what changed, in a few lines.
-3. Handle each note: make the change it asks for, highlighted, or ask one question if it is vague.
-4. **Ask if the highlighted text is now theirs.** Remove the highlights only on a yes. A yes to some
-   lines removes those only.
-5. Placeholders left? List them: each one gets its image, or goes, by their choice.
+Each message after a reading is one round. Expect it long, spoken and in any order.
 
-With no highlight and no placeholder left, set the read-aloud step to Done, then go to
-[save it](save.md) as the article.
+1. Set the read-aloud step to **In review**. Read the whole Draft tab again: their edits win.
+2. Split the message into points, and add the notes they left in the tab. **Save every point as a
+   row of workbook section 7, Feedback**, newest last, before you change the draft. No such section
+   in an older workbook? Add it at the end, from the template.
+3. Fill the four columns: the date, the point **in their own words**, what it is about, and what you
+   did. "About" is a dropdown with two options:
+
+   | About                 | The point concerns    | What you do                                                                                      |
+   | --------------------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+   | **This article**      | specific content      | Update that part of the Draft tab, and note the change.                                          |
+   | **How Claude writes** | tone, length or style | Write it as a rule, apply it to every passage you wrote, and offer it for LESSONS.md at the end. |
+
+   "The second example drags, cut the setup" is about this article. "You explain everything twice"
+   is about how Claude writes. A message can hold both.
+
+4. **Unclear point?** Save it, ask one short question about it, and fill the rest of its row from
+   the answer.
+5. **An accepted sentence, or one they edited, changes only when a point is about it.** A rule never
+   touches it. Every passage you rewrite is highlighted, and stays so.
+6. Link the status line to the Draft tab. Report in a few lines: what changed, what their own edits
+   changed, and the image placeholders left. Then give the one next action: read it again, and say
+   "I am satisfied" once every line is theirs, the highlighted ones included.
+
+They only say they have read it? Ask: "Are you satisfied, or what would you change?" Praise or
+silence is not a yes.
+
+## When they say they are satisfied
+
+1. Feedback in the same message? Do one more round first.
+2. A placeholder left? It gets its image, or goes, by their choice. A point with no answer yet? Ask.
+3. Remove the highlights: they were told that satisfied covers those lines too.
+4. In one call, set the read-aloud step to **Done** and "Save and publish" to **Ready**, then update
+   the status line and the [scoreboard](scoreboard.md). **Never set Ready before they say it.** An
+   older workbook has no Ready? Give that one row the dropdown of the
+   [workbook](workbook.md#build-it).
+5. Go to [save it](save.md) as the article.

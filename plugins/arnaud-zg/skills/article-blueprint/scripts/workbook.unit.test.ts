@@ -4,8 +4,10 @@ import { describe, expect, test } from "vitest";
 
 import {
   COLUMNS,
+  isDone,
   parseWorkbook,
   PASS_MARK,
+  RELEASES,
   REVIEWS,
   score,
   SECTIONS,
@@ -26,7 +28,12 @@ describe("given the template every new workbook is built from", () => {
   test("when it is read, then the headings, columns and states are the ones the scripts know", () => {
     expect(layout).toEqual([]);
     expect(steps).toHaveLength(10);
-    expect(steps.map((step) => step.state)).toEqual(["Done", ...Array(9).fill("To do")]);
+    expect(steps.map((step) => step.state)).toEqual([
+      "Done",
+      ...Array(7).fill("To do"),
+      "Not ready",
+      "To do",
+    ]);
   });
 
   test("when it is read, then every box and paste zone is there and empty", () => {
@@ -44,7 +51,17 @@ describe("given the template every new workbook is built from", () => {
   });
 
   test("when workbook.md lists what to keep, then it names every state", () => {
-    for (const state of STATES) expect(page("workbook.md")).toContain(`**${state}**`);
+    for (const state of [...STATES, ...RELEASES])
+      expect(page("workbook.md")).toContain(`**${state}**`);
+  });
+
+  test("when the read-aloud feedback is saved, then its table and its two kinds are the ones draft.md fills", () => {
+    const feedback = TEMPLATE.split("## 7. Feedback")[1];
+    expect(feedback).toMatch(/\| Date +\| Your words +\| About +\| What Claude did +\|/);
+    for (const kind of ["This article", "How Claude writes"]) {
+      expect(page("draft.md")).toContain(`**${kind}**`);
+      expect(page("workbook.md")).toContain(`**${kind}**`);
+    }
   });
 
   test.each(SECTIONS)("when the heading %s is gone, then the layout says so", (section) => {
@@ -68,6 +85,35 @@ describe("given a game plan", () => {
   test("when a state is none of the three, then the layout names the step", () => {
     const { layout } = parseWorkbook(table(["Maybe", "1. Pre-flight", "", "", ""]));
     expect(layout).toContain('"1. Pre-flight" is "Maybe", not To do, In review, Done');
+  });
+});
+
+describe("given the save and publish step", () => {
+  const plan = (state: string, doneWhen = "The post is live.") =>
+    parseWorkbook(table([state, "9. Save and publish", "", "", doneWhen]));
+
+  test.each([
+    ["Not ready", "The post is live.", false],
+    ["Ready", "The post is live.", false],
+    ["Ready", "Live: [the post](https://example.com/post)", true],
+    ["Not ready", "Live: [the post](https://example.com/post)", false],
+    ["Done", "The post is live.", true],
+  ])("when it is %s and its last cell is %j, then done is %s", (state, doneWhen, done) => {
+    const { steps } = plan(state, doneWhen);
+    expect(isDone(steps[0])).toBe(done);
+    expect(score({ steps, quests: [] }).done).toBe(done ? 1 : 0);
+  });
+
+  test("when it holds a state of the other steps, then the layout names its own two", () => {
+    expect(plan("Ready").layout.join()).not.toContain("9. Save and publish");
+    expect(plan("To do").layout).toContain(
+      '"9. Save and publish" is "To do", not Not ready, Ready',
+    );
+  });
+
+  test("when another step is Ready, then the layout refuses it", () => {
+    const { layout } = parseWorkbook(table(["Ready", "8. Read aloud", "", "", ""]));
+    expect(layout).toContain('"8. Read aloud" is "Ready", not To do, In review, Done');
   });
 });
 

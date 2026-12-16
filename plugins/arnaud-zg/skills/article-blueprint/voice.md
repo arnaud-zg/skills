@@ -1,7 +1,8 @@
 # How simple each passage is
 
 **Simple first, then deeper, and the person's own phrasing before yours.** This page rules every
-sentence you write for the article: the corrections and the connecting text.
+sentence you write for the article: the corrections and the connecting text. A rule they gave in the
+Feedback table, under "How Claude writes", wins over it on tone, length and style.
 
 ## Write it so
 

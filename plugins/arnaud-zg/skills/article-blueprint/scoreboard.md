@@ -13,7 +13,7 @@ in a Claude Doc holds no heading, so its numbers stay small.
 | `__GRADE_TEXT__` | that grade and `/10`, or `–` before the exam                                                                                              |
 | `__TONE__`       | `status-critical` (red) under 8, `status-good` (green) from 8, `axis` before the exam                                                     |
 | `__NOTE__`       | `Not good enough yet: 2 of 11 boxes pass`, `All 11 boxes pass`, or `Not graded yet`                                                       |
-| `__DONE__`       | the steps that are Done                                                                                                                   |
+| `__DONE__`       | the steps that are Done, and "Save and publish" once its row says `Live:`. Ready alone does not count                                     |
 | `__STEPS__`      | the steps of the game plan                                                                                                                |
 | `__PERCENT__`    | done steps out of all steps, rounded                                                                                                      |
 

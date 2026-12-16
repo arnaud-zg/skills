@@ -43,6 +43,13 @@ You read an article aloud from top to bottom, with no grades or boxes in the way
 next to it, so you can check any line against what you wrote. The highlights show which lines still
 need your yes.
 
+## Feedback comes raw, and stays
+
+Reading aloud, you notice things in any order. Sorting them is Claude's work, not yours. Each point
+is kept in your words, so you can check that none was lost. A remark on one passage fixes that
+passage; a remark on the writing becomes a rule, so you do not repeat it in the next article. Only
+you can say the article is ready.
+
 ## Status is a picture
 
 Coming back to a long page, you want two answers: is it good enough, and how far along is it? Two

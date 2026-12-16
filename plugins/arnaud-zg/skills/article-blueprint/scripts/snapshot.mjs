@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { parseWorkbook, score, SECTIONS } from "./workbook.mjs";
+import { isDone, parseWorkbook, score, SECTIONS } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -153,7 +153,7 @@ if (values.as === "workbook") {
     const pending = now.pending === undefined ? "" : ` --pending ${now.pending}`;
     console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}${pending}`);
   }
-  const next = steps.find((step) => step.state !== "Done");
+  const next = steps.find((step) => !isDone(step));
   if (next) console.info(`Next step: ${next.name} (${next.state})`);
   else if (steps.length) console.info("Next step: none, all are done");
 }

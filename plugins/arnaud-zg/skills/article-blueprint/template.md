@@ -13,18 +13,18 @@ Follow the **Next** links. Claude does the rest.
 
 <the scoreboard: two big boxes, quest grade and article progress>
 
-| Done? | Step                   | Time    | Exactly what to do                                                                       | Done when                                                            |
-| ----- | ---------------------- | ------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Done  | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                       | Every check says ready.                                              |
-| To do | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                     | The commit is in the repo.                                           |
-| To do | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.             | Every prompt runs.                                                   |
-| To do | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it. | In review: every box has your text. Done: every box passes the exam. |
-| To do | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                      | Every zone has JSON.                                                 |
-| To do | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.        | Every box passes.                                                    |
-| To do | 7. Full draft          | <n> min | Nothing. Claude writes it in the Draft tab and highlights its own text.                  | The full draft is in its tab.                                        |
-| To do | 8. Read aloud          | <n> min | Read the Draft tab out loud. Edit it or leave notes, then say to Claude: `Read`.         | No highlight is left.                                                |
-| To do | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Then publish it on <platform>.                  | The post is live and saved in the repo.                              |
-| To do | 10. Lessons            | <n> min | Answer Claude's three questions.                                                         | Your answers are in LESSONS.md.                                      |
+| Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
+| --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Done      | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                                                     | Every check says ready.                                              |
+| To do     | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                                                   | The commit is in the repo.                                           |
+| To do     | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.                                           | Every prompt runs.                                                   |
+| To do     | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it.                               | In review: every box has your text. Done: every box passes the exam. |
+| To do     | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                                                    | Every zone has JSON.                                                 |
+| To do     | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.                                      | Every box passes.                                                    |
+| To do     | 7. Full draft          | <n> min | Nothing. Claude writes it in the Draft tab and highlights its own text.                                                | The full draft is in its tab.                                        |
+| To do     | 8. Read aloud          | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.                                           |
+| Not ready | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Publish it on <platform>, then give Claude the post's link.                   | The post is live and saved in the repo.                              |
+| To do     | 10. Lessons            | <n> min | Answer Claude's three questions.                                                                                       | Your answers are in LESSONS.md.                                      |
 
 ---
 
@@ -114,3 +114,13 @@ Output ONLY this JSON:
 ## 6. Still to verify
 
 - <a claim still labelled an estimate, an impression or a Claude suggestion>
+
+---
+
+## 7. Feedback
+
+Read the draft aloud, then say what you think. Claude sorts it here, in your words.
+
+| Date | Your words | About | What Claude did |
+| ---- | ---------- | ----- | --------------- |
+|      |            |       |                 |

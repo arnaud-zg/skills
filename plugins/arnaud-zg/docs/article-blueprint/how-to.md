@@ -46,7 +46,7 @@ Give the link to its workbook:
 /arnaud-zg:article-blueprint <link to the Claude Doc>
 ```
 
-Claude picks up at the first step that is not Done, and marks each step as it goes. In the doc,
+Claude picks up at the first step that is not finished, and marks each step as it goes. In the doc,
 click the **Next** link at the top to land on what is yours to do.
 
 ## Go through the exam
@@ -69,12 +69,18 @@ click the **Next** link at the top to land on what is yours to do.
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
    there word for word. Every paragraph and bullet Claude wrote is highlighted.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count.
-3. Read it out loud. Edit any line, or leave a note. Meanwhile, Claude replaces the image
-   placeholders with the visuals it can make, in one style and readable on a phone, and polishes the
-   headings and its own lines. It uses the `impeccable` skill if you have it.
-4. Say "Read". Claude reads the tab again, says what changed and handles your notes.
-5. Agree to the highlighted lines. Only then does Claude remove the highlights.
-6. Say "Save the final version": the Draft tab becomes `article.md`.
+3. Read it out loud. Meanwhile, Claude replaces the image placeholders with the visuals it can make,
+   in one style and readable on a phone, and polishes the headings and its own lines. It uses the
+   `impeccable` skill if you have it.
+4. Say everything you think, in one long message and in any order, dictation included. You can also
+   edit the tab or leave notes in it. The step goes to **In review**.
+5. Claude saves each point in the workbook's **Feedback** section, in your words. A point about this
+   article changes that part of the draft. A point about how Claude writes becomes a rule for all
+   its passages. A sentence you accepted changes only if you spoke about it.
+6. Read again, and repeat as many times as you need. The passages Claude wrote stay highlighted.
+7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
+   **Done**, and "Save and publish" turns **Ready**.
+8. Say "Save the final version": the Draft tab becomes `article.md`.
 
 ## Save an article started in chat
 
@@ -85,8 +91,8 @@ click the **Next** link at the top to land on what is yours to do.
 ## Carry lessons to the next article
 
 After publishing, say "article published, run the lessons". Claude asks three questions and adds
-your answers to `LESSONS.md`, with the changes you asked for along the way. In chat, paste the lines
-there yourself. The next pre-flight reads them.
+your answers to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud.
+In chat, paste the lines there yourself. The next pre-flight reads them.
 
 ## Example
 
