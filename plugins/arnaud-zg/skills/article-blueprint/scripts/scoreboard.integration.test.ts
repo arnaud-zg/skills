@@ -36,8 +36,8 @@ test("given an article's folder, then numbers.mjs prints its numbers, level, rul
   const { status, stdout } = run("numbers.mjs", folder);
   expect(status).toBe(0);
   const read = JSON.parse(stdout);
-  expect(Object.keys(read)).toEqual(["numbers", "level", "publish", "review", "warnings"]);
-  expect(read.numbers.humanChecked.percent).toBe(60);
+  expect(Object.keys(read)).toEqual(["numbers", "level", "publish", "talk", "review", "warnings"]);
+  expect(read.numbers.fromYou.percent).toBe(60);
   expect(run("numbers.mjs", folder).stdout).toBe(stdout);
 });
 
@@ -48,7 +48,7 @@ test("given an article's folder, then the widget shows the level and the five bo
   expect(stdout).toMatch(/^export default \(\) => \{/);
   expect(stdout).not.toMatch(/__[A-Z]/);
   for (const text of [
-    "🐣 Good enough ▰▰▱ 2/3 · next: Human-checked 70%",
+    "🐣 Good enough ▰▰▱ 2/3 · next: From you 70%",
     "9/10",
     "67%",
     "2 of 3 steps done",
@@ -58,11 +58,11 @@ test("given an article's folder, then the widget shows the level and the five bo
     "60%",
     "ready: 60%",
     "great: 70%",
-    "Your exact words: at least 11",
+    "Your exact words: at least 51",
     "Your answers, reworded by AI: 9",
-    "AI text you reviewed: 40",
+    "AI text you reviewed: 0",
     "AI text not reviewed yet: 40",
-    "Ready. Check or rewrite 10 AI words for great",
+    "Ready. Say 10 more words your way for great",
   ]) {
     expect(stdout).toContain(`>${text}</text>`);
   }

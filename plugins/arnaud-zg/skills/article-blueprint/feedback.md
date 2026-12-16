@@ -46,7 +46,7 @@ silence is not a yes.
 2. A placeholder left? Look again in the repo it names. Still none: it waits or goes, by their
    choice. A point with no answer yet? Ask.
 3. Set the read-aloud step to **Done**. "Save and publish" stays on **Not ready**.
-4. [Review and challenge](review.md): reading aloud, or "looks good", approves no passage. The
-   script says when the article is ready.
+4. [You talk, I write](review.md): reading aloud, or "looks good", approves no passage. The script
+   says when the article is ready.
 5. A picture came from an open pull request? [Compare it](visuals.md#a-picture-from-a-repo) first.
 6. Update the status line and the [scoreboard](scoreboard.md), then [sync](save.md).

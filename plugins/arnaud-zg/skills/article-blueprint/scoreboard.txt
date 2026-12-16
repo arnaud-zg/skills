@@ -9,7 +9,7 @@ export default () => {
   const teal = 'var(--cds-chart-categorical-2)', grey = 'var(--cds-chart-axis)', share = n => wide * n / __TOTAL__, right = xb + pad;
   const exact = share(__EXACT__), reworded = share(__REWORDED__), reviewed = share(__REVIEWED__);
   const readyX = xa + pad + wide * __READY_SHARE__ / 100, greatX2 = xa + pad + wide * __GREAT_SHARE__ / 100;
-  return <svg viewBox='0 0 760 840' role='img' aria-label='Quest grade __GRADE_TEXT__, article progress __PERCENT__%, __WORDS_TEXT__ words, __MINUTES__ min to read, __CHECKED__ human-checked. __LEVEL__' fontSize='14'>
+  return <svg viewBox='0 0 760 840' role='img' aria-label='Quest grade __GRADE_TEXT__, article progress __PERCENT__%, __WORDS_TEXT__ words, __MINUTES__ min to read, __FROM_YOU__ from you. __LEVEL__' fontSize='14'>
     <text data-claude-text-id='level' data-claude-anchor='level' x={xa} y='38' fontSize='22' fontWeight='700' fill={ink}>__LEVEL__</text>
     <g data-claude-anchor='quest-grade'>
       <rect x={xa} y={y0} width={bw} height={bh} rx='12' fill={tone} fillOpacity='0.16' stroke={tone} strokeWidth='2'/>
@@ -52,27 +52,27 @@ export default () => {
       <text data-claude-text-id='reading-time-great' x={xb + pad + greatX} y={barB - 12} textAnchor='middle' fontSize='13' fontWeight='600' fill={ink}>great: __GREAT_MINUTES__ min</text>
       <text data-claude-text-id='reading-time-note' x={xb + pad} y={yb + 198} fill={ink}>__MINUTES_NOTE__</text>
     </g>
-    <g data-claude-anchor='human-checked'>
+    <g data-claude-anchor='from-you'>
       <rect x={xa} y={yc} width='736' height='272' rx='12' fill={teal} fillOpacity='0.16' stroke={teal} strokeWidth='2'/>
-      <text data-claude-text-id='checked-name' x={xa + pad} y={yc + 38} fontSize='17' fontWeight='600' fill={ink}>Human-checked</text>
-      <text data-claude-text-id='checked-value' x={xa + pad} y={yc + 100} fontSize='64' fontWeight='700' fill={ink}>__CHECKED__</text>
-      <text data-claude-text-id='checked-words' x={xa + pad + 170} y={yc + 100} fontSize='17' fill={ink}>__CHECKED_WORDS__ words</text>
-      <text data-claude-text-id='unchecked-name' x={right} y={yc + 38} fontSize='17' fontWeight='600' fill={ink}>AI, not reviewed yet</text>
-      <text data-claude-text-id='unchecked-value' x={right} y={yc + 100} fontSize='40' fontWeight='700' fill={ink}>__UNCHECKED__</text>
-      <text data-claude-text-id='unchecked-words' x={right + 120} y={yc + 100} fontSize='17' fill={ink}>__UNREVIEWED_TEXT__ words</text>
+      <text data-claude-text-id='from-you-name' x={xa + pad} y={yc + 38} fontSize='17' fontWeight='600' fill={ink}>From you</text>
+      <text data-claude-text-id='from-you-value' x={xa + pad} y={yc + 100} fontSize='64' fontWeight='700' fill={ink}>__FROM_YOU__</text>
+      <text data-claude-text-id='from-you-words' x={xa + pad + 170} y={yc + 100} fontSize='17' fill={ink}>__FROM_YOU_WORDS__ words</text>
+      <text data-claude-text-id='ai-name' x={right} y={yc + 38} fontSize='17' fontWeight='600' fill={ink}>Written by AI</text>
+      <text data-claude-text-id='ai-value' x={right} y={yc + 100} fontSize='40' fontWeight='700' fill={ink}>__AI__</text>
+      <text data-claude-text-id='ai-words' x={right + 120} y={yc + 100} fontSize='17' fill={ink}>__AI_WORDS__ words</text>
       <rect x={xa + pad} y={barC} width={wide} height='20' fill={grey} fillOpacity='0.35'/>
       <rect x={xa + pad} y={barC} width={exact} height='20' fill={teal}/>
       <rect x={xa + pad + exact} y={barC} width={reworded} height='20' fill={teal} fillOpacity='0.65'/>
       <rect x={xa + pad + exact + reworded} y={barC} width={reviewed} height='20' fill={teal} fillOpacity='0.35'/>
       <path d={`M${readyX} ${barC - 6}v32M${greatX2} ${barC - 6}v32`} stroke={ink} strokeWidth='2.5'/>
-      <text data-claude-text-id='checked-ready' x={readyX + 4} y={barC - 12} textAnchor='end' fontSize='13' fontWeight='600' fill={ink}>ready: __READY_SHARE__%</text>
-      <text data-claude-text-id='checked-great' x={greatX2 - 4} y={barC - 12} fontSize='13' fontWeight='600' fill={ink}>great: __GREAT_SHARE__%</text>
+      <text data-claude-text-id='from-you-ready' x={readyX + 4} y={barC - 12} textAnchor='end' fontSize='13' fontWeight='600' fill={ink}>ready: __READY_SHARE__%</text>
+      <text data-claude-text-id='from-you-great' x={greatX2 - 4} y={barC - 12} fontSize='13' fontWeight='600' fill={ink}>great: __GREAT_SHARE__%</text>
       {[[0, 0, teal, 1], [1, 0, teal, 0.65], [0, 1, teal, 0.35], [1, 1, grey, 0.35]].map(([c, r, colour, opacity]) => <rect key={`${c}${r}`} x={c ? right : xa + pad} y={yc + 196 + r * 22} width='12' height='12' rx='2' fill={colour} fillOpacity={opacity}/>)}
       <text data-claude-text-id='legend-exact' x={xa + pad + 20} y={yc + 207} fill={ink}>Your exact words: at least __EXACT_TEXT__</text>
       <text data-claude-text-id='legend-reworded' x={right + 20} y={yc + 207} fill={ink}>Your answers, reworded by AI: __REWORDED_TEXT__</text>
       <text data-claude-text-id='legend-reviewed' x={xa + pad + 20} y={yc + 229} fill={ink}>AI text you reviewed: __REVIEWED_TEXT__</text>
       <text data-claude-text-id='legend-unreviewed' x={right + 20} y={yc + 229} fill={ink}>AI text not reviewed yet: __UNREVIEWED_TEXT__</text>
-      <text data-claude-text-id='checked-note' x={xa + pad} y={yc + 257} fontWeight='600' fill={ink}>__CHECKED_NOTE__</text>
+      <text data-claude-text-id='from-you-note' x={xa + pad} y={yc + 257} fontWeight='600' fill={ink}>__FROM_YOU_NOTE__</text>
     </g>
   </svg>;
 };

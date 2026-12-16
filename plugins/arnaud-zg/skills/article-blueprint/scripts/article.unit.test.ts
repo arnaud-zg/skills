@@ -5,12 +5,12 @@ import { describe, expect, test } from "vitest";
 import { articleNumbers } from "./article.mjs";
 import { codeOf } from "./authorship.mjs";
 import { CHECKS } from "./publish.mjs";
-import { sample } from "./sample.mjs";
+import { ACCEPTED, sample } from "./sample.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
-const read = (options?: Parameters<typeof sample>[0]) => {
+const read = (options?: Parameters<typeof sample>[0] & { draft?: string }) => {
   const { workbook, article } = sample(options);
-  return articleNumbers(workbook, article);
+  return articleNumbers(workbook, article + (options?.draft ?? ""));
 };
 
 describe("given a saved workbook and draft", () => {
@@ -20,17 +20,17 @@ describe("given a saved workbook and draft", () => {
     expect(numbers.progress).toEqual({ percent: 67, done: 2, steps: 3 });
     expect(numbers.words).toMatchObject({ value: 100, ok: 30, great: 60, most: 120 });
     expect(numbers.minutes).toMatchObject({ value: 1, ok: 1, great: 1, most: 1 });
-    expect(numbers.humanChecked).toMatchObject({ percent: 60, total: 100 });
+    expect(numbers.fromYou).toMatchObject({ percent: 60, total: 100 });
     expect(await read()).toEqual(await read());
   });
 
   test("when the words are split, then the four parts stay apart and add up to the Words box", async () => {
-    const { humanChecked, words } = (await read()).numbers;
-    const { exact, reworded, reviewed, unreviewed } = humanChecked;
+    const { fromYou, words } = (await read()).numbers;
+    const { exact, reworded, reviewed, unreviewed } = fromYou;
     expect({ exact, reworded, reviewed, unreviewed }).toEqual({
-      exact: 11,
+      exact: 51,
       reworded: 9,
-      reviewed: 40,
+      reviewed: 0,
       unreviewed: 40,
     });
     expect(exact + reworded + reviewed + unreviewed).toBe(words.value);
@@ -42,19 +42,19 @@ describe("given a saved workbook and draft", () => {
     [49, 69, "Good enough", 0, 1],
     [50, 70, "Great", 0, 0],
   ])(
-    "when %i of Claude's 80 words are OK, then it is %i%% checked and %s",
-    async (reviewed, percent, level, toReady, toGreat) => {
-      const { numbers, level: reached, publish } = await read({ reviewed });
-      expect(numbers.humanChecked).toMatchObject({ percent, toReady, toGreat });
+    "when they said %i of the 80 other words, then %i%% is from them and it is %s",
+    async (said, percent, level, toReady, toGreat) => {
+      const { numbers, level: reached, publish } = await read({ said });
+      expect(numbers.fromYou).toMatchObject({ percent, toReady, toGreat });
       expect(reached.name).toBe(level);
       expect(publish.ready).toBe(percent >= 60);
     },
   );
 
   test("when the person sets their own shares, then the levels follow", async () => {
-    const line = "- **Human-checked:** ready from 50%, great from 60%";
+    const line = "- **From you:** ready from 50%, great from 60%";
     const { numbers, level } = await read({ blueprint: line });
-    expect(numbers.humanChecked).toMatchObject({ ready: 50, great: 60 });
+    expect(numbers.fromYou).toMatchObject({ ready: 50, great: 60 });
     expect(level.name).toBe("Great");
   });
 
@@ -62,7 +62,7 @@ describe("given a saved workbook and draft", () => {
     const { workbook } = sample({ steps: ["To do", "To do", "Not ready"] });
     const { numbers, level } = await articleNumbers(workbook);
     expect(numbers.words.value).toBe(0);
-    expect(numbers.humanChecked.percent).toBe(0);
+    expect(numbers.fromYou.percent).toBe(0);
     expect(level.line).toBe("🥚 Draft ▰▱▱▱ 1/4 · next: Words");
   });
 });
@@ -75,33 +75,108 @@ describe("given an OK on a passage", () => {
 
   test("when its code is the one of its text, then it counts", async () => {
     const { review, numbers } = await read({ review: `OK · code ${sample().code}` });
-    expect(numbers.humanChecked.reviewed).toBe(40);
+    expect(numbers.fromYou.percent).toBe(60);
     expect(review.stamp).toEqual([]);
   });
 
-  test("when the passage was edited after it, then it no longer counts and is named", async () => {
-    const { numbers, review } = await read({ review: `OK · code ${codeOf("Another text.")}` });
-    expect(numbers.humanChecked).toMatchObject({ reviewed: 0, percent: 20 });
+  test("when the passage was edited after it, then it no longer counts and waits for a new yes", async () => {
+    const { numbers, review, talk } = await read({ review: `OK · code ${codeOf("Another.")}` });
+    expect(numbers.fromYou.percent).toBe(20);
     expect(review.changedAfterOk).toHaveLength(1);
-    expect(review.toReady[0]).toMatchObject({ state: "changed" });
+    expect(talk.toKeep).toHaveLength(1);
   });
 
-  test("when only the draft was edited, then the new words are not counted as checked", async () => {
+  test("when only the draft was edited, then the new words are not from the person", async () => {
     const { workbook, article } = sample();
     const edited = article.replace("kepta ", "rather ");
     const { numbers, warnings } = await articleNumbers(workbook, edited);
-    expect(numbers.humanChecked.reviewed).toBe(0);
+    expect(numbers.fromYou.percent).toBe(20);
     expect(warnings.join()).toContain("in the draft, but not in the workbook");
   });
 
-  test("when the passage is in their words, then it counts as theirs, not as reviewed AI text", async () => {
-    const { workbook, article, first } = sample();
-    const theirs = workbook.replace(
-      "**Review:** OK",
-      `**Review:** OK\n\n**Your words:** ${first.split(" ").slice(0, 10).join(" ")}`,
-    );
-    const { humanChecked } = (await articleNumbers(theirs, article)).numbers;
-    expect(humanChecked).toMatchObject({ exact: 21, reworded: 39, reviewed: 0, unreviewed: 40 });
+  test("when it is on AI text, then it shows as reviewed and does not count towards the 60%", async () => {
+    const { numbers, publish } = await read({ words: "" });
+    expect(numbers.fromYou).toMatchObject({ exact: 11, reworded: 9, reviewed: 40, percent: 20 });
+    expect(publish.missing.map(({ rule }) => rule)).toEqual(["At least 60% is from the person"]);
+  });
+
+  test("when the text is much longer than what they said, then the script says so", async () => {
+    const { warnings } = await read({ words: "**Your words:** kepta keptb, I think" });
+    expect(warnings.join()).toContain("longer than what they said");
+  });
+});
+
+/** Sections of one or more passages, each with a number of words, after a quest of 20. */
+function talks(sections: string[][]) {
+  const extra = sections.map(
+    (passages, at) => `\n### Part ${"ABCDEFGHIJ"[at]}\n\n${passages.join("\n\n")}\n`,
+  );
+  const { workbook } = sample({ extra: extra.join(""), said: 0 });
+  const draft = `${ACCEPTED}\n${extra.join("").replace(/^\*\*(Your words|Review|Checked).*$/gm, "")}`;
+  return articleNumbers(workbook, draft);
+}
+const story = (size: number, id: string) => ["I", ...Array(size - 1).fill(`story${id}`)].join(" ");
+
+describe("given Claude's passages with the person's stories", () => {
+  test("when they are grouped, then neighbours of a section are one topic, the most words first, and it stops at 60%", async () => {
+    const { talk } = await talks([
+      [story(10, "a")],
+      [story(20, "b"), story(20, "c")],
+      ["Plain words that link."],
+      [story(30, "d")],
+    ]);
+    expect(talk).toMatchObject({ target: 60, answered: 0, of: 2, reaches: true });
+    expect(talk.topics.map(({ section, words }) => [section, words])).toEqual([
+      ["Part B", 40],
+      ["Part D", 30],
+    ]);
+    expect(talk.topics[0].passages).toHaveLength(2);
+    expect(talk.topics.at(-1)?.share).toBeGreaterThanOrEqual(60);
+  });
+
+  test("when one section is long, then it is cut into several topics", async () => {
+    const long = ["a", "b", "c", "d"].map((id) => story(80, id));
+    const { talk } = await talks([long]);
+    expect(talk.topics.map(({ words }) => words)).toEqual([160, 160]);
+  });
+
+  test("when there are many small sections, then there are never more than 7 topics", async () => {
+    const { talk } = await talks([..."abcdefghij"].map((id) => [story(40, id)]));
+    expect(talk.topics).toHaveLength(7);
+    expect(talk.reaches).toBe(true);
+  });
+
+  test("when the stories are not enough, then the other passages are asked about too", async () => {
+    const { talk } = await talks([[story(5, "a")], [Array(60).fill("plain").join(" ")]]);
+    expect(talk.topics[0]).toMatchObject({ section: "Part B", words: 60 });
+  });
+
+  test("when they stopped halfway, then the next question follows the ones answered", async () => {
+    const said = story(40, "a");
+    const sections = [[story(40, "b")], [story(30, "c")], [story(30, "d")]];
+    const before = await talks([[said], ...sections]);
+    const { talk } = await talks([
+      [`${said}\n\n**Your words:** ${said}\n\n**Review:** OK`],
+      ...sections,
+    ]);
+    expect(before.talk).toMatchObject({ answered: 0, of: 3 });
+    expect(talk).toMatchObject({ answered: 1, of: 3 });
+    expect(talk.topics[0].section).toBe("Part B");
+  });
+
+  test("when an answer has no yes yet, then it does not count and is the one to show first", async () => {
+    const said = story(40, "a");
+    const { talk, numbers } = await talks([
+      [`${said}\n\n**Your words:** ${said}`],
+      [story(40, "b")],
+    ]);
+    expect(numbers.fromYou.exact + numbers.fromYou.reworded).toBe(20);
+    expect(talk).toMatchObject({ answered: 0, toKeep: [expect.stringContaining("I storya")] });
+    expect(talk.topics.map(({ section }) => section)).toEqual(["Part B"]);
+  });
+
+  test("when 60% is reached, then the topics aim for 70%", async () => {
+    expect((await read()).talk.target).toBe(70);
   });
 });
 
@@ -121,30 +196,40 @@ test("given headings, a caption, a list and a table from a prompt, then each one
   const { workbook, article } = sample({ extra });
   const draft = `${article}\n## A heading\n\n- one way\n- two ways\n\n![x](a.png)\n\n*A small caption*\n\n| Day | Wait |\n| --- | --- |\n| Mon | 9 |\n`;
   const { numbers, warnings, publish } = await articleNumbers(workbook, draft);
-  // 2 of the heading, 4 of the list and 3 of its caption are checked; the 4 of the table are not.
-  expect(numbers.humanChecked).toMatchObject({ reviewed: 49, unreviewed: 44, total: 113 });
+  // 2 of the heading, 4 of the list and 3 of its caption are reviewed; the 4 of the table are not.
+  expect(numbers.fromYou).toMatchObject({ reviewed: 9, unreviewed: 44, total: 113 });
   expect(warnings.join()).not.toContain("not in the workbook");
   expect(publish.missing.map(({ rule }) => rule)).toContain("No passage is Not OK");
 });
 
-test("given passages of each kind, then the review starts with numbers, then their stories, then bold claims", async () => {
-  const kinds = [
-    "Plain words that only link one part with another part.",
-    "Trains are always late when the weather turns cold outside.",
-    "My own nights on that bench taught me to wait.",
-    "It took 9 hours to get home from the last stop.",
-  ];
-  const { workbook, article } = sample({
-    reviewed: 50,
-    extra: `\n${kinds.map((one) => `${one}\n\n**Review:** To review\n`).join("\n")}`,
+describe("given Claude's passages that claim something", () => {
+  const claims = ["a", "b", "c", "d", "e", "f"].map((id) => `It took ${id.repeat(3)} 9 hours.`);
+  const check = async (marks: string[] = []) => {
+    const { review, publish } = await talks([
+      ["Trains are always late.", ...claims.map((one, at) => `${one}${marks[at] ?? ""}`)],
+      ["Plain words that link."],
+    ]);
+    return { ...review, blocked: publish.missing.some(({ rule }) => rule.includes("claims")) };
+  };
+
+  test("when there are many, then at most 5 are asked, numbers first, and plain text is only read once", async () => {
+    const { check: asked, readOnce, blocked } = await check();
+    expect(asked).toHaveLength(5);
+    expect(new Set(asked.map(({ why }) => why))).toEqual(new Set(["a claim with a number"]));
+    expect(readOnce).toContain("Plain words that link.");
+    expect(blocked).toBe(true);
   });
-  const { review } = await articleNumbers(workbook, `${article}\n${kinds.join("\n\n")}\n`);
-  const list = [...review.toReady, ...review.toGreat].map(({ why }) => why);
-  expect(list.slice(0, 3)).toEqual([
-    "a claim with a number",
-    "your own story or opinion",
-    "a reader could contradict it",
-  ]);
+
+  test("when 5 are settled, agreed, said their way or cut, then nothing more is asked", async () => {
+    const ok = "\n\n**Review:** OK";
+    const way =
+      "\n\n**Your words:** it took 9 hours\n\n**Review:** OK\n\n**Checked with you:** your way";
+    const cut = "\n\n**Checked with you:** cut";
+    expect((await check([ok, way])).check).toHaveLength(3);
+    const { check: asked, blocked } = await check([ok, ok, way, way + cut]);
+    expect(asked).toEqual([]);
+    expect(blocked).toBe(false);
+  });
 });
 
 describe("given a value that cannot be read", () => {
@@ -154,7 +239,7 @@ describe("given a value that cannot be read", () => {
     ["a step in no known state", { steps: ["Maybe", "Done", "Ready"] }, /7\. Full draft/],
     ["an unknown review of a passage", { review: "Fine" }, /the review under/],
     ["an unknown review of a box", { correction: "Fine" }, /the review of Quest 1/],
-    ["shares that make no sense", { blueprint: "- **Human-checked:** a lot" }, /Human-checked/],
+    ["shares that make no sense", { blueprint: "- **From you:** a lot" }, /From you/],
   ])("when there is %s, then it stops and names the line", async (_, options, line) => {
     await expect(read(options)).rejects.toThrow(line);
   });
@@ -175,13 +260,17 @@ describe("given the rules to publish", () => {
     const { publish } = await read();
     expect(publish.ready).toBe(true);
     expect(publish.missing).toEqual([]);
-    expect(publish.rules).toHaveLength(8);
+    expect(publish.rules).toHaveLength(9);
   });
 
   test.each([
     ["Every quest box is accepted at 8 or more", { correction: "To review · 9/10 if accepted" }],
     ["Every quest box is accepted at 8 or more", { correction: "OK · 7/10 if accepted" }],
-    ["At least 60% is human-checked", { reviewed: 39 }],
+    ["At least 60% is from the person", { said: 39 }],
+    [
+      "Claude's claims are reviewed",
+      { said: 60, extra: "\nA train is always late.\n", draft: "\nA train is always late.\n" },
+    ],
     ["Read aloud is done", { steps: ["Done", "In review", "Not ready"] }],
     ["No placeholder is left", { visuals: "- **Picture:** not made yet." }],
     ["Nothing is left to verify", { verify: [...checks, "- Was it really the last train?"] }],
@@ -204,7 +293,7 @@ describe("given the rules to publish", () => {
   test.each(["[Image to add: the loop]", "\\[Image: cover photo\\]", "[Credit: to find]"])(
     "when the draft holds %j, then a placeholder is left",
     async (placeholder) => {
-      const { workbook, article } = sample({ reviewed: 60 });
+      const { workbook, article } = sample({ said: 60 });
       const { publish } = await articleNumbers(workbook, `${article}\n${placeholder}\n`);
       expect(publish.missing.map(({ rule }) => rule)).toEqual(["No placeholder is left"]);
     },
@@ -217,11 +306,11 @@ describe("given the rules to publish", () => {
 
   test("when several are missing, then the shortest fix comes first", async () => {
     const { publish } = await read({
-      reviewed: 39,
+      said: 39,
       verify: [...checks, "- One?", "- Two?", "- Three?"],
     });
     expect(publish.missing.map(({ rule }) => rule)).toEqual([
-      "At least 60% is human-checked",
+      "At least 60% is from the person",
       "Nothing is left to verify",
     ]);
   });
@@ -229,11 +318,11 @@ describe("given the rules to publish", () => {
   test("when they decide to publish anyway, then the decision is kept and ready stays false", async () => {
     const steps = ["Done", "Done", "Ready"];
     const decided = [...checks, "- **Publish anyway:** Yes, 2030-01-15: the event is tonight"];
-    const { publish, warnings } = await read({ reviewed: 10, verify: decided, steps });
+    const { publish, warnings } = await read({ said: 10, verify: decided, steps });
     expect(publish.ready).toBe(false);
     expect(publish.decision).toContain("the event is tonight");
     expect(warnings.join()).not.toContain("says Ready");
-    const silent = await read({ reviewed: 10, steps });
+    const silent = await read({ said: 10, steps });
     expect(silent.warnings.join()).toContain("says Ready");
   });
 });
@@ -242,6 +331,8 @@ test("given the template, then it holds the lines the scripts read", () => {
   const template = page("template.md");
   for (const label of Object.values(CHECKS)) expect(template).toContain(`**${label}:** To check`);
   expect(template).toContain("**Publish anyway:** No");
-  expect(template).toContain("**Human-checked:** ready from 60%, great from 70%");
-  expect(page("draft.md")).toContain("**Review:** To review");
+  expect(template).toContain("**From you:** ready from 60%, great from 70%");
+  for (const line of ["**Your words:**", "**Review:** OK", "**Checked with you:** cut"]) {
+    expect(page("review.md")).toContain(line);
+  }
 });

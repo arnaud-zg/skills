@@ -75,8 +75,8 @@ describe("given each level's edge", () => {
     ["a grade under 8", { grade: 7.9 }, "Draft", "Quest grade"],
     ["no grade", { grade: undefined }, "Draft", "Quest grade"],
     ["1 word under OK", { words: 1499 }, "Draft", "Words"],
-    ["59% checked", { percent: 59 }, "Draft", "Human-checked"],
-    ["60% checked", { percent: 60 }, "Good enough", "Human-checked 70%"],
+    ["59% from them", { percent: 59 }, "Draft", "From you"],
+    ["60% from them", { percent: 60 }, "Good enough", "From you 70%"],
     ["1 word under the range", { words: 2999 }, "Good enough", "Planned length"],
     ["1 word over the range", { words: 4001 }, "Good enough", "Planned length"],
     ["a step left", { left: 1, nextStep: "10. Lessons" }, "Great", "All steps done"],
@@ -89,8 +89,8 @@ describe("given each level's edge", () => {
 
   test("when it is shown, then one line holds the level, the XP and the next quest", async () => {
     const reached = await standing(game({ ...BASE, percent: 40, toReady: 360 }));
-    expect(levelLine(reached)).toBe("🥚 Draft ▰▰▰▱ 3/4 · next: Human-checked");
-    expect(reached.next?.evidence).toBe("check or rewrite 360 AI words your way");
+    expect(levelLine(reached)).toBe("🥚 Draft ▰▰▰▱ 3/4 · next: From you");
+    expect(reached.next?.evidence).toBe("say 360 AI words your way");
     expect(levelLine(await standing(game(BASE)))).toBe("🏆 Published · top level");
   });
 });

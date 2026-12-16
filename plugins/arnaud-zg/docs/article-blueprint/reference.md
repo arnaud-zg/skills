@@ -79,22 +79,22 @@ chat, the numbers keep the date of the last sync.
 | Article progress | the share of steps that are done; "Save and publish" counts once the post is live     |
 | Words            | text, headings, captions and tables, without code, alt text and link addresses        |
 | Reading time     | those words at 238 a minute                                                           |
-| Human-checked    | the words you wrote or reviewed, out of all of them                                   |
+| From you         | the words you wrote or said, out of all of them                                       |
 
-**Human-checked** always shows its parts: your exact words, your answers reworded by AI, AI text you
-reviewed, and AI text not reviewed yet. The exact words are a lower bound: what you said by voice or
-in chat is in no box.
+**From you** is your exact words and your answers reworded by AI. The bar also shows the AI text you
+reviewed, which does not count, and the rest. The exact words are a lower bound: what you said by
+voice or in chat is in no box.
 
-| Level          | Asks, on top of the level before                                                 |
-| -------------- | -------------------------------------------------------------------------------- |
-| 🥚 Draft       | nothing                                                                          |
-| 🐣 Good enough | grade at least 8, words and reading time at least OK, human-checked at least 60% |
-| 🦅 Great       | words and reading time inside the planned range, human-checked at least 70%      |
-| 🏆 Published   | all steps done                                                                   |
+| Level          | Asks, on top of the level before                                            |
+| -------------- | --------------------------------------------------------------------------- |
+| 🥚 Draft       | nothing                                                                     |
+| 🐣 Good enough | grade at least 8, words and reading time at least OK, from you at least 60% |
+| 🦅 Great       | words and reading time inside the planned range, from you at least 70%      |
+| 🏆 Published   | all steps done                                                              |
 
 The rule is the one of [`maturity-score`](https://www.npmjs.com/package/maturity-score). These
 levels are editorial defaults, not a standard. Change them in the workbook's blueprint, on the
-**Length** line, `3,000-4,000 words (OK from 2,000)`, and the **Human-checked** line,
+**Length** line, `3,000-4,000 words (OK from 2,000)`, and the **From you** line,
 `ready from 60%, great from 70%`.
 
 ## Ready to publish
@@ -102,7 +102,8 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 | Rule                                                  | Checked by     |
 | ----------------------------------------------------- | -------------- |
 | every quest box is accepted at 8 or more              | a script       |
-| at least 60% is human-checked                         | a script       |
+| at least 60% is from you                              | a script       |
+| the claims Claude wrote are reviewed, 5 at most       | a script       |
 | no passage is Not OK                                  | a script       |
 | the read-aloud step is done                           | a script       |
 | no placeholder is left: cover, pictures, credits      | a script       |
@@ -115,15 +116,15 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.2.0, it
 plays the levels; otherwise a built-in rule does, and tests hold the two to the same answers.
 
-| Command                                                                      | Does                                                                            | Exit codes                                              |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                             | 0 ready, 1 something missing, 2 no such folder          |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the level and the next step         | 0 done, 1 a paste zone is not JSON, 2 no export to read |
-| `numbers.mjs <folder>`                                                       | prints the numbers, the level, the rules to publish and what to review, as JSON | 0 printed, 2 a line is missing                          |
-| `scoreboard.mjs <folder>`                                                    | prints the scoreboard's code                                                    | 0 printed, 2 a line is missing                          |
-| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>` | prints the main picture's watermark and signature, to build into its SVG        | 0 printed, 2 a wrong value                              |
-| `watermark.mjs <source.png> <signed.png> --login <login>`                    | for a finished picture with no source: adds both to a copy                      | 0 signed, 2 nothing written                             |
-| `contrast.mjs text:<#colour>:<#background> ...`                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`              | 0 all hold, 1 one is too weak, 2 a wrong value          |
+| Command                                                                      | Does                                                                             | Exit codes                                              |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                              | 0 ready, 1 something missing, 2 no such folder          |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the level and the next step          | 0 done, 1 a paste zone is not JSON, 2 no export to read |
+| `numbers.mjs <folder>`                                                       | prints the numbers, the level, the rules to publish and what to ask you, as JSON | 0 printed, 2 a line is missing                          |
+| `scoreboard.mjs <folder>`                                                    | prints the scoreboard's code                                                     | 0 printed, 2 a line is missing                          |
+| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>` | prints the main picture's watermark and signature, to build into its SVG         | 0 printed, 2 a wrong value                              |
+| `watermark.mjs <source.png> <signed.png> --login <login>`                    | for a finished picture with no source: adds both to a copy                       | 0 signed, 2 nothing written                             |
+| `contrast.mjs text:<#colour>:<#background> ...`                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`               | 0 all hold, 1 one is too weak, 2 a wrong value          |
 
 To sign a finished picture, `watermark.mjs` also needs an installed Chrome, Chromium or Edge, and a
 PNG of 8 bits a channel.
@@ -138,7 +139,7 @@ with 2 when only the other tab was exported.
 | `(Claude suggestion)`  | an idea that did not come from you                                        |
 | `Your grade: 5/10`     | the exam's grade of your own text, with the reason                        |
 | `Corrected by Claude:` | a highlighted proposal, final only once you pick OK                       |
-| highlight, in Draft    | a passage Claude wrote, until you pick OK for it                          |
+| highlight, in Draft    | a passage Claude wrote, until you approve it                              |
 | `OK · code 3f9a1c2b`   | your OK, tied to the text you read: another text needs a new one          |
 | `Live: <link>`         | the post is published, in the "Save and publish" row                      |
 | `[Claude]`             | the same, where a highlight is not possible                               |

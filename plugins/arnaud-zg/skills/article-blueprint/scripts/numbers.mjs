@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Prints every number of an article as JSON: quest grade, progress, words, reading time, the share
-// the person wrote or checked, then its level, whether it is ready to publish, and what to review.
+// that comes from the person, then its level, whether it is ready to publish, what to ask the person
+// about (talk), and what to review.
 //
 // Usage: node numbers.mjs <article folder>
 //

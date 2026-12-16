@@ -80,7 +80,8 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 ## Read the draft aloud
 
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
-   there word for word. The passages Claude wrote are highlighted until you pick OK for them.
+   there word for word. The passages Claude wrote are highlighted until you say them your way or
+   approve them.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
    scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
 3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
@@ -100,19 +101,19 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 
 ## Get it ready to publish
 
-1. Claude shows the passages you have not reviewed, the ones that matter most first, and asks one
-   question about each: "When was that not true?"
-2. Agree? Pick **OK** under that passage, in section 7. Would you say it another way? Say it: Claude
-   puts your words in and fixes only the English. Don't believe it? Claude cuts it. Only you pick
-   OK, and a change after an OK asks for a new one.
-3. Stop when the scoreboard shows 60%, or go on to 70%.
+1. **You talk, Claude writes.** Claude asks a few open questions about your experience, at most 7,
+   one at a time: "1 of 5, 33% from you. What happened on staging?" Two or three spoken sentences
+   are enough. Claude fixes the English, shows the result and asks "Keep it?"
+2. Stop when you like, and come back to the next question. At 60%, this part is done.
+3. **Check what Claude claimed**: at most 5 passages, one question each. Agree and pick OK, say it
+   your way, or cut it.
 4. Once every [rule to publish](reference.md#ready-to-publish) holds, "Save and publish" turns
    **Ready**. Until then, Claude gives you the shortest fix first. Want to publish anyway? Say why,
    and Claude writes your decision in section 6.
 5. Say "Save the final version": the Draft tab becomes `article.md`.
 
 **A workbook from an earlier version?** Say "Continue this workbook" in Claude Code. Claude adds the
-To review, OK, Not OK dropdowns under its passages, and the few missing lines. Nothing else moves.
+few missing lines and asks the first question. You never go through the dropdowns.
 
 ## Sign the main picture
 

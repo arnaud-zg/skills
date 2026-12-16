@@ -17,11 +17,7 @@ section 7, **Linking text**: the whole article in order, by the blueprint's sect
 
 Most of that wait was the same setup, run again for each test.
 
-**Review:** To review
-
 [Prompt A: table]
-
-**Review:** To review
 
 [Visual: the feedback loop]
 ```
@@ -33,13 +29,11 @@ Most of that wait was the same setup, run again for each test.
 - **A line in brackets stands for what another section holds**: an accepted passage, the numbers of
   a paste zone with how to show them, or a picture with its caption. Never copy it here, so that
   each text has one home.
-- **Each paragraph, list and table you write has its own `**Review:**` line under it**, a dropdown
-  like the quest boxes: To review, OK, Not OK. It starts on To review, and
-  [only they set OK](review.md#what-counts-as-reviewed). Headings and captions follow their passage.
+- **Leave the review for later**: its [lines](review.md#the-record-in-the-doc) come with their
+  answers.
 - Put what they must check in section 6, Still to verify.
 
-An older workbook has no such section, or no Review lines?
-[Upgrade it](review.md#upgrade-an-older-workbook).
+An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-workbook).
 
 ## Where facts come from
 
@@ -78,7 +72,8 @@ in the Draft tab alone.
 After the first draft, set its step to Done and link the status line to the Draft tab. Then say it
 in one short message, with that link:
 
-- **What is Claude's**: the highlighted text, until they pick OK under it in the Linking text.
+- **What is Claude's**: the highlighted text, until
+  [they say it their way or approve it](review.md).
 - **What to check**, as a short list: passages that contradict each other, numbers that are weak or
   uncertain, and the word count with its verdict. **Never pad to reach a level.**
 - **What to do**: read it aloud, then tell you all they think, in any order, as one long message if

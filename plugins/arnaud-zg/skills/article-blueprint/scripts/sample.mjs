@@ -1,4 +1,4 @@
-// An invented article for the tests, about night trains: 100 words, of which the person checks as
+// An invented article for the tests, about night trains: 100 words, of which the person says as
 // many as a test asks for.
 import { codeOf } from "./authorship.mjs";
 
@@ -11,8 +11,8 @@ export const TYPED = "I missed the last train and slept on a cold bench";
 export const ACCEPTED = `${TYPED}, because nobody had told me that the timetable changed.`;
 
 /**
- * `reviewed` is how many of Claude's 80 words the person picked OK for.
- * @typedef {{ reviewed?: number, review?: string, steps?: string[], grade?: string, correction?: string, length?: string, verify?: string[], blueprint?: string, visuals?: string, extra?: string }} Options
+ * `said` is how many of the 80 words outside the quest are an answer the person kept.
+ * @typedef {{ said?: number, words?: string, review?: string, steps?: string[], grade?: string, correction?: string, length?: string, verify?: string[], blueprint?: string, visuals?: string, extra?: string }} Options
  */
 
 const CHECKED = [
@@ -23,7 +23,8 @@ const NAMES = ["7. Full draft", "8. Read aloud", "9. Save and publish"];
 
 /** @param {Options} [options] */
 export function sample({
-  reviewed = 40,
+  said = 40,
+  words,
   review = "OK",
   steps = ["Done", "Done", "Not ready"],
   grade = "**Your grade: 5/10 (pass is 8/10).** Too long.",
@@ -34,8 +35,8 @@ export function sample({
   visuals = "- **The loop:** a ring",
   extra = "",
 } = {}) {
-  const first = `${pad(reviewed, "kept").join(" ")}.`;
-  const second = `${pad(80 - reviewed, "open").join(" ")}.`;
+  const first = `${pad(said, "kept").join(" ")}.`;
+  const second = `${pad(80 - said, "open").join(" ")}.`;
   const workbook = `# Trains
 
 ## 0. Game plan
@@ -82,6 +83,8 @@ ${verify.join("\n")}
 [Quest 1]
 
 ${first}
+
+${words ?? `**Your words:** ${first}`}
 
 **Review:** ${review}
 

@@ -13,16 +13,16 @@ import { shown } from "./length.mjs";
 import { PASS_MARK } from "./workbook.mjs";
 
 /** @param {import("./article.mjs").ArticleNumbers} article */
-function board({ numbers: { grade, progress, words, minutes, humanChecked: checked }, level }) {
+function board({ numbers: { grade, progress, words, minutes, fromYou: from }, level }) {
   const { value: own, pending, passing, boxes } = grade;
   const note =
     passing === boxes
       ? `All ${boxes} boxes pass`
       : `Not good enough yet: ${passing} of ${boxes} boxes pass`;
-  const { ready, great, toReady, toGreat, percent, total } = checked;
+  const { ready, great, toReady, toGreat, percent, total } = from;
   /** @param {string} name @param {number} left @param {string} next */
   const climb = (name, left, next) =>
-    `${name}. Check or rewrite ${shown(left)} AI ${left === 1 ? "word" : "words"} ${next}`;
+    `${name}. Say ${shown(left)} more ${left === 1 ? "word" : "words"} your way ${next}`;
   /** @type {Record<string, string | number>} */
   const values = {
     LEVEL: level.line,
@@ -46,20 +46,21 @@ function board({ numbers: { grade, progress, words, minutes, humanChecked: check
     GREAT: words.great,
     GREAT_TEXT: shown(words.great),
     GREAT_MINUTES: minutes.great,
-    CHECKED: total ? `${percent}%` : "–",
-    CHECKED_WORDS: shown(total - checked.unreviewed),
-    UNCHECKED: total ? `${100 - percent}%` : "–",
+    FROM_YOU: total ? `${percent}%` : "–",
+    FROM_YOU_WORDS: shown(from.exact + from.reworded),
+    AI_WORDS: shown(from.reviewed + from.unreviewed),
+    AI: total ? `${100 - percent}%` : "–",
     TOTAL: total || 1,
-    EXACT: checked.exact,
-    EXACT_TEXT: shown(checked.exact),
-    REWORDED: checked.reworded,
-    REWORDED_TEXT: shown(checked.reworded),
-    REVIEWED: checked.reviewed,
-    REVIEWED_TEXT: shown(checked.reviewed),
-    UNREVIEWED_TEXT: shown(checked.unreviewed),
+    EXACT: from.exact,
+    EXACT_TEXT: shown(from.exact),
+    REWORDED: from.reworded,
+    REWORDED_TEXT: shown(from.reworded),
+    REVIEWED: from.reviewed,
+    REVIEWED_TEXT: shown(from.reviewed),
+    UNREVIEWED_TEXT: shown(from.unreviewed),
     READY_SHARE: ready,
     GREAT_SHARE: great,
-    CHECKED_NOTE: !total
+    FROM_YOU_NOTE: !total
       ? "No draft yet"
       : percent < ready
         ? climb("Not ready", toReady, "to be ready")

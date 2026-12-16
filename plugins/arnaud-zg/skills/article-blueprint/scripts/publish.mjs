@@ -25,9 +25,19 @@ const CLOSED = /^[-*+]\s+(?:\[x\]|\**Checked:|~~|Nothing\b)|^Nothing\b/i;
 const many = (count, one) => `${count} ${one}${count === 1 ? "" : "s"}`;
 
 /**
- * @param {{ workbook: import("./workbook.mjs").Workbook, text: string, article?: string, percent: number, ready: number, toReady: number, refused: string[] }} input
+ * @param {{ workbook: import("./workbook.mjs").Workbook, text: string, article?: string, percent: number, ready: number, toReady: number, topics: number, check: string[], refused: string[] }} input
  */
-export function publishRules({ workbook, text, article, percent, ready, toReady, refused }) {
+export function publishRules({
+  workbook,
+  text,
+  article,
+  percent,
+  ready,
+  toReady,
+  topics,
+  check,
+  refused,
+}) {
   const weak = workbook.quests.filter(
     (quest) => (quest.review ?? "OK") !== "OK" || countsFor(quest) < PASS_MARK,
   );
@@ -72,10 +82,18 @@ export function publishRules({ workbook, text, article, percent, ready, toReady,
       weak.length ? `finish ${weak.map(({ name }) => name).join(", ")}` : "add the quest boxes",
     ),
     script(
-      `At least ${ready}% is human-checked`,
+      `At least ${ready}% is from the person`,
       article !== undefined && percent >= ready,
-      1 + toReady / 60,
-      article === undefined ? "write the draft" : `check ${shown(toReady)} more AI words`,
+      1 + topics * 3,
+      article === undefined
+        ? "write the draft"
+        : `answer ${many(topics, "question")}, to say ${shown(toReady)} more words your way`,
+    ),
+    script(
+      "Claude's claims are reviewed",
+      article !== undefined && !check.length,
+      1 + check.length,
+      article === undefined ? "write the draft" : `go through ${many(check.length, "claim")}`,
     ),
     script(
       "No passage is Not OK",

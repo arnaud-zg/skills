@@ -1,7 +1,7 @@
 # The scoreboard
 
 **One level and five big coloured boxes at the top of the workbook: quest grade, article progress,
-words, reading time and human-checked.** They say where things stand before a word is read. It is a
+words, reading time and from you.** They say where things stand before a word is read. It is a
 drawing (a widget) because a table cell in a Claude Doc holds no heading, so its numbers stay small.
 
 ## Where the numbers come from
@@ -19,35 +19,35 @@ script only reads and averages them. The pending grade is your own estimate of y
 | Article progress | the steps that are Done, and "Save and publish" once its row says `Live:`                                                                        |
 | Words            | what is read: text, headings, captions and tables, without code, alt text, placeholders and link addresses                                       |
 | Reading time     | those words at 238 a minute                                                                                                                      |
-| Human-checked    | the words the person wrote or [reviewed](review.md#what-counts-as-reviewed), over all the words, rounded down                                    |
+| From you         | the words the person wrote or said, over all the words, rounded down                                                                             |
 
-## Human-checked
+## From you
 
 The bar always shows its four parts. **Never merge them, and never call reworded text their exact
 words**:
 
-1. **Their exact words**: accepted quest text, in runs of 3 or more words they typed. It is a lower
-   bound, because what they said by voice or in chat is not in the boxes.
+1. **Their exact words**: accepted text, in runs of 3 or more words they typed. It is a lower bound,
+   because what they said by voice is not always in the doc.
 2. **Their answers, reworded by AI**, and accepted.
-3. **AI text they reviewed**: their OK is on that passage.
+3. **AI text they reviewed.** It does not count as from them.
 4. **AI text not reviewed yet.**
 
 ## Levels
 
 They follow the npm package `maturity-score`: a level is reached when its quests and those of the
 levels below are met. The line at the top shows the next one, such as
-`🥚 Draft ▰▰▰▱ 3/4 · next: Human-checked`.
+`🥚 Draft ▰▰▰▱ 3/4 · next: From you`.
 
-| Level          | Asks                                                                                   |
-| -------------- | -------------------------------------------------------------------------------------- |
-| 🥚 Draft       | nothing                                                                                |
-| 🐣 Good enough | quest grade at least 8, words and reading time at least OK, human-checked at least 60% |
-| 🦅 Great       | words and reading time inside the planned range, human-checked at least 70%            |
-| 🏆 Published   | all steps done                                                                         |
+| Level          | Asks                                                                              |
+| -------------- | --------------------------------------------------------------------------------- |
+| 🥚 Draft       | nothing                                                                           |
+| 🐣 Good enough | quest grade at least 8, words and reading time at least OK, from you at least 60% |
+| 🦅 Great       | words and reading time inside the planned range, from you at least 70%            |
+| 🏆 Published   | all steps done                                                                    |
 
 **These are editorial defaults, not a standard.** The person changes them on two lines of the
 blueprint: `**Length:** 3,000-4,000 words (OK from 2,000)` (OK is half of the low end otherwise) and
-`**Human-checked:** ready from 60%, great from 70%`. They are **never a reason to pad the article**.
+`**From you:** ready from 60%, great from 70%`. They are **never a reason to pad the article**.
 
 ## Fill it in
 

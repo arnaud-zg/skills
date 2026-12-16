@@ -61,12 +61,12 @@ is kept in your words, so you can check that none was lost. A remark on one pass
 passage; a remark on the writing becomes a rule, so you do not repeat it in the next article. Only
 you can say the article is ready.
 
-## An OK is worth something only passage by passage
+## You talk, because approving is too easy
 
-After one reading, "looks good" is easy to say about lines you would never write. So at least 60% of
-the words must be yours or carry your OK, and Claude asks a question that tests each passage instead
-of asking if it is fine. The share says who checked the text, not how good it is. You can still
-publish below it: the workbook only keeps your reason.
+"Looks good" is easy to say about lines you would never write, and a long list of passages to
+approve is worse. So Claude asks what happened to you and writes down your answer, without showing
+its own text first. At least 60% of the words must come from you that way. The share says who the
+article comes from, not how good it is, and you can still publish below it.
 
 ## Status is a picture
 

@@ -26,8 +26,8 @@ can read it.
    under the "Numbers counted" line. No terminal? Leave that line as it is, with no scoreboard.
 
 9. Write the length as `3,000-4,000 words (OK from 1,500)`: great is the range they agreed to, and
-   OK is half of its low end. Say once that these, and the Human-checked line, are editorial
-   defaults, theirs to change there.
+   OK is half of its low end. Say once that these, and the From you line, are editorial defaults,
+   theirs to change there.
 
 An older workbook keeps its own layout. Do not rebuild it: only
 [add what is missing](review.md#upgrade-an-older-workbook).
@@ -70,7 +70,7 @@ and from the read-aloud step on, in the step's row:
 | Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Grade my workbook`      |
 | Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Reviewed`               |
 | Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `I am satisfied`         |
-| Challenge  | the passage in question   | Answer Claude's questions, then pick OK or Not OK.             | their answers            |
+| You talk   | the Linking text          | Answer Claude's questions in the conversation.                 | their answers            |
 | Publish    | the Draft tab             | Save the final version, publish it, then give Claude its link. | `Save the final version` |
 | Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers            |
 

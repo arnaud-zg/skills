@@ -81,7 +81,7 @@ Start as soon as the last box is accepted, without waiting to be asked:
 1. [Write the linking text](draft.md) in the workbook, then generate the **Draft** tab.
 2. [Make the visuals](visuals.md) while they read it aloud.
 3. [Take their feedback](feedback.md), and repeat until they say they are satisfied.
-4. [Review and challenge](review.md) until it is ready to publish.
+4. [You talk, I write](review.md), until it is ready to publish.
 
 ## 6. Lessons
 

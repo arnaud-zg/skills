@@ -38,7 +38,7 @@ export function game(facts) {
       ? `cut ${shown(words - most)} words`
       : `${shown(length.great - words)} words under ${range}: add only what helps the reader`;
   /** @param {number} left */
-  const check = (left) => `check or rewrite ${shown(left)} AI words your way`;
+  const say = (left) => `say ${shown(left)} AI words your way`;
   /** @type {[Level, ...Level[]]} */
   const levels = [
     { name: "Draft", icon: "🥚" },
@@ -63,10 +63,10 @@ export function game(facts) {
           `${time} min`,
           `${minutes(length.ok) - time} more min to read`,
         ),
-        "Human-checked": quest(
+        "From you": quest(
           percent >= share.ready,
-          `${percent}% checked`,
-          words ? check(facts.toReady) : "write the draft",
+          `${percent}% from you`,
+          words ? say(facts.toReady) : "write the draft",
         ),
       },
     },
@@ -86,10 +86,10 @@ export function game(facts) {
             ? `${minutes(length.great) - time} min under the plan`
             : `${time - minutes(most)} min over the plan`,
         ),
-        [`Human-checked ${share.great}%`]: quest(
+        [`From you ${share.great}%`]: quest(
           percent >= share.great,
-          `${percent}% checked`,
-          words ? check(facts.toGreat) : "write the draft",
+          `${percent}% from you`,
+          words ? say(facts.toGreat) : "write the draft",
         ),
       },
     },
@@ -170,7 +170,7 @@ export async function play(facts, folder) {
   }
 }
 
-/** Such as `🥚 Draft ▰▰▰▱ 3/4 · next: Human-checked`. @param {Standing} standing */
+/** Such as `🥚 Draft ▰▰▰▱ 3/4 · next: From you`. @param {Standing} standing */
 export const levelLine = ({ name, icon, xp, of, next }) =>
   of
     ? `${icon} ${name} ${"▰".repeat(xp)}${"▱".repeat(of - xp)} ${xp}/${of} · next: ${next?.quest}`

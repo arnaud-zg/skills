@@ -17,8 +17,7 @@ Follow the **Next** links. Claude does the rest.
 
 **Numbers counted:** not yet. A script counts them at each sync in Claude Code.
 
-<the scoreboard: the level, then quest grade, article progress, words, reading time and
-human-checked>
+<the scoreboard: the level, then quest grade, article progress, words, reading time and from you>
 
 | Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
 | --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -41,7 +40,7 @@ human-checked>
 - **Platform:** <platform, and what it allows>
 - **Audience:** <who it is for, and who it is not for>
 - **Length:** <low>-<high> words (OK from <half of low>)
-- **Human-checked:** ready from 60%, great from 70%
+- **From you:** ready from 60%, great from 70%
 - **Pictures signed:** <GitHub login, on the main picture>
 - **Voice:** <tone, I or we>
 - **Core line (yours):** <the one sentence they would say to a friend>
@@ -133,8 +132,7 @@ Output ONLY this JSON:
 
 ## 7. Linking text
 
-The whole article in order. Claude writes it here, and the Draft tab is generated from it. Under
-each passage, pick OK only if you would say it yourself.
+The whole article in order. Claude writes it here, and the Draft tab is generated from it.
 
 Nothing yet.
 

@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { authorship, reviewList, wordsTo } from "./authorship.mjs";
+import { authorship, talk, toReview, wordsTo } from "./authorship.mjs";
 import { countWords, minutes, verdict } from "./length.mjs";
 import { levelLine, play } from "./levels.mjs";
 import { publishRules } from "./publish.mjs";
@@ -18,7 +18,7 @@ import {
   unescape,
 } from "./workbook.mjs";
 
-/** Editorial defaults, which the person changes on the blueprint's Human-checked line. */
+/** Editorial defaults, which the person changes on the blueprint's "From you" line. */
 export const SHARE = { ready: 60, great: 70 };
 
 /** The message names the missing line. */
@@ -26,13 +26,15 @@ export class Unreadable extends Error {}
 
 /** @param {string} text */
 function share(text) {
-  const line = text.split(/\r?\n/).find((one) => /^[-*] \*\*Human-checked:\*\*/.test(one));
+  const line = text
+    .split(/\r?\n/)
+    .find((one) => /^[-*] \*\*(?:From you|Human-checked):\*\*/.test(one));
   if (line === undefined) return SHARE;
   const found = /ready from (\d+)\s*%.*great from (\d+)\s*%/i.exec(unescape(line));
   const [ready, great] = [Number(found?.[1]), Number(found?.[2])];
   if (!(ready > 0 && ready <= great && great <= 100)) {
     throw new Unreadable(
-      'the blueprint\'s line "**Human-checked:** ready from 60%, great from 70%" cannot be read',
+      'the blueprint\'s line "**From you:** ready from 60%, great from 70%" cannot be read',
     );
   }
   return { ready, great };
@@ -73,7 +75,7 @@ export async function articleNumbers(text, article, folder = ".") {
     throw new Unreadable("no article.md, but the full draft is done: save the Draft tab first");
   }
   const levels = share(text);
-  const { counted, passages, refused, unknown, problems } = authorship(
+  const { counted, passages, settled, refused, unknown, stretched, problems } = authorship(
     article ?? "",
     text,
     workbook.texts,
@@ -105,6 +107,9 @@ export async function articleNumbers(text, article, folder = ".") {
     },
     folder,
   );
+  const review = toReview(passages, settled);
+  const target = toReady ? levels.ready : levels.great;
+  const topics = talk(counted, passages, target);
   const publish = publishRules({
     workbook,
     text,
@@ -112,15 +117,14 @@ export async function articleNumbers(text, article, folder = ".") {
     percent: counted.percent,
     ready: levels.ready,
     toReady,
+    topics: toReady ? topics.topics.length : 0,
+    check: review.check.map(({ passage }) => passage),
     refused,
   });
-  const list = reviewList(counted, passages, levels.great).map(
-    ({ text: passage, state, words: size, why }) => ({ passage, state, words: size, why }),
-  );
-  const forReady = reviewList(counted, passages, levels.ready).length;
   const release = steps.find(({ live }) => live !== undefined);
   const warnings = [
     ...workbook.layout.map((problem) => `layout: ${problem}`),
+    ...stretched.map((one) => `longer than what they said: "${one}"`),
     ...unknown.map((one) => `in the draft, but not in the workbook: "${one}"`),
   ];
   if (release?.state === "Ready" && !publish.ready && !publish.decision && !release.live) {
@@ -142,15 +146,14 @@ export async function articleNumbers(text, article, folder = ".") {
         most: length.most && minutes(length.most),
         verdict: verdict(words, length).minutes,
       },
-      humanChecked: { ...counted, ready: levels.ready, great: levels.great, toReady, toGreat },
+      fromYou: { ...counted, ready: levels.ready, great: levels.great, toReady, toGreat },
     },
     level: { ...standing, line: levelLine(standing) },
     publish,
+    talk: topics,
     review: {
-      toReady: list.slice(0, forReady),
-      toGreat: list.slice(forReady),
+      ...review,
       changedAfterOk: passages.filter(({ state }) => state === "changed").map((one) => one.text),
-      noDropdown: passages.filter(({ dropdown }) => !dropdown).map((one) => one.text),
       stamp: passages
         .filter(({ code }) => code)
         .map((one) => ({ passage: one.text, code: one.code })),
