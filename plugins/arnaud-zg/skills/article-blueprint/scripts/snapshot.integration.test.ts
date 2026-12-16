@@ -185,7 +185,7 @@ describe("given a workbook with one tab per chapter", () => {
     expect(text.match(/^# .*/gm)).toHaveLength(tabs.length - 1);
     const { layout, chapters } = parseWorkbook(text);
     expect(layout).toEqual([]);
-    expect(chapters).toEqual({ open: 1, missing: [], material: true });
+    expect(chapters).toEqual({ open: 1, of: 6, missing: [], material: true });
     expect(snapshot(log, article, "--doc", "DocOne", "--as", "article").stdout).toContain(
       "Words: 3\n",
     );

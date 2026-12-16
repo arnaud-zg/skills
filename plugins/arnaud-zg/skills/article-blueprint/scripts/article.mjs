@@ -5,13 +5,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorship, talk, toReview, wordsTo } from "./authorship.mjs";
-import { countWords, minutes, verdict } from "./length.mjs";
+import { countWords, minutes, verdict, withoutCode } from "./length.mjs";
 import { levelLine, play } from "./levels.mjs";
-import { nextStep } from "./next.mjs";
+import { nextStep, standing as whereItIs } from "./next.mjs";
 import { publishRules } from "./publish.mjs";
 import {
   countsFor,
   isDone,
+  isExtra,
   parseWorkbook,
   RELEASES,
   score,
@@ -105,7 +106,7 @@ export async function articleNumbers(text, article, folder = ".") {
 
   const now = score(workbook);
   const words = countWords(article ?? "");
-  const left = steps.filter((step) => !isDone(step));
+  const left = steps.filter((step) => !isDone(step) && !isExtra(step));
   const weakest = quests.reduce(
     (/** @type {import("./workbook.mjs").Quest | undefined} */ low, quest) =>
       !low || countsFor(quest) < countsFor(low) ? quest : low,
@@ -155,7 +156,9 @@ export async function articleNumbers(text, article, folder = ".") {
   const stamp = passages
     .filter(({ code }) => code)
     .map((one) => ({ passage: one.text, code: one.code }));
+  const percent = Math.round((now.done / now.steps) * 100);
   return {
+    at: whereItIs(workbook, percent),
     next: nextStep({
       workbook,
       words,
@@ -167,11 +170,13 @@ export async function articleNumbers(text, article, folder = ".") {
       changedAfterOk,
       refused,
       unknown,
+      pictures: withoutCode(article ?? "").match(/!\[[^\]]*\]\(/g)?.length ?? 0,
+      unapproved: passages.filter(({ state, kind }) => state !== "OK" && kind !== "code").length,
     }),
     numbers: {
       grade: { value: now.grade, pending: now.pending, passing: now.passing, boxes: now.boxes },
       progress: {
-        percent: Math.round((now.done / now.steps) * 100),
+        percent,
         done: now.done,
         steps: now.steps,
       },
@@ -183,7 +188,15 @@ export async function articleNumbers(text, article, folder = ".") {
         most: length.most && minutes(length.most),
         verdict: verdict(words, length).minutes,
       },
-      fromYou: { ...counted, ifAllOk, ready: levels.ready, great: levels.great, toReady, toGreat },
+      fromYou: {
+        ...counted,
+        ifAllOk,
+        ready: levels.ready,
+        great: levels.great,
+        toReady,
+        toGreat,
+        goOn: publish.goOn !== undefined || Boolean(release && isDone(release)),
+      },
     },
     level: { ...standing, line: levelLine(standing) },
     publish,
@@ -216,11 +229,12 @@ export async function readArticle(folder) {
  * Runs a script's work on the folder it is given. Exit 2 when a value cannot be read.
  * @param {(article: ArticleNumbers) => string} print
  * @param {(message: string) => string} [otherwise] What to print then; nothing when left out.
+ * @param {string[]} [args]
  */
-export async function run(print, otherwise = () => "") {
-  const folder = process.argv[2];
+export async function run(print, otherwise = () => "", args = process.argv.slice(2)) {
+  const [folder] = args;
   try {
-    if (!folder || process.argv.length > 3) {
+    if (!folder || args.length > 1) {
       throw new Unreadable("usage: node <script> <article folder>, with no other value");
     }
     process.stdout.write(print(await readArticle(folder)));

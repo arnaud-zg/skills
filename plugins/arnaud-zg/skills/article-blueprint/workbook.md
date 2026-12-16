@@ -14,8 +14,8 @@ can read it.
    answer.", "Write here.", "Paste zone: Prompt X output (JSON)", "Paste here.", "Section map
    agreed:" and "Next:".
 3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
-   Pre-flight starts on Done: it passed before the workbook existed. "Save and publish" has its own
-   dropdown with only two: **Not ready**, where it starts, and **Ready**. The Feedback table starts
+   Pre-flight starts on Done: it passed before the workbook existed. "Create the draft" has its own
+   dropdown: **Not ready**, where it starts, **Ready**, and **Done**. The Feedback table starts
    empty; its "About" dropdown holds **This article** and **How Claude writes**.
 4. Make the times add up to the time box, and the quest timers to the time of their step.
 5. **Check that each pass bar can be met**, against the quest's constraint and material. "12 words
@@ -44,9 +44,11 @@ pictures. Never leave a decision or an open question only in the conversation.
 
 `Use article-blueprint. Continue this workbook: <link>` works in both:
 
-1. Read the whole doc. The "How Claude writes" rows of the Feedback table are your standing rules.
-2. Say in one line where things stand: "Chapter 3 of 6 is open."
-3. **In Claude Code, is a done step missing from the "Saved" line?** [Sync](save.md) first.
+1. **In Claude Code**: [sync](save.md) first, then take `at` and `next` from the script. **In
+   chat**: read the doc, then find the step in [the order](order.md).
+2. Say it in the first reply, with nothing before it: "Chapter 3 of 6, 45% done", then the next
+   step.
+3. The "How Claude writes" rows of the Feedback table are your standing rules.
 4. A visual waits for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again.
 5. Go on with the [next step](next-step.md). Never redo a finished step. A Feedback row with no
    "What Claude did" is yours to finish first. The dashboard and the dropdowns disagree? The
@@ -67,27 +69,15 @@ every `#` link of the template, which only stands for its heading.
 A link to another tab, such as [Draft](draft.md), is a mention of that tab, by the connector's guide
 on tabs.
 
-The instructions follow the phase. Change all three at once. The words to say go under the last box,
-and from the draft on, in the step's row:
-
-| Phase      | Do this next links to     | The step's row says                                            | Words to say    |
-| ---------- | ------------------------- | -------------------------------------------------------------- | --------------- |
-| Write      | the first empty box       | Write in the box, then click the Next link under it.           | `Chapter done`  |
-| Review     | the first correction left | Read the highlighted correction, pick OK or Not OK, then Next. | `Chapter done`  |
-| You talk   | the open chapter          | Answer Claude's questions in the conversation.                 | their answers   |
-| Read aloud | the Draft tab             | Read the Draft tab out loud, then tell Claude all you think.   | `Chapter done`  |
-| Publish    | the Draft tab             | Publish it, then give Claude its link.                         | the post's link |
-| Lessons    | the lessons row           | Answer Claude's three questions.                               | their answers   |
+The words to say under the last box of a chapter are always `Chapter done`, and `draft created` in
+the last one.
 
 ## Write while they write
 
 The person edits the doc while you work, and another session may have changed it since.
 
-- **Read again before each write**, only what changed since your last read, and send the guards the
-  connector asks for. A write refused because a block changed: read that block, and their edit wins.
+- **Read again before each write**, only what changed since your last read. Their edit wins.
 - **Never touch text inside their boxes.** Add around it.
-- **A link inside a sentence takes two operations**: replace the words as plain text, then format
-  them as a link. A whole new line can carry its link.
 - **Group the changes of one step in one call**, so they never see half of it.
 - A table cell holds paragraphs and lists only: no heading, so no large text.
 
@@ -95,14 +85,10 @@ The person edits the doc while you work, and another session may have changed it
 
 1. Check its "Done when" yourself: read the box, the zone or the commit. If it is not met, say what
    is left and leave the row as it is.
-2. Set that row's dropdown. Pick the option by its **name**, read from the doc: the order of the
-   options differs between workbooks. If the write is refused because the doc changed, read the row
-   again: their edit wins.
-3. Update the "Do this next" link, and the [scoreboard](scoreboard.md), each time a step changes, In
-   review included. The chapter has nothing left? [Close it](chapters.md#open-and-close).
-4. **"Save and publish" has no Done.** It goes to Ready
-   [when the script says so](review.md#ready-to-publish), or they decide to publish anyway, and that
-   is not finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from
-   then on it counts as a done step.
-5. [Sync](save.md) the articles repo. In chat, leave the "Saved" line as it is.
-6. End on the [next step](next-step.md).
+2. The chapter has nothing left? [Close it](chapters.md#open-and-close): the script sets its steps.
+   One step only? Set that row's dropdown, by the option's **name**: the order differs between
+   workbooks. Then update the "Do this next" link and the [scoreboard](scoreboard.md).
+3. "Create the draft" goes to Ready [when the script says so](review.md#ready-to-publish), and to
+   Done [once they wrote `draft created`](publish.md).
+4. [Sync](save.md), then end on the [next step](next-step.md). In chat, leave the "Saved" line as it
+   is.

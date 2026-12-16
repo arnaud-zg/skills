@@ -32,7 +32,8 @@ You cannot open the repo? Ask for the picture. A private repo is named only with
 
 ## A picture you make
 
-Use the `glance-first` and `impeccable` skills if they are installed. These rules hold without them.
+Use the `glance-first`, `dataviz` and `impeccable` skills if they are installed. These rules hold
+without them.
 
 - **The title is the answer**: "Each lesson makes the next article faster", not "The process".
 - **Very few words**: a step is an emoji and one to three words. The rest goes in the caption.

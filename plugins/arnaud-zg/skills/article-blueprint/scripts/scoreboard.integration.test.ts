@@ -37,6 +37,7 @@ test("given an article's folder, then numbers.mjs prints its numbers, level, rul
   expect(status).toBe(0);
   const read = JSON.parse(stdout);
   expect(Object.keys(read)).toEqual([
+    "at",
     "next",
     "numbers",
     "level",

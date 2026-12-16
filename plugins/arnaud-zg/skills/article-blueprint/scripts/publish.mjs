@@ -15,6 +15,8 @@ export const CHECKS = /** @type {const} */ ({
 /** Only for a how-to article: the one with a golden path step, or with this line. */
 export const GOLDEN = "Golden path tested blind";
 const DECISION = "Publish anyway";
+/** Their choice to go on with fewer words of their own. The share itself never changes. */
+export const GO_ON = "Go on below the share";
 export const PLACEHOLDERS = "No placeholder is left";
 export const TO_VERIFY = "Nothing is left to verify";
 
@@ -65,7 +67,7 @@ export function publishRules({
       .find((line) => line.replace(/^[-*+] /, "").startsWith(`**${label}:**`))
       ?.split(":**")[1]
       .trim();
-  const labels = [...Object.values(CHECKS), GOLDEN, DECISION];
+  const labels = [...Object.values(CHECKS), GOLDEN, DECISION, GO_ON];
   const open = verify
     .filter(
       (line) =>
@@ -93,6 +95,13 @@ export function publishRules({
     items: [],
   });
 
+  /** Their words, unless the line still says No. @param {string} label */
+  const decided = (label) => {
+    const said = answer(label);
+    return said && !/^no\b/i.test(said) ? said : undefined;
+  };
+  const goOn = decided(GO_ON);
+
   const howTo =
     answer(GOLDEN) !== undefined || workbook.steps.some(({ name }) => /golden path/i.test(name));
   /** @type {Rule[]} */
@@ -105,7 +114,7 @@ export function publishRules({
     ),
     script(
       `At least ${ready}% is from the person`,
-      article !== undefined && percent >= ready,
+      article !== undefined && (percent >= ready || goOn !== undefined),
       1 + topics * 3,
       article === undefined
         ? "write the draft"
@@ -148,11 +157,11 @@ export function publishRules({
     read(CHECKS.shape, 10),
     ...(howTo ? [read(GOLDEN, 15)] : []),
   ];
-  const decision = answer(DECISION);
   return {
     ready: rules.every(({ met }) => met),
     // Their own choice to publish with rules unmet. It never changes `ready`.
-    decision: decision && !/^no\b/i.test(decision) ? decision : undefined,
+    decision: decided(DECISION),
+    goOn,
     rules: rules.map(({ rule, met, by }) => ({ rule, met, by })),
     missing: rules
       .filter(({ met }) => !met)

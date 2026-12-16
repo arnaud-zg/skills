@@ -23,13 +23,16 @@ export const CHAPTER_COLUMNS = ["Chapter", "Status"];
 export const chapterStatus = (at, open) =>
   at < open ? "Closed" : at === open ? "Open" : `Opens after chapter ${at - 1}`;
 export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
-// "Save and publish" is ready or not. It counts as done once its "Done when" starts with "Live:".
-export const RELEASES = /** @type {const} */ (["Not ready", "Ready"]);
+// "Create the draft" ("Save and publish" in an older workbook) is Done once the draft is on the
+// platform. A dropdown with no Done says it in its "Done when": "Draft created:". "Live:" holds the
+// post's link, which can come later.
+export const RELEASES = /** @type {const} */ (["Not ready", "Ready", "Done"]);
 export const REVIEWS = /** @type {const} */ (["To review", "OK", "Not OK"]);
 export const PASS_MARK = 8;
 
-const RELEASE = /save and publish/i;
+const RELEASE = /save and publish|create the draft/i;
 const LIVE = /^\W*Live:/;
+const CREATED = /^\W*Draft created:/i;
 const QUEST = /^### (Quest \d+|Example openers)/;
 const MINUTES = /\((\d+) min\)\s*$/;
 // The first workbooks label the openers' box "Example openers." under a heading of its own.
@@ -65,13 +68,13 @@ const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
 const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 
 /**
- * @typedef {{ name: string, state: string, live?: boolean, chapter?: number }} Step
+ * @typedef {{ name: string, state: string, live?: boolean, chapter?: number, time?: string }} Step
  * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string, chapter?: number }} Quest
  * @typedef {{ name: string, own: string, accepted: string }} Text A box's words as markdown: theirs, and the accepted version, empty until there is one.
  * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string, chapter?: number }} Zone
  * @typedef {{ name: string, text: string, suggested: boolean, review: string, note?: string, chapter?: number }} Answer Prefilled by Claude, for the person to review.
  * @typedef {{ kind: "part" | "claim", name: string, review: string, note?: string }} Row
- * @typedef {{ open: number, wrong?: { chapter: number, status: string }, missing: number[], material: boolean }} Chapters `material`: Claude's working tab is there. `open` is the first not closed, one more than the last when all are. `missing` have no text.
+ * @typedef {{ open: number, of: number, wrong?: { chapter: number, status: string }, missing: number[], material: boolean }} Chapters `material`: Claude's working tab is there. `open` is the first not closed, one more than the last when all are. `missing` have no text.
  * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], answers: Answer[], rows: Row[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean, chapters?: Chapters }} Workbook `mapAgreed` is left out when there is no section map.
  */
 
@@ -209,7 +212,10 @@ export const countsFor = ({ grade = 0, review, estimate }) =>
  * The markdown of a section, by its title: older workbooks number the same sections otherwise.
  * @param {string} text @param {string} title
  */
-export function section(text, title) {
+export const section = (text, title) => sectionLines(text, title)?.lines.join("\n");
+
+/** The same, with the number of the first line. @param {string} text @param {string} title */
+export function sectionLines(text, title) {
   const titles = SECTIONS.map((one) => one.replace(/^\d+\. /, ""));
   const lines = text.split(/\r?\n/);
   /** @param {string} line */
@@ -220,8 +226,11 @@ export function section(text, title) {
   const end = rest.findIndex(
     (line) => titles.includes(heading(line) ?? "") || CHAPTER.test(line) || MATERIAL.test(line),
   );
-  return (end < 0 ? rest : rest.slice(0, end)).join("\n");
+  return { start: start + 1, lines: end < 0 ? rest : rest.slice(0, end) };
 }
+
+/** The lessons come after the post: they never hold the article under 100%. @param {Step} step */
+export const isExtra = ({ name }) => /lessons/i.test(name);
 
 /**
  * Whether a step needs nothing more: Ready says the article may go out, not that it is out.
@@ -237,6 +246,7 @@ export const isDone = ({ state, live }) => state === "Done" || (state === "Ready
  * @param {Pick<Workbook, "steps" | "quests">} workbook
  */
 export function score({ steps, quests }) {
+  const counted = steps.filter((step) => !isExtra(step));
   const graded = quests.filter((quest) => quest.grade !== undefined);
   /** @param {string[]} accepted */
   const average = (accepted) => {
@@ -254,8 +264,8 @@ export function score({ steps, quests }) {
     pending: waiting ? average(["OK", "To review"]) : undefined,
     passing: quests.filter(({ grade = 0, review }) => grade >= PASS_MARK || review === "OK").length,
     boxes: quests.length,
-    done: steps.filter(isDone).length,
-    steps: steps.length,
+    done: counted.filter(isDone).length,
+    steps: counted.length,
   };
 }
 
@@ -441,7 +451,13 @@ export function parseWorkbook(text) {
       const [state, name, time, , doneWhen = ""] = cells(line);
       if (!/^:?-+:?$/.test(state)) {
         const release = RELEASE.test(name);
-        const step = { name, state, ...(planned && { chapter: planned }) };
+        const created = release && state === "Ready" && CREATED.test(doneWhen);
+        const step = {
+          name,
+          state: created ? "Done" : state,
+          ...(/\d/.test(time) && { time }),
+          ...(planned && { chapter: planned }),
+        };
         found.steps.push(release ? { ...step, live: LIVE.test(doneWhen) } : step);
         if (/writing quests|golden path/i.test(name)) stepMinutes += parseInt(time, 10) || 0;
         const states = release ? RELEASES : STATES;
@@ -476,7 +492,12 @@ export function parseWorkbook(text) {
     const open = (first < 0 ? list.length : first) + 1;
     const wrong = list.findIndex((status, at) => status !== chapterStatus(at + 1, open));
     const tabs = list.map((_, at) => at + 1);
-    found.chapters = { open, missing: tabs.filter((at) => !opened.has(at)), material };
+    found.chapters = {
+      open,
+      of: list.length,
+      missing: tabs.filter((at) => !opened.has(at)),
+      material,
+    };
     if (wrong >= 0) {
       const status = chapterStatus(wrong + 1, open);
       found.chapters.wrong = { chapter: wrong + 1, status };

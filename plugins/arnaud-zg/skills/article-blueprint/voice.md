@@ -13,6 +13,13 @@ Feedback table, under "How Claude writes", wins over it on tone, length and styl
   feeling. A scene that needs one more detail is a question to ask.
 - **Two versions they both like?** Offer a mix, with the best lines of each.
 
+- **Emojis: sparing.** Only as a signpost on an example's title, to repeat the symbol of its story.
+  None in the main title, the body or the takeaways, unless they ask. Bold is as rare.
+
+**Long or heavy?** Use [radical-simplify](../radical-simplify/SKILL.md) on a section, and
+[plain-language](../plain-language/SKILL.md) on its sentences, if installed. Without them: cut what
+the section's job does not need, then split the long sentences.
+
 ## How far to climb
 
 Use [explain-climb](../explain-climb/SKILL.md) if installed: it holds the four steps. The part of

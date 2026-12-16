@@ -27,8 +27,11 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    and only lists the boxes and zones to fill and the next step.
 
    Save the workbook first, then the Draft. Both end on the article's level and the
-   [next step](next-step.md). Then [update the scoreboard](scoreboard.md#fill-it-in), and add the
-   codes the script asks for.
+   [next step](next-step.md). Then [update the scoreboard](scoreboard.md#fill-it-in). The codes of
+   their OKs stay on each passage whose text is the same.
+
+   **A change made by `fix.mjs`, `approve.mjs` or `chapter.mjs` needs no export**: the saved files
+   already have it. Once the doc took the batch, go to step 7.
 
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
    output again. On exit 2 an export is missing: export the tab it names, then run again.

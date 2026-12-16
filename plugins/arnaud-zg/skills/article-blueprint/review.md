@@ -44,9 +44,21 @@ come from?", "When was that not true?", "Would you say this to a colleague who k
 - **They say it their way**: as in Part 1, plus the line `**Checked with you:** your way`.
 - **They don't believe it**: cut it, and leave `**Checked with you:** cut` in its place.
 
-**Never answer for them.** Two passages disagree, or a text and its picture? Quote both, and ask
-which one is true. `review.readOnce` is what the [reading aloud](feedback.md) covers. It blocks
-nothing.
+**Never answer for them**, unless they ask you to. Two passages disagree, or a text and its picture?
+Quote both, and ask which one is true. `review.readOnce` is what the [reading aloud](feedback.md)
+covers. It blocks nothing.
+
+## They ask you to suggest, or to go on as it is
+
+Both are their choice, and neither waits.
+
+- **"Suggest it"**: write it, marked "(Claude suggestion)" until they say yes, then
+  `**Review:** OK`. Never add a "Your words" line. It is text they reviewed, never theirs.
+- **"Go on as it is"**, under the share: write it in section 6,
+  `**Go on below the share:** Yes, 2030-01-15: <their words>`. The questions stop, and the claims
+  and the reading stay.
+
+Say it once, in one plain line: "46% is from you, the rest is mine and you reviewed it."
 
 ## The share if all is OK
 
@@ -59,42 +71,45 @@ the words of an approved [answer](chapters.md#prefill). Any other OK makes revie
 `ifAllOk` itself under 60%? Say that OKs alone will not reach it, and ask the next question. Quest
 boxes not accepted yet are not in that share.
 
-## The record in the doc
+## The record
 
-A passage with no `**Review:**` line counts as To review: add its dropdown only when you ask about
-it. "Looks good" or reading aloud is no OK. For each new OK the script prints a code under `stamp`.
-Write it there before any other change: `**Review:** OK · code 3f9a1c2b`. A passage under
-`changedAfterOk` was edited since: set it to To review, remove its code, and ask again.
+An OK holds for one text only, by its code: `**Review:** OK · code 3f9a1c2b`. Scripts write the
+codes in the saved workbook, and the doc does not need them.
+
+- **Every row of the read-aloud chapter is OK**:
+  `node ${CLAUDE_SKILL_DIR}/scripts/approve.mjs <article folder>` writes one under every passage,
+  code blocks, lists and quotes included. It refuses while a row is not OK. An older workbook has no
+  such table: add `--said "<their words>"`.
+- **`stamp` is not empty**: the same, with `--stamp`.
+- **`changedAfterOk` names a passage**: it was edited since. Set it to To review, and ask again.
+
+A passage with no Review line counts as To review. Only words with a "Your words" line, or from an
+approved [answer](chapters.md#prefill), count as theirs.
 
 ## Ready to publish
 
 `publish.ready` decides, not your opinion. The script reads seven rules: quest boxes accepted at 8
-or more, 60% from the person, Part 2 empty, no Not OK, read aloud Done, no placeholder, and no open
-line in section 6 (`Checked:` in front closes one). **You check the others**, then write `Checked`
-in section 6: each number has a source or says it is an estimate, each example picture is its repo's
-current one, the [shape](shape.md#read-the-whole-article) holds, and a how-to article passes the
-[blind test](golden-path.md).
+or more, 60% from the person or their choice to go on, Part 2 empty, no Not OK, read aloud Done, no
+placeholder, and no open line in section 6 (`Checked:` in front closes one). **You check the
+others**, then write `Checked` in section 6: each number has a source or says it is an estimate,
+each example picture is its repo's current one, the [shape](shape.md#read-the-whole-article) holds,
+and a how-to article passes the [blind test](golden-path.md).
 
-- **Ready**: set "Save and publish" to Ready, generate the Draft tab with no highlight, and sync.
-  Then their next step is to publish it and give you the link of the post.
+- **Ready**: [create the draft](publish.md).
 - **Not ready**: `next` is what to do first. Never list all of `publish.missing` as tasks.
 - **They want to publish anyway?** Say once what is missing, then do it, and record their words in
   section 6: `**Publish anyway:** Yes, 2030-01-15: <their reason>`. Never block them.
 
 ## Upgrade an older workbook
 
-Nothing is rebuilt, and no dropdown is added in advance.
+Nothing is rebuilt. Go on with `next`, after three changes:
 
 1. No Linking text section? Add it at the end, from the [template](template.md), with your passages
    from the draft. Text named in `warnings` goes there too.
-2. Add the template's missing lines: From you in the blueprint (it may say Human-checked), "Numbers
-   counted" under the status line, and the labelled ones of "Still to verify" ("Golden path tested
-   blind" only for a how-to article). "Save and publish" has no Ready? Give that row its
-   [dropdown](workbook.md#build-it). No Lessons row? Add it.
+2. Add the template's missing lines: From you in the blueprint, "Numbers counted" under the status
+   line, and the labelled ones of section 6 ("Golden path tested blind" only for a how-to article).
 3. **Remove the `**Review:** To review` dropdowns that `review.check` does not name**, in the
-   article's passages only: left there, they look like work. It changes no number. Keep every OK and
-   Not OK, and the dropdowns under the quest boxes.
-4. Go on with `next`.
+   article's passages only: they look like work. Keep every OK and Not OK.
 
 ## Without a terminal
 

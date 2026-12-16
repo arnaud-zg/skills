@@ -23,8 +23,8 @@ that holds this file.
 
 1. **No link and no idea given?** Ask one thing: "Paste the link to your workbook's Claude Doc, or
    tell me the idea for a new article."
-2. **A link**: run the [pre-flight](#1-pre-flight), then [resume](workbook.md#resume). Never ask for
-   the link again. "Sync my article": [sync](save.md).
+2. **A link**: [resume](workbook.md#resume). Never ask for it again. "Sync my article":
+   [sync](save.md).
 3. **An idea**: run the pre-flight, then the interview.
 
 Then run the steps one by one, and stop only when it is the person's turn. After each step: check
@@ -32,9 +32,8 @@ its "Done when", [mark it done](workbook.md#mark-a-step-done) and [sync](save.md
 
 ## Rules for every phase
 
-- **End every reply on exactly one [next step](next-step.md)**, the last thing in it: what to do,
-  where, and what to write back. After a fix, a status or a side question too. No menu. A script
-  picks it, not you. Is it yours? Do it, then end on theirs.
+- **End every reply on exactly one [next step](next-step.md)**, after a fix or a side question too.
+  A script picks it, or its table in chat, not you. Is it yours? Do it, then end on theirs.
 - **Never invent content.** Everything comes from the person, or carries "(Claude suggestion)".
 - **The doc holds the state**, never only the conversation: they switch between chat and Claude
   Code.
@@ -43,9 +42,10 @@ its "Done when", [mark it done](workbook.md#mark-a-step-done) and [sync](save.md
 - **One short question at a time**, above all in voice: they may be walking or running.
 - **Challenge, don't guide.** When they can't answer, ask from another angle, with a concrete
   scenario from their own material.
-- **Protect ownership.** They write first. Corrections wait for their OK.
+- **They write first.** Corrections wait for their OK.
 - **Flag contradictions and vague claims.** Ask for the real number and its source, or label it an
   estimate. Name a person or a private project only with their yes.
+- Before you write to the doc, read [connector.md](connector.md) once.
 
 ## 1. Pre-flight
 
@@ -83,13 +83,13 @@ Start once the last box is accepted:
 2. [You talk, I write](review.md): their words, then your claims. Meanwhile,
    [make the visuals](visuals.md).
 3. A how-to article? Run the [blind test](golden-path.md).
-4. They read it aloud. [Take their feedback](feedback.md) until they are satisfied.
-5. [Ready to publish](review.md#ready-to-publish)? They publish it.
+4. They read it aloud. [Take their feedback](feedback.md) until every part is OK.
+5. They [create the draft](publish.md) on their platform: 100%.
 
 ## 6. Lessons
 
-After publishing, ask one at a time: what slowed you down, which question unlocked the most, what
-would you skip next time? Offer each Feedback rule on how Claude writes.
+Once they give the post's link, ask one at a time: what slowed you down, which question unlocked the
+most, what would you skip next time? Offer each Feedback rule on how Claude writes.
 
 Write it all to `LESSONS.md` in the articles folder, never to this skill: an update would erase it.
 If they maintain this skill, offer a pull request too. Without a terminal, keep the lines in the

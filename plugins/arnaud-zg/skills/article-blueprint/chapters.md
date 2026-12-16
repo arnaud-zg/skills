@@ -24,7 +24,7 @@ or with a row of the open chapter.
 | 3. Pictures and numbers   | runs the prompts, pastes the data             |
 | 4. Your golden path       | writes the method in their own words          |
 | 5. Read aloud and approve | answers, reviews, reads aloud                 |
-| 6. Publish                | publishes, then gives the lessons             |
+| 6. Create the draft       | pastes the article on the platform            |
 
 **The article teaches no method?** Leave out chapter 4, and the "Golden path" line of section 6.
 Number the chapters again, with no gap.
@@ -37,9 +37,19 @@ that is not closed is the open one, and the script stops on any other mix.
 1. The person answers the open chapter, then says `Chapter done`.
 2. You correct it, by [the exam](exam.md) when it has boxes. Something is left for them, such as an
    OK to pick? Say so: they say `Chapter done` again after it.
-3. Nothing left? Set its steps to Done in the game plan, close it, open the next one, and move the
-   "Do this next" link to it. One call for all.
-4. [Sync](save.md), then end on the [next step](next-step.md).
+3. Nothing left? Close it and open the next, in one call:
+
+   ```sh
+   node ${CLAUDE_SKILL_DIR}/scripts/chapter.mjs <article folder> --reads <path> --doc <link>
+   ```
+
+   It prints one batch to [send as it is](connector.md): the steps set to Done, both statuses, a ✅
+   on the tab's name, and "Do this next". It first needs a read of the doc, and a `view` of the
+   Workbook tab and of the material. It refuses while something is left, and says what. In chat,
+   make the same changes in one call.
+
+4. [Update the scoreboard](scoreboard.md#fill-it-in), [commit](save.md), then end on the
+   [next step](next-step.md).
 
 **The person never reopens a closed chapter.** A later remark about it is said in the conversation,
 and you make the change there, by the rules of [their feedback](feedback.md#where-a-change-goes).
@@ -74,28 +84,22 @@ answers from their own words, for them to review**, in place of an empty box:
 
 **The read-aloud chapter works the same way**, with two tables: one row per part of the draft, and
 one per claim to confirm, from `review.check`. Each row
-[links to its place in the Draft](draft.md#link-the-review-chapter). An OK on a claim is their OK on
-its passage: copy it to that passage's Review line. You changed a part? Set its row back to To
-review.
+[links to its place in the Draft](draft.md#link-the-review-chapter). Once every row is OK,
+[record it](review.md#the-record). You changed a part on your own? Set its row back to To review.
 
 ## The navigation bar
 
-The first line of every tab, Workbook and Draft included: home, every chapter in order, then the
-Draft. The current page is in bold, with no link:
+The first line of every tab but the Draft: home, every chapter in order, then the Draft. The current
+page is in bold, with no link:
 
 > 🏠 Workbook · Chapter 1 · **Chapter 2** · Chapter 3 · 📄 Draft
 
-- Each other name is a mention of its tab (ref `file/<tab id>`), by the connector's guide on tabs.
-- **A tab is added or renamed? Update every bar**, in one call. No Draft tab yet? Leave it out until
-  there is one.
-- It is navigation, not content. The scripts drop it when they save or count. **Never copy it into
-  the post**: say so when you give the Draft to publish.
+- Each other name is a mention of its tab (ref `file/<tab id>`), which follows the tab's name.
+- A tab is added? Update every bar, in one call. No Draft tab yet? Leave it out until there is one.
+- **The Draft tab has no bar**: it [holds only the article](publish.md). The scripts drop the one of
+  an older draft.
 
 ## In the saved files
 
-`snapshot.mjs` joins the dashboard, the chapters in order, then the material, into one
-`workbook.md`. So export **every** tab at each sync, closed chapters too. It stops when one is
-missing.
-
-An older workbook split by hand? Give its dashboard a `| Chapter | Status |` table, and start each
-chapter tab with its bar, then `# Chapter N: title`.
+`snapshot.mjs` joins every tab into one `workbook.md`, so export them **all** at each sync, closed
+chapters too. It stops when one is missing.

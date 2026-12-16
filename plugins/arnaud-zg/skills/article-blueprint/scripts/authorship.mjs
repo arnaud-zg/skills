@@ -17,7 +17,7 @@
 import { createHash } from "node:crypto";
 
 import { readable, words } from "./length.mjs";
-import { REVIEW, REVIEWS, section, unescape } from "./workbook.mjs";
+import { REVIEW, REVIEWS, section, sectionLines, unescape } from "./workbook.mjs";
 
 const THEIR_WORDS = /^\**Your words:\**\s*(.*)$/;
 const SETTLED = /^\**Checked with you:\**\s*(your way|cut)\b/i;
@@ -28,10 +28,10 @@ const EXACT_RUN = 3;
 const PASSAGE_RUN = 8;
 
 /**
- * @typedef {"heading" | "table" | "list" | "text"} Kind
- * @typedef {{ kind: Kind, text: string, words: string[] }} Block
+ * @typedef {"heading" | "table" | "list" | "text" | "code"} Kind
+ * @typedef {{ kind: Kind, text: string, words: string[], end: number }} Block `end` is the number of its last line.
  * @typedef {"OK" | "Not OK" | "To review" | "changed"} State `changed`: edited after its OK.
- * @typedef {{ text: string, state: State, words: number, kind: Kind, section: string, personal: boolean, theirs: boolean, checked: boolean, why?: string, rank: number, code?: string }} Passage `words` leaves out those of an answer they approved.
+ * @typedef {{ text: string, state: State, words: number, kind: Kind, section: string, personal: boolean, theirs: boolean, checked: boolean, why?: string, rank: number, code?: string, whole: string, hash: string }} Passage `whole` is its full text in the workbook, `hash` the code of what it says now. `words` leaves out those of an answer they approved.
  * @typedef {{ exact: number, reworded: number, reviewed: number, unreviewed: number, total: number, percent: number }} Parts
  */
 
@@ -45,15 +45,44 @@ const plain = (word) =>
 /** @param {string} text */
 const plainWords = (text) => words(text).map(plain);
 
+// What stands for a code block once `foldCode` has taken it out.
+const CODE_BLOCK = /^\uE000(\d+)$/;
+
+/**
+ * The text with each code block as one line, and as many lines as before: a code block is a passage
+ * too, with its own review, and no word to count.
+ * @param {string[]} lines
+ */
+function foldCode(lines) {
+  /** @type {{ text: string, end: number }[]} */
+  const code = [];
+  const folded = [...lines];
+  let fence = "";
+  let start = 0;
+  lines.forEach((line, at) => {
+    const [, mark = "", rest = ""] = /^[\s>]*(`{3,}|~{3,})(.*)$/.exec(line) ?? [];
+    if (fence) {
+      folded[at] = "";
+      if (!mark.startsWith(fence) || rest.trim()) return;
+      fence = "";
+      code.push({ text: lines.slice(start + 1, at).join("\n"), end: at });
+    } else if (mark && !(mark.startsWith("`") && rest.includes("`"))) {
+      [fence, start] = [mark, at];
+      folded[at] = `\uE000${code.length}`;
+    }
+  });
+  return { code, folded: folded.join("\n") };
+}
+
 /**
  * The blocks of a readable text. A list is one block, or one per item.
  * @param {string} text @param {{ items?: boolean }} [options] @returns {Block[]}
  */
 export function blocks(text, { items = false } = {}) {
-  /** @type {{ kind: Kind, lines: string[] }[]} */
+  /** @type {{ kind: Kind, lines: string[], end: number }[]} */
   const found = [];
   let open = false;
-  for (const raw of text.split("\n")) {
+  for (const [at, raw] of text.split("\n").entries()) {
     const line = raw.replace(/^[\s>]+/, "").trimEnd();
     if (!line) {
       open = false;
@@ -67,19 +96,23 @@ export function blocks(text, { items = false } = {}) {
         ? "table"
         : /^[-*+] /.test(line)
           ? "list"
-          : "text";
+          : CODE_BLOCK.test(line)
+            ? "code"
+            : "text";
     const marker = [REVIEW, THEIR_WORDS, SETTLED].some((mark) => mark.test(line));
     const goesOn =
       (open && last?.kind === kind && kind !== "heading" && !(items && kind === "list")) ||
       (open && last?.kind === "list" && kind === "text") ||
       (!open && !items && last?.kind === "list" && kind === "list");
-    if (goesOn && !marker) last?.lines.push(line);
-    else found.push({ kind, lines: [line] });
+    if (last && goesOn && !marker) {
+      last.lines.push(line);
+      last.end = at;
+    } else found.push({ kind, lines: [line], end: at });
     open = kind !== "heading" && !marker;
   }
-  return found.map(({ kind, lines }) => {
+  return found.map(({ kind, lines, end }) => {
     const whole = lines.join("\n");
-    return { kind, text: whole, words: plainWords(whole) };
+    return { kind, text: whole, words: kind === "code" ? [] : plainWords(whole), end };
   });
 }
 
@@ -132,7 +165,7 @@ function claim(text) {
   return BOLD_CLAIM.test(text) ? { rank: 2, why: "a reader could contradict it" } : { rank: 3 };
 }
 
-/** @typedef {{ block: Block, review?: string, code?: string, theirs: string[], checked: boolean, used: number, own: number, section: string, text: string }} Linked */
+/** @typedef {{ block: Block, review?: string, code?: string, theirs: string[], checked: boolean, used: number, own: number, section: string, text: string, end: number, line?: number }} Linked `end` is the last line of the passage and of what is under it, `line` the one of its own review. */
 
 /** @param {string} markdown @returns {{ linked: Linked[], problems: string[], settled: number }} */
 function linkedPassages(markdown) {
@@ -141,8 +174,11 @@ function linkedPassages(markdown) {
   /** @type {string[]} */
   const problems = [];
   let settled = 0;
-  for (const block of blocks(readable(markdown))) {
-    const line = unescape(block.text);
+  const { code, folded } = foldCode(markdown.split("\n"));
+  for (const found of blocks(readable(folded))) {
+    const taken = CODE_BLOCK.exec(found.text)?.[1];
+    const block = taken === undefined ? found : { ...found, ...code[Number(taken)] };
+    const line = found.kind === "code" ? "" : unescape(block.text);
     const last = linked.at(-1);
     const review = REVIEW.exec(line)?.[1];
     const theirs = THEIR_WORDS.exec(line)?.[1];
@@ -153,10 +189,25 @@ function linkedPassages(markdown) {
         problems.push(
           `the review under "${excerpt(last.text)}" is "${review}", not ${REVIEWS.join(", ")}`,
         );
-      } else Object.assign(last, { review: state, code: CODE.exec(review)?.[1] });
-    } else if (theirs !== undefined) last?.theirs.push(...plainWords(theirs));
-    else if (SETTLED.test(line)) {
+      } else {
+        const own = CODE.exec(review)?.[1];
+        // An older workbook has one review for a text and the code block under it.
+        const above = last.block.kind === "code" ? linked.at(-2) : undefined;
+        const shared = above && above.review === undefined && above.block.kind !== "code";
+        if (shared && own === codeOf(above.text))
+          Object.assign(above, { review: state, code: own });
+        else {
+          Object.assign(last, { review: state, code: own, line: block.end });
+          if (shared && own === undefined) above.review = state;
+        }
+        last.end = block.end;
+      }
+    } else if (theirs !== undefined) {
+      last?.theirs.push(...plainWords(theirs));
+      if (last) last.end = block.end;
+    } else if (SETTLED.test(line)) {
       settled += 1;
+      if (last) last.end = block.end;
       if (last && /your way/i.test(line)) last.checked = true;
     } else if (block.kind !== "heading") {
       linked.push({
@@ -167,6 +218,7 @@ function linkedPassages(markdown) {
         own: 0,
         section: "",
         text: block.text,
+        end: block.end,
       });
     }
   }
@@ -319,8 +371,14 @@ export function authorship(article, workbook, texts, answers = [], allOk = false
     // Rounded down, so that 60% is never shown before it is reached.
     percent: total ? Math.floor((theirs.length * 100) / total) : 0,
   };
+  // A code block has no word to count, so it is there by its text.
+  const source = article.replace(/\s+/g, " ");
   const passages = linked
-    .filter((one) => one.used)
+    .filter(
+      (one) =>
+        one.used ||
+        (one.block.kind === "code" && source.includes(one.text.replace(/\s+/g, " ").trim())),
+    )
     .map((one) => {
       /** @type {Passage} */
       const passage = {
@@ -332,9 +390,11 @@ export function authorship(article, workbook, texts, answers = [], allOk = false
         personal: FIRST_PERSON.test(unescape(one.text)),
         theirs: one.theirs.length > 0,
         checked: one.checked,
+        whole: one.block.text,
+        hash: codeOf(one.text),
         ...claim(unescape(one.text)),
       };
-      if (passage.state === "OK" && one.code === undefined) passage.code = codeOf(one.text);
+      if (passage.state === "OK" && one.code === undefined) passage.code = passage.hash;
       return passage;
     });
   // A Not OK counts wherever it is, even on a passage the draft does not hold yet.
@@ -346,6 +406,70 @@ export function authorship(article, workbook, texts, answers = [], allOk = false
     .filter((one) => one.used && one.theirs.length && one.used > one.theirs.length * 1.5)
     .map((one) => excerpt(one.text));
   return { counted, passages, settled, refused, unknown, stretched, problems };
+}
+
+/** What to write after "Review:", for an OK. @param {string} code */
+export const okWith = (code) => `OK · code ${code}`;
+
+/** The passages of the linking text. @param {string} workbook */
+export const passagesOf = (workbook) =>
+  linkedPassages(section(workbook, "Linking text") ?? "").linked.map((one) => ({
+    ...one,
+    state: stateOf(one),
+  }));
+
+/**
+ * The workbook with the review that `pick` gives for a passage, and nothing else changed. It reads
+ * its own result again, and stops when one line is not where it must be.
+ * @param {string} workbook
+ * @param {(passage: Linked, at: number) => string | undefined} pick Such as "OK · code 3f9a1c2b".
+ */
+export function withReviews(workbook, pick) {
+  const part = sectionLines(workbook, "Linking text");
+  if (!part) return { text: workbook, written: 0 };
+  const { linked } = linkedPassages(part.lines.join("\n"));
+  const wanted = linked.map(pick);
+  const lines = workbook.split(/\r?\n/);
+  // From the last one up, so that the numbers of the lines above still hold.
+  for (let at = linked.length - 1; at >= 0; at--) {
+    if (wanted[at] === undefined) continue;
+    const review = `**Review:** ${wanted[at]}`;
+    const { line, end } = linked[at];
+    if (line !== undefined) lines[part.start + line] = review;
+    else lines.splice(part.start + end + 1, 0, "", review);
+  }
+  const text = lines.join("\n");
+  const after = passagesOf(text);
+  const wrong = linked.findIndex((one, at) => {
+    const now = after[at];
+    const said = now?.code ? okWith(now.code) : now?.review;
+    return now?.text !== one.text || (wanted[at] !== undefined && said !== wanted[at]);
+  });
+  if (wrong >= 0 || after.length !== linked.length) {
+    throw new Error(`the review of "${excerpt(linked[Math.max(0, wrong)].text)}" does not line up`);
+  }
+  return { text, written: wanted.filter((one) => one !== undefined).length };
+}
+
+/**
+ * An export with the codes of the workbook saved before, under each passage whose text is the same.
+ * A passage that changed, or that the doc says To review or Not OK, gets nothing.
+ * @param {string} fresh @param {string} saved
+ */
+export function carryCodes(fresh, saved) {
+  /** @type {Map<string, string>} */
+  const kept = new Map();
+  for (const one of linkedPassages(section(saved, "Linking text") ?? "").linked) {
+    // A table named in brackets has the code of its numbers, which are not here.
+    const named = PROMPT_TABLE.test(unescape(one.text));
+    if (one.code && one.review === "OK" && (named || one.code === codeOf(one.text))) {
+      kept.set(one.text, one.code);
+    }
+  }
+  return withReviews(fresh, ({ review, code, text }) => {
+    const known = code === undefined && (review ?? "OK") === "OK" ? kept.get(text) : undefined;
+    return known && okWith(known);
+  }).text;
 }
 
 /** The words the person still has to say to reach a share. @param {Parts} parts @param {number} share */

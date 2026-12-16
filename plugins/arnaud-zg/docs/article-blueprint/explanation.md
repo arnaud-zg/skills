@@ -28,8 +28,17 @@ questions in their head on a run.
 Passages approved one at a time can each be good, and still repeat each other once read in a row. So
 you agree first on a map: the one job of each section, its example, and what another section tells.
 Inside a section, the text goes from wide to narrow: context, problem, numbers, example. Claude
-reads the whole article against the map before you read it aloud. The pattern and its sources are in
-[`shape.md`](../../skills/article-blueprint/shape.md).
+reads the whole article against the map before you read it aloud. The pattern is in
+[`shape.md`](../../skills/article-blueprint/shape.md), and it rests on:
+
+- The funnel is an author's own pattern. It is close to Barbara Minto's
+  [SCQA](https://slidemodel.com/scqa-framework-guide/): situation, complication, question, answer.
+- [Google Technical Writing](https://developers.google.com/tech-writing/one/paragraphs): one topic a
+  paragraph, 3 to 5 sentences, not more than about 7. Many one-sentence paragraphs show a faulty
+  organization.
+- [US plain language guide](https://digital.gov/guides/plain-language/writing/clear-short):
+  paragraphs all of one size read as choppy, and an occasional one-sentence paragraph is fine.
+- The story before the rule is an author's preference, not a proven rule.
 
 ## The exam corrects, and you decide
 

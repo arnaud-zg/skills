@@ -479,7 +479,7 @@ describe("given the read-aloud chapter's rows", () => {
   test.each([
     ["To review", "To review", "", "person", "each claim is true"],
     ["To review", "OK", "", "person", "one part at a time"],
-    ["OK", "OK", "", "Claude", "set the read-aloud step to Done"],
+    ["OK", "OK", "", "Claude", "approve.mjs"],
     ["Not OK", "OK", "too long", "Claude", '"too long"'],
     ["OK", "Not OK", "", "person", "what is wrong"],
   ])(

@@ -32,8 +32,7 @@ Most of that wait was the same setup, run again for each test.
 - **A line in brackets stands for what another section holds**: an accepted passage, the numbers of
   a paste zone with how to show them, or a picture with its caption. Never copy it here, so that
   each text has one home.
-- **Leave the review for later**: its [lines](review.md#the-record-in-the-doc) come with their
-  answers.
+- **Leave the review for later**: its [lines](review.md#the-record) come with their answers.
 - Put what they must check in section 6, Still to verify.
 
 An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-workbook).
@@ -47,11 +46,23 @@ An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-w
 - **Describe private work in plain words**: "a booking app", never the project's name; "a change to
   the login page", never the pull request's title.
 
+## Code and facts
+
+- **Run the code before it goes in**, failing then passing, and copy the exact error text. Use the
+  article's own runtime and SQL dialect: what runs on SQLite can fail on Postgres. The
+  `testing-trophy` skill helps with tests, if installed. Cannot run it? Say so, and put it in
+  section 6.
+- **Check a real-world reference**, such as a film, a date or how a machine works, in a story or a
+  picture too. Not true? It goes.
+- **A number with no source and no reason** is questioned, then cut: "Why 20 minutes?"
+- **The link to a library or a product ends the example that shows it**, where the reader wants it,
+  as a quote: `> **Try it: [name](link)**`. The article itself ends on the question to the reader.
+
 ## Generate the Draft tab
 
 1. Read the connector's guide on tabs. The first time, add a tab named **Draft** to the same doc,
-   after the chapters, and add it to every [navigation bar](chapters.md#the-navigation-bar). Its own
-   bar is its first line.
+   after the chapters, and add it to every [navigation bar](chapters.md#the-navigation-bar). It
+   [holds only the article](publish.md): no bar of its own, no helper line.
 2. **Read the Draft tab again. Did they edit or note something there?** Copy it into the workbook
    first: an edit to the passage it belongs to, word for word, and a note to the
    [Feedback table](feedback.md). Not sure which version is newer? Ask.
@@ -93,15 +104,11 @@ https://claude.ai/artifact/<doc slug>#<draft tab id>.<block id>
 
 ## Hand it over
 
-After the first draft, set its step to Done and link "Do this next" to the Draft tab. Then say it in
-one short message, with that link:
+After the first draft, set its step to Done. Then say in one short message, with its link:
 
 - **What is Claude's**: the highlighted text, until
   [they say it their way or approve it](review.md).
-- **What to check**, as a short list: passages that contradict each other, numbers that are weak or
-  uncertain, and the word count with its verdict. **Never pad to reach a level.**
+- **What to check**, as a short list: passages that contradict each other, numbers that are weak,
+  and the word count with its verdict. **Never pad to reach a level.**
 
-End on the [next step](next-step.md): most often the first question of
-[You talk, I write](review.md). The reading aloud comes after it, once the words are theirs.
-
-While they answer, [make the visuals](visuals.md).
+While they answer the questions, [make the visuals](visuals.md).

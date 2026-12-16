@@ -43,7 +43,7 @@ their status. Each chapter is a tab under it, and only one is open at a time:
 | 3. Pictures and numbers   | 4. Visuals · 5. Prompts to run, each with its paste zone                          | Measurement prompts, data  |
 | 4. Your golden path       | your method, in one box; left out when the article teaches none                   | Golden path                |
 | 5. Read aloud and approve | one row to review per part of the draft, and per claim                            | Full draft, read aloud     |
-| 6. Publish                |                                                                                   | Save and publish, lessons  |
+| 6. Create the draft       | the list of what to paste and check                                               | Create the draft           |
 
 Claude's own working tab comes last, **📦 Material for Claude**. You have nothing to do there. It
 holds the steps (0. Game plan), 6. Still to verify, 7. Linking text, the whole article in order,
@@ -55,7 +55,7 @@ and 8. Feedback, what you said and what Claude did.
 | Closed                | corrected and accepted: you never reopen it, and the draft is still made from it |
 | Opens after chapter N | not yet                                                                          |
 
-The first line of every tab is a navigation bar:
+The first line of every tab but the Draft is a navigation bar:
 `🏠 Workbook · Chapter 1 · **Chapter 2** · 📄 Draft`. It is never saved, counted or published.
 
 Claude can prefill a chapter from what you already said. Each answer names its source and waits for
@@ -71,12 +71,13 @@ generated from the workbook, so every change goes into the workbook first.
 | In review | you are reviewing the corrections, or giving feedback on the draft |
 | Done      | its "Done when" is met                                             |
 
-"Save and publish" has its own two values:
+"Create the draft" has its own three values:
 
-| "Save and publish" | Means                                              |
+| "Create the draft" | Means                                              |
 | ------------------ | -------------------------------------------------- |
 | Not ready          | a rule to publish does not hold yet                |
 | Ready              | all of them hold, or you decided to publish anyway |
+| Done               | you said "draft created"                           |
 
 | Feedback is about | Claude                                                                       |
 | ----------------- | ---------------------------------------------------------------------------- |
@@ -91,7 +92,7 @@ chat, the numbers keep the date of the last sync.
 | ---------------- | ------------------------------------------------------------------------------------- |
 | Quest grade      | the average of your own text and the corrections you picked OK for; green from 8      |
 | Pending          | the same average if you picked OK for every correction left, by Claude's own estimate |
-| Article progress | the share of steps that are done; "Save and publish" counts once the post is live     |
+| Article progress | the share of steps that are done; the draft created is 100%                           |
 | Words            | text, headings, captions and tables, without code, alt text and link addresses        |
 | Reading time     | those words at 238 a minute                                                           |
 | From you         | the words you wrote or said, out of all of them                                       |
@@ -118,7 +119,7 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 | Rule                                                  | Checked by     |
 | ----------------------------------------------------- | -------------- |
 | every quest box is accepted at 8 or more              | a script       |
-| at least 60% is from you                              | a script       |
+| at least 60% is from you, or you chose to go on       | a script       |
 | the claims Claude wrote are reviewed, 5 at most       | a script       |
 | no passage is Not OK                                  | a script       |
 | the read-aloud step is done                           | a script       |
@@ -131,24 +132,27 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 
 ## The next step
 
-Every reply ends on one next step: what to do, where, and what to write back. A script picks it from
-the saved files, always in the [same order](../../skills/article-blueprint/next-step.md#the-order).
-When it is Claude's, Claude does it first.
+Every reply ends on one next step: what to do, where, how long, what you will see, and what to write
+back. A script picks it from the saved files, always in the
+[same order](../../skills/article-blueprint/order.md). When it is Claude's, Claude does it first.
 
 ## Scripts
 
 They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.2.0, it
 plays the levels; otherwise a built-in rule does, and tests hold the two to the same answers.
 
-| Command                                                                                      | Does                                                                                    | Exit codes                                                 |
-| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                                   | reports the repo's checks as ready, missing or note                                     | 0 ready, 1 something missing, 2 no such folder             |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article] [--with <export>]` | joins the chapters, saves them and their pasted JSON, names the level and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read    |
-| `numbers.mjs <folder>`                                                                       | prints the one next step, the numbers, the level and the rules to publish, as JSON      | 0 printed, 2 a line is missing: the next step is to fix it |
-| `scoreboard.mjs <folder>`                                                                    | prints the scoreboard's code                                                            | 0 printed, 2 a line is missing                             |
-| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>`                 | prints the main picture's watermark and signature, to build into its SVG                | 0 printed, 2 a wrong value                                 |
-| `watermark.mjs <source.png> <signed.png> --login <login>`                                    | for a finished picture with no source: adds both to a copy                              | 0 signed, 2 nothing written                                |
-| `contrast.mjs text:<#colour>:<#background> ...`                                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`                      | 0 all hold, 1 one is too weak, 2 a wrong value             |
+| Command                                                                                      | Does                                                                                    | Exit codes                                                                |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                                   | reports the repo's checks as ready, missing or note                                     | 0 ready, 1 something missing, 2 no such folder                            |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article] [--with <export>]` | joins the chapters, saves them and their pasted JSON, names the level and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read                   |
+| `numbers.mjs <folder>`                                                                       | prints the one next step, the numbers, the level and the rules to publish, as JSON      | 0 printed, 2 a line is missing: the next step is to fix it                |
+| `scoreboard.mjs <folder> [--full]`                                                           | prints the scoreboard's code, then only what changed                                    | 0 printed, 2 a line is missing                                            |
+| `fix.mjs <folder> <pairs.json\|-> [--asked] [--reads <path>] [--doc <link>]`                 | changes words in both saved files, and prints the batch for the doc                     | 0 done, 1 a text is not there exactly once, 2 a file or a read is missing |
+| `approve.mjs <folder> [--stamp] [--said "<words>"]`                                          | records your OK under every passage of the draft                                        | 0 done, 1 something is not OK yet, 2 a value cannot be read               |
+| `chapter.mjs <folder> --reads <path> [--doc <link>] [--created]`                             | closes the open chapter, opens the next, and prints the batch for the doc               | 0 done, 1 something is left, 2 a read is missing                          |
+| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>`                 | prints the main picture's watermark and signature, to build into its SVG                | 0 printed, 2 a wrong value                                                |
+| `watermark.mjs <source.png> <signed.png> --login <login>`                                    | for a finished picture with no source: adds both to a copy                              | 0 signed, 2 nothing written                                               |
+| `contrast.mjs text:<#colour>:<#background> ...`                                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`                      | 0 all hold, 1 one is too weak, 2 a wrong value                            |
 
 To sign a finished picture, `watermark.mjs` also needs an installed Chrome, Chromium or Edge, and a
 PNG of 8 bits a channel.
@@ -166,7 +170,7 @@ other one with `--with`.
 | `Corrected by Claude:` | a highlighted proposal, final only once you pick OK                       |
 | highlight, in Draft    | a passage Claude wrote, until you approve it                              |
 | `OK · code 3f9a1c2b`   | your OK, tied to the text you read: another text needs a new one          |
-| `Live: <link>`         | the post is published, in the "Save and publish" row                      |
+| `Live: <link>`         | the post is published, in the "Create the draft" row                      |
 | `[Claude]`             | the same, where a highlight is not possible                               |
 | `[Image to add: …]`    | an image still missing from the draft, or waiting in the repo it names    |
 | `To sign`              | the main picture has no watermark yet, until the next sync in Claude Code |

@@ -16,23 +16,17 @@ script only reads and averages them. The pending grade is your own estimate of y
 | Box              | Is                                                                                                                                               |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Quest grade      | the average. An OK'd correction counts for its estimate, or for 8 at least if that is gone; any other box for the person's own text. Red under 8 |
-| Article progress | the steps that are Done, and "Save and publish" once its row says `Live:`                                                                        |
+| Article progress | the steps that are Done. The lessons do not count: the draft created is 100%                                                                     |
 | Words            | what is read: text, headings, captions and tables, without code, alt text, placeholders and link addresses                                       |
 | Reading time     | those words at 238 a minute                                                                                                                      |
 | From you         | the words the person wrote or said, over all the words, rounded down                                                                             |
 
 ## From you
 
-The bar always shows its four parts. **Never merge them, and never call reworded text their exact
-words**:
-
-1. **Their exact words**: accepted text, in runs of 3 or more words they typed. It is a lower bound,
-   because what they said by voice is not always in the doc.
-2. **Their answers, reworded by AI**, and accepted.
-3. **AI text they reviewed.** It does not count as from them.
-4. **AI text not reviewed yet.**
-
-A photo's credit, "Photo by … on …", is in none of them. The rest of its caption counts.
+Four parts, never merged: **their exact words**, in runs of 3 or more they typed (a lower bound:
+what they said by voice is not always in the doc), **their answers reworded by AI**, **AI text they
+reviewed**, which is never theirs, and **AI text not reviewed yet**. A photo's credit, "Photo by …
+on …", is in none of them.
 
 ## Levels
 
@@ -53,17 +47,18 @@ blueprint: `**Length:** 3,000-4,000 words (OK from 2,000)` (OK is half of the lo
 
 ## Fill it in
 
-1. Save the workbook, then the Draft tab, with [`snapshot.mjs`](save.md#with-a-terminal). Outside an
-   articles repo, save them in a temporary folder.
-2. Print the widget's code: `node ${CLAUDE_SKILL_DIR}/scripts/scoreboard.mjs <article folder>`.
-3. The first time, read the connector's guide on diagrams, create the widget with that code, and
-   embed it under the "Numbers counted" line. After that, replace its whole code and publish it.
-4. Write the date of the save on that line: `**Numbers counted:** 2030-01-15`.
-5. The first time, look at a screenshot: no label touches another, and the five boxes have five
-   colours. Two look alike? Change the number in `categorical-5`, `categorical-3` or
-   `categorical-2`.
+1. Save the workbook, then the Draft tab, with [`snapshot.mjs`](save.md#with-a-terminal). Already
+   saved by another script? Go on.
+2. Run `node ${CLAUDE_SKILL_DIR}/scripts/scoreboard.mjs <article folder>`.
+   - **The first time** it prints the widget's code. Create the widget with it, by the connector's
+     guide on diagrams, and embed it under the "Numbers counted" line. Look at a screenshot: no
+     label touches another, and the five boxes have five colours.
+   - **After that** it prints two payloads, one a line: only what changed, then `publish`. Send them
+     in that order. Nothing printed? No number changed. An edit is refused? Run it with `--full`,
+     and replace the whole code.
+3. Write the date of the save: `**Numbers counted:** 2030-01-15`.
 
-Do it **after each exam round, each time a step changes and each time the draft is generated**.
+Do it after each exam round, each step that changes and each new draft.
 
-**Without a terminal**, change nothing: the numbers keep their last value and their date. Say: "The
-scoreboard shows the numbers of <date>. They refresh at the next sync in Claude Code."
+**Without a terminal**, change nothing. Say: "The scoreboard shows the numbers of <date>. They
+refresh at the next sync in Claude Code."

@@ -70,7 +70,12 @@ describe("given a draft", () => {
     ],
     ["only the reading left", {}, "person", /Read the draft aloud/],
     ["every rule met", { steps: ["Done", "Done", "Not ready"] }, "Claude", /to Ready/],
-    ["a release that is Ready", { steps: ["Done", "Done", "Ready"] }, "person", /Publish/],
+    [
+      "a release that is Ready",
+      { steps: ["Done", "Done", "Ready"] },
+      "person",
+      /Create the draft on your platform/,
+    ],
   ])(
     "when there is %s, then that is the next step, before the reading",
     async (_, options, who, action) => {
@@ -94,7 +99,7 @@ describe("given a draft", () => {
     const verify = ["- **Publish anyway:** Yes, 2030-01-15: the event is tonight"];
     expect((await next({ said: 10, verify, steps: READING })).action).toContain("to Ready");
     const step = await next({ said: 10, verify, steps: ["Done", "To do", "Ready"] });
-    expect(step.action).toContain("Publish");
+    expect(step.action).toContain("Create the draft");
   });
 
   test("when no passage is left to ask about, then it asks for one more real moment", async () => {
@@ -137,9 +142,32 @@ test("given a draft saved with its navigation bar, then the bar counts for no wo
   );
 });
 
+test("given a draft created on the platform, then all is done at 100%, with no link to wait for", async () => {
+  const { workbook, article } = sample({ said: 10, steps: ["Done", "Done", "Done", "To do"] });
+  const { next: step, numbers, at } = await articleNumbers(workbook, article);
+  expect(step.who).toBe("nobody");
+  expect(numbers.progress.percent).toBe(100);
+  expect(at).toBe("100% done");
+});
+
+test("given less than 60% from them, when they chose to go on, then the share stays and the questions stop", async () => {
+  const verify = [...checks, "- **Go on below the share:** Yes, 2030-01-15: it is fine"];
+  const { workbook, article, code } = sample({ said: 10, verify, steps: READING });
+  const read = await articleNumbers(workbook.replace("OK\n", `OK · code ${code}\n`), article);
+  expect(read.next.rule).toBe("read-aloud");
+  expect(read.numbers.fromYou.percent).toBeLessThan(60);
+  expect(read.publish.missing.map(({ rule }) => rule)).toEqual(["Read aloud is done"]);
+});
+
 describe("given a post that is live", () => {
-  const live = (lessons?: string) =>
-    next({ steps: ["Done", "Done", "Done", ...(lessons ? [lessons] : [])] });
+  const live = async (lessons?: string) => {
+    const steps = ["Done", "Done", "Ready", ...(lessons ? [lessons] : [])];
+    const { workbook, article, code } = sample({ steps });
+    const text = workbook
+      .replace("**Review:** OK", `**Review:** OK · code ${code}`)
+      .replace(/(\| Ready .*\| )The post is live\./, "$1Live: https://example.com/post");
+    return (await articleNumbers(text, article)).next;
+  };
 
   test("when the lessons are not done, then they are the next step", async () => {
     expect(await live("To do")).toMatchObject({
@@ -151,14 +179,14 @@ describe("given a post that is live", () => {
   test("when the lessons are done, then it says that everything is done", async () => {
     expect(await live("Done")).toEqual({
       who: "nobody",
-      action: expect.stringContaining("Everything is done"),
+      action: expect.stringContaining("the post is live"),
+      rule: "finished",
     });
   });
 
-  test("when an older game plan has no lessons row, then Claude adds it rather than say all is done", async () => {
+  test("when an older game plan has no lessons row, then all is done", async () => {
     expect(await live()).toMatchObject({
-      who: "Claude",
-      action: expect.stringContaining('"Lessons"'),
+      who: "nobody",
     });
   });
 });
@@ -257,7 +285,7 @@ describe("given the template, filled step by step", () => {
 
 test("given a next step, then its line says who, what, where and what to write back", async () => {
   expect(nextLine(await next({ steps: READING }))).toBe(
-    "Next step: you: Read the draft aloud, from the title to the last line · where: the Draft tab · write back: all you would change, or `I am satisfied`",
+    "Next step: you: Read the draft aloud, from the title to the last line · where: the Draft tab · time: 5 min · then you see: each remark fixed in the draft, or the chapter closed · write back: all you would change, or `I am satisfied`",
   );
   expect(nextLine(repair("no length"))).toMatch(/^Next step: Claude: Fix this.*no length/);
 });

@@ -107,7 +107,7 @@ describe("given a workbook in chapters", () => {
     [["Closed", "Closed", "Open"], 3],
     [["Closed", "Closed", "Closed"], 4],
   ])("when the statuses are %j, then chapter %i is the open one", (statuses, open) => {
-    expect(plan(...statuses).chapters).toEqual({ open, missing: [], material: false });
+    expect(plan(...statuses).chapters).toEqual({ open, of: 3, missing: [], material: false });
   });
 
   test("when two chapters are open, then the layout names the second", () => {
@@ -140,7 +140,7 @@ describe("given a workbook in chapters", () => {
     expect(chapters).not.toMatch(/\| Done\?|Still to verify|Linking text|## \d\. Feedback/);
     expect(tabs.at(-1)).toMatch(/^# 📦 .*\n\nYou have nothing to do here\.\n\n```toc\n+```\n/);
     const { steps } = parseWorkbook(TEMPLATE);
-    expect(steps.map(({ chapter }) => chapter)).toEqual([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]);
+    expect(steps.map(({ chapter }) => chapter)).toEqual([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, undefined]);
   });
 
   test("when the material follows a section, then the section ends there", () => {
@@ -185,16 +185,17 @@ describe("given the save and publish step", () => {
     ["Ready", "Live: [the post](https://example.com/post)", true],
     ["Not ready", "Live: [the post](https://example.com/post)", false],
     ["Done", "The post is live.", true],
+    ["Ready", "Draft created: 2030-01-15", true],
   ])("when it is %s and its last cell is %j, then done is %s", (state, doneWhen, done) => {
     const { steps } = plan(state, doneWhen);
     expect(isDone(steps[0])).toBe(done);
     expect(score({ steps, quests: [] }).done).toBe(done ? 1 : 0);
   });
 
-  test("when it holds a state of the other steps, then the layout names its own two", () => {
+  test("when it holds a state of the other steps, then the layout names its own three", () => {
     expect(plan("Ready").layout.join()).not.toContain("9. Save and publish");
     expect(plan("To do").layout).toContain(
-      '"9. Save and publish" is "To do", not Not ready, Ready',
+      '"9. Save and publish" is "To do", not Not ready, Ready, Done',
     );
   });
 
@@ -415,7 +416,7 @@ describe("given Claude's material as a tab", () => {
     const quest = "### Quest 1: x\n\n**Your answer.** Pass bar: y\n\n> Write here.\n";
     const plan = `## 0. Game plan\n\n### Chapter 1\n\n${table(["Done", "1. Pre-flight", "", "", ""])}\n\n`;
     const { chapters, steps, quests } = parseWorkbook(list + plan + quest);
-    expect(chapters).toEqual({ open: 1, missing: [], material: true });
+    expect(chapters).toEqual({ open: 1, of: 1, missing: [], material: true });
     expect(steps[0].chapter).toBe(1);
     expect(quests[0].chapter).toBeUndefined();
   });

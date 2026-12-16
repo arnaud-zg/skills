@@ -119,7 +119,9 @@ question.
    article changes that passage in the workbook. A point about how Claude writes becomes a rule for
    all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
    generates the draft again. Is the order wrong, or an idea told twice? Say so: Claude goes back to
-   the section map and reworks the whole article, rather than one passage.
+   the section map and reworks the whole article, rather than one passage. A small remark on one
+   sentence goes faster: Claude changes those words everywhere in one run, and answers with the new
+   sentence.
 6. Read again, and repeat as many times as you need.
 7. Pick **OK** or **Not OK** for each part of the draft and each claim, in chapter 5, then say
    "Chapter done". Once every part is OK, the step turns **Done**.
@@ -127,10 +129,17 @@ question.
 ## Publish it
 
 1. Once every [rule to publish](reference.md#ready-to-publish) holds, Claude saves the final version
-   as `article.md` and turns "Save and publish" to **Ready**. Until then, it gives you the one thing
-   to do next. Want to publish anyway? Say why, and Claude writes your decision in section 6.
-2. Publish the Draft tab on your platform, without the navigation bar on its first line, and give
-   Claude the link of the post.
+   as `article.md` and turns "Create the draft" to **Ready**. Until then, it gives you the one thing
+   to do next.
+2. Open the **Draft** tab: it holds only the article. Select all, copy, and paste it in a new post
+   on your platform. Chapter 6 lists what a paste leaves out, such as the title's own field, and how
+   many pictures to count.
+3. Say "draft created". That is 100%. Give the link of the post later, if you like.
+
+**Under 60% from you, and fine with it?** Say "go on as it is". Claude writes your choice down,
+stops the questions, and tells you the share. You can also ask it to suggest an answer, and approve
+it: it counts as reviewed, not as yours. To skip every rule that is left, say "publish anyway", with
+why.
 
 ## Sign the main picture
 

@@ -15,7 +15,7 @@
 | 3. Pictures and numbers   | Opens after chapter 2 |
 | 4. Your golden path       | Opens after chapter 3 |
 | 5. Read aloud and approve | Opens after chapter 4 |
-| 6. Publish                | Opens after chapter 5 |
+| 6. Create the draft       | Opens after chapter 5 |
 
 📦 Material for Claude: its own tab, nothing to do there.
 
@@ -178,10 +178,13 @@ Write what is wrong beside it.
 
 🏠 Workbook · Chapter 1 · Chapter 2 · Chapter 3 · Chapter 4 · Chapter 5 · **Chapter 6** · 📄 Draft
 
-# Chapter 6: publish
+# Chapter 6: create the draft
 
-1. Publish the Draft tab on <platform>, then give Claude the post's link.
-2. Answer Claude's three questions about how it went.
+1. Open the Draft tab, select all and copy.
+2. Paste it in a new post on <platform>. <what the paste leaves out, such as the title's own field>
+3. Check that the <n> pictures are there.
+
+**Next:** say to Claude: `draft created`
 
 ---
 
@@ -235,10 +238,15 @@ You have nothing to do here.
 
 ### Chapter 6
 
-| Done?     | Step                 | Time    | Exactly what to do                                                     | Done when               |
-| --------- | -------------------- | ------- | ---------------------------------------------------------------------- | ----------------------- |
-| Not ready | 10. Save and publish | <n> min | Publish the Draft tab on <platform>, then give Claude the post's link. | The post is live.       |
-| To do     | 11. Lessons          | <n> min | Answer Claude's three questions.                                       | Your answers are saved. |
+| Done?     | Step                 | Time    | Exactly what to do                                                                | Done when                      |
+| --------- | -------------------- | ------- | --------------------------------------------------------------------------------- | ------------------------------ |
+| Not ready | 10. Create the draft | <n> min | Copy the whole Draft tab into a new post on <platform>, then say `draft created`. | The draft is on your platform. |
+
+### Later, once the post is live
+
+| Done? | Step        | Time    | Exactly what to do                                            | Done when               |
+| ----- | ----------- | ------- | ------------------------------------------------------------- | ----------------------- |
+| To do | 11. Lessons | <n> min | Give Claude the post's link, then answer its three questions. | Your answers are saved. |
 
 ## 6. Still to verify
 
@@ -246,6 +254,7 @@ You have nothing to do here.
 - **Example pictures match their repos:** To check
 - **Whole article read for its shape:** To check
 - **Golden path tested blind:** To check
+- **Go on below the share:** No
 - **Publish anyway:** No
 - <a claim still labelled an estimate, an impression or a Claude suggestion>
 

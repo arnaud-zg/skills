@@ -60,14 +60,3 @@ with what goes where and why. A hole left by a move is a question to ask, never 
 
 Then write `Checked` beside "Whole article read for its shape" in section 6. Any later change to the
 order or the sections sets it back to `To check`.
-
-## Sources
-
-- The funnel is an author's own pattern. It is close to Barbara Minto's
-  [SCQA](https://slidemodel.com/scqa-framework-guide/): situation, complication, question, answer.
-- [Google Technical Writing](https://developers.google.com/tech-writing/one/paragraphs): one topic a
-  paragraph, 3 to 5 sentences, not more than about 7. Many one-sentence paragraphs show a faulty
-  organization.
-- [US plain language guide](https://digital.gov/guides/plain-language/writing/clear-short):
-  paragraphs all of one size read as choppy, and an occasional one-sentence paragraph is fine.
-- The story before the rule is an author's preference, not a proven rule.

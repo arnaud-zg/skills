@@ -14,6 +14,7 @@
 // then the chapters in order,
 // then Claude's material. Exports in several files? Give the others with --with <export>. The
 // navigation bar on top of each tab, and the title and contents of the material, are not saved.
+// A workbook saved before gives its review codes to each passage whose text is still the same.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
 // workbook. With none it only reports. Then it says the level, how many rules to publish are left and
 // the next step, the same as numbers.mjs: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
@@ -24,6 +25,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 
 import { articleNumbers, readArticle, Unreadable } from "./article.mjs";
+import { carryCodes } from "./authorship.mjs";
 import { countWords, shown } from "./length.mjs";
 import { nextLine, repair } from "./next.mjs";
 import {
@@ -104,7 +106,7 @@ function* found(path, draft, doc) {
     stop("a transcript can hold several docs → add --doc <link>");
   }
   const files = folder
-    ? readdirSync(path)
+    ? readdirSync(path, { recursive: true, encoding: "utf8" })
         .filter((name) => name.endsWith(".jsonl"))
         .map((name) => join(path, name))
         .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
@@ -168,7 +170,13 @@ const id = values.doc
   .replace(/\/$/, "")
   .split("/")
   .pop();
-const text = markdown([source, ...values.with], values.as === "article", id);
+const fresh = markdown([source, ...values.with], values.as === "article", id);
+const before = folder ? join(folder, "workbook.md") : "";
+// The doc does not show the codes of their OKs, so an export has lost them.
+const text =
+  values.as === "workbook" && before && existsSync(before)
+    ? carryCodes(fresh, readFileSync(before, "utf8"))
+    : fresh;
 if (
   values.as === "article" &&
   (isDashboard(text) || isMaterial(text) || chapterOf(text) !== undefined)
@@ -196,11 +204,12 @@ function save(name, content) {
 /** Prints where the article stands, or the line that keeps its numbers from being read. */
 async function numbers() {
   try {
-    const { level, publish, warnings, next } = await (folder
+    const { at, level, publish, warnings, next } = await (folder
       ? readArticle(folder)
       : articleNumbers(text));
     if (folder) {
       const left = publish.missing.length;
+      console.info(`Where: ${at}`);
       console.info(`Level: ${level.line}`);
       console.info(`Ready to publish: ${left ? `no, rules left: ${left}` : "yes"}`);
       for (const warning of warnings.filter((one) => !one.startsWith("layout"))) {
