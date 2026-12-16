@@ -16,6 +16,12 @@ export const SECTIONS = [
   "8. Feedback",
 ];
 export const COLUMNS = ["Done?", "Step", "Time", "Exactly what to do", "Done when"];
+// A workbook in chapters has this table on its dashboard, and each chapter is a tab that starts with
+// "# Chapter N". The exports are joined in that order. A workbook in one tab has neither.
+export const CHAPTER_COLUMNS = ["Chapter", "Status"];
+/** Only one chapter is open: the first that is not closed. @param {number} at @param {number} open */
+export const chapterStatus = (at, open) =>
+  at < open ? "Closed" : at === open ? "Open" : `Opens after chapter ${at - 1}`;
 export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
 // "Save and publish" is ready or not. It counts as done once its "Done when" starts with "Live:".
 export const RELEASES = /** @type {const} */ (["Not ready", "Ready"]);
@@ -33,6 +39,9 @@ const ZONE = /^\*\*Paste zone: Prompt ([A-Z]) output \(JSON\)\*\*/;
 const EMPTY_ZONE = "Paste here.";
 const LENGTH = /^[-*] \*\*Length:\*\*(.*)$/;
 const MAP_AGREED = /^\**Section map agreed:\**\s*(.*)$/;
+const CHAPTER = /^#{1,2} (?:\d+\. )?Chapter (\d+)\b/;
+// The navigation bar on the first line of every tab, such as "**🏠 Workbook** · Chapter 1".
+const BAR = /^\s*[[*_]*🏠 .*(?:\r?\n\s*)*/u;
 const FENCE = /^(`{3,}|~{3,})/;
 // What the exam adds around a box: exam.md spells both labels.
 const GRADE = /^\*\*Your grade: (\d+(?:\.\d+)?)\/10\b/;
@@ -42,11 +51,12 @@ const CORRECTED = /^\*\*Corrected by Claude:\*\*\s*(.*)$/;
 const END = /^(\*\*Next:\*\*|#{1,6} |---+\s*$)/;
 
 /**
- * @typedef {{ name: string, state: string, live?: boolean }} Step
- * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string }} Quest
+ * @typedef {{ name: string, state: string, live?: boolean, chapter?: number }} Step
+ * @typedef {{ name: string, filled: boolean, grade?: number, review?: string, estimate?: number, note?: string, chapter?: number }} Quest
  * @typedef {{ name: string, own: string, accepted: string }} Text A box's words as markdown: theirs, and the accepted version, empty until there is one.
- * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string }} Zone
- * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean }} Workbook `mapAgreed` is left out when there is no section map.
+ * @typedef {{ prompt: string, state: "empty" | "filled" | "invalid", json?: unknown, error?: string, chapter?: number }} Zone
+ * @typedef {{ open: number, wrong?: { chapter: number, status: string }, missing: number[] }} Chapters `open` is the first not closed, one more than the last when all are. `missing` have no text.
+ * @typedef {{ steps: Step[], quests: Quest[], zones: Zone[], texts: Text[], layout: string[], length?: import("./length.mjs").Length, mapAgreed?: boolean, chapters?: Chapters }} Workbook `mapAgreed` is left out when there is no section map.
  */
 
 /** @type {Record<string, string>} */
@@ -65,6 +75,15 @@ export const unescape = (text) =>
         ? ENTITIES[name.toLowerCase()]
         : String.fromCodePoint(decimal ? Number(decimal) : parseInt(hex, 16))),
   );
+
+/** A tab's markdown without its navigation bar, which is never content. @param {string} text */
+export const withoutBar = (text) => text.replace(BAR, "");
+
+/** The number of the chapter a tab holds, from its first heading. @param {string} text */
+export const chapterOf = (text) => {
+  const found = /^# Chapter (\d+)\b/.exec(/^#{1,6} .*/m.exec(text)?.[0] ?? "")?.[1];
+  return found === undefined ? undefined : Number(found);
+};
 
 /** @param {string} row */
 const cells = (row) =>
@@ -151,7 +170,7 @@ export function section(text, title) {
   const start = lines.findIndex((line) => heading(line) === title);
   if (start < 0) return undefined;
   const rest = lines.slice(start + 1);
-  const end = rest.findIndex((line) => titles.includes(heading(line) ?? ""));
+  const end = rest.findIndex((line) => titles.includes(heading(line) ?? "") || CHAPTER.test(line));
   return (end < 0 ? rest : rest.slice(0, end)).join("\n");
 }
 
@@ -216,6 +235,12 @@ export function parseWorkbook(text) {
   let table = false;
   let columns = false;
   let fence = "";
+  /** @type {number | undefined} */
+  let chapter;
+  /** @type {string[] | undefined} */
+  let statuses;
+  let listing = false;
+  const opened = new Set();
 
   lines.forEach((line, at) => {
     const mark = FENCE.exec(line)?.[1];
@@ -231,17 +256,29 @@ export function parseWorkbook(text) {
     if (length) found.length ??= parseLength(unescape(length));
     const agreed = MAP_AGREED.exec(line)?.[1];
     if (agreed !== undefined) found.mapAgreed ??= /^Yes\b/i.test(agreed);
+    const tab = CHAPTER.exec(line)?.[1];
+    if (tab) opened.add((chapter = Number(tab)));
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
     if (/^#{1,3} /.test(line)) quest = QUEST.exec(line)?.[1] ?? "";
     if (QUEST.test(line)) questMinutes += Number(MINUTES.exec(line)?.[1] ?? 0);
+
+    if (!line.startsWith("|")) listing = false;
+    else if (listing) {
+      const status = cells(line).at(-1) ?? "";
+      if (!/^:?-+:?$/.test(status)) statuses?.push(status);
+    } else if (!statuses && cells(line).join("|") === CHAPTER_COLUMNS.join("|")) {
+      listing = true;
+      statuses = [];
+    }
 
     if (!line.startsWith("|")) table = false;
     else if (table) {
       const [state, name, time, , doneWhen = ""] = cells(line);
       if (!/^:?-+:?$/.test(state)) {
         const release = RELEASE.test(name);
-        found.steps.push(release ? { name, state, live: LIVE.test(doneWhen) } : { name, state });
-        if (/writing quests/i.test(name)) stepMinutes = parseInt(time, 10) || 0;
+        const step = { name, state, ...(chapter && { chapter }) };
+        found.steps.push(release ? { ...step, live: LIVE.test(doneWhen) } : step);
+        if (/writing quests|golden path/i.test(name)) stepMinutes += parseInt(time, 10) || 0;
         const states = release ? RELEASES : STATES;
         if (!states.some((known) => known === state)) {
           found.layout.push(`"${name}" is "${state}", not ${states.join(", ")}`);
@@ -256,20 +293,41 @@ export function parseWorkbook(text) {
       const filled = answer.length > 0 && !answer.some((part) => EMPTY_BOX.test(part));
       const marks = exam(lines, at);
       const { review } = marks;
-      found.quests.push({ name, filled, ...marks });
+      found.quests.push({ name, filled, ...marks, ...(chapter && { chapter }) });
       found.texts.push(texts(lines, at, { name, filled, ...marks }));
       if (review !== undefined && !REVIEWS.some((known) => known === review)) {
         found.layout.push(`the review of ${name} is "${review}", not ${REVIEWS.join(", ")}`);
       }
     }
     const prompt = ZONE.exec(line)?.[1];
-    if (prompt) found.zones.push(zone(prompt, box(lines, at)));
+    if (prompt) found.zones.push({ ...zone(prompt, box(lines, at)), ...(chapter && { chapter }) });
   });
 
-  const missing = SECTIONS.filter((section) => !headings.includes(section));
+  const list = /** @type {string[] | undefined} */ (statuses);
+  if (list) {
+    const first = list.findIndex((status) => status !== "Closed");
+    const open = (first < 0 ? list.length : first) + 1;
+    const wrong = list.findIndex((status, at) => status !== chapterStatus(at + 1, open));
+    found.chapters = { open, missing: list.map((_, at) => at + 1).filter((at) => !opened.has(at)) };
+    if (wrong >= 0) {
+      const status = chapterStatus(wrong + 1, open);
+      found.chapters.wrong = { chapter: wrong + 1, status };
+      found.layout.push(`chapter ${wrong + 1} is "${list[wrong]}", not "${status}"`);
+    }
+    found.layout.push(...found.chapters.missing.map((at) => `no "# Chapter ${at}" tab`));
+  }
+
+  // A workbook with no chapters may be an older one: it numbers the same sections otherwise, and
+  // everything here reads them by their title.
+  /** @param {string} heading */
+  const title = (heading) => heading.replace(/^\d+\. (?:.*(?=game plan$))?/i, "").toLowerCase();
+  const titles = headings.map(title);
+  const missing = SECTIONS.filter((one) =>
+    list ? !headings.includes(one) : !titles.includes(title(one)),
+  );
   found.layout.push(...missing.map((section) => `no "## ${section}" heading`));
   const known = headings.filter((heading) => SECTIONS.includes(heading));
-  if (!missing.length && known.join() !== SECTIONS.join()) {
+  if (list && !missing.length && known.join() !== SECTIONS.join()) {
     found.layout.push("the sections are repeated or out of order");
   }
   if (stepMinutes && questMinutes > stepMinutes) {

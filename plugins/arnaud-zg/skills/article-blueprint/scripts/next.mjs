@@ -11,7 +11,11 @@ import { isDone } from "./workbook.mjs";
 
 const LINKING = 'the "Linking text" section';
 const MAP = '"Section map", in the "Article blueprint" section';
-const PLAN = "the game plan, at the top of the workbook";
+const PLAN = "the step table, in the game plan or in its chapter";
+const CHAPTERS = "the table of chapters, in the Workbook tab";
+const DONE = "`Chapter done`";
+// What these steps need is in the rest of the order, not in boxes.
+const LATE = /full draft|read aloud|save and publish|lessons/i;
 const DRAFT = "the Draft tab";
 const CHAT = "here, in the conversation";
 
@@ -40,20 +44,26 @@ export const nextLine = ({ who, action, where, reply }) =>
  * What the quest boxes still need. @param {import("./workbook.mjs").Workbook} workbook
  * @param {boolean} draft @returns {Next | undefined}
  */
-function boxes({ quests, zones }, draft) {
+function boxes({ quests, zones, chapters }, draft) {
+  /** @param {string} words */
+  const reply = (words) => (chapters ? DONE : words);
   if (!quests.length) return claude("Add the quest boxes", 'the "Writing quests" section');
-  const weak = weakBoxes(quests);
+  // One chapter at a time: a later one is not open yet.
+  const { open = Infinity } = chapters ?? {};
+  const weak = weakBoxes(quests).filter(({ chapter = 0 }) => chapter <= open);
   const empty = weak.filter(({ filled }) => !filled);
   if (empty.length) {
     const rest =
       empty.length > 1 ? `, then the ${empty.length - 1} after it by the Next links` : "";
-    return person(`Write your answer${rest}`, box(empty[0].name), "`Grade my workbook`");
+    return person(`Write your answer${rest}`, box(empty[0].name), reply("`Grade my workbook`"));
   }
   // Once there is a draft, a prompt nobody ran was left out on purpose.
-  const zone = draft ? undefined : zones.find(({ state }) => state !== "filled");
+  const zone = draft
+    ? undefined
+    : zones.find(({ state, chapter = 0 }) => state !== "filled" && chapter <= open);
   if (zone) {
     const where = `"Paste zone: Prompt ${zone.prompt} output (JSON)"`;
-    return person(`Paste the JSON output of Prompt ${zone.prompt}`, where, "`Pasted`");
+    return person(`Paste the JSON output of Prompt ${zone.prompt}`, where, reply("`Pasted`"));
   }
   if (weak.some(({ grade, review }) => grade === undefined && review === undefined)) {
     return claude("Grade every box, and write its correction", 'the "Writing quests" section');
@@ -75,7 +85,7 @@ function boxes({ quests, zones }, draft) {
     return person(
       `Pick OK or Not OK under the correction${rest}`,
       box(waiting[0].name),
-      "`Reviewed`",
+      reply("`Reviewed`"),
     );
   }
   if (weak.length) return claude("Write a correction that reaches 8/10", box(weak[0].name));
@@ -98,7 +108,7 @@ export function nextStep({
   refused,
   unknown,
 }) {
-  const { steps, zones, mapAgreed } = workbook;
+  const { steps, zones, mapAgreed, chapters } = workbook;
   /** @param {RegExp} name */
   const step = (name) => steps.find((one) => name.test(one.name));
   /** @param {RegExp} name */
@@ -106,10 +116,23 @@ export function nextStep({
   const release = steps.find(({ live }) => live !== undefined);
   const draft = words > 0;
 
+  if (chapters?.wrong) {
+    const { chapter, status } = chapters.wrong;
+    return claude(`Set chapter ${chapter} to "${status}": only one chapter is open`, CHAPTERS);
+  }
+  const inOpen = chapters ? steps.filter(({ chapter }) => chapter === chapters.open) : [];
+  const close = () => {
+    const at = chapters?.open ?? 0;
+    const last = !steps.some(({ chapter = 0 }) => chapter > at);
+    const then = last ? "" : `, and open chapter ${at + 1}`;
+    return claude(`Set the steps of chapter ${at} to Done, close it${then}`, CHAPTERS);
+  };
+
   // The post is live.
   if (release && isDone(release)) {
     if (!step(/lessons/i)) return addRow("Lessons");
     if (!left(/lessons/i)) {
+      if (inOpen.length) return close();
       return {
         who: "nobody",
         action: "Everything is done: the post is live, the lessons are saved",
@@ -140,7 +163,9 @@ export function nextStep({
   if (!draft) {
     const setup = left(/pre-?flight|first snapshot/i);
     if (setup) return claude(`Do "${setup.name}", then set it to Done`, PLAN);
-    const prompt = zones.find(({ state }) => state === "empty");
+    const prompt = zones.find(
+      ({ state, chapter = 0 }) => state === "empty" && chapter <= (chapters?.open ?? Infinity),
+    );
     if (prompt && left(/measurement prompts/i)) {
       return person(
         "Start each prompt where its data lives, without waiting for its result",
@@ -163,6 +188,7 @@ export function nextStep({
   if (!draft && mapAgreed === undefined) {
     return claude("Write the section map, and ask if they agree", MAP);
   }
+  if (inOpen.length && !inOpen.some(({ name }) => LATE.test(name))) return close();
   if (!draft || left(/full draft/i)) {
     return claude("Write the linking text, generate the Draft tab, and save both tabs", LINKING);
   }
@@ -229,5 +255,6 @@ export function nextStep({
       "all you would change, or `I am satisfied`",
     );
   }
+  if (inOpen.length && release && !inOpen.includes(release)) return close();
   return publishing();
 }

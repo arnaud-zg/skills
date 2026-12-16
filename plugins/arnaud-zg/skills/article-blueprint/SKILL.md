@@ -51,7 +51,7 @@ its "Done when", [mark it done](workbook.md#mark-a-step-done) and [sync](save.md
 
 Report each item as ready or missing, in one list.
 
-1. The Claude Docs connector answers a read: the workbook, or any doc.
+1. The Claude Docs connector answers a read.
 2. With a terminal: `node ${CLAUDE_SKILL_DIR}/scripts/preflight.mjs .` reports the repo. Read the
    rules and the lessons it names, and apply them. Without one, ask for `LESSONS.md` to be pasted,
    for a new article only.
@@ -67,23 +67,24 @@ or the time box is over.
 
 ## 3. Workbook
 
-Build one Claude Doc by [workbook.md](workbook.md), agree on its [section map](shape.md), then give
-its link.
+Build one Claude Doc by [workbook.md](workbook.md), one tab per [chapter](chapters.md), one open at
+a time. Agree on its [section map](shape.md), then give its link.
 
 ## 4. Exam
 
-It starts once every box and paste zone is filled. Follow [exam.md](exam.md): a grade and a
-highlighted correction for each box. They pick OK or Not OK in the doc.
+At each `Chapter done`, follow [exam.md](exam.md): a grade and a correction for each box. They pick
+OK or Not OK in the doc.
 
 ## 5. Fill the gaps
 
-Start as soon as the last box is accepted, without waiting to be asked:
+Start once the last box is accepted:
 
 1. [Write the linking text](draft.md) in the workbook, then generate the **Draft** tab.
 2. [You talk, I write](review.md): their words, then your claims. Meanwhile,
    [make the visuals](visuals.md).
-3. They read it aloud. [Take their feedback](feedback.md) until they are satisfied.
-4. [Ready to publish](review.md#ready-to-publish)? They publish it.
+3. A how-to article? Run the [blind test](golden-path.md).
+4. They read it aloud. [Take their feedback](feedback.md) until they are satisfied.
+5. [Ready to publish](review.md#ready-to-publish)? They publish it.
 
 ## 6. Lessons
 

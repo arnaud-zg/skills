@@ -1,38 +1,38 @@
+**🏠 Workbook** · Chapter 1 · Chapter 2 · Chapter 3 · Chapter 4 · Chapter 5 · Chapter 6 · 📄 Draft
+
 # <Title>: article workbook
-
-Follow the **Next** links. Claude does the rest.
-
-**Legend.** Everything is from you unless it is marked _(Claude suggestion)_.
-
----
 
 ## 0. Game plan
 
-**Status today.** <n> of 10 steps done, about <n> minutes left. **Next:**
-[2. First snapshot](#0-game-plan)
-
-**Continue from anywhere:** `Use article-blueprint. Continue this workbook: <link>`
-
-**Saved in the articles repo:** nothing yet.
+**Do this next:** [Chapter 1: your ideas](#chapter-1-your-ideas)
 
 **Numbers counted:** not yet. A script counts them at each sync in Claude Code.
 
 <the scoreboard: the level, then quest grade, article progress, words, reading time and from you>
 
-| Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
-| --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Done      | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                                                     | Every check says ready.                                              |
-| To do     | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                                                   | The commit is in the repo, or you have the export.                   |
-| To do     | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.                                           | Every prompt runs.                                                   |
-| To do     | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it.                               | In review: every box has your text. Done: every box passes the exam. |
-| To do     | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                                                    | Every zone has JSON.                                                 |
-| To do     | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.                                      | Every box passes.                                                    |
-| To do     | 7. Full draft          | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                            | The full draft is in its tab.                                        |
-| To do     | 8. Read aloud          | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.                                           |
-| Not ready | 9. Save and publish    | <n> min | Publish the Draft tab on <platform>, then give Claude the post's link.                                                 | The post is live.                                                    |
-| To do     | 10. Lessons            | <n> min | Answer Claude's three questions.                                                                                       | Your answers are saved.                                              |
+| Chapter                   | Status                |
+| ------------------------- | --------------------- |
+| 1. Your ideas             | Open                  |
+| 2. Your key sentences     | Opens after chapter 1 |
+| 3. Pictures and numbers   | Opens after chapter 2 |
+| 4. Your golden path       | Opens after chapter 3 |
+| 5. Read aloud and approve | Opens after chapter 4 |
+| 6. Publish                | Opens after chapter 5 |
 
 ---
+
+🏠 Workbook · **Chapter 1** · Chapter 2 · Chapter 3 · Chapter 4 · Chapter 5 · Chapter 6 · 📄 Draft
+
+# Chapter 1: your ideas
+
+| Done? | Step              | Time    | Exactly what to do                   | Done when                                          |
+| ----- | ----------------- | ------- | ------------------------------------ | -------------------------------------------------- |
+| Done  | 1. Pre-flight     | <n> min | Give Claude this doc's link, once.   | Every check says ready.                            |
+| To do | 2. First snapshot | <n> min | Nothing. Claude saves this workbook. | The commit is in the repo, or you have the export. |
+
+**Continue from anywhere:** `Use article-blueprint. Continue this workbook: <link>`
+
+Everything is from you unless it is marked _(Claude suggestion)_.
 
 ## 1. Article blueprint
 
@@ -54,13 +54,22 @@ Follow the **Next** links. Claude does the rest.
 
 **Section map agreed:** No
 
----
-
 ## 2. What you said, section by section
 
 **<Section>.** <their own words from the interview>
 
+**Next:** say to Claude if you agree on the section map, then `Chapter done`
+
 ---
+
+🏠 Workbook · Chapter 1 · **Chapter 2** · Chapter 3 · Chapter 4 · Chapter 5 · Chapter 6 · 📄 Draft
+
+# Chapter 2: your key sentences
+
+| Done? | Step              | Time    | Exactly what to do                                                                       | Done when                                                            |
+| ----- | ----------------- | ------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| To do | 3. Writing quests | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it. | In review: every box has your text. Done: every box passes the exam. |
+| To do | 4. Exam           | <n> min | Say to Claude: `Chapter done`. Then pick OK or Not OK under each correction.             | Every box passes.                                                    |
 
 ## 3. Writing quests
 
@@ -89,17 +98,24 @@ Timer on. No editing. Write as you talk to a friend.
 >
 > Example 2: write here.
 
-**Next:** say to Claude: `Grade my workbook`
+**Next:** say to Claude: `Chapter done`
 
 ---
+
+🏠 Workbook · Chapter 1 · Chapter 2 · **Chapter 3** · Chapter 4 · Chapter 5 · Chapter 6 · 📄 Draft
+
+# Chapter 3: pictures and numbers
+
+| Done? | Step                   | Time    | Exactly what to do                                                           | Done when            |
+| ----- | ---------------------- | ------- | ---------------------------------------------------------------------------- | -------------------- |
+| To do | 5. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it. | Every prompt runs.   |
+| To do | 6. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.          | Every zone has JSON. |
 
 ## 4. Visuals
 
 - **<Visual>:** <what it shows, its format, and the platform's limits>
   - **Picture:** not made yet.
   - **Caption:** not written yet.
-
----
 
 ## 5. Prompts to run
 
@@ -121,27 +137,57 @@ Output ONLY this JSON:
 
 > Paste here.
 
-**Next:** [3. Writing quests](#3-writing-quests), or say to Claude: `Grade my workbook`
+**Next:** say to Claude: `Chapter done`
 
 ---
+
+🏠 Workbook · Chapter 1 · Chapter 2 · Chapter 3 · **Chapter 4** · Chapter 5 · Chapter 6 · 📄 Draft
+
+# Chapter 4: your golden path
+
+| Done? | Step           | Time    | Exactly what to do                                                                  | Done when                |
+| ----- | -------------- | ------- | ----------------------------------------------------------------------------------- | ------------------------ |
+| To do | 7. Golden path | <n> min | [Start Quest 2](#chapter-4-your-golden-path). Write your method as steps and rules. | The box passes the exam. |
+
+### Quest 2: your golden path (<n> min)
+
+- **Raw material:** <the steps and rules they said in the interview>
+- **Mission:** a reader can do it alone, from this text only.
+- **Constraint:** numbered steps, then the rule for each choice: when to do it, when not, when to
+  stop.
+- **Win:** the reader starts today, with no question left.
+
+**Your answer.** Pass bar: every step says what to do, and every choice has its rule.
+
+> Write here.
+
+**Next:** say to Claude: `Chapter done`
+
+---
+
+🏠 Workbook · Chapter 1 · Chapter 2 · Chapter 3 · Chapter 4 · **Chapter 5** · Chapter 6 · 📄 Draft
+
+# Chapter 5: read aloud and approve
+
+| Done? | Step          | Time    | Exactly what to do                                                                                                     | Done when                     |
+| ----- | ------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| To do | 8. Full draft | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                            | The full draft is in its tab. |
+| To do | 9. Read aloud | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.    |
 
 ## 6. Still to verify
 
 - **Numbers have a source or say estimate:** To check
 - **Example pictures match their repos:** To check
 - **Whole article read for its shape:** To check
+- **Golden path tested blind:** To check
 - **Publish anyway:** No
 - <a claim still labelled an estimate, an impression or a Claude suggestion>
-
----
 
 ## 7. Linking text
 
 The whole article in order. Claude writes it here, and the Draft tab is generated from it.
 
 Nothing yet.
-
----
 
 ## 8. Feedback
 
@@ -150,3 +196,16 @@ Read the draft aloud, then say what you think. Claude sorts it here, in your wor
 | Date | Your words | About | What Claude did |
 | ---- | ---------- | ----- | --------------- |
 |      |            |       |                 |
+
+---
+
+🏠 Workbook · Chapter 1 · Chapter 2 · Chapter 3 · Chapter 4 · Chapter 5 · **Chapter 6** · 📄 Draft
+
+# Chapter 6: publish
+
+| Done?     | Step                 | Time    | Exactly what to do                                                     | Done when               |
+| --------- | -------------------- | ------- | ---------------------------------------------------------------------- | ----------------------- |
+| Not ready | 10. Save and publish | <n> min | Publish the Draft tab on <platform>, then give Claude the post's link. | The post is live.       |
+| To do     | 11. Lessons          | <n> min | Answer Claude's three questions.                                       | Your answers are saved. |
+
+**Saved in the articles repo:** nothing yet.

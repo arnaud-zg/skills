@@ -33,21 +33,28 @@ Each step that turns Done is synced to your repo, when there is a terminal.
 
 ## Workbook
 
-Every new workbook has the same nine sections, in this order:
+The **Workbook** tab is a dashboard: one "Do this next" link, the scoreboard, and the chapters with
+their status. Each chapter is a tab under it, and only one is open at a time:
 
-| Section                              | Holds                                                                             |
-| ------------------------------------ | --------------------------------------------------------------------------------- |
-| 0. Game plan                         | the status line, how to continue, what is saved, the scoreboard and the ten steps |
-| 1. Article blueprint                 | title, platform, audience, voice, section map                                     |
-| 2. What you said, section by section | your own words                                                                    |
-| 3. Writing quests                    | one box per key passage, each ending on a Next link                               |
-| 4. Visuals                           | what each one shows, then the final picture and its caption                       |
-| 5. Prompts to run                    | one prompt per number, each with its paste zone                                   |
-| 6. Still to verify                   | claims with no proof yet                                                          |
-| 7. Linking text                      | the whole article in order: headings, Claude's passages, and where yours go       |
-| 8. Feedback                          | what you said after each reading, and what Claude did                             |
+| Chapter                   | Sections                                                                                                       | Steps                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 1. Your ideas             | 1. Article blueprint, with the section map · 2. What you said, section by section                              | Pre-flight, first snapshot |
+| 2. Your key sentences     | 3. Writing quests: one box per key passage                                                                     | Writing quests, exam       |
+| 3. Pictures and numbers   | 4. Visuals · 5. Prompts to run, each with its paste zone                                                       | Measurement prompts, data  |
+| 4. Your golden path       | your method, in one box; left out when the article teaches none                                                | Golden path                |
+| 5. Read aloud and approve | 6. Still to verify · 7. Linking text: the whole article in order · 8. Feedback: what you said, what Claude did | Full draft, read aloud     |
+| 6. Publish                |                                                                                                                | Save and publish, lessons  |
 
-Once every box is accepted, the same doc gets a second tab, **Draft**, with the full article. It is
+| Chapter status        | Means                                                                            |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Open                  | the one to answer now; say "Chapter done"                                        |
+| Closed                | corrected and accepted: you never reopen it, and the draft is still made from it |
+| Opens after chapter N | not yet                                                                          |
+
+The first line of every tab is a navigation bar:
+`🏠 Workbook · Chapter 1 · **Chapter 2** · 📄 Draft`. It is never saved, counted or published.
+
+Once every box is accepted, the same doc gets one more tab, **Draft**, with the full article. It is
 generated from the workbook, so every change goes into the workbook first.
 
 | "Done?"   | Means                                                              |
@@ -111,6 +118,7 @@ levels are editorial defaults, not a standard. Change them in the workbook's blu
 | every number has its source or says it is an estimate | Claude, or you |
 | each example picture is its repo's current one        | Claude, or you |
 | no idea is told twice, and the order holds            | Claude, or you |
+| a how-to's method passes a blind test                 | Claude, or you |
 
 ## The next step
 
@@ -123,21 +131,22 @@ When it is Claude's, Claude does it first.
 They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.2.0, it
 plays the levels; otherwise a built-in rule does, and tests hold the two to the same answers.
 
-| Command                                                                      | Does                                                                               | Exit codes                                                 |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `preflight.mjs [<folder>]`                                                   | reports the repo's checks as ready, missing or note                                | 0 ready, 1 something missing, 2 no such folder             |
-| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article]`   | saves the export and its pasted JSON, names the level and the next step            | 0 done, 1 a paste zone is not JSON, 2 no export to read    |
-| `numbers.mjs <folder>`                                                       | prints the one next step, the numbers, the level and the rules to publish, as JSON | 0 printed, 2 a line is missing: the next step is to fix it |
-| `scoreboard.mjs <folder>`                                                    | prints the scoreboard's code                                                       | 0 printed, 2 a line is missing                             |
-| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>` | prints the main picture's watermark and signature, to build into its SVG           | 0 printed, 2 a wrong value                                 |
-| `watermark.mjs <source.png> <signed.png> --login <login>`                    | for a finished picture with no source: adds both to a copy                         | 0 signed, 2 nothing written                                |
-| `contrast.mjs text:<#colour>:<#background> ...`                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`                 | 0 all hold, 1 one is too weak, 2 a wrong value             |
+| Command                                                                                      | Does                                                                                    | Exit codes                                                 |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `preflight.mjs [<folder>]`                                                                   | reports the repo's checks as ready, missing or note                                     | 0 ready, 1 something missing, 2 no such folder             |
+| `snapshot.mjs <export> [<folder>] [--doc <link>] [--as workbook\|article] [--with <export>]` | joins the chapters, saves them and their pasted JSON, names the level and the next step | 0 done, 1 a paste zone is not JSON, 2 no export to read    |
+| `numbers.mjs <folder>`                                                                       | prints the one next step, the numbers, the level and the rules to publish, as JSON      | 0 printed, 2 a line is missing: the next step is to fix it |
+| `scoreboard.mjs <folder>`                                                                    | prints the scoreboard's code                                                            | 0 printed, 2 a line is missing                             |
+| `watermark.mjs --login <login> --logo <x>,<y>,<diameter> --sign <right>,<y>`                 | prints the main picture's watermark and signature, to build into its SVG                | 0 printed, 2 a wrong value                                 |
+| `watermark.mjs <source.png> <signed.png> --login <login>`                                    | for a finished picture with no source: adds both to a copy                              | 0 signed, 2 nothing written                                |
+| `contrast.mjs text:<#colour>:<#background> ...`                                              | measures contrast: 4.5:1 for `text`, 3:1 for `large` and `graphic`                      | 0 all hold, 1 one is too weak, 2 a wrong value             |
 
 To sign a finished picture, `watermark.mjs` also needs an installed Chrome, Chromium or Edge, and a
 PNG of 8 bits a channel.
 
-`snapshot.mjs` reads the Draft tab with `--as article`, and the workbook tab otherwise. It exits
-with 2 when only the other tab was exported.
+`snapshot.mjs` reads the Draft tab with `--as article`, and the workbook with all its chapters
+otherwise. It exits with 2 when a tab is not exported. Are the exports in several files? Add each
+other one with `--with`.
 
 ## Marks
 

@@ -31,4 +31,4 @@ Output ONLY this JSON:
 
 > Paste here.
 
-**Next:** say to Claude: `Grade my workbook`
+**Next:** say to Claude: `Chapter done`

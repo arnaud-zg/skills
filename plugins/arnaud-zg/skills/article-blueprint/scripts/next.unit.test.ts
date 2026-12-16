@@ -5,8 +5,9 @@ import { describe, expect, test } from "vitest";
 import { articleNumbers } from "./article.mjs";
 import { codeOf } from "./authorship.mjs";
 import { nextLine, repair } from "./next.mjs";
-import { CHECKS } from "./publish.mjs";
+import { CHECKS, GOLDEN } from "./publish.mjs";
 import { ACCEPTED, sample } from "./sample.mjs";
+import { chapterStatus } from "./workbook.mjs";
 
 const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
 
@@ -116,6 +117,26 @@ describe("given a draft", () => {
   });
 });
 
+test("given a how-to article, then the blind test comes before the reading aloud, and only there", async () => {
+  const line = (state: string) => ({
+    steps: READING,
+    verify: [...checks, `- **${GOLDEN}:** ${state}`],
+  });
+  expect(await next(line("To check"))).toMatchObject({
+    who: "Claude",
+    action: expect.stringContaining(GOLDEN),
+  });
+  expect((await next(line("Checked, 2030-01-15: 8/10, self-judged"))).action).toContain("aloud");
+});
+
+test("given a draft saved with its navigation bar, then the bar counts for no word", async () => {
+  const { workbook, article } = sample();
+  const bar = "[🏠 Workbook](#a) · [Chapter 1](#b) · **📄 Draft**\n\n";
+  expect(await articleNumbers(workbook, bar + article)).toEqual(
+    await articleNumbers(workbook, article),
+  );
+});
+
 describe("given a post that is live", () => {
   const live = (lessons?: string) =>
     next({ steps: ["Done", "Done", "Done", ...(lessons ? [lessons] : [])] });
@@ -161,39 +182,70 @@ describe("given the template, filled step by step", () => {
   const filled = started
     .replace("> Write here.", "> I waited.")
     .replace(/> Example 1: write here\.[^]*?write here\./, "> Trains.");
+  /** Chapters 1 to `at - 1` closed, and `at` open. */
+  const open = (text: string, at: number) =>
+    text.replace(
+      /^(\| (\d)\. .*\| )(?:Open|Opens after chapter \d)( *\|)$/gm,
+      (_, row, n, end) => `${row}${chapterStatus(Number(n), at)}${end}`,
+    );
   const pasted = filled.replace("> Paste here.", '> { "runs": 3 }');
   const graded = pasted.replace(
     /> (I waited|Trains)\./g,
     "**Your grade: 9/10 (pass is 8/10).** Good.\n\n> $1.",
   );
 
+  const golden = graded.replace(
+    "> Write here.",
+    "**Your grade: 9/10 (pass is 8/10).** Good.\n\n> Wait less.",
+  );
+
   test.each([
     ["new", started, "Claude", "First snapshot"],
-    ["saved", done(started, 2), "person", "Start each prompt"],
-    [
-      "with its prompts running",
-      done(started, 2, 3),
-      "person",
-      "Write your answer, then the 1 after it",
-    ],
+    ["saved", done(started, 2), "Claude", "close it, and open chapter 2"],
+    ["in chapter 2", open(done(started, 2), 2), "person", "Write your answer, then the 1 after it"],
     [
       "with a map they have not agreed to",
-      done(started, 2, 3).replace("agreed:** Yes", "agreed:** Not yet"),
+      done(started, 2).replace("agreed:** Yes", "agreed:** Not yet"),
       "person",
       "each section has its own job",
     ],
     [
       "older, graded and with no map",
-      done(graded, 2, 3).replace(/^\*\*Section map agreed.*$/m, ""),
+      done(graded, 2).replace(/^\*\*Section map agreed.*$/m, ""),
       "Claude",
       "Write the section map",
     ],
-    ["with its boxes filled", done(filled, 2, 3), "person", "Paste the JSON output of Prompt A"],
-    ["with its data", done(pasted, 2, 3), "Claude", "Grade every box"],
-    ["graded, every box passing", done(graded, 2, 3), "Claude", "Write the linking text"],
+    ["in chapter 2, filled", open(done(filled, 2), 2), "Claude", "Grade every box"],
+    ["in chapter 2, passing", open(done(graded, 2), 2), "Claude", "open chapter 3"],
+    [
+      "in chapter 3, with a box left in 2",
+      open(done(started, 2, 5), 3),
+      "person",
+      "Write your answer",
+    ],
+    [
+      "in chapter 3, after an accepted chapter 2",
+      open(done(graded.replace('> { "runs": 3 }', "> Paste here."), 2), 3),
+      "person",
+      "Start each prompt",
+    ],
+    [
+      "in chapter 3, its prompts running",
+      open(done(graded.replace('> { "runs": 3 }', "> Paste here."), 2, 5), 3),
+      "person",
+      "Paste the JSON output of Prompt A",
+    ],
+    ["in chapter 3, with its data", open(done(graded, 2, 5), 3), "Claude", "open chapter 4"],
+    ["in chapter 5", open(done(golden, 2, 5), 5), "Claude", "Write the linking text"],
+    [
+      "with two chapters open",
+      started.replace(/Opens after chapter 1/, "Open"),
+      "Claude",
+      'Set chapter 2 to "Opens after chapter 1"',
+    ],
     [
       "with no box",
-      done(started, 2, 3).replace(/^\*\*Your answer\.\*\*/gm, ""),
+      done(started, 2).replace(/^\*\*Your answer\.\*\*/gm, ""),
       "Claude",
       "Add the quest boxes",
     ],

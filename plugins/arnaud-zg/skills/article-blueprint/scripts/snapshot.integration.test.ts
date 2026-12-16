@@ -10,12 +10,16 @@ import {
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+
+import { parseWorkbook, withoutBar } from "./workbook.mjs";
 
 // The script as a person runs it, on exports written to a temporary folder. The docs are invented.
 
 const SNAPSHOT = path.join(import.meta.dirname, "snapshot.mjs");
-const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
+const TEMPLATE = withoutBar(
+  readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8"),
+);
 const planned = (text: string) =>
   text.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
 const FILLED = planned(TEMPLATE).replace(
@@ -112,8 +116,9 @@ test("given a workbook in review and no article folder, then it resumes at the f
   const review = planned(TEMPLATE)
     .replace("agreed:** No", "agreed:** Yes, 2030-01-15")
     .replace(/To do( *\| 2\.)/, "Done$1")
-    .replace(/To do( *\| 3\.)/, "Done$1")
-    .replace(/To do( *\| 4\.)/, "In review$1");
+    .replace(/To do( *\| 3\.)/, "In review$1")
+    .replace(/Open( *\|\n)/, "Closed$1")
+    .replace(/Opens after chapter 1/, "Open");
   const { status, stdout } = snapshot(file("doc.md", review));
   expect(status).toBe(0);
   expect(stdout).toContain(
@@ -158,6 +163,53 @@ test.each([
     expect(existsSync(article)).toBe(false);
   },
 );
+
+describe("given a workbook with one tab per chapter", () => {
+  const tabs = planned(TEMPLATE)
+    .split(/^---$/m)
+    .map((tab) => `${tab.trim()}\n`);
+  const names = tabs.map((_, at) => (at ? `Chapter ${at}` : "Workbook"));
+  const exports = tabs.map((tab, at) => tabResult(tab, names[at]));
+  const stale = tabResult(tabs[2].replace("Write here.", "An old answer."), names[2]);
+
+  test("when every tab was exported, then the last of each is joined in order, without its bar", () => {
+    const draft = tabResult("🏠 Workbook · **📄 Draft**\n\n# Trains\n\nI waited.\n", "Draft");
+    const log = file("log.jsonl", transcript(stale, ...[...exports].reverse(), draft));
+    expect(snapshot(log, article, "--doc", "DocOne").status).toBe(0);
+    const text = saved("workbook.md");
+    expect(text).not.toContain("🏠");
+    expect(text).not.toContain("An old answer.");
+    expect(text.match(/^# .*/gm)).toHaveLength(tabs.length);
+    const { layout, chapters } = parseWorkbook(text);
+    expect(layout).toEqual([]);
+    expect(chapters).toEqual({ open: 1, missing: [] });
+    expect(snapshot(log, article, "--doc", "DocOne", "--as", "article").stdout).toContain(
+      "Words: 3\n",
+    );
+    expect(saved("article.md")).toBe("# Trains\n\nI waited.\n");
+  });
+
+  test("when the tabs are in several files, then --with adds them", () => {
+    const [first, ...rest] = tabs.map((tab, at) => file(`${at}.md`, tab));
+    const { status } = snapshot(first, article, ...rest.flatMap((one) => ["--with", one]));
+    expect(status).toBe(0);
+    expect(parseWorkbook(saved("workbook.md")).layout).toEqual([]);
+  });
+
+  test("when a chapter was not exported, then it names it and writes nothing", () => {
+    const log = file("log.jsonl", transcript(...exports.filter((_, at) => at !== 3)));
+    const { status, stderr } = snapshot(log, article, "--doc", "DocOne");
+    expect(status).toBe(2);
+    expect(stderr).toContain("no export of chapter 3");
+    expect(existsSync(article)).toBe(false);
+  });
+});
+
+test("given an older workbook in one tab with a chapter among its sections, then it is saved as it is", () => {
+  const older = "# Trains\n\n## 0. Your plan\n\n## 9. Chapter 4: your method\n";
+  expect(snapshot(file("doc.md", older), article).status).toBe(0);
+  expect(saved("workbook.md")).toBe(older);
+});
 
 test("given --as article and the workbook's markdown, then it asks for the Draft tab", () => {
   const { status, stderr } = snapshot(file("doc.md", TEMPLATE), article, "--as", "article");

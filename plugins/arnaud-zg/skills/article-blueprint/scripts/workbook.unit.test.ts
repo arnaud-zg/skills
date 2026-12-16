@@ -10,8 +10,10 @@ import {
   RELEASES,
   REVIEWS,
   score,
+  section,
   SECTIONS,
   STATES,
+  withoutBar,
 } from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
@@ -27,10 +29,10 @@ describe("given the template every new workbook is built from", () => {
 
   test("when it is read, then the headings, columns and states are the ones the scripts know", () => {
     expect(layout).toEqual([]);
-    expect(steps).toHaveLength(10);
+    expect(steps).toHaveLength(11);
     expect(steps.map((step) => step.state)).toEqual([
       "Done",
-      ...Array(7).fill("To do"),
+      ...Array(8).fill("To do"),
       "Not ready",
       "To do",
     ]);
@@ -38,15 +40,16 @@ describe("given the template every new workbook is built from", () => {
 
   test("when it is read, then every box and paste zone is there and empty", () => {
     expect(quests).toEqual([
-      { name: "Quest 1", filled: false },
-      { name: "Example openers", filled: false },
+      { name: "Quest 1", filled: false, chapter: 2 },
+      { name: "Example openers", filled: false, chapter: 2 },
+      { name: "Quest 2", filled: false, chapter: 4 },
     ]);
-    expect(zones).toEqual([{ prompt: "A", state: "empty" }]);
+    expect(zones).toEqual([{ prompt: "A", state: "empty", chapter: 3 }]);
   });
 
   test("when its boxes are followed, then each one ends on a Next link or the words to say", () => {
     const boxes = TEMPLATE.split(/^\*\*(?:Your answer|Paste zone)/m).slice(1);
-    expect(boxes).toHaveLength(3);
+    expect(boxes).toHaveLength(4);
     for (const box of boxes) expect(box.split(/^#|^---/m)[0]).toMatch(/^\*\*Next:\*\* /m);
   });
 
@@ -64,11 +67,11 @@ describe("given the template every new workbook is built from", () => {
     }
   });
 
-  test("when another session opens it, then the command to continue and what is saved are under the status line", () => {
-    const status = TEMPLATE.slice(
-      TEMPLATE.indexOf("**Status today.**"),
-      TEMPLATE.indexOf("| Done?"),
-    );
+  test("when another session opens it, then the command to continue and what is saved are in a chapter, not on the dashboard", () => {
+    const [dashboard, ...tabs] = TEMPLATE.split(/^---$/m);
+    const status = tabs.join("");
+    expect(dashboard).not.toMatch(/Continue from|Saved in|\| Done\?/);
+    expect(dashboard.match(/\]\(#/g)).toHaveLength(1);
     const command = "Use article-blueprint. Continue this workbook: <link>";
     expect(status).toContain(`**Continue from anywhere:** \`${command}\``);
     expect(status).toContain("**Saved in the articles repo:** nothing yet.");
@@ -84,10 +87,56 @@ describe("given the template every new workbook is built from", () => {
     expect(filled).toEqual(parseWorkbook(TEMPLATE));
   });
 
-  test.each(SECTIONS)("when the heading %s is gone, then the layout says so", (section) => {
-    const { layout: problems } = parseWorkbook(TEMPLATE.replace(`## ${section}`, "## Other"));
-    expect(problems).toEqual([`no "## ${section}" heading`]);
+  test.each(SECTIONS)("when the heading %s is gone, then the layout says so", (title) => {
+    const { layout: problems } = parseWorkbook(TEMPLATE.replace(`## ${title}`, "## Other"));
+    expect(problems).toEqual([`no "## ${title}" heading`]);
   });
+});
+
+describe("given a workbook in chapters", () => {
+  const plan = (...statuses: string[]) =>
+    parseWorkbook(
+      `| Chapter | Status |\n| --- | --- |\n${statuses.map((one) => `| x | ${one} |`).join("\n")}\n\n# Chapter 1: a\n\n# Chapter 2: b\n\n# Chapter 3: c\n`,
+    );
+
+  test.each([
+    [["Open", "Opens after chapter 1", "Opens after chapter 2"], 1],
+    [["Closed", "Closed", "Open"], 3],
+    [["Closed", "Closed", "Closed"], 4],
+  ])("when the statuses are %j, then chapter %i is the open one", (statuses, open) => {
+    expect(plan(...statuses).chapters).toEqual({ open, missing: [] });
+  });
+
+  test("when two chapters are open, then the layout names the second", () => {
+    const { chapters, layout } = plan("Open", "Open", "Opens after chapter 2");
+    expect(chapters?.wrong).toEqual({ chapter: 2, status: "Opens after chapter 1" });
+    expect(layout).toContain('chapter 2 is "Open", not "Opens after chapter 1"');
+  });
+
+  test("when a chapter has no tab, then the layout names it", () => {
+    expect(plan("Open", "x", "x", "x").layout).toContain('no "# Chapter 4" tab');
+  });
+
+  test("when a section ends its chapter, then it does not hold the next one", () => {
+    const text = "## 7. Linking text\n\nMine.\n\n# Chapter 6: publish\n\nOther.\n";
+    expect(section(text, "Linking text")?.trim()).toBe("Mine.");
+  });
+
+  test("when every tab of the template is read, then it starts with the same bar, its own page in bold", () => {
+    const bars = TEMPLATE.split("\n").filter((line) => line.includes("🏠 "));
+    const pages = bars.map((bar) => /\*\*(.+?)\*\*/.exec(bar)?.[1]);
+    expect(pages).toEqual(["🏠 Workbook", ...[1, 2, 3, 4, 5, 6].map((at) => `Chapter ${at}`)]);
+    expect(new Set(bars.map((bar) => bar.replaceAll("*", "")))).toHaveProperty("size", 1);
+    for (const tab of TEMPLATE.split(/^---$/m)) expect(withoutBar(tab)).toMatch(/^# /);
+  });
+});
+
+test.each([
+  ["🏠 [Workbook](#a) · **📄 Draft**\n\n# Trains\n", "# Trains\n"],
+  ["[🏠 Workbook](#a) · **📄 Draft**\n# Trains\n", "# Trains\n"],
+  ["# Trains\n\n🏠 is home.\n", "# Trains\n\n🏠 is home.\n"],
+])("given the tab %j, then only a bar on its first line is dropped", (tab, content) => {
+  expect(withoutBar(tab)).toBe(content);
 });
 
 describe("given a game plan", () => {
@@ -302,6 +351,14 @@ describe("given the scoreboard's numbers", () => {
   test("when nothing is graded, then there is no grade rather than a zero", () => {
     expect(score({ steps, quests: [quest()] }).grade).toBeUndefined();
   });
+});
+
+test("given an older workbook that numbers its sections otherwise, then no heading is missing", () => {
+  const titles = SECTIONS.map((one) => one.replace(/^\d+\. /, ""));
+  const [plan, ...rest] = titles;
+  const older = [`Your one-hour ${plan.toLowerCase()}`, ...rest.reverse()];
+  const { layout } = parseWorkbook(older.map((one, at) => `## ${at}. ${one}\n`).join("\n"));
+  expect(layout).toEqual([`no table with the columns ${COLUMNS.join(" | ")}`]);
 });
 
 test("given quest timers longer than their step, then the layout says so", () => {

@@ -17,6 +17,7 @@ import {
   score,
   STATES,
   unescape,
+  withoutBar,
 } from "./workbook.mjs";
 
 /** Editorial defaults, which the person changes on the blueprint's "From you" line. */
@@ -43,9 +44,16 @@ function share(text) {
 
 /** @param {import("./workbook.mjs").Workbook} workbook */
 function checkGrades({ quests }) {
-  const exam = quests.some(({ grade, review }) => grade !== undefined || review !== undefined);
-  const missing = quests.filter(({ grade }) => grade === undefined).map(({ name }) => name);
-  if (exam && missing.length) {
+  // Each chapter has its own exam: a later one is not graded yet.
+  const graded = new Set(
+    quests
+      .filter(({ grade, review }) => grade !== undefined || review !== undefined)
+      .map(({ chapter }) => chapter),
+  );
+  const missing = quests
+    .filter(({ grade, chapter }) => grade === undefined && graded.has(chapter))
+    .map(({ name }) => name);
+  if (missing.length) {
     throw new Unreadable(`no line "**Your grade: <n>/10" above the box of ${missing.join(", ")}`);
   }
 }
@@ -55,8 +63,13 @@ function checkGrades({ quests }) {
  * @param {string} [folder] Where the articles repo is, to find maturity-score.
  */
 export async function articleNumbers(text, article, folder = ".") {
+  article = article && withoutBar(article);
   const workbook = parseWorkbook(text);
   const { steps, quests, length } = workbook;
+  const lost = workbook.chapters?.missing ?? [];
+  if (lost.length) {
+    throw new Unreadable(`no chapter ${lost.join(", ")} in workbook.md: save every chapter tab`);
+  }
   if (!steps.length) throw new Unreadable('no game plan: its table starts with "| Done? | Step |"');
   for (const { name, state } of steps) {
     if (![...STATES, ...RELEASES].some((known) => known === state)) {

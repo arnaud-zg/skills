@@ -1,0 +1,63 @@
+# The chapters
+
+**One tab per chapter, and only one open at a time.** The person always knows where to write, and
+what is closed stays closed.
+
+## The tabs
+
+| Tab         | Holds                                                                                                                               |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Workbook    | a dashboard, and nothing else: one "Do this next" link, the [scoreboard](scoreboard.md) and the table of chapters with their status |
+| Chapter 1…6 | one chapter each, nested under Workbook, from its `# Chapter N: title` line to the next one in the template                         |
+| Draft       | the article, [generated](draft.md#generate-the-draft-tab)                                                                           |
+
+Never merge two chapters into one tab, and never put a chapter's content on the dashboard.
+
+| Chapter                   | The person                                    |
+| ------------------------- | --------------------------------------------- |
+| 1. Your ideas             | checks their words and agrees the section map |
+| 2. Your key sentences     | writes the quests                             |
+| 3. Pictures and numbers   | runs the prompts, pastes the data             |
+| 4. Your golden path       | writes the method in their own words          |
+| 5. Read aloud and approve | answers, reviews, reads aloud                 |
+| 6. Publish                | publishes, then gives the lessons             |
+
+**The article teaches no method?** Leave out chapter 4, and the "Golden path" line of section 6.
+Number the chapters again, with no gap.
+
+## Open and close
+
+The status is **Closed**, **Open** or **Opens after chapter N**, word for word. The first chapter
+that is not closed is the open one, and the script stops on any other mix.
+
+1. The person answers the open chapter, then says `Chapter done`.
+2. You correct it, by [the exam](exam.md) when it has boxes. Something is left for them, such as an
+   OK to pick? Say so: they say `Chapter done` again after it.
+3. Nothing left? Set its steps to Done, close it, open the next one, and move the "Do this next"
+   link to it. One call for all.
+4. [Sync](save.md), then end on the [next step](next-step.md).
+
+**The person never reopens a closed chapter.** A later remark about it is said in the conversation,
+and you make the change there, by the rules of [their feedback](feedback.md#where-a-change-goes).
+The draft is still generated from every chapter, closed ones included.
+
+## The navigation bar
+
+The first line of every tab, Workbook and Draft included: home, every chapter in order, then the
+Draft. The current page is in bold, with no link:
+
+> 🏠 Workbook · Chapter 1 · **Chapter 2** · Chapter 3 · 📄 Draft
+
+- Each other name is a mention of its tab (ref `file/<tab id>`), by the connector's guide on tabs.
+- **A tab is added or renamed? Update every bar**, in one call. No Draft tab yet? Leave it out until
+  there is one.
+- It is navigation, not content. The scripts drop it when they save or count. **Never copy it into
+  the post**: say so when you give the Draft to publish.
+
+## In the saved files
+
+`snapshot.mjs` joins the dashboard and the chapters, in order, into one `workbook.md`. So export
+**every** chapter tab at each sync, closed ones too. It stops when one is missing.
+
+An older workbook split by hand? Give its dashboard a `| Chapter | Status |` table, and start each
+chapter tab with its bar, then `# Chapter N: title`.

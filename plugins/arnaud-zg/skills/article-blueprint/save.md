@@ -9,8 +9,9 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    steps are not saved yet.
 2. Pick the folder by the repo's rules, or `articles/<yyyy-mm>-<slug>/` when it has none. Work on
    the article's branch; on the default branch, make one first.
-3. Export each tab as markdown with the Claude Docs connector: the **workbook** tab, and the
-   **Draft** tab when there is one. Never retype or decode the result yourself.
+3. Export each tab as markdown with the Claude Docs connector: the **Workbook** tab, **every
+   chapter** tab, and the **Draft** tab when there is one. Never retype or decode the result
+   yourself.
 4. Give the script the place where the result landed: the file the host saved it to, or else the
    folder of this session's transcripts (in Claude Code, `~/.claude/projects/<project>/`).
 
@@ -18,17 +19,19 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    node ${CLAUDE_SKILL_DIR}/scripts/snapshot.mjs <export> <article folder> --doc <link>
    ```
 
-   It writes `workbook.md`, and `data/prompt-<letter>.json` for each filled paste zone. Run it again
-   with `--as article` for the Draft tab: it writes `article.md`. Each one skips the other tab's
-   exports. Without an article folder it saves nothing, and only lists the boxes and zones to fill
-   and the next step.
+   It joins the chapters in order into `workbook.md`, without the
+   [navigation bars](chapters.md#the-navigation-bar). The tabs landed in several files? Give the
+   first, then each other one with `--with <export>`. It also writes `data/prompt-<letter>.json` for
+   each filled paste zone. Run it again with `--as article` for the Draft tab: it writes
+   `article.md`. Each one skips the other tab's exports. Without an article folder it saves nothing,
+   and only lists the boxes and zones to fill and the next step.
 
    Save the workbook first, then the Draft. Both end on the article's level and the
    [next step](next-step.md). Then [update the scoreboard](scoreboard.md#fill-it-in), and add the
    codes the script asks for.
 
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
-   output again. On exit 2 there was no export of that tab to read: export it, then run again.
+   output again. On exit 2 an export is missing: export the tab it names, then run again.
 6. Put the pictures in `assets/`, those made in chat too, and point each image of `article.md` to
    its file there. A main picture marked `To sign`?
    [Add its watermark](visuals.md#the-main-pictures-watermark) first, then replace it in the doc.

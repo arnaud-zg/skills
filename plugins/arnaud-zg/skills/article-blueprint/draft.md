@@ -49,7 +49,8 @@ An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-w
 ## Generate the Draft tab
 
 1. Read the connector's guide on tabs. The first time, add a tab named **Draft** to the same doc,
-   right after the workbook tab.
+   after the chapters, and add it to every [navigation bar](chapters.md#the-navigation-bar). Its own
+   bar is its first line.
 2. **Read the Draft tab again. Did they edit or note something there?** Copy it into the workbook
    first: an edit to the passage it belongs to, word for word, and a note to the
    [Feedback table](feedback.md). Not sure which version is newer? Ask.
@@ -72,8 +73,8 @@ in the Draft tab alone.
 
 ## Hand it over
 
-After the first draft, set its step to Done and link the status line to the Draft tab. Then say it
-in one short message, with that link:
+After the first draft, set its step to Done and link "Do this next" to the Draft tab. Then say it in
+one short message, with that link:
 
 - **What is Claude's**: the highlighted text, until
   [they say it their way or approve it](review.md).

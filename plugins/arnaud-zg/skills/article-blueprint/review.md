@@ -58,9 +58,10 @@ Write it there before any other change: `**Review:** OK · code 3f9a1c2b`. A pas
 
 `publish.ready` decides, not your opinion. The script reads seven rules: quest boxes accepted at 8
 or more, 60% from the person, Part 2 empty, no Not OK, read aloud Done, no placeholder, and no open
-line in section 6 (`Checked:` in front closes one). **You check the last three**, then write
-`Checked` in section 6: each number has a source or says it is an estimate, each example picture is
-its repo's current one, and the [shape](shape.md#read-the-whole-article) holds.
+line in section 6 (`Checked:` in front closes one). **You check the others**, then write `Checked`
+in section 6: each number has a source or says it is an estimate, each example picture is its repo's
+current one, the [shape](shape.md#read-the-whole-article) holds, and a how-to article passes the
+[blind test](golden-path.md).
 
 - **Ready**: set "Save and publish" to Ready, generate the Draft tab with no highlight, and sync.
   Then their next step is to publish it and give you the link of the post.
@@ -75,8 +76,9 @@ Nothing is rebuilt, and no dropdown is added in advance.
 1. No Linking text section? Add it at the end, from the [template](template.md), with your passages
    from the draft. Text named in `warnings` goes there too.
 2. Add the template's missing lines: From you in the blueprint (it may say Human-checked), "Numbers
-   counted" under the status line, and the first four of "Still to verify". "Save and publish" has
-   no Ready? Give that row its [dropdown](workbook.md#build-it). No Lessons row? Add it.
+   counted" under the status line, and the labelled ones of "Still to verify" ("Golden path tested
+   blind" only for a how-to article). "Save and publish" has no Ready? Give that row its
+   [dropdown](workbook.md#build-it). No Lessons row? Add it.
 3. **Remove the `**Review:** To review` dropdowns that `review.check` does not name**, in the
    article's passages only: left there, they look like work. It changes no number. Keep every OK and
    Not OK, and the dropdowns under the quest boxes.

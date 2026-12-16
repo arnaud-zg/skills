@@ -12,6 +12,8 @@ export const CHECKS = /** @type {const} */ ({
   pictures: "Example pictures match their repos",
   shape: "Whole article read for its shape",
 });
+/** Only for a how-to article: the one with a golden path step, or with this line. */
+export const GOLDEN = "Golden path tested blind";
 const DECISION = "Publish anyway";
 export const PLACEHOLDERS = "No placeholder is left";
 export const TO_VERIFY = "Nothing is left to verify";
@@ -63,7 +65,7 @@ export function publishRules({
       .find((line) => line.replace(/^[-*+] /, "").startsWith(`**${label}:**`))
       ?.split(":**")[1]
       .trim();
-  const labels = [...Object.values(CHECKS), DECISION];
+  const labels = [...Object.values(CHECKS), GOLDEN, DECISION];
   const open = verify
     .filter(
       (line) =>
@@ -91,6 +93,8 @@ export function publishRules({
     items: [],
   });
 
+  const howTo =
+    answer(GOLDEN) !== undefined || workbook.steps.some(({ name }) => /golden path/i.test(name));
   /** @type {Rule[]} */
   const rules = [
     script(
@@ -142,6 +146,7 @@ export function publishRules({
     read(CHECKS.sources, 5),
     read(CHECKS.pictures, 3),
     read(CHECKS.shape, 10),
+    ...(howTo ? [read(GOLDEN, 15)] : []),
   ];
   const decision = answer(DECISION);
   return {

@@ -24,7 +24,7 @@ Expect it long, spoken and in any order.
 
 4. **Unclear point?** Save it, ask one short question about it, and fill the rest of its row from
    the answer.
-5. [Generate the Draft tab](draft.md#generate-the-draft-tab), and link the status line to it.
+5. [Generate the Draft tab](draft.md#generate-the-draft-tab), and link "Do this next" to it.
 6. Report in a few lines: what changed, and the image placeholders left. End on the
    [next step](next-step.md): most often, read it again.
 
@@ -65,4 +65,4 @@ the length of the paragraphs.
 4. Reading aloud, or "looks good", approves no passage. The script says if something is left, or if
    the article is [ready](review.md#ready-to-publish).
 5. A picture came from an open pull request? [Compare it](visuals.md#a-picture-from-a-repo) first.
-6. Update the status line and the [scoreboard](scoreboard.md), then [sync](save.md).
+6. Update "Do this next" and the [scoreboard](scoreboard.md), then [sync](save.md).

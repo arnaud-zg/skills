@@ -13,3 +13,8 @@ anything is written, you agree on a section map: one job for each section, and e
 Claude reads the whole article for its shape before you read it aloud, and goes back to the map when
 your feedback is about the structure. A photo's credit no longer counts as AI text, and an older
 workbook loses the "To review" dropdowns that ask nothing of you.
+
+The workbook is now a dashboard and one tab per chapter, with only one chapter open at a time: you
+say "Chapter done", Claude corrects it, closes it and opens the next. A navigation bar on top of
+every tab leads to each chapter and to the draft. For a how-to article, a fresh agent that has only
+the article tries your method before your last reading, and Claude asks you for each rule it missed.

@@ -37,19 +37,22 @@ It holds after a fix, a status, a sync, the answer to a side question, and on re
 
 ## The order
 
-The first line that holds wins:
+The first line that holds wins, once the [table of chapters](chapters.md#open-and-close) has only
+one open:
 
 1. The post is live: the lessons, then all is done.
 2. They decided to publish anyway: publish.
 3. Codes to write, and passages edited after their OK.
-4. No draft yet: the pre-flight, the first snapshot, the prompts to start.
+4. No draft yet: the pre-flight, the first snapshot, the open chapter's prompts to start.
 5. A section map they have not agreed to.
-6. The quest boxes: write, paste the data, grade, Not OK, To review.
+6. The open chapter's boxes: write, paste the data, grade, Not OK, To review. Then close the
+   [chapter](chapters.md), and open the next.
 7. The draft itself, after a section map when an older workbook has none.
 8. A passage that is Not OK, then an answer that waits for its "Keep it?"
 9. Under 60% from them: the next question.
 10. The claims to review.
-11. Placeholders, the three checks of section 6, then its open lines.
+11. Placeholders, the checks of section 6 with the [blind test](golden-path.md), then its open
+    lines.
 12. The reading aloud. It comes late on purpose: they read the text that will go out, once.
 13. Set "Save and publish" to Ready, then publish.
 
