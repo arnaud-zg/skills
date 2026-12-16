@@ -43,6 +43,17 @@ You read an article aloud from top to bottom, with no grades or boxes in the way
 next to it, so you can check any line against what you wrote. The highlights show which lines still
 need your yes.
 
+## The draft is generated, never edited
+
+With the same sentence in two places, a fix made in one is lost in the other. So the workbook holds
+every sentence and every picture, and the Draft tab is made from it. You can trust the workbook
+alone.
+
+## The doc remembers, not the conversation
+
+You may talk on your phone and finish at your desk. A conversation does not follow you there, but
+the doc does. The statuses, your feedback and the rules you gave are all in it.
+
 ## Feedback comes raw, and stays
 
 Reading aloud, you notice things in any order. Sorting them is Claude's work, not yours. Each point

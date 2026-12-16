@@ -4,15 +4,15 @@
 [🚀 Tutorial](tutorial.md) · **🛠️ How-to** · [📖 Reference](reference.md) ·
 [💡 Explanation](explanation.md)
 
-**Use it in Claude chat, resume an article, and carry lessons to the next one.** New here? Start
-with the [Tutorial](tutorial.md).
+**Use it in Claude chat, continue anywhere, sync, and carry lessons to the next article.** New here?
+Start with the [Tutorial](tutorial.md).
 
 - [Set it up in Claude Code](#set-it-up-in-claude-code)
 - [Use it in Claude chat](#use-it-in-claude-chat)
-- [Resume an article](#resume-an-article)
+- [Continue from anywhere](#continue-from-anywhere)
+- [Sync an article](#sync-an-article)
 - [Go through the exam](#go-through-the-exam)
 - [Read the draft aloud](#read-the-draft-aloud)
-- [Save an article started in chat](#save-an-article-started-in-chat)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
 ## Set it up in Claude Code
@@ -38,16 +38,27 @@ offers to create one by your repo's rules.
 
 Upload a new zip to update it.
 
-## Resume an article
+## Continue from anywhere
 
-Give the link to its workbook:
+Start in Claude chat, go on in Claude Code, and come back days later. Say this in either one. The
+line is in your workbook, under the status line:
 
 ```text
-/arnaud-zg:article-blueprint <link to the Claude Doc>
+Use article-blueprint. Continue this workbook: <link to the Claude Doc>
 ```
 
-Claude picks up at the first step that is not finished, and marks each step as it goes. In the doc,
-click the **Next** link at the top to land on what is yours to do.
+Claude reads the doc, says in one line where things stand, and picks up at the first step that is
+not finished. In the doc, click the **Next** link at the top to land on what is yours to do.
+
+## Sync an article
+
+In Claude Code, each step that turns **Done** is saved to your articles repo: the workbook, the
+draft, the pictures and the data. Claude commits and pushes by your repo's rules, never to its main
+branch.
+
+Chat cannot do that. Back in Claude Code, say "Sync my article" with the link, or continue the
+workbook: Claude syncs first. The **Saved in the articles repo** line says which steps are saved,
+and when. To save without Claude Code, ask for the markdown export in chat.
 
 ## Go through the exam
 
@@ -69,30 +80,28 @@ click the **Next** link at the top to land on what is yours to do.
 1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
    there word for word. Every paragraph and bullet Claude wrote is highlighted.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count.
-3. Read it out loud. Meanwhile, Claude replaces the image placeholders with the visuals it can make,
-   in one style and readable on a phone, and polishes the headings and its own lines. It uses the
-   `impeccable` skill if you have it.
-4. Say everything you think, in one long message and in any order, dictation included. You can also
-   edit the tab or leave notes in it. The step goes to **In review**.
+3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
+   glance on a phone. It uses the `glance-first` and `impeccable` skills if you have them. For an
+   example that refers to a repo, it takes the repo's own picture, unchanged, even from a pull
+   request that is still open. The repo has none yet? A placeholder waits for it, and Claude looks
+   again each time.
+4. Say everything you think, in one long message and in any order, dictation included. The step goes
+   to **In review**. Do not rewrite lines in the Draft tab: it is generated from the workbook. If
+   you did, Claude copies your edit into the workbook first.
 5. Claude saves each point in the workbook's **Feedback** section, in your words. A point about this
-   article changes that part of the draft. A point about how Claude writes becomes a rule for all
-   its passages. A sentence you accepted changes only if you spoke about it.
+   article changes that passage in the workbook. A point about how Claude writes becomes a rule for
+   all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
+   generates the draft again.
 6. Read again, and repeat as many times as you need. The passages Claude wrote stay highlighted.
 7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
    **Done**, and "Save and publish" turns **Ready**.
 8. Say "Save the final version": the Draft tab becomes `article.md`.
 
-## Save an article started in chat
-
-1. Ask for the markdown export at the end of the chat.
-2. In Claude Code, inside your articles repo, ask Claude to save it as the article's `workbook.md`
-   or `article.md`.
-
 ## Carry lessons to the next article
 
 After publishing, say "article published, run the lessons". Claude asks three questions and adds
 your answers to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud.
-In chat, paste the lines there yourself. The next pre-flight reads them.
+In chat, they wait in the workbook for the next sync. The next pre-flight reads them.
 
 ## Example
 

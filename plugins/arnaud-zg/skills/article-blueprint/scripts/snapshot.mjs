@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { isDone, parseWorkbook, score, SECTIONS } from "./workbook.mjs";
+import { isDone, parseWorkbook, PASS_MARK, score, SECTIONS } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -146,6 +146,16 @@ if (values.as === "workbook") {
   };
   list("Not OK", "Not OK");
   list("Not reviewed yet", "To review");
+  const lost = quests.filter(
+    ({ grade, review, estimate }) =>
+      grade !== undefined && review === "OK" && estimate === undefined,
+  );
+  if (lost.length) {
+    const names = lost.map(({ name }) => name).join(", ");
+    console.info(
+      `! grade: no estimate beside the OK of ${names} → counted as ${PASS_MARK} at least`,
+    );
+  }
   const now = score({ steps, quests });
   if (now.steps) {
     const exam =

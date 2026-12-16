@@ -9,5 +9,8 @@ of 10 and proposes a highlighted correction, and you pick OK or Not OK. For each
 what is wrong and rebuilds the passage from your answer. Once every box is accepted, it writes the
 full draft in its own Draft tab, with its own text highlighted, and makes the visuals while you read
 aloud, in one style and readable on a phone. It sorts your raw spoken feedback into a Feedback
-section, updates the draft, and marks the article Ready only once you say you are satisfied. Stories
-stay in everyday words and examples go deeper, by explain-climb when installed.
+section, changes the workbook, generates the draft again from it, and marks the article Ready only
+once you say you are satisfied. Stories stay in everyday words and examples go deeper, by
+explain-climb when installed. You can switch between Claude chat and Claude Code at any time with
+"Continue this workbook", and each step done in Claude Code is committed and pushed to your articles
+repo by its own rules.

@@ -53,7 +53,8 @@ they are.
 - **Each script-backed skill pre-approves only its own scripts** through `allowed-tools`. Everything
   else asks.
 - **`radical-simplify` and `explain-climb` are instructions only.** They edit nothing.
-- **`article-blueprint` writes one Claude Doc and commits to your articles repo.** It never pushes.
+- **`article-blueprint` writes one Claude Doc and commits to your articles repo.** It pushes by that
+  repo's rules, never to its main branch.
 
 Read each skill's `SKILL.md` under `skills/` before you install. The agent reads `SKILL.md`, not
 this page.

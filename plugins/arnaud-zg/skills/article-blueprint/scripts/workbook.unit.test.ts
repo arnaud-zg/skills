@@ -55,13 +55,33 @@ describe("given the template every new workbook is built from", () => {
       expect(page("workbook.md")).toContain(`**${state}**`);
   });
 
-  test("when the read-aloud feedback is saved, then its table and its two kinds are the ones draft.md fills", () => {
-    const feedback = TEMPLATE.split("## 7. Feedback")[1];
+  test("when the read-aloud feedback is saved, then its table and its two kinds are the ones feedback.md fills", () => {
+    const feedback = TEMPLATE.split("## 8. Feedback")[1];
     expect(feedback).toMatch(/\| Date +\| Your words +\| About +\| What Claude did +\|/);
     for (const kind of ["This article", "How Claude writes"]) {
-      expect(page("draft.md")).toContain(`**${kind}**`);
+      expect(page("feedback.md")).toContain(`**${kind}**`);
       expect(page("workbook.md")).toContain(`**${kind}**`);
     }
+  });
+
+  test("when another session opens it, then the command to continue and what is saved are under the status line", () => {
+    const status = TEMPLATE.slice(
+      TEMPLATE.indexOf("**Status today.**"),
+      TEMPLATE.indexOf("| Done?"),
+    );
+    const command = "Use article-blueprint. Continue this workbook: <link>";
+    expect(status).toContain(`**Continue from anywhere:** \`${command}\``);
+    expect(status).toContain("**Saved in the articles repo:** nothing yet.");
+    expect(page("workbook.md")).toContain(command);
+  });
+
+  test("when the linking text holds the article, then it adds no step, box or paste zone", () => {
+    const sample = /^```markdown\n([\s\S]*?)^```$/m.exec(page("draft.md"))?.[1];
+    expect(sample).toContain("[Quest 2]");
+    const filled = parseWorkbook(
+      TEMPLATE.replace("Nothing yet.\n", `${sample}\n| a | b |\n| --- | --- |\n| 1 | 2 |\n`),
+    );
+    expect(filled).toEqual(parseWorkbook(TEMPLATE));
   });
 
   test.each(SECTIONS)("when the heading %s is gone, then the layout says so", (section) => {
@@ -265,6 +285,12 @@ describe("given the scoreboard's numbers", () => {
       done: 1,
       steps: 3,
     });
+  });
+
+  test("when an OK has lost its estimate, then the old text's low grade no longer counts", () => {
+    const quests = [quest(3, "OK"), quest(5, "OK"), quest(9, "OK"), quest(4, "OK", 9)];
+    expect(score({ steps, quests })).toMatchObject({ grade: 8.5, passing: 4, boxes: 4 });
+    expect(score({ steps, quests: [quest(3, "Not OK"), quest(3, "To review")] }).grade).toBe(3);
   });
 
   test("when no correction is To review, then nothing is pending", () => {

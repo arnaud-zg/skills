@@ -11,20 +11,24 @@ Follow the **Next** links. Claude does the rest.
 **Status today.** <n> of 10 steps done, about <n> minutes left. **Next:**
 [2. First snapshot](#0-game-plan)
 
+**Continue from anywhere:** `Use article-blueprint. Continue this workbook: <link>`
+
+**Saved in the articles repo:** nothing yet.
+
 <the scoreboard: two big boxes, quest grade and article progress>
 
 | Done?     | Step                   | Time    | Exactly what to do                                                                                                     | Done when                                                            |
 | --------- | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Done      | 1. Pre-flight          | <n> min | Give Claude this doc's link, once.                                                                                     | Every check says ready.                                              |
-| To do     | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                                                   | The commit is in the repo.                                           |
+| To do     | 2. First snapshot      | <n> min | Nothing. Claude saves this workbook.                                                                                   | The commit is in the repo, or you have the export.                   |
 | To do     | 3. Measurement prompts | <n> min | [Start at Prompt A](#5-prompts-to-run). Run each prompt, do not wait for it.                                           | Every prompt runs.                                                   |
 | To do     | 4. Writing quests      | <n> min | [Start Quest 1](#3-writing-quests). Write in the box, then click the Next link under it.                               | In review: every box has your text. Done: every box passes the exam. |
 | To do     | 5. Paste the data      | <n> min | [Go to the paste zones](#5-prompts-to-run). Paste each JSON output.                                                    | Every zone has JSON.                                                 |
 | To do     | 6. Exam                | <n> min | Say to Claude: `Grade my workbook`. Then pick OK or Not OK under each correction.                                      | Every box passes.                                                    |
-| To do     | 7. Full draft          | <n> min | Nothing. Claude writes it in the Draft tab and highlights its own text.                                                | The full draft is in its tab.                                        |
+| To do     | 7. Full draft          | <n> min | Nothing. Claude writes the linking text here, then generates the Draft tab.                                            | The full draft is in its tab.                                        |
 | To do     | 8. Read aloud          | <n> min | Read the Draft tab out loud, then tell Claude all you think, in any order. Repeat until you can say: `I am satisfied`. | You say you are satisfied.                                           |
-| Not ready | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Publish it on <platform>, then give Claude the post's link.                   | The post is live and saved in the repo.                              |
-| To do     | 10. Lessons            | <n> min | Answer Claude's three questions.                                                                                       | Your answers are in LESSONS.md.                                      |
+| Not ready | 9. Save and publish    | <n> min | Say to Claude: `Save the final version`. Publish it on <platform>, then give Claude the post's link.                   | The post is live.                                                    |
+| To do     | 10. Lessons            | <n> min | Answer Claude's three questions.                                                                                       | Your answers are saved.                                              |
 
 ---
 
@@ -84,6 +88,8 @@ Timer on. No editing. Write as you talk to a friend.
 ## 4. Visuals
 
 - **<Visual>:** <what it shows, its format, and the platform's limits>
+  - **Picture:** not made yet.
+  - **Caption:** not written yet.
 
 ---
 
@@ -117,7 +123,15 @@ Output ONLY this JSON:
 
 ---
 
-## 7. Feedback
+## 7. Linking text
+
+The whole article in order. Claude writes it here, and the Draft tab is generated from it.
+
+Nothing yet.
+
+---
+
+## 8. Feedback
 
 Read the draft aloud, then say what you think. Claude sorts it here, in your words.
 

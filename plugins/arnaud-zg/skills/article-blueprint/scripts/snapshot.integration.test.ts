@@ -170,3 +170,15 @@ test("given a reviewed workbook, then it lists the Not OK boxes with their note,
   expect(stdout).toContain("Not reviewed yet: Example openers");
   expect(stdout).toContain("Scoreboard: --done 1/10 --grade 6 --pass 0/2 --pending 7.5");
 });
+
+test("given a passed exam whose OKs kept no estimate, then the grade is a pass and the boxes are named", () => {
+  const passed = (own: number) =>
+    `**Your grade: ${own}/10 (pass is 8/10).** Too long.\n\n> I waited.\n\n**Corrected by Claude:** OK Round 2, shorter.\n\n> Wait.`;
+  const text = TEMPLATE.replace("> Write here.", passed(3)).replace(
+    /> Example 1: write here\.[^]*?write here\./,
+    passed(5),
+  );
+  const { stdout } = snapshot(file("doc.md", text));
+  expect(stdout).toContain("Scoreboard: --done 1/10 --grade 8 --pass 2/2\n");
+  expect(stdout).toContain("no estimate beside the OK of Quest 1, Example openers");
+});

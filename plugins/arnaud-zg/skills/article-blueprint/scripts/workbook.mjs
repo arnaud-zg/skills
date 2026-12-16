@@ -10,7 +10,8 @@ export const SECTIONS = [
   "4. Visuals",
   "5. Prompts to run",
   "6. Still to verify",
-  "7. Feedback",
+  "7. Linking text",
+  "8. Feedback",
 ];
 export const COLUMNS = ["Done?", "Step", "Time", "Exactly what to do", "Done when"];
 export const STATES = /** @type {const} */ (["To do", "In review", "Done"]);
@@ -119,15 +120,18 @@ export const isDone = ({ state, live }) => state === "Done" || (state === "Ready
 
 /**
  * The scoreboard's numbers. A box counts for its own grade until its correction is OK, then for
- * that correction's estimate. `pending` is the average if every correction To review became OK.
+ * that correction's estimate. An OK whose estimate is gone counts for the pass mark at least: the
+ * grade above the box is the one of the old text. `pending` is the average if every correction To
+ * review became OK.
  * @param {Pick<Workbook, "steps" | "quests">} workbook
  */
 export function score({ steps, quests }) {
   const graded = quests.filter((quest) => quest.grade !== undefined);
   /** @param {string[]} accepted */
   const average = (accepted) => {
-    const total = graded.reduce((sum, { grade = 0, review = "", estimate = grade }) => {
-      return sum + (accepted.includes(review) ? estimate : grade);
+    const total = graded.reduce((sum, { grade = 0, review = "", estimate }) => {
+      const floor = review === "OK" ? Math.max(grade, PASS_MARK) : grade;
+      return sum + (accepted.includes(review) ? (estimate ?? floor) : grade);
     }, 0);
     return graded.length ? Math.round((total / graded.length) * 10) / 10 : undefined;
   };

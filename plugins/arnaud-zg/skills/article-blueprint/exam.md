@@ -38,7 +38,8 @@ correction between the box and its Next link:
   your own estimate of your own text, not a second opinion.
 - **Say where it is mostly your wording**, and what you cut from theirs. Ask about any point where
   the box and the interview disagree.
-- **The review** is one dropdown: **To review**, **OK**, **Not OK**.
+- **The review** is one dropdown: **To review**, **OK**, **Not OK**. Keep the estimate beside it
+  after an OK: the quest grade is counted from it.
 
 Then set the writing quests to **In review**, [change the instructions](workbook.md#link-it) to the
 review ones, and [update the scoreboard](scoreboard.md).

@@ -8,7 +8,7 @@ can read it.
 
 1. Copy the template into a new Claude Doc in the same order, with their words from the interview.
    Leave no `<placeholder>` behind, and keep every instruction as short as it is.
-2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the eight `##` headings,
+2. Keep these word for word, because `scripts/workbook.mjs` looks for them: the nine `##` headings,
    the five columns, "Quest N", "Example openers", "Your answer.", "Write here.", "Paste zone:
    Prompt X output (JSON)", "Paste here." and "Next:".
 3. Make the "Done?" column one dropdown with three options: **To do**, **In review**, **Done**.
@@ -22,9 +22,27 @@ can read it.
    with the next letter, for each number the article needs. A prompt that makes a visual has no
    paste zone.
 7. Leave every box and paste zone on its placeholder. Never fill one for them.
-8. Put the [scoreboard](scoreboard.md) under the status line.
+8. Put this doc's own link in the "Continue from anywhere" line, and the [scoreboard](scoreboard.md)
+   under the "Saved" line.
 
-An older workbook keeps its own layout. Do not rebuild it; read it as it is.
+An older workbook keeps its own layout. Do not rebuild it; read it as it is, and only add the two
+lines under its status line if they are missing.
+
+## Resume
+
+The person moves between Claude chat and Claude Code, and comes back days later. So **everything a
+new session needs is in the doc**: the statuses, the status line, the Feedback table, the Linking
+text and the pictures. Never leave a decision or an open question only in the conversation.
+
+`Use article-blueprint. Continue this workbook: <link>` works in both:
+
+1. Read the whole doc. The "How Claude writes" rows of the Feedback table are your standing rules.
+2. Say in one line where things stand: "6 of 10 steps done, next is reading the draft aloud."
+3. **In Claude Code, is a done step missing from the "Saved" line?** [Sync](save.md) first.
+4. A visual waits for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again.
+5. Go on from the status line. Never redo a finished step. A Feedback row with no "What Claude did"
+   is yours to finish first. The status line and the dropdowns disagree? The dropdowns win: fix the
+   line.
 
 ## Link it
 
@@ -53,7 +71,7 @@ and from the read-aloud step on, in the step's row:
 
 ## Write while they write
 
-The person edits the doc while you work.
+The person edits the doc while you work, and another session may have changed it since.
 
 - **Read again before each write**, only what changed since your last read, and send the guards the
   connector asks for. A write refused because a block changed: read that block, and their edit wins.
@@ -73,7 +91,8 @@ The person edits the doc while you work.
 3. Update the status line: the count, the minutes left and the Next link. Update the
    [scoreboard](scoreboard.md) with it.
 4. **"Save and publish" has no Done.** It goes to Ready
-   [when they say they are satisfied](draft.md#when-they-say-they-are-satisfied), and that is not
-   finished yet. When the post is live and saved, start its "Done when" cell with `Live: <link>`:
-   from then on it counts as a done step.
-5. Say the next action, one only: what you do now, or what the person does, with its link.
+   [when they say they are satisfied](feedback.md#when-they-say-they-are-satisfied), and that is not
+   finished yet. When the post is live, start its "Done when" cell with `Live: <link>`: from then on
+   it counts as a done step.
+5. [Sync](save.md) the articles repo. In chat, leave the "Saved" line as it is.
+6. Say the next action, one only: what you do now, or what the person does, with its link.

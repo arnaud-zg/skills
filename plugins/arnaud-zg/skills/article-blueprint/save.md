@@ -1,33 +1,44 @@
-# Save to the repo
+# Sync to the articles repo
 
-**The doc is where they write; the repo keeps its versions.** Save the workbook before any writing
-starts, and the article once "Save and publish" is Ready. Save the workbook again with the article:
-it now holds their feedback.
+**The doc is where they write; the repo keeps its versions.** Sync each time a step changes to Done,
+when they say `Sync my article`, and on resuming in Claude Code if a done step is not saved.
 
 ## With a terminal
 
-1. Pick the folder by the repo's rules, or `articles/<yyyy-mm>-<slug>/` when it has none. If the
-   rules or a hook protect the current branch, make a new one first.
-2. Export one tab as markdown with the Claude Docs connector: the **workbook** tab for the workbook,
-   the **Draft** tab for the article. Never retype or decode the result yourself.
-3. Give the script the place where the result landed: the file the host saved it to, or else the
+1. Compare the workbook's "Saved in the articles repo" line with the step statuses, and say which
+   steps are not saved yet.
+2. Pick the folder by the repo's rules, or `articles/<yyyy-mm>-<slug>/` when it has none. Work on
+   the article's branch; on the default branch, make one first.
+3. Export each tab as markdown with the Claude Docs connector: the **workbook** tab, and the
+   **Draft** tab when there is one. Never retype or decode the result yourself.
+4. Give the script the place where the result landed: the file the host saved it to, or else the
    folder of this session's transcripts (in Claude Code, `~/.claude/projects/<project>/`).
 
    ```sh
    node ${CLAUDE_SKILL_DIR}/scripts/snapshot.mjs <export> <article folder> --doc <link>
    ```
 
-   It writes `workbook.md`, and `data/prompt-<letter>.json` for each filled paste zone. For the
-   final version, add `--as article`: it writes `article.md` from the Draft tab. Each one skips the
-   other tab's exports. Without an article folder it saves nothing, and only lists the next step and
-   the boxes and zones to fill.
+   It writes `workbook.md`, and `data/prompt-<letter>.json` for each filled paste zone. Run it again
+   with `--as article` for the Draft tab: it writes `article.md`. Each one skips the other tab's
+   exports. Without an article folder it saves nothing, and only lists the next step and the boxes
+   and zones to fill.
 
-4. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
+5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
    output again. On exit 2 there was no export of that tab to read: export it, then run again.
-5. Put the visuals in `assets/`, and point each image of `article.md` to its file there. Run the
-   repo's checks, show the diff, then commit those files only. Never push unless asked.
+6. Put the pictures in `assets/`, those made in chat too, and point each image of `article.md` to
+   its file there. Lessons answered in chat? Add them to `LESSONS.md`.
+7. Run the repo's checks, then commit those files only and push **by the repo's own rules**: its
+   sync command if it has one, or else the article's branch. **Never push to the default branch,
+   never force-push, never merge.** No remote, or the push fails? Say so, and keep the commit.
+8. **Only after the push**, update the line in the doc: "steps 1 to 4, on 2030-01-15". Nothing
+   pushed? Say "committed, not pushed" there. The copy in the repo shows the line of the sync
+   before: that is expected.
 
 ## Without a terminal
 
-Export the tab as markdown, the workbook's or the Draft's, hand it over, and say: "In Claude Code,
-give article-blueprint this doc's link, and it saves the workbook and the article."
+**A step set to Done in chat is not synced: leave the "Saved" line as it is**, so that the next
+Claude Code session sees what is missing. Offer the export of the workbook, and of the Draft when
+there is one, and say: "In Claude Code, say `Sync my article` with this doc's link."
+
+Save each answer of the lessons as a row of the Feedback table, so that the next sync can add it to
+`LESSONS.md`.

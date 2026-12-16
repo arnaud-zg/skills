@@ -15,10 +15,14 @@
 | `/arnaud-zg:article-blueprint <link or idea>`  | Claude Code plugin       |
 | `/article-blueprint <link or idea>`            | installed via skills CLI |
 | "Use article-blueprint", then the idea or link | Claude chat              |
+| "Continue this workbook: <link>"               | both, at any time        |
+| "Sync my article", with the link               | Claude Code              |
 
 ## Phases
 
-| Phase            | Ends when                                          | Saves         |
+Each step that turns Done is synced to your repo, when there is a terminal.
+
+| Phase            | Ends when                                          | Adds          |
 | ---------------- | -------------------------------------------------- | ------------- |
 | 1. Pre-flight    | the connector, the repo and the time box are ready |               |
 | 2. Interview     | the list of gaps has been gone through             |               |
@@ -29,20 +33,22 @@
 
 ## Workbook
 
-Every new workbook has the same eight sections, in this order:
+Every new workbook has the same nine sections, in this order:
 
-| Section                              | Holds                                                 |
-| ------------------------------------ | ----------------------------------------------------- |
-| 0. Game plan                         | the status line, the scoreboard and the ten steps     |
-| 1. Article blueprint                 | title, platform, audience, voice, section order       |
-| 2. What you said, section by section | your own words                                        |
-| 3. Writing quests                    | one box per key passage, each ending on a Next link   |
-| 4. Visuals                           | what each one shows, and its format                   |
-| 5. Prompts to run                    | one prompt per number, each with its paste zone       |
-| 6. Still to verify                   | claims with no proof yet                              |
-| 7. Feedback                          | what you said after each reading, and what Claude did |
+| Section                              | Holds                                                                             |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| 0. Game plan                         | the status line, how to continue, what is saved, the scoreboard and the ten steps |
+| 1. Article blueprint                 | title, platform, audience, voice, section order                                   |
+| 2. What you said, section by section | your own words                                                                    |
+| 3. Writing quests                    | one box per key passage, each ending on a Next link                               |
+| 4. Visuals                           | what each one shows, then the final picture and its caption                       |
+| 5. Prompts to run                    | one prompt per number, each with its paste zone                                   |
+| 6. Still to verify                   | claims with no proof yet                                                          |
+| 7. Linking text                      | the whole article in order: headings, Claude's passages, and where yours go       |
+| 8. Feedback                          | what you said after each reading, and what Claude did                             |
 
-Once every box is accepted, the same doc gets a second tab, **Draft**, with the full article.
+Once every box is accepted, the same doc gets a second tab, **Draft**, with the full article. It is
+generated from the workbook, so every change goes into the workbook first.
 
 | "Done?"   | Means                                                              |
 | --------- | ------------------------------------------------------------------ |
@@ -59,14 +65,14 @@ Once every box is accepted, the same doc gets a second tab, **Draft**, with the 
 
 | Feedback is about | Claude                                                                       |
 | ----------------- | ---------------------------------------------------------------------------- |
-| This article      | updates that part of the draft and notes the change                          |
+| This article      | changes that passage in the workbook, then generates the draft again         |
 | How Claude writes | saves a rule, applies it to its own passages, and offers it for `LESSONS.md` |
 
-| Scoreboard       | Shows                                                                                 | Colour                    |
-| ---------------- | ------------------------------------------------------------------------------------- | ------------------------- |
-| Quest grade      | the average grade of your own text and the corrections you picked OK for              | red under 8, green from 8 |
-| Pending          | the same average if you picked OK for every correction left, by Claude's own estimate | a lighter green           |
-| Article progress | the share of steps that are done; "Save and publish" counts once the post is live     | blue                      |
+| Scoreboard       | Shows                                                                                                                       | Colour                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Quest grade      | the average grade of your own text and the corrections you picked OK for. An OK with no estimate left counts for 8 at least | red under 8, green from 8 |
+| Pending          | the same average if you picked OK for every correction left, by Claude's own estimate                                       | a lighter green           |
+| Article progress | the share of steps that are done; "Save and publish" counts once the post is live                                           | blue                      |
 
 A box passes when your own grade is 8 or more, or when you picked OK for its correction.
 
@@ -85,16 +91,16 @@ with 2 when only the other tab was exported.
 
 ## Marks
 
-| Mark                   | Means                                                |
-| ---------------------- | ---------------------------------------------------- |
-| `(Claude suggestion)`  | an idea that did not come from you                   |
-| `Your grade: 5/10`     | the exam's grade of your own text, with the reason   |
-| `Corrected by Claude:` | a highlighted proposal, final only once you pick OK  |
-| highlight, in Draft    | a passage Claude wrote, until you are satisfied      |
-| `Live: <link>`         | the post is published, in the "Save and publish" row |
-| `[Claude]`             | the same, where a highlight is not possible          |
-| `[Image to add: …]`    | an image still missing from the draft                |
-| estimate, impression   | a claim with no measured number behind it            |
+| Mark                   | Means                                                                  |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `(Claude suggestion)`  | an idea that did not come from you                                     |
+| `Your grade: 5/10`     | the exam's grade of your own text, with the reason                     |
+| `Corrected by Claude:` | a highlighted proposal, final only once you pick OK                    |
+| highlight, in Draft    | a passage Claude wrote, until you are satisfied                        |
+| `Live: <link>`         | the post is published, in the "Save and publish" row                   |
+| `[Claude]`             | the same, where a highlight is not possible                            |
+| `[Image to add: …]`    | an image still missing from the draft, or waiting in the repo it names |
+| estimate, impression   | a claim with no measured number behind it                              |
 
 ## Files
 

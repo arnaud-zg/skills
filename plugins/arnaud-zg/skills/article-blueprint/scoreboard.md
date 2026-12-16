@@ -6,16 +6,16 @@ in a Claude Doc holds no heading, so its numbers stay small.
 
 ## Values
 
-| Value            | Is                                                                                                                                        |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `__GRADE__`      | the average grade, to one decimal: an OK'd correction counts for its estimate, any other box for the person's own text. 0 before the exam |
-| `__PENDING__`    | the same average if every correction To review became OK                                                                                  |
-| `__GRADE_TEXT__` | that grade and `/10`, or `–` before the exam                                                                                              |
-| `__TONE__`       | `status-critical` (red) under 8, `status-good` (green) from 8, `axis` before the exam                                                     |
-| `__NOTE__`       | `Not good enough yet: 2 of 11 boxes pass`, `All 11 boxes pass`, or `Not graded yet`                                                       |
-| `__DONE__`       | the steps that are Done, and "Save and publish" once its row says `Live:`. Ready alone does not count                                     |
-| `__STEPS__`      | the steps of the game plan                                                                                                                |
-| `__PERCENT__`    | done steps out of all steps, rounded                                                                                                      |
+| Value            | Is                                                                                                                                                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `__GRADE__`      | the average grade, to one decimal: an OK'd correction counts for its estimate, any other box for the person's own text. An OK with no estimate left counts for 8, or for their own grade if higher. 0 before the exam |
+| `__PENDING__`    | the same average if every correction To review became OK                                                                                                                                                              |
+| `__GRADE_TEXT__` | that grade and `/10`, or `–` before the exam                                                                                                                                                                          |
+| `__TONE__`       | `status-critical` (red) under 8, `status-good` (green) from 8, `axis` before the exam                                                                                                                                 |
+| `__NOTE__`       | `Not good enough yet: 2 of 11 boxes pass`, `All 11 boxes pass`, or `Not graded yet`                                                                                                                                   |
+| `__DONE__`       | the steps that are Done, and "Save and publish" once its row says `Live:`. Ready alone does not count                                                                                                                 |
+| `__STEPS__`      | the steps of the game plan                                                                                                                                                                                            |
+| `__PERCENT__`    | done steps out of all steps, rounded                                                                                                                                                                                  |
 
 A box passes when its grade is 8 or more, or when its correction is OK.
 
@@ -35,7 +35,7 @@ pending? Delete the two lines that hold `__PENDING__`.
 ## Place it and keep it true
 
 1. Read the connector's guide on diagrams first. Create the widget with the code, and embed it right
-   under the status line.
+   under the "Saved" line.
 2. Look at a screenshot of it once.
 3. **After each exam round and each step done**, find the widget by its embed, replace its whole
    code and publish it. It never updates by itself.
