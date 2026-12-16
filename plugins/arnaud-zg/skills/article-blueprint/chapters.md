@@ -13,15 +13,9 @@ review.** What is closed stays closed.
 
 Never merge two chapters into one tab, and never put a chapter's content on the dashboard.
 
-**📦 Material for Claude** is the last tab under Workbook: the game plan, the checks of section 6,
-the linking text and the feedback log. It starts with "You have nothing to do here" and a link to
-the open chapter: move that link too. It is no chapter, so it is in no navigation bar and not in the
-table. Never send the person there: ask in the conversation, or with a row of the open chapter.
-
-**A review and your material share a tab?** Text cannot move between tabs, and typing it again can
-lose some. So leave the material where it is and rename that tab, put "You have nothing to do here"
-on its first line, and make a new tab for the chapter. Then point every bar, the dashboard and the
-table to the new tab.
+**📦 Material for Claude**, the last tab under Workbook, holds your working material. Its layout and
+what goes there: [material.md](material.md). Never send the person there: ask in the conversation,
+or with a row of the open chapter.
 
 | Chapter                   | The person                                    |
 | ------------------------- | --------------------------------------------- |
@@ -79,8 +73,10 @@ answers from their own words, for them to review**, in place of an empty box:
   nothing.
 
 **The read-aloud chapter works the same way**, with two tables: one row per part of the draft, and
-one per claim to confirm, from `review.check`. An OK on a claim is their OK on its passage: copy it
-to that passage's Review line. You changed a part? Set its row back to To review.
+one per claim to confirm, from `review.check`. Each row
+[links to its place in the Draft](draft.md#link-the-review-chapter). An OK on a claim is their OK on
+its passage: copy it to that passage's Review line. You changed a part? Set its row back to To
+review.
 
 ## The navigation bar
 

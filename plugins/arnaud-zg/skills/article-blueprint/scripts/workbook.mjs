@@ -109,6 +109,29 @@ export const isMaterial = (text) =>
     .slice(0, 3)
     .some((line) => MATERIAL.test(line) || NOTHING_TO_DO.test(line));
 
+const TOC_LINE = /^\s*(?:[-*+]|\d+\.)\s+\[.*\]\([^)]*\)\s*$/;
+
+/**
+ * Claude's material without its title, its "nothing to do" line and its table of contents, which is
+ * exported as a code block or as a list of links. In the saved file they would say that all that
+ * follows is material.
+ * @param {string} text
+ */
+export function withoutHead(text) {
+  if (!isMaterial(text)) return text;
+  const lines = text.split(/\r?\n/);
+  let toc = false;
+  const start = lines.findIndex((line) => {
+    if (toc) {
+      if (/^`{3,}\s*$/.test(line)) toc = false;
+      return false;
+    }
+    if (/^`{3,}toc\s*$/.test(line)) return !(toc = true);
+    return ![MATERIAL, NOTHING_TO_DO, TOC_LINE, /^\s*$/].some((head) => head.test(line));
+  });
+  return start < 0 ? "" : lines.slice(start).join("\n");
+}
+
 /** @param {string} row */
 const cells = (row) =>
   row
@@ -309,6 +332,9 @@ function prefilled(lines) {
   return found;
 }
 
+/** A cell's text: each row links to its place in the draft. @param {string} cell */
+const label = (cell) => unescape(cell.replace(/\[((?:\\.|[^\]\\])+)\]\([^)]*\)/g, "$1"));
+
 /** The rows of the read-aloud chapter's two tables. @param {string[]} lines @returns {Row[]} */
 function readRows(lines) {
   /** @type {Row[]} */
@@ -325,7 +351,7 @@ function readRows(lines) {
     if (head === ROWS.part.join("|")) kind = "part";
     else if (head === ROWS.claim.join("|")) kind = "claim";
     else if (kind && !/^:?-+:?$/.test(name)) {
-      found.push({ kind, name: unescape(name), review, note: unescape(note ?? "") || undefined });
+      found.push({ kind, name: label(name), review, note: unescape(note ?? "") || undefined });
     }
   }
   return found;
@@ -394,7 +420,7 @@ export function parseWorkbook(text) {
     if (agreed !== undefined) found.mapAgreed ??= /^Yes\b/i.test(agreed);
     const tab = CHAPTER.exec(line)?.[1];
     if (tab) opened.add((chapter = Number(tab)));
-    else if (line.startsWith("# ")) chapter = undefined;
+    else if (/^(?:# |## 0\. )/.test(line)) chapter = undefined;
     if (MATERIAL.test(line) || NOTHING_TO_DO.test(line)) material = true;
     if (line.startsWith("#")) planned = Number(PLANNED.exec(line)?.[1] ?? 0) || chapter;
     if (line.startsWith("## ")) headings.push(line.slice(3).trim());
@@ -442,6 +468,8 @@ export function parseWorkbook(text) {
     if (prompt) found.zones.push({ ...zone(prompt, box(lines, at)), ...(chapter && { chapter }) });
   });
 
+  // A saved workbook has lost the tab's title: the game plan says that the material is there.
+  material ||= found.steps.length > 0;
   const list = /** @type {string[] | undefined} */ (statuses);
   if (list) {
     const first = list.findIndex((status) => status !== "Closed");

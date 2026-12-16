@@ -157,20 +157,20 @@ Write your method as steps and rules.
 
 # Chapter 5: read aloud and approve
 
-Read the Draft tab aloud, one part at a time, and pick OK or Not OK for each row. Not OK? Write what
-is wrong beside it.
+Click a part, read it aloud, come back and pick OK or Not OK. Do the same for each fact. Not OK?
+Write what is wrong beside it.
 
 ### Does it sound like you?
 
-| Part of the draft | Review    | What is wrong |
-| ----------------- | --------- | ------------- |
-| <section>         | To review |               |
+| Part of the draft                        | Review    | What is wrong |
+| ---------------------------------------- | --------- | ------------- |
+| [<section>](<its link in the Draft tab>) | To review |               |
 
 ### Is it true?
 
-| What the article says    | Review    | What is wrong |
-| ------------------------ | --------- | ------------- |
-| <one claim Claude wrote> | To review |               |
+| What the article says                                   | Review    | What is wrong |
+| ------------------------------------------------------- | --------- | ------------- |
+| [<one claim Claude wrote>](<the link of its paragraph>) | To review |               |
 
 **Next:** say to Claude: `Chapter done`
 
@@ -187,7 +187,11 @@ is wrong beside it.
 
 # 📦 Material for Claude
 
-You have nothing to do here. Your turn is in [Chapter 1](#chapter-1-your-ideas).
+You have nothing to do here.
+
+```toc
+
+```
 
 ## 0. Game plan
 

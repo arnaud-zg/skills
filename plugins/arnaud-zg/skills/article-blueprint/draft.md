@@ -26,6 +26,7 @@ Most of that wait was the same setup, run again for each test.
 
 - **A heading says what its section gives**: "Cut the wait from 9 minutes to 2", not "Results". No
   two are the same.
+- **The workbook's headings also say [what comes before](material.md#its-layout)**, after a " · ".
 - **Your passages are written out in full**, by [the funnel](shape.md#the-funnel),
   [voice.md](voice.md) and the rules of the Feedback table, with every table and code block.
 - **A line in brackets stands for what another section holds**: an accepted passage, the numbers of
@@ -70,6 +71,24 @@ An older workbook has no such section? [Upgrade it](review.md#upgrade-an-older-w
 
 Generating again may replace only the blocks that differ. The result is the same: no sentence lives
 in the Draft tab alone.
+
+## Link the review chapter
+
+In the [read-aloud chapter](chapters.md#prefill), each part links to its exact section of the Draft,
+and each fact to the paragraph that states it. They click, read aloud, come back and pick OK or Not
+OK.
+
+```text
+https://claude.ai/artifact/<doc slug>#<draft tab id>.<block id>
+```
+
+- A part links to its heading. **The opening links to its first paragraph**, not to the title above
+  the cover.
+- Read the ids from the Draft tab, never guess them. Generated again? Check every link: a replaced
+  block has a new id.
+- **This format is not proven.** The connector's guide does not document it, and nobody has clicked
+  such a link yet. Ask the person to try one first. It only opens the tab? Link every row to the
+  Draft tab instead, and name the words to look for.
 
 ## Hand it over
 

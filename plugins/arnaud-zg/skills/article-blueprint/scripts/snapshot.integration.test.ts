@@ -181,7 +181,8 @@ describe("given a workbook with one tab per chapter", () => {
     const text = saved("workbook.md");
     expect(text).not.toContain("🏠");
     expect(text).not.toContain("An old answer.");
-    expect(text.match(/^# .*/gm)).toHaveLength(tabs.length);
+    expect(text).not.toMatch(/# 📦|nothing to do here|```toc/);
+    expect(text.match(/^# .*/gm)).toHaveLength(tabs.length - 1);
     const { layout, chapters } = parseWorkbook(text);
     expect(layout).toEqual([]);
     expect(chapters).toEqual({ open: 1, missing: [], material: true });
@@ -214,6 +215,15 @@ describe("given a workbook with one tab per chapter", () => {
     expect(status).toBe(2);
     expect(stderr).toContain("no export of the Material for Claude");
     expect(existsSync(article)).toBe(false);
+  });
+
+  test("when the saved workbook is saved again, then it stays the same", () => {
+    const files = tabs.map((tab, at) => file(`${at}.md`, tab));
+    const rest = files.slice(1).flatMap((one) => ["--with", one]);
+    expect(snapshot(files[0], article, ...rest).status).toBe(0);
+    const once = saved("workbook.md");
+    expect(snapshot(file("again.md", once), article).status).toBe(0);
+    expect(saved("workbook.md")).toBe(once);
   });
 
   test("when a chapter was not exported, then it names it and writes nothing", () => {

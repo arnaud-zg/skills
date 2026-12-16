@@ -15,6 +15,7 @@ import {
   SECTIONS,
   STATES,
   withoutBar,
+  withoutHead,
 } from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
@@ -137,7 +138,7 @@ describe("given a workbook in chapters", () => {
     expect(tabs.map(isMaterial)).toEqual([...Array(7).fill(false), true]);
     const chapters = tabs.slice(1, -1).join("\n");
     expect(chapters).not.toMatch(/\| Done\?|Still to verify|Linking text|## \d\. Feedback/);
-    expect(tabs.at(-1)).toMatch(/^# 📦 .*\n\nYou have nothing to do here\. .*\[Chapter 1\]\(#/);
+    expect(tabs.at(-1)).toMatch(/^# 📦 .*\n\nYou have nothing to do here\.\n\n```toc\n+```\n/);
     const { steps } = parseWorkbook(TEMPLATE);
     expect(steps.map(({ chapter }) => chapter)).toEqual([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]);
   });
@@ -387,4 +388,35 @@ test("given quest timers longer than their step, then the layout says so", () =>
   expect(parseWorkbook(plan.replace("6 min", "9 min") + quests).layout.join()).not.toContain(
     "take",
   );
+});
+
+describe("given Claude's material as a tab", () => {
+  const body = "## 0. Game plan\n\n- [A link](#a) that is content.\n";
+  const head = "# 📦 Material for Claude\n\nYou have nothing to do here.\n\n";
+
+  test.each([
+    ["a code block", "```toc\n```\n\n"],
+    [
+      "a list of links",
+      "- [0. Game plan](#a)\n  - [The bench (late)](#b.1)\n* [7. Linking text](#c)\n\n",
+    ],
+    ["nothing", ""],
+  ])("when its contents are exported as %s, then only its head is dropped", (_, toc) => {
+    expect(withoutHead(head + toc + body)).toBe(body);
+  });
+
+  test("when a tab is not the material, then it is left as it is", () => {
+    const text = "# Chapter 1: a\n\n- [Quest 1](#a)\n";
+    expect(withoutHead(text)).toBe(text);
+  });
+
+  test("when a saved workbook has lost the head, then its material is still known", () => {
+    const list = "| Chapter | Status |\n| --- | --- |\n| 1. All | Open |\n\n# Chapter 1: all\n\n";
+    const quest = "### Quest 1: x\n\n**Your answer.** Pass bar: y\n\n> Write here.\n";
+    const plan = `## 0. Game plan\n\n### Chapter 1\n\n${table(["Done", "1. Pre-flight", "", "", ""])}\n\n`;
+    const { chapters, steps, quests } = parseWorkbook(list + plan + quest);
+    expect(chapters).toEqual({ open: 1, missing: [], material: true });
+    expect(steps[0].chapter).toBe(1);
+    expect(quests[0].chapter).toBeUndefined();
+  });
 });

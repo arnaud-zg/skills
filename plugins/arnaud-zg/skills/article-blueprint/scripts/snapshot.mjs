@@ -13,7 +13,7 @@
 // A workbook in chapters has one export per tab: the last one of each is joined, the dashboard first,
 // then the chapters in order,
 // then Claude's material. Exports in several files? Give the others with --with <export>. The
-// navigation bar on top of each tab is not saved.
+// navigation bar on top of each tab, and the title and contents of the material, are not saved.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
 // workbook. With none it only reports. Then it says the level, how many rules to publish are left and
 // the next step, the same as numbers.mjs: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
@@ -33,6 +33,7 @@ import {
   PASS_MARK,
   SECTIONS,
   withoutBar,
+  withoutHead,
 } from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
@@ -131,7 +132,7 @@ function markdown(paths, draft, doc) {
     for (const raw of found(path, draft, doc)) {
       const text = withoutBar(raw);
       const chapter = draft || isDashboard(text) ? undefined : chapterOf(text);
-      if (!draft && isMaterial(text)) material ??= text;
+      if (!draft && isMaterial(text)) material ??= withoutHead(text);
       else if (chapter === undefined) main ??= text;
       else if (!chapters.has(chapter)) chapters.set(chapter, text);
       if (main !== undefined && (draft || !missing().length)) break search;

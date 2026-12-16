@@ -440,7 +440,7 @@ describe("given a golden path prefilled from their words", () => {
 describe("given the read-aloud chapter's rows", () => {
   const step = async (part: string, claim: string, note = "") => {
     const row = (head: string, name: string, review: string) =>
-      `| ${head} | Review | What is wrong |\n| --- | --- | --- |\n| ${name} | ${review} | ${note} |\n`;
+      `| ${head} | Review | What is wrong |\n| --- | --- | --- |\n| [${name}](https://claude.ai/artifact/Doc#tab-1.block.2) | ${review} | ${note} |\n`;
     const { workbook, article } = sample({
       steps: ["Done", "In review", "Not ready"],
       review: `OK · code ${sample().code}`,
@@ -448,6 +448,10 @@ describe("given the read-aloud chapter's rows", () => {
     const rows = `\n${row("Part of the draft", "Opening", part)}\n${row("What the article says", "It was late", claim)}`;
     return (await articleNumbers(workbook + rows, article)).next;
   };
+
+  test("when a row links to its place in the draft, then it is named by its text", async () => {
+    expect((await step("Not OK", "OK")).where).toBe('the row "Opening"');
+  });
 
   test.each([
     ["To review", "To review", "", "person", "each claim is true"],
@@ -502,7 +506,7 @@ test("given a linking text in Claude's material, then it is counted as in a work
   const split = await articleNumbers(`${list}\n# Chapter 1: all\n\n${chapter}${material}`, article);
   expect(split.numbers).toEqual((await articleNumbers(workbook, article)).numbers);
   expect(split.warnings).toEqual([]);
-  await expect(
-    articleNumbers(`${list}\n# Chapter 1: all\n\n${workbook.slice(10)}`, article),
-  ).rejects.toThrow("Material for Claude");
+  await expect(articleNumbers(`${list}\n# Chapter 1: all\n\n${chapter}`, article)).rejects.toThrow(
+    "Material for Claude",
+  );
 });
