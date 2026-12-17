@@ -52,7 +52,8 @@ Evals run on your machine, as you. Only evaluate plugins you trust.
 ## Score the skills
 
 ```sh
-pnpm maturity-score   # plays a round, writes .maturity-score/
+pnpm maturity-score         # plays a round, writes .maturity-score/
+pnpm maturity-score setup   # the same, and prints the README row of each skill
 ```
 
 It says where each skill stands, and the one thing to do next. A skill stands on the highest level
