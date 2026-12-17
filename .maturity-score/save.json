@@ -1,0 +1,330 @@
+{
+  "playedAt": "2026-12-17T19:53:07.511Z",
+  "subjects": {
+    "article-blueprint": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "1 example file",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-12-15, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "big-o-optimizer": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "4 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-11-10, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "doc-compass": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "2 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "explain-climb": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "1 example file",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-12-13, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "glance-first": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "1 example file",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "hexagonal-architecture": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "7 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-11-11, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "hexagonal-skill-builder": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "1 example file",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "2 eval cases",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-29, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "plain-language": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "2 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-11-22, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "radical-simplify": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "2 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "3 eval cases",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "testing-trophy": {
+      "level": 2,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "3 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": true,
+          "evidence": "1 eval case",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "glance-audit": {
+      "level": 1,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "2 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": false,
+          "evidence": "no eval case waits for it",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "skill-retro": {
+      "level": 1,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "1 example file",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": false,
+          "evidence": "no eval case waits for it",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-10-31, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    },
+    "stack-and-ship": {
+      "level": 1,
+      "results": {
+        "Well built": {
+          "met": true,
+          "evidence": "0 rules broken",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Shown by example": {
+          "met": true,
+          "evidence": "2 example files",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Evaluated": {
+          "met": false,
+          "evidence": "no eval case waits for it",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        },
+        "Calm": {
+          "met": false,
+          "evidence": "out since 2026-11-18, 3 months wanted",
+          "checkedAt": "2026-12-17T19:53:07.511Z"
+        }
+      }
+    }
+  }
+}

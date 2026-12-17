@@ -49,6 +49,26 @@ commit them.
 
 Evals run on your machine, as you. Only evaluate plugins you trust.
 
+## Score the skills
+
+```sh
+pnpm maturity-score   # plays a round, writes .maturity-score/
+```
+
+It says where each skill stands, and the one thing to do next. A skill stands on the highest level
+whose quests, and every quest below, are all met:
+
+| Level      | What it must show                                                              |
+| ---------- | ------------------------------------------------------------------------------ |
+| 📝 Draft   | nothing yet                                                                    |
+| 🧱 Solid   | the four rules of `hexagonal-skill-builder`, and files in `examples/<skill>/`  |
+| 🧪 Proven  | an eval case whose grader waits for the skill, or for one of its check scripts |
+| 🏅 Trusted | out for 3 months, with no `type(<skill>)!:` commit in the last 3               |
+
+The last round is in [the leaderboard](../.maturity-score/README.md). Change a level in
+`maturity-score.config.ts`, or what a quest asks in `maturity/skill-quests.ts`. An eval case counts
+when it exists: its last result stays on your machine, so the score cannot read it.
+
 ## Document a plugin
 
 Every plugin carries a `README.md` and a `docs/` folder with four pages, one per

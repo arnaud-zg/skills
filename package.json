@@ -24,6 +24,7 @@
     "lint:fix": "eslint . --fix",
     "lint:md": "remark . --frail --quiet",
     "lint:plugins": "node scripts/lint-plugins.mjs",
+    "maturity-score": "maturity-score",
     "prepare": "lefthook install",
     "release": "shiplane",
     "test": "vitest run",

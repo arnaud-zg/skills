@@ -4,7 +4,15 @@
   // untyped module and fails strict mode.
   "extends": "@arnaud-zg/configs/tsconfig/base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["shiplane.config.ts", "vitest.config.ts", "plugins/*/skills/*/scripts/*.mjs"]
+  "include": [
+    "maturity-score.config.ts",
+    "maturity/*.ts",
+    "shiplane.config.ts",
+    "vitest.config.ts",
+    "plugins/*/skills/*/scripts/*.mjs"
+  ]
 }
