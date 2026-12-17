@@ -5,6 +5,7 @@
 //
 //   node check-docs.mjs                     the folders listed in ./doc-compass.json, else docs/
 //   node check-docs.mjs <folder> [--index <page>] [--ban <text>]...
+//   node check-docs.mjs <page.md> [--ban <text>]...   that one page alone, such as a README
 //
 // Exit 0 when the docs hold, 1 on a finding, 2 when there is nothing to check.
 //
@@ -18,10 +19,12 @@ import { inspectDocs, RULES } from "./rules.mjs";
 
 const CONFIG = "doc-compass.json";
 
-const USAGE = `Usage: node check-docs.mjs [<folder> [--index <page>]] [--ban <text>]... [--json]
+const USAGE = `Usage: node check-docs.mjs [<folder> [--index <page>] | <page.md>] [--ban <text>]... [--json]
 
   <folder>        one docs folder to check. Without it, the folders listed in ${CONFIG}
-                  are checked, or docs/ when there is no ${CONFIG}
+                  are checked, or docs/ when there is no ${CONFIG}. A .md page in its
+                  place is checked alone, as its own index: a README beside notes that are
+                  not docs
   --index <page>  that folder's index, from inside it: README.md when left out; may sit above
                   it, as ../README.md
   --ban <text>    a string no page may hold outside code, such as an em dash; repeatable
@@ -88,6 +91,8 @@ function parseArgs(args) {
   }
   if (parsed.index !== null && parsed.folder === null)
     stop(`--index needs a <folder>.\n\n${USAGE}`);
+  if (parsed.index !== null && parsed.folder?.endsWith(".md"))
+    stop(`${parsed.folder} is its own index: leave --index out.\n\n${USAGE}`);
   return parsed;
 }
 
@@ -336,21 +341,26 @@ const levelOf = (/** @type {string} */ page) =>
  * @param {CheckText | null} checkText
  */
 function check(cwd, set, ban, examples, checkText) {
-  const folder = resolve(cwd, set.folder);
-  const shown = posixOf(relative(cwd, folder)) || ".";
-  if (!existsExactly(folder) || !statSync(folder).isDirectory()) stop(`${shown} is not a folder.`);
+  const target = resolve(cwd, set.folder);
+  const shown = posixOf(relative(cwd, target)) || ".";
+  // One page alone, such as a README beside a folder of notes that are not docs: it is its own index.
+  const alone = existsExactly(target) && statSync(target).isFile() && target.endsWith(".md");
+  const folder = alone ? dirname(target) : target;
+  if (!alone && (!existsExactly(folder) || !statSync(folder).isDirectory())) {
+    stop(`${shown} is not a folder or a .md page.`);
+  }
 
   // The index may sit above the folder, as a landing README does: paths are then read from the
   // index's folder, so its links and the pages' links resolve the same way.
-  const indexPath = resolve(folder, set.index);
+  const indexPath = alone ? target : resolve(folder, set.index);
   const inside = !relative(folder, indexPath).startsWith("..");
   const base = inside ? folder : dirname(indexPath);
   if (!inside && relative(base, folder).startsWith("..")) {
     stop(`${set.index} must sit inside ${shown} or in a folder above it.`);
   }
-  const pages = pagesUnder(folder, base);
-  if (pages.size === 0) stop(`${shown} holds no Markdown page.`);
   const index = posixOf(relative(base, indexPath));
+  const pages = alone ? new Map([[index, readFileSync(target, "utf8")]]) : pagesUnder(folder, base);
+  if (pages.size === 0) stop(`${shown} holds no Markdown page.`);
   if (!inside && existsExactly(indexPath)) pages.set(index, readFileSync(indexPath, "utf8"));
 
   const findings = inspectDocs(pages, {

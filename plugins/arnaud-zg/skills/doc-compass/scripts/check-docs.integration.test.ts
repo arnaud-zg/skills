@@ -241,7 +241,7 @@ describe("given a link whose case differs from the file on disk", () => {
 describe("given nothing to check", () => {
   test("when the folder is missing, then it says so and exits 2", () => {
     const { status, stderr } = check(projectWith({ "a.txt": "" }), "nowhere");
-    expect(stderr).toContain("nowhere is not a folder.");
+    expect(stderr).toContain("nowhere is not a folder or a .md page.");
     expect(status).toBe(2);
   });
 

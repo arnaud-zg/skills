@@ -42,10 +42,11 @@ With no verb, ask which one, or infer it from the request. Every verb ends with 
 ## Check
 
 ```sh
-node ${CLAUDE_SKILL_DIR}/scripts/check-docs.mjs [<folder> [--index <page>]] [--ban <text>]... [--json]
+node ${CLAUDE_SKILL_DIR}/scripts/check-docs.mjs [<folder> [--index <page>] | <page.md>] [--ban <text>]... [--json]
 ```
 
-- With no folder it checks what `doc-compass.json` lists, or `docs/` when there is none:
+- With no folder it checks what `doc-compass.json` lists, or `docs/` when there is none. A `.md`
+  page in place of a folder is checked alone, such as a README beside notes that are not docs:
 
   ```json
   { "ban": ["—"], "docs": ["docs", { "folder": "docs/kit", "readme": "packages/kit/README.md" }] }

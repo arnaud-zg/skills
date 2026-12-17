@@ -13,12 +13,13 @@ Everything to look up. For the reasons behind it, see the [Explanation](explanat
 Source of truth: [`scripts/check-docs.mjs`](../../skills/doc-compass/scripts/check-docs.mjs).
 
 ```text
-node scripts/check-docs.mjs [<folder> [--index <page>]] [--ban <text>]... [--json]
+node scripts/check-docs.mjs [<folder> [--index <page>] | <page.md>] [--ban <text>]... [--json]
 ```
 
 | Option           | Default                                     | Effect                                                                      |
 | ---------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
 | `<folder>`       | the sets in `doc-compass.json`, else `docs` | one folder to check, read recursively, instead of the config's sets         |
+| `<page.md>`      |                                             | in place of a folder: that one page alone, as its own index                 |
 | `--index <page>` | `README.md`                                 | that folder's index, from inside it. It may sit above it, as `../README.md` |
 | `--ban <text>`   | none                                        | a string no page may hold outside code. It adds to the config's             |
 | `--json`         | off                                         | print `{ sets: [{ docs, pages }], findings }` instead of text               |
@@ -44,10 +45,10 @@ says what is wrong.
 }
 ```
 
-- `docs`: the docs sets to check, in order, at least one. Each is a folder, or a
-  `{ "folder", "index", "examples", "readme" }` object. `readme` is a README, from the project root,
-  that must hold the `📚 Documentation` block; its links are read against the `repository` of the
-  nearest `package.json` above it
+- `docs`: the docs sets to check, in order, at least one. Each is a folder, a `.md` page checked
+  alone, or a `{ "folder", "index", "examples", "readme" }` object. `readme` is a README, from the
+  project root, that must hold the `📚 Documentation` block; its links are read against the
+  `repository` of the nearest `package.json` above it
 - `ban`: optional. Strings no page may hold outside code, each non-empty
 - `examples`: optional. The folder, from the project root, that holds example files, `examples` when
   left out

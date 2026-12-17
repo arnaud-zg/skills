@@ -12,6 +12,7 @@ in the [Reference](reference.md).
 - [Fail a build when the docs break](#fail-a-build-when-the-docs-break)
 - [Ban a house-style string](#ban-a-house-style-string)
 - [Check docs whose home is the project README](#check-docs-whose-home-is-the-project-readme)
+- [Check a README alone](#check-a-readme-alone)
 - [Link the docs the same way from every README](#link-the-docs-the-same-way-from-every-readme)
 - [Keep a page that moved](#keep-a-page-that-moved)
 - [Audit a docs set that grew without rules](#audit-a-docs-set-that-grew-without-rules)
@@ -56,6 +57,16 @@ then resolve from its folder.
 
 ```sh
 node scripts/check-docs.mjs docs --index ../README.md
+```
+
+## Check a README alone
+
+When `docs/` holds something other than documentation, such as notes, check the README by itself.
+Pass the page in place of a folder, or list it in `doc-compass.json` as `{ "docs": ["README.md"] }`.
+The page is its own index, and no other page is read.
+
+```sh
+node scripts/check-docs.mjs README.md
 ```
 
 ## Link the docs the same way from every README
