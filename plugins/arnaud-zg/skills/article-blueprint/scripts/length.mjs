@@ -32,15 +32,11 @@ export function parseLength(text) {
   return { ok, great, ...(most === undefined ? {} : { most }) };
 }
 
-/** @param {Length} length The text `parseLength` reads back, as a script's argument. */
-export const lengthArgument = ({ ok, great, most }) =>
-  `--length ${great}${most === undefined ? "" : `-${most}`} --ok ${ok}`;
-
 /**
  * The text without its code blocks.
  * @param {string} text
  */
-function withoutCode(text) {
+export function withoutCode(text) {
   let fence = "";
   return text
     .split(/\r?\n/)
@@ -61,25 +57,29 @@ const ADDRESS = String.raw`\((?:\\.|[^()\\]|\([^()]*\))*\)`;
 const LABEL = String.raw`\[((?:\\.|[^[\]\\])*)\]`;
 
 /**
- * The words a reader reads: text, headings, captions and tables. Code blocks, pictures with their
- * alt text, picture placeholders and link addresses are left out.
+ * The text a reader reads, still in its lines: text, headings, captions and tables. Code blocks,
+ * pictures with their alt text, picture placeholders and link addresses are left out. The mark of a
+ * numbered item becomes a bullet, so that its number is no word.
  * @param {string} markdown
  */
-export function countWords(markdown) {
-  return withoutCode(markdown)
+export const readable = (markdown) =>
+  withoutCode(markdown)
     .replace(/<!--[^]*?-->/g, " ")
     .replace(new RegExp(String.raw`!${LABEL}(?:${ADDRESS}|\[[^\]]*\])`, "g"), " ")
     .replace(/^\s*\[[^\]]+\]:\s+\S+.*$/gm, " ")
     .replace(new RegExp(String.raw`(?<!\\)${LABEL}(?:${ADDRESS}|\[[^\]]*\])`, "g"), "$1")
-    .replace(/\\?\[Image to add:[^\]]*\]/gi, " ")
+    .replace(/(?:\\?\[|&#91;)Image(?: to add)?:[^\]]*?(?:\]|&#93;)/gi, " ")
     .replace(/\\?\[Claude\\?\]/g, " ")
     .replace(/<?https?:\/\/[^\s|)>]+>?/g, " ")
     .replace(/(?<!\\)<[/!?a-z](?:"[^"]*"|'[^']*'|[^'">])*>/gi, "")
     .replace(/&(?:#\d+|#x[\da-f]+|[a-z]+);/gi, " ")
-    .replace(/^[\s>]*\d+[.)]\s/gm, " ")
-    .split(/[\s|—]+/)
-    .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
-}
+    .replace(/^([ \t>]*)\d+[.)][ \t]/gm, "$1- ");
+
+/** The words of a readable text. @param {string} text */
+export const words = (text) => text.split(/[\s|—]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+
+/** @param {string} markdown */
+export const countWords = (markdown) => words(readable(markdown)).length;
 
 /** @param {number} words */
 export const minutes = (words) => (words ? Math.max(1, Math.round(words / WORDS_A_MINUTE)) : 0);

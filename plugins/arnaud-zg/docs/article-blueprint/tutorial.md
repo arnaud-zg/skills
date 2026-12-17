@@ -29,13 +29,16 @@ it asks again from another angle, with a scenario from your own material.
 
 ## 3. Open the workbook
 
-Claude builds one Claude Doc and commits a copy to your repo. Click the **Next** link at the top. It
-leads to what is yours to do. A writing quest holds your own words, a mission, a timer and an empty
-box, with a link to the next one under it.
+Claude builds one Claude Doc and commits a copy to your repo. The first tab is a dashboard: click
+its one **Do this next** link. It leads to the open chapter, the only one to fill for now. A writing
+quest holds your own words, a mission, a timer and an empty box, with a link to the next one under
+it.
 
-Fill the boxes at your pace, then say "Grade my workbook". Claude grades each one and proposes a
-correction. You pick OK or Not OK, and once all of them are OK, it writes the full draft in a second
-tab, **Draft**. You read it aloud and say what you think, until you are satisfied.
+Fill the boxes at your pace, then say "Chapter done". Claude grades each one and proposes a
+correction. You pick OK or Not OK. Once all of them are OK, it closes the chapter and opens the
+next. After the fourth, it writes the full draft in its own tab, **Draft**. Claude asks you a few
+questions to put your own words in it. Then you read it aloud and say what you think, until you are
+satisfied. Every reply ends on the one thing to do next.
 
 ## What you learned
 

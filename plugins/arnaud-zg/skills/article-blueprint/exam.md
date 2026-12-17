@@ -1,5 +1,8 @@
 # The exam
 
+It runs on the boxes of the [open chapter](chapters.md), when they say `Chapter done`. An older
+workbook says `Grade my workbook`, then `Reviewed`.
+
 **Claude grades and corrects; the person says OK or Not OK.** Their own text stays in its box, as
 they wrote it. It takes as many rounds as it needs.
 
@@ -42,14 +45,16 @@ correction between the box and its Next link:
   after an OK: the quest grade is counted from it.
 
 Then set the writing quests to **In review**, [change the instructions](workbook.md#link-it) to the
-review ones, and [update the scoreboard](scoreboard.md).
+review ones, and [update the scoreboard](scoreboard.md). **Every box has a grade line**: without
+one, the script stops rather than guess.
 
 ## Review
 
 **The person reviews in the doc**, box after box, by the Next links: they set each dropdown to OK or
 Not OK, and may add a note beside it. Never ask OK or Not OK box by box in the conversation.
 
-When they say `Reviewed`, read the doc again and collect every dropdown and note in one pass:
+When they say `Chapter done` again, read the doc again and collect every dropdown and note in one
+pass:
 
 1. **OK**: the correction is now their text.
 2. **Not OK**: they say what is wrong, in [the next part](#go-through-the-not-ok-boxes).
@@ -73,11 +78,11 @@ before you open the next:
    estimate. Set the dropdown back to To review, never to OK: that choice is theirs, in the doc.
 5. Go to the next Not OK box. If they stop halfway, the boxes left stay Not OK for next time.
 
-After the last one, update the [scoreboard](scoreboard.md), the status line and its Next link, which
-goes to the first box To review. Then give that link as the single next action.
+After the last one, update the [scoreboard](scoreboard.md) and the "Do this next" link, which goes
+to the first box To review. Then give that link as the single next action.
 
 When the same remark comes back ("simpler"), apply it to every box still To review.
 
-**Nothing is final until they pick OK.** When every correction is OK and every paste zone holds its
-JSON, set the writing quests and the exam to Done together, and go straight on to the
-[full draft](draft.md).
+**Nothing is final until they pick OK.** When every correction is OK, set the chapter's steps to
+Done together and [close it](chapters.md#open-and-close). After the last chapter with boxes, go
+straight on to the [full draft](draft.md).

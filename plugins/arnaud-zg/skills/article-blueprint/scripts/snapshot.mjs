@@ -2,6 +2,7 @@
 // Saves a Claude Doc export into an article's folder, then says what is left to do in it.
 //
 // Usage: node snapshot.mjs <export> [<article folder>] [--doc <link or id>] [--as workbook|article]
+//        [--with <export>]...
 //
 // <export> is where the markdown export landed: the .md itself, a file holding the connector's
 // result, or the session's transcript (.jsonl, or the folder of transcripts, read newest first).
@@ -9,16 +10,33 @@
 // hold exports of several docs, so it needs `--doc`; the last export of that doc wins.
 // One doc has a workbook tab and a Draft tab, and an export is named "<doc> – <tab>.md": the article
 // is read from the Draft tab only, and the workbook never is.
+// A workbook in chapters has one export per tab: the last one of each is joined, the dashboard first,
+// then the chapters in order,
+// then Claude's material. Exports in several files? Give the others with --with <export>. The
+// navigation bar on top of each tab, and the title and contents of the material, are not saved.
+// A workbook saved before gives its review codes to each passage whose text is still the same.
 // With a folder it writes <as>.md, plus data/prompt-<letter>.json for each filled paste zone of a
-// workbook. With none it only reports. The scoreboard's line counts the words of the saved article.md,
-// so save the workbook first, then the Draft tab: the last line printed is the right one. Exit 0 when it holds, 1 when a paste zone is not valid JSON
-// (nothing is written), 2 when there is no export to read. Node only, no dependencies.
+// workbook. With none it only reports. Then it says the level, how many rules to publish are left and
+// the next step, the same as numbers.mjs: save the workbook first, then the Draft tab. Exit 0 when it holds, 1 when
+// a paste zone is not valid JSON (nothing is written), 2 when there is no export to read. Node only,
+// no dependencies.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { countWords, lengthArgument, shown } from "./length.mjs";
-import { isDone, parseWorkbook, PASS_MARK, score, SECTIONS } from "./workbook.mjs";
+import { articleNumbers, readArticle, Unreadable } from "./article.mjs";
+import { carryCodes } from "./authorship.mjs";
+import { countWords, shown } from "./length.mjs";
+import { nextLine, repair } from "./next.mjs";
+import {
+  chapterOf,
+  isMaterial,
+  parseWorkbook,
+  PASS_MARK,
+  SECTIONS,
+  withoutBar,
+  withoutHead,
+} from "./workbook.mjs";
 
 /** @param {string} message @returns {never} */
 function stop(message) {
@@ -30,7 +48,11 @@ function options() {
   try {
     return parseArgs({
       allowPositionals: true,
-      options: { doc: { type: "string" }, as: { type: "string", default: "workbook" } },
+      options: {
+        doc: { type: "string" },
+        as: { type: "string", default: "workbook" },
+        with: { type: "string", multiple: true, default: [] },
+      },
     });
   } catch (error) {
     return stop(/** @type {Error} */ (error).message);
@@ -43,11 +65,15 @@ function isDraft(about) {
   return name === undefined ? undefined : /(?:–|\\u2013) Draft\.md$/i.test(name);
 }
 
+const isDashboard = (/** @type {string} */ text) =>
+  !isMaterial(text) &&
+  (text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`) || parseWorkbook(text).chapters !== undefined);
+
 /**
- * The last markdown export of the tab asked for in a text, escaped or not.
+ * The markdown exports of the tabs asked for in a text, escaped or not, the last one first.
  * @param {string} text @param {boolean} draft @param {string} [doc]
  */
-function exported(text, draft, doc) {
+function* exported(text, draft, doc) {
   const parts = text.split(/bytes_b64\\*":\s*\\*"/);
   for (let at = parts.length - 1; at > 0; at--) {
     const before = parts[at - 1];
@@ -64,38 +90,79 @@ function exported(text, draft, doc) {
         `the export is cut short: ${bytes.length} of ${size} bytes → give the full result's file`,
       );
     }
-    return bytes.toString("utf8");
+    yield bytes.toString("utf8");
   }
-  return undefined;
 }
 
-/** @param {string} path @param {boolean} draft @param {string} [doc] */
-function markdown(path, draft, doc) {
+/** Every export a path holds, the last one first. @param {string} path @param {boolean} draft @param {string} [doc] @returns {Generator<string, void, void>} */
+function* found(path, draft, doc) {
   if (!existsSync(path)) stop(`${path} does not exist`);
   const folder = statSync(path).isDirectory();
-  if (path.endsWith(".md") && !folder) return readFileSync(path, "utf8");
+  if (path.endsWith(".md") && !folder) {
+    yield readFileSync(path, "utf8");
+    return;
+  }
   if (!doc && (folder || path.endsWith(".jsonl"))) {
     stop("a transcript can hold several docs → add --doc <link>");
   }
   const files = folder
-    ? readdirSync(path)
+    ? readdirSync(path, { recursive: true, encoding: "utf8" })
         .filter((name) => name.endsWith(".jsonl"))
         .map((name) => join(path, name))
         .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
     : [path];
-  for (const file of files) {
-    const text = exported(readFileSync(file, "utf8"), draft, doc);
-    if (text !== undefined) return text;
+  for (const file of files) yield* exported(readFileSync(file, "utf8"), draft, doc);
+}
+
+/** The article, or the workbook with its chapters. @param {string[]} paths @param {boolean} draft @param {string} [doc] */
+function markdown(paths, draft, doc) {
+  /** @type {string | undefined} */
+  let main;
+  /** @type {Map<number, string>} */
+  const chapters = new Map();
+  /** @type {string | undefined} */
+  let material;
+  /** The chapters the dashboard lists and no export holds yet. */
+  const missing = () => {
+    const listed = parseWorkbook(main ?? "").chapters;
+    return [
+      ...(listed?.missing ?? []).filter((at) => !chapters.has(at)).map((at) => `chapter ${at}`),
+      ...(listed && !listed.material && material === undefined ? ["the Material for Claude"] : []),
+    ];
+  };
+  search: for (const path of paths) {
+    for (const raw of found(path, draft, doc)) {
+      const text = withoutBar(raw);
+      const chapter = draft || isDashboard(text) ? undefined : chapterOf(text);
+      if (!draft && isMaterial(text)) material ??= withoutHead(text);
+      else if (chapter === undefined) main ??= text;
+      else if (!chapters.has(chapter)) chapters.set(chapter, text);
+      if (main !== undefined && (draft || !missing().length)) break search;
+    }
   }
-  const tab = draft ? "Draft" : "workbook";
-  return stop(
-    `no markdown export of the ${tab} tab${doc ? ` of ${doc}` : ""} in ${path} → export that tab first`,
-  );
+  if (main === undefined) {
+    const tab = draft ? "Draft" : chapters.size || material ? "Workbook" : "workbook";
+    return stop(
+      `no markdown export of the ${tab} tab${doc ? ` of ${doc}` : ""} in ${paths.join(", ")} → export that tab first`,
+    );
+  }
+  const left = draft ? [] : missing();
+  if (left.length) {
+    stop(`no export of ${left.join(", ")} → export every tab, then run again`);
+  }
+  const listed = draft ? undefined : parseWorkbook(main).chapters;
+  if (!listed || (!listed.missing.length && listed.material)) return main;
+  const tabs = [main, ...listed.missing.map((at) => chapters.get(at) ?? "")];
+  if (!listed.material && material) tabs.push(material);
+  return `${tabs.map((tab) => tab.trimEnd()).join("\n\n")}\n`;
 }
 
 const { values, positionals } = options();
 const [source, folder] = positionals;
-if (!source) stop("usage: snapshot.mjs <export> [<article folder>] [--doc <link>] [--as article]");
+if (!source)
+  stop(
+    "usage: snapshot.mjs <export> [<article folder>] [--doc <link>] [--as article] [--with <export>]",
+  );
 if (values.as !== "workbook" && values.as !== "article") stop("--as is workbook or article");
 
 const id = values.doc
@@ -103,12 +170,21 @@ const id = values.doc
   .replace(/\/$/, "")
   .split("/")
   .pop();
-const text = markdown(source, values.as === "article", id);
-if (values.as === "article" && text.split(/\r?\n/).includes(`## ${SECTIONS[0]}`)) {
+const fresh = markdown([source, ...values.with], values.as === "article", id);
+const before = folder ? join(folder, "workbook.md") : "";
+// The doc does not show the codes of their OKs, so an export has lost them.
+const text =
+  values.as === "workbook" && before && existsSync(before)
+    ? carryCodes(fresh, readFileSync(before, "utf8"))
+    : fresh;
+if (
+  values.as === "article" &&
+  (isDashboard(text) || isMaterial(text) || chapterOf(text) !== undefined)
+) {
   stop("this export is the workbook, not the article → export the Draft tab");
 }
 const workbook = parseWorkbook(values.as === "workbook" ? text : "");
-const { steps, quests, zones, layout } = workbook;
+const { quests, zones, layout } = workbook;
 
 const invalid = zones.filter((zone) => zone.state === "invalid");
 if (invalid.length) {
@@ -125,29 +201,27 @@ function save(name, content) {
   console.info(`✓ saved ${path}`);
 }
 
-/** @param {string} name */
-function saved(name) {
-  const path = folder && join(folder, name);
-  return path && existsSync(path) ? readFileSync(path, "utf8") : undefined;
-}
-
-/**
- * Prints the arguments of scoreboard.mjs.
- * @param {import("./workbook.mjs").Workbook} plan @param {string} [article]
- */
-function scoreboard(plan, article) {
-  const now = score(plan);
-  if (!now.steps) return;
-  const exam =
-    now.grade === undefined ? "" : ` --grade ${now.grade} --pass ${now.passing}/${now.boxes}`;
-  const pending = now.pending === undefined ? "" : ` --pending ${now.pending}`;
-  const words = article === undefined ? "" : ` --words ${countWords(article)}`;
-  const length = plan.length ? ` ${lengthArgument(plan.length)}` : "";
-  if (!length) console.info('! length: none such as "3,000-4,000 words" in the blueprint');
-  if (!words && plan.steps.some((step) => /full draft/i.test(step.name) && isDone(step))) {
-    console.info("! words: the draft is not counted → save the Draft tab in the article folder");
+/** Prints where the article stands, or the line that keeps its numbers from being read. */
+async function numbers() {
+  try {
+    const { at, level, publish, warnings, next } = await (folder
+      ? readArticle(folder)
+      : articleNumbers(text));
+    if (folder) {
+      const left = publish.missing.length;
+      console.info(`Where: ${at}`);
+      console.info(`Level: ${level.line}`);
+      console.info(`Ready to publish: ${left ? `no, rules left: ${left}` : "yes"}`);
+      for (const warning of warnings.filter((one) => !one.startsWith("layout"))) {
+        console.info(`! ${warning}`);
+      }
+    }
+    console.info(nextLine(next));
+  } catch (error) {
+    if (!(error instanceof Unreadable)) throw error;
+    console.info(`! numbers: ${error.message}`);
+    console.info(nextLine(repair(error.message)));
   }
-  console.info(`Scoreboard: --done ${now.done}/${now.steps}${exam}${pending}${words}${length}`);
 }
 
 const filled = zones.filter((zone) => zone.state === "filled");
@@ -159,9 +233,13 @@ for (const { prompt, json } of filled) {
 
 if (values.as === "workbook") {
   for (const problem of layout) console.info(`! layout: ${problem}`);
-  const boxes = quests.filter((quest) => !quest.filled).map((quest) => quest.name);
+  // A later chapter is not open yet: nothing in it is to fill.
+  const { open = Infinity } = workbook.chapters ?? {};
+  const boxes = quests
+    .filter(({ filled, chapter = 0 }) => !filled && chapter <= open)
+    .map((quest) => quest.name);
   const empty = zones
-    .filter((zone) => zone.state === "empty")
+    .filter(({ state, chapter = 0 }) => state === "empty" && chapter <= open)
     .map((zone) => `Prompt ${zone.prompt}`);
   console.info(`Boxes to fill: ${boxes.join(", ") || "none"}`);
   console.info(`Paste zones to fill: ${empty.join(", ") || "none"}`);
@@ -183,12 +261,7 @@ if (values.as === "workbook") {
       `! grade: no estimate beside the OK of ${names} → counted as ${PASS_MARK} at least`,
     );
   }
-  scoreboard(workbook, saved("article.md"));
-  const next = steps.find((step) => !isDone(step));
-  if (next) console.info(`Next step: ${next.name} (${next.state})`);
-  else if (steps.length) console.info("Next step: none, all are done");
 } else {
   console.info(`Words: ${shown(countWords(text))}`);
-  const plan = saved("workbook.md");
-  if (plan) scoreboard(parseWorkbook(plan), text);
 }
+if (folder || values.as === "workbook") await numbers();

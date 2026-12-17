@@ -12,7 +12,9 @@ Start with the [Tutorial](tutorial.md).
 - [Continue from anywhere](#continue-from-anywhere)
 - [Sync an article](#sync-an-article)
 - [Go through the exam](#go-through-the-exam)
+- [Make it yours](#make-it-yours)
 - [Read the draft aloud](#read-the-draft-aloud)
+- [Publish it](#publish-it)
 - [Sign the main picture](#sign-the-main-picture)
 - [Carry lessons to the next article](#carry-lessons-to-the-next-article)
 
@@ -42,14 +44,15 @@ Upload a new zip to update it.
 ## Continue from anywhere
 
 Start in Claude chat, go on in Claude Code, and come back days later. Say this in either one. The
-line is in your workbook, under the status line:
+line is also in the workbook's **Material for Claude** tab:
 
 ```text
 Use article-blueprint. Continue this workbook: <link to the Claude Doc>
 ```
 
 Claude reads the doc, says in one line where things stand, and picks up at the first step that is
-not finished. In the doc, click the **Next** link at the top to land on what is yours to do.
+not finished. In the doc, click **Do this next** on the Workbook tab to land on what is yours to do.
+The bar on top of every tab takes you to any chapter, and to the draft.
 
 ## Sync an article
 
@@ -63,41 +66,80 @@ and when. To save without Claude Code, ask for the markdown export in chat.
 
 ## Go through the exam
 
-1. Fill the boxes, following the **Next** link under each one.
-2. Say "Grade my workbook". The writing quests go to **In review**.
-3. Click the **Next** link at the top. Each box shows your grade out of 10 and the reason above it,
-   and a highlighted correction under it. Your own text has not moved.
+1. Fill the boxes of the open chapter, following the **Next** link under each one.
+2. Say "Chapter done". The writing quests go to **In review**.
+3. Click **Do this next**, on the Workbook tab. Each box shows your grade out of 10 and the reason
+   above it, and a highlighted correction under it. Your own text has not moved.
 4. Pick **OK** or **Not OK** under each correction. For a Not OK, add a note beside it if you like,
    or rewrite your box.
-5. Say "Reviewed". Claude reads the whole doc and counts the OK, the Not OK and the ones left.
+5. Say "Chapter done" again. Claude reads the chapter and counts the OK, the Not OK and the ones
+   left.
 6. Claude takes the Not OK boxes one at a time and asks what is wrong, unless your note already says
    it. Answer as you like, dictation included: it rebuilds the passage from your words and sets the
    box back to **To review**.
-7. Review those boxes again. Repeat as many times as you need. Once every correction is OK, the step
-   is **Done**, and Claude goes straight on to the draft.
+7. Review those boxes again. Repeat as many times as you need. Once every correction is OK, Claude
+   closes the chapter and opens the next. You never go back to a closed one: say what you would
+   change, and Claude does it.
+
+## Make it yours
+
+1. **You talk, Claude writes.** Claude asks a few open questions about your experience, at most 7,
+   one at a time: "1 of 5, 33% from you. What happened on staging?" Two or three spoken sentences
+   are enough. Claude fixes the English, shows the result and asks "Keep it?"
+2. Stop when you like, and come back to the next question. At 60%, this part is done.
+3. **Check what Claude claimed**: at most 5 passages, one question each. Agree and pick OK, say it
+   your way, or cut it.
+
+For a how-to article, Claude then gives the article alone to a fresh agent that must apply your
+method. What it cannot decide is a gap, and Claude asks you for the missing rule. The score it gives
+is its own opinion, not a measure.
+
+Meanwhile, Claude makes the pictures. Then you [read the draft aloud](#read-the-draft-aloud).
+
+**A workbook from an earlier version?** Say "Continue this workbook" in Claude Code. Claude adds the
+few missing lines, removes the "To review" dropdowns that ask nothing of you, and asks the first
+question.
 
 ## Read the draft aloud
 
-1. Open the **Draft** tab, by the link on the workbook's status line. Your accepted passages are
-   there word for word. Every paragraph and bullet Claude wrote is highlighted.
+1. Open the **Draft** tab, from the bar on top of any tab. Your accepted passages are there word for
+   word. The passages Claude wrote are highlighted until you say them your way or approve them.
 2. Look at the points Claude lists: contradictions, uncertain numbers, and the word count. The
    scoreboard says if the length is enough; its [levels](reference.md) are yours to change.
-3. Read it out loud. Meanwhile, Claude makes the pictures for the theory, each one understood at a
-   glance on a phone. It uses the `glance-first` and `impeccable` skills if you have them. For an
-   example that refers to a repo, it takes the repo's own picture, unchanged, even from a pull
-   request that is still open. The repo has none yet? A placeholder waits for it, and Claude looks
-   again each time.
+3. Read it out loud. Claude has already read it whole, for ideas told twice, the order and the
+   rhythm, and asked you before moving or cutting your words. Meanwhile, Claude makes the pictures
+   for the theory, each one understood at a glance on a phone. It uses the `glance-first` and
+   `impeccable` skills if you have them. For an example that refers to a repo, it takes the repo's
+   own picture, unchanged, even from a pull request that is still open. The repo has none yet? A
+   placeholder waits for it, and Claude looks again each time.
 4. Say everything you think, in one long message and in any order, dictation included. The step goes
    to **In review**. Do not rewrite lines in the Draft tab: it is generated from the workbook. If
    you did, Claude copies your edit into the workbook first.
 5. Claude saves each point in the workbook's **Feedback** section, in your words. A point about this
    article changes that passage in the workbook. A point about how Claude writes becomes a rule for
    all its passages. A sentence you accepted changes only if you spoke about it. Then Claude
-   generates the draft again.
-6. Read again, and repeat as many times as you need. The passages Claude wrote stay highlighted.
-7. Say "I am satisfied" once every line is yours. Only then do the highlights go, the step turns
-   **Done**, and "Save and publish" turns **Ready**.
-8. Say "Save the final version": the Draft tab becomes `article.md`.
+   generates the draft again. Is the order wrong, or an idea told twice? Say so: Claude goes back to
+   the section map and reworks the whole article, rather than one passage. A small remark on one
+   sentence goes faster: Claude changes those words everywhere in one run, and answers with the new
+   sentence.
+6. Read again, and repeat as many times as you need.
+7. Pick **OK** or **Not OK** for each part of the draft and each claim, in chapter 5, then say
+   "Chapter done". Once every part is OK, the step turns **Done**.
+
+## Publish it
+
+1. Once every [rule to publish](reference.md#ready-to-publish) holds, Claude saves the final version
+   as `article.md` and turns "Create the draft" to **Ready**. Until then, it gives you the one thing
+   to do next.
+2. Open the **Draft** tab: it holds only the article. Select all, copy, and paste it in a new post
+   on your platform. Chapter 6 lists what a paste leaves out, such as the title's own field, and how
+   many pictures to count.
+3. Say "draft created". That is 100%. Give the link of the post later, if you like.
+
+**Under 60% from you, and fine with it?** Say "go on as it is". Claude writes your choice down,
+stops the questions, and tells you the share. You can also ask it to suggest an answer, and approve
+it: it counts as reviewed, not as yours. To skip every rule that is left, say "publish anyway", with
+why.
 
 ## Sign the main picture
 
@@ -115,9 +157,9 @@ impossible.
 
 ## Carry lessons to the next article
 
-After publishing, say "article published, run the lessons". Claude asks three questions and adds
-your answers to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud.
-In chat, they wait in the workbook for the next sync. The next pre-flight reads them.
+Once Claude has the link of your post, it asks three questions, one at a time, and adds your answers
+to `LESSONS.md`, with the rules on how Claude writes that you gave while reading aloud. In chat,
+they wait in the workbook for the next sync. The next pre-flight reads them.
 
 ## Example
 

@@ -32,7 +32,8 @@ You cannot open the repo? Ask for the picture. A private repo is named only with
 
 ## A picture you make
 
-Use the `glance-first` and `impeccable` skills if they are installed. These rules hold without them.
+Use the `glance-first`, `dataviz` and `impeccable` skills if they are installed. These rules hold
+without them.
 
 - **The title is the answer**: "Each lesson makes the next article faster", not "The process".
 - **Very few words**: a step is an emoji and one to three words. The rest goes in the caption.
@@ -46,8 +47,11 @@ Use the `glance-first` and `impeccable` skills if they are installed. These rule
   against the colour behind:
   `node ${CLAUDE_SKILL_DIR}/scripts/contrast.mjs text:#16181d:#ffffff graphic:#6f7684:#f7f5f0`. Text
   needs 4.5:1; large text and graphics such as arrows need 3:1.
-- **The caption is article text**, under the picture and never inside it. The alt text says what the
-  picture shows.
+- **The caption is article text**, under the picture and never inside it. The alt text says what
+  happens in the picture: "A baker tastes the dough while forty tins wait", not "A drawing of a
+  baker".
+- **The cover's caption holds only the photo credit.** The subtitle goes under the title.
+- **A picture of a story may be funny.** Stickmen are fine.
 
 Then, for each one:
 

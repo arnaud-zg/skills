@@ -29,10 +29,11 @@ corrects what you write, then drafts the text that connects it. Nothing is final
 
 ## 🔒 Know what you're installing
 
-- **It holds instructions and three scripts.** `preflight.mjs` reads your repo and changes nothing.
-  `scoreboard.mjs` only prints code. `snapshot.mjs` writes the article's files, in the folder it is
-  given. To find the doc's export, it can read this session's transcript. Its `allowed-tools` lets
-  only the skill's own scripts run without asking. No hook, no MCP server.
+- **It holds instructions and scripts.** `preflight.mjs` reads your repo and changes nothing.
+  `numbers.mjs` reads the saved article and only prints. `snapshot.mjs`, `fix.mjs`, `approve.mjs`,
+  `chapter.mjs` and `scoreboard.mjs` write the article's files, in the folder they are given. To
+  find the doc's export, it can read this session's transcript. Its `allowed-tools` lets only the
+  skill's own scripts run without asking. No hook, no MCP server.
 - **It writes to two places**: one Claude Doc, and your articles repo, where it commits the
   article's files and pushes them by your repo's rules, each time a step is done. It never pushes to
   the main branch, merges or publishes the article.

@@ -9,8 +9,9 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    steps are not saved yet.
 2. Pick the folder by the repo's rules, or `articles/<yyyy-mm>-<slug>/` when it has none. Work on
    the article's branch; on the default branch, make one first.
-3. Export each tab as markdown with the Claude Docs connector: the **workbook** tab, and the
-   **Draft** tab when there is one. Never retype or decode the result yourself.
+3. Export each tab as markdown with the Claude Docs connector: the **Workbook** tab, **every
+   chapter** tab, **📦 Material for Claude**, and the **Draft** tab when there is one. Never retype
+   or decode the result yourself.
 4. Give the script the place where the result landed: the file the host saved it to, or else the
    folder of this session's transcripts (in Claude Code, `~/.claude/projects/<project>/`).
 
@@ -18,16 +19,22 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
    node ${CLAUDE_SKILL_DIR}/scripts/snapshot.mjs <export> <article folder> --doc <link>
    ```
 
-   It writes `workbook.md`, and `data/prompt-<letter>.json` for each filled paste zone. Run it again
-   with `--as article` for the Draft tab: it writes `article.md`. Each one skips the other tab's
-   exports. Without an article folder it saves nothing, and only lists the next step and the boxes
-   and zones to fill.
+   It joins them in order into `workbook.md`, without the
+   [navigation bars](chapters.md#the-navigation-bar). The tabs landed in several files? Give the
+   first, then each other one with `--with <export>`. It also writes `data/prompt-<letter>.json` for
+   each filled paste zone. Run it again with `--as article` for the Draft tab: it writes
+   `article.md`. Each one skips the other tab's exports. Without an article folder it saves nothing,
+   and only lists the boxes and zones to fill and the next step.
 
-   Both end on the `Scoreboard:` line, with the words counted from the saved `article.md`. Save the
-   workbook first, then the Draft: the last line printed is the one to use.
+   Save the workbook first, then the Draft. Both end on the article's level and the
+   [next step](next-step.md). Then [update the scoreboard](scoreboard.md#fill-it-in). The codes of
+   their OKs stay on each passage whose text is the same.
+
+   **A change made by `fix.mjs`, `approve.mjs` or `chapter.mjs` needs no export**: the saved files
+   already have it. Once the doc took the batch, go to step 7.
 
 5. On exit 1 a paste zone is not valid JSON and nothing was saved: name the zone, and ask for the
-   output again. On exit 2 there was no export of that tab to read: export it, then run again.
+   output again. On exit 2 an export is missing: export the tab it names, then run again.
 6. Put the pictures in `assets/`, those made in chat too, and point each image of `article.md` to
    its file there. A main picture marked `To sign`?
    [Add its watermark](visuals.md#the-main-pictures-watermark) first, then replace it in the doc.
@@ -41,9 +48,10 @@ when they say `Sync my article`, and on resuming in Claude Code if a done step i
 
 ## Without a terminal
 
-**A step set to Done in chat is not synced: leave the "Saved" line as it is**, so that the next
-Claude Code session sees what is missing. Offer the export of the workbook, and of the Draft when
-there is one, and say: "In Claude Code, say `Sync my article` with this doc's link."
+**A step set to Done in chat is not synced: leave the "Saved" line, the scoreboard and its date as
+they are**, so that the next Claude Code session sees what is missing. Offer the export of the
+workbook, and of the Draft when there is one, and say: "In Claude Code, say `Sync my article` with
+this doc's link."
 
 Save each answer of the lessons as a row of the Feedback table, so that the next sync can add it to
 `LESSONS.md`.
