@@ -54,8 +54,8 @@ importers:
         specifier: ^2.2.2
         version: 2.2.2
       maturity-score:
-        specifier: 0.2.0
-        version: 0.2.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.3.0
+        version: 0.3.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -1661,8 +1661,8 @@ packages:
   markdown-table@3.0.4:
     resolution: {integrity: sha512-wiYz4+JrLyb/DqW2hkFJxP7Vd7JuTDm77fvbM8VfEQdmSMqcImWeeRbHwZjBjIFki/VaMK2BhFi7oUUZeM5bqw==}
 
-  maturity-score@0.2.0:
-    resolution: {integrity: sha512-9cYMd2G/Xr3sf1a+ppa1+Bpa2z4mXfrH0wpHT4OFroNUNPFLjMMntzN6mNyvn6oy1RQFbjA0vAwkV5b4WZGeTw==}
+  maturity-score@0.3.0:
+    resolution: {integrity: sha512-P6WIHaGW04FeNO9aTN/qg1VNxEiOB06jNSCy2MlSzHGzM81AT62I+vmd03l1ZveAYOY+OPrGjkmNXXTZRx4ioA==}
     hasBin: true
     peerDependencies:
       vitest: '*'
@@ -3966,7 +3966,7 @@ snapshots:
 
   markdown-table@3.0.4: {}
 
-  maturity-score@0.2.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)):
+  maturity-score@0.3.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       yaml: 2.9.1
       zod: 4.6.7
