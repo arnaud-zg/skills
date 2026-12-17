@@ -168,15 +168,68 @@ describe("check-pr", () => {
     );
   });
 
-  it("given a repository with no drop-in folder, when the script runs, then it exits 2 naming the folder", () => {
+  it("given a repository with no drop-in folder, when the script runs, then it checks with the defaults and says so", () => {
     const empty = mkdtempSync(join(tmpdir(), "no-project-"));
-    const result = spawnSync(process.execPath, [SCRIPT, "--title", PR.title], {
-      cwd: empty,
+    const bodyFile = join(empty, "body.md");
+    writeFileSync(bodyFile, BODY);
+    const result = spawnSync(
+      process.execPath,
+      [SCRIPT, "--title", PR.title.replace("[S30-04] ", ""), "--branch", "chore/ship-skill"],
+      { cwd: empty, encoding: "utf8" },
+    );
+
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /^body {2}→ /m);
+    assert.match(
+      result.stderr,
+      /warning: no project adapter in .*\.agents\/adapters\/stack-and-ship.*defaults/,
+    );
+  });
+
+  it("given a project adapter with no JSON block, when the script runs, then it exits 2 naming the file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "bad-project-"));
+    const file = join(dir, "project.bad.md");
+    writeFileSync(file, "# no values\n");
+    const result = spawnSync(process.execPath, [SCRIPT, "--project", file, "--title", PR.title], {
       encoding: "utf8",
     });
 
     assert.equal(result.status, 2);
-    assert.match(result.stderr, /\.agents\/adapters\/stack-and-ship/);
+    assert.match(result.stderr, /project\.bad\.md has no fenced JSON block/);
+  });
+
+  it("given a base that is not the default branch, when the script runs, then it holds and reminds to register the stack", () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        SCRIPT,
+        "--project",
+        FIXTURE,
+        "--title",
+        PR.title,
+        "--branch",
+        PR.branch,
+        "--base",
+        "chore/S30-03-ship-plan",
+      ],
+      { encoding: "utf8" },
+    );
+
+    assert.equal(result.status, 1);
+    assert.match(
+      result.stdout,
+      /^ {2}stack: the base is chore\/S30-03-ship-plan, not main → .+verbs\/stack\.md/m,
+    );
+  });
+
+  it("given the default branch as base, when the script runs, then it asks for no stack", () => {
+    const result = spawnSync(
+      process.execPath,
+      [SCRIPT, "--project", FIXTURE, "--title", PR.title, "--branch", PR.branch, "--base", "main"],
+      { encoding: "utf8" },
+    );
+
+    assert.doesNotMatch(result.stdout, /stack:/);
   });
 
   it("given a project adapter left in the legacy folder, when looked for, then it is still found and the move is asked for", () => {
