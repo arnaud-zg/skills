@@ -65,9 +65,11 @@ whose quests, and every quest below, are all met:
 | 🧪 Proven  | an eval case whose grader waits for the skill, or for one of its check scripts |
 | 🏅 Trusted | out for 3 months, with no `type(<skill>)!:` commit in the last 3               |
 
-The last round is in [the leaderboard](../.maturity-score/README.md). Change a level in
-`maturity-score.config.ts`, or what a quest asks in `maturity/skill-quests.ts`. An eval case counts
-when it exists: its last result stays on your machine, so the score cannot read it.
+The last round is in [the leaderboard](../.maturity-score/README.md), and as a badge per skill in
+the main README. Each release PR plays a new round (`changeset:version`), so nobody has to remember
+it. Change a level in `maturity-score.config.ts`, or what a quest asks in
+`maturity/skill-quests.ts`. An eval case counts when it exists: its last result stays on your
+machine, so the score cannot read it.
 
 ## Document a plugin
 

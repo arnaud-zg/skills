@@ -16,6 +16,7 @@
   "type": "module",
   "scripts": {
     "changeset": "changeset",
+    "changeset:version": "pnpm maturity-score && changeset version",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",

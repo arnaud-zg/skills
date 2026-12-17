@@ -18,6 +18,15 @@ describe("the skill list in the READMEs", () => {
     expect(linked(rootReadme, /^\| .+ \| \[`([a-z0-9-]+)`\]\(/gm)).toEqual(skills);
   });
 
+  it("given the root README, then each row shows the maturity badge of its own skill", () => {
+    const badges = linked(
+      rootReadme,
+      /\| \[`([a-z0-9-]+)`\]\([^)]*\)\s*\| \[!\[\1 maturity\]\(\.\/\.maturity-score\/\1\.svg\)/g,
+    );
+
+    expect(badges).toEqual(skills);
+  });
+
   it("given the plugin README, then its table has one row per skill on disk, and only those", () => {
     expect(linked(pluginReadme, /^\| \[\S+ `([a-z0-9-]+)`\]\(docs\//gm)).toEqual(skills);
   });
