@@ -104,8 +104,8 @@ and a how-to article passes the [blind test](golden-path.md).
 
 Nothing is rebuilt. Go on with `next`, after three changes:
 
-1. No Linking text section? Add it at the end, from the [template](template.md), with your passages
-   from the draft. Text named in `warnings` goes there too.
+1. No Linking text section? Add it at the end, from [the template](template-notes.md), with your
+   passages from the draft. Text named in `warnings` goes there too.
 2. Add the template's missing lines: From you in the blueprint, "Numbers counted" under the status
    line, and the labelled ones of section 6 ("Golden path tested blind" only for a how-to article).
 3. **Remove the `**Review:** To review` dropdowns that `review.check` does not name**, in the

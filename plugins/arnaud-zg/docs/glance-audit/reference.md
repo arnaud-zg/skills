@@ -59,6 +59,7 @@ never changes the exit code. Without plain-language, it prints
 | [`SKILL.md`](../../skills/glance-audit/SKILL.md)                               | the entry Claude reads            |
 | [`domain/lenses.md`](../../skills/glance-audit/domain/lenses.md)               | 7 lenses, 3 tests, severity, keep |
 | [`domain/result.md`](../../skills/glance-audit/domain/result.md)               | the result's shape and comments   |
+| [`domain/example.md`](../../skills/glance-audit/domain/example.md)             | a whole result that passes        |
 | [`scripts/check-audit.mjs`](../../skills/glance-audit/scripts/check-audit.mjs) | the rules as code, 49 tests       |
 
 ## Example

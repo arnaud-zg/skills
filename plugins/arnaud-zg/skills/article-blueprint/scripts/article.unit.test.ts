@@ -6,6 +6,7 @@ import { articleNumbers } from "./article.mjs";
 import { codeOf } from "./authorship.mjs";
 import { CHECKS } from "./publish.mjs";
 import { ACCEPTED, sample } from "./sample.mjs";
+import { wholeTemplate } from "./template.mjs";
 import { parseWorkbook } from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
@@ -360,7 +361,7 @@ describe("given the rules to publish", () => {
 });
 
 test("given the template, then it holds the lines the scripts read", () => {
-  const template = page("template.md");
+  const template = wholeTemplate();
   for (const label of Object.values(CHECKS)) expect(template).toContain(`**${label}:** To check`);
   expect(template).toContain("**Publish anyway:** No");
   expect(template).toContain("**From you:** ready from 60%, great from 70%");
@@ -512,7 +513,7 @@ test("given the samples of chapters.md and the template, then the script reads t
     ["To review", false],
     ["To review", true],
   ]);
-  const { rows } = parseWorkbook(page("template.md"));
+  const { rows } = parseWorkbook(wholeTemplate());
   expect(rows.map(({ kind, review }) => [kind, review])).toEqual([
     ["part", "To review"],
     ["claim", "To review"],

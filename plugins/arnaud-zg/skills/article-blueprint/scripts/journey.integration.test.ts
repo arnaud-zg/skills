@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { answerOf, viewOf } from "./fake-doc.mjs";
 import { ORDER } from "./next.mjs";
+import { wholeTemplate } from "./template.mjs";
 import { withoutBar, withoutHead } from "./workbook.mjs";
 
 // An invented article, from the empty template to "draft created", with the real scripts. Each step
@@ -13,7 +14,7 @@ import { withoutBar, withoutHead } from "./workbook.mjs";
 
 const SKILL = path.join(import.meta.dirname, "..");
 const read = (name: string) => readFileSync(path.join(SKILL, name), "utf8");
-const TEMPLATE = read("template.md")
+const TEMPLATE = wholeTemplate()
   .split(/^---$/m)
   .map((tab) => withoutHead(withoutBar(tab.trimStart())).trim())
   .join("\n\n")

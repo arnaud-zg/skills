@@ -8,6 +8,7 @@ import { codeOf } from "./authorship.mjs";
 import { parseXml, textOf } from "./doc.mjs";
 import { answerOf, DOC, viewOf } from "./fake-doc.mjs";
 import { sample } from "./sample.mjs";
+import { wholeTemplate } from "./template.mjs";
 
 // The scripts that change the saved files and print what to send to the doc, as a person runs them.
 
@@ -226,7 +227,7 @@ describe("scoreboard.mjs", () => {
 });
 
 describe("chapter.mjs", () => {
-  const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8")
+  const TEMPLATE = wholeTemplate()
     .replace(/\*\*Length:\*\*.*/, "**Length:** 60-120 words")
     .replace("agreed:** No", "agreed:** Yes, 2030-01-15");
   const SAVED = TEMPLATE.replace(/To do( +\| 2\.)/, "Done $1");

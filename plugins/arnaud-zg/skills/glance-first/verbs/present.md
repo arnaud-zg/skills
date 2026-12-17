@@ -22,10 +22,11 @@ A caller that hands over a finished brief file skips steps 1 and 2.
    times, percentages, before and after. They become the brief's `numbers`. Note what you did not
    read and what nobody ran: those go in `sources.notRead` and `sources.notTested`. If the work
    holds credentials or personal data, keep them out of the brief.
-2. **Write the brief** as JSON in a scratch folder, by [domain/brief.md](../domain/brief.md). Pick
-   each block's picture with [domain/pictures.md](../domain/pictures.md). If the target's adapter
-   takes a convention, read the adapter first: it says how the convention becomes the brief's
-   `convention` field and blocks, so the check sees every word that will be drawn.
+2. **Write the brief** as JSON in a scratch folder, by [domain/brief.md](../domain/brief.md), its
+   sentences by [domain/words.md](../domain/words.md). Pick each block's picture with
+   [domain/pictures.md](../domain/pictures.md). If the target's adapter takes a convention, read the
+   adapter first: it says how the convention becomes the brief's `convention` field and blocks, so
+   the check sees every word that will be drawn.
 3. **Check it.** Run:
 
    ```sh
@@ -47,7 +48,7 @@ A caller that hands over a finished brief file skips steps 1 and 2.
 
 - Read only the TLDR and the numbers. Do you know the answer, and how big it is?
 - Look only at the first picture. Does it show the answer?
-- The words follow [domain/brief.md](../domain/brief.md#the-words).
+- The words follow [domain/words.md](../domain/words.md).
 - People are "a reviewer" or "the author", never named.
 - What changed is marked by
   [domain/pictures.md](../domain/pictures.md#the-three-looks-for-what-changed).

@@ -8,7 +8,8 @@ names it, nor does the table of chapters. The dashboard names it in its last lin
 
 1. The title, then one line: "You have nothing to do here."
 2. A table of contents: an empty code block whose language is `toc`. The doc fills it.
-3. The game plan, then sections 6, 7 and 8, with their headings as in [template.md](template.md).
+3. The [game plan](template-plan.md), then [sections 6, 7 and 8](template-notes.md), with their
+   headings as in the template.
 
 **Use real headings, never bold labels**, so that the table of contents lists them. In the linking
 text, `###` is a section of the article and `####` a part of it. Each one names what comes just

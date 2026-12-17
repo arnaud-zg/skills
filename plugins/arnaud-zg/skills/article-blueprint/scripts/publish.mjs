@@ -6,7 +6,7 @@ import { blocks, excerpt } from "./authorship.mjs";
 import { minutes, readable, shown, withoutCode } from "./length.mjs";
 import { countsFor, PASS_MARK, section, unescape } from "./workbook.mjs";
 
-/** The lines of section 6 that someone answers, as in template.md. */
+/** The lines of section 6 that someone answers, as in template-notes.md. */
 export const CHECKS = /** @type {const} */ ({
   sources: "Numbers have a source or say estimate",
   pictures: "Example pictures match their repos",
