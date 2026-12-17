@@ -6,7 +6,9 @@
 
 **The call, the six phases, the workbook and the files.** Source of truth:
 [`SKILL.md`](../../skills/article-blueprint/SKILL.md) and
-[`template.md`](../../skills/article-blueprint/template.md).
+[`template.md`](../../skills/article-blueprint/template.md), with its game plan in
+[`template-plan.md`](../../skills/article-blueprint/template-plan.md) and its sections 6 to 8 in
+[`template-notes.md`](../../skills/article-blueprint/template-notes.md).
 
 ## Call
 

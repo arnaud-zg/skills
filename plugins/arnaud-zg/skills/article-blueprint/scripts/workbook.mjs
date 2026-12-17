@@ -1,6 +1,6 @@
 // Reads a workbook exported as markdown. The headings, columns and labels below are the ones
-// `template.md` uses: the two share one contract, and workbook.unit.test.ts runs this on the
-// template so that neither can change alone.
+// `template.md`, `template-plan.md` and `template-notes.md` use: they share one contract, and
+// workbook.unit.test.ts runs this on the whole template so that neither can change alone.
 
 import { parseLength } from "./length.mjs";
 

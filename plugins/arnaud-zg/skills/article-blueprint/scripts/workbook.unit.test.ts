@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
+import { wholeTemplate } from "./template.mjs";
 import {
   COLUMNS,
   isDone,
@@ -19,7 +20,7 @@ import {
 } from "./workbook.mjs";
 
 const page = (name: string) => readFileSync(path.join(import.meta.dirname, "..", name), "utf8");
-const TEMPLATE = page("template.md");
+const TEMPLATE = wholeTemplate();
 
 const table = (...rows: string[][]) =>
   [COLUMNS, COLUMNS.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");

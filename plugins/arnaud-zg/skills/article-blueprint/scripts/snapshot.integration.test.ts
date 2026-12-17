@@ -12,14 +12,13 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
+import { wholeTemplate } from "./template.mjs";
 import { parseWorkbook, withoutBar } from "./workbook.mjs";
 
 // The script as a person runs it, on exports written to a temporary folder. The docs are invented.
 
 const SNAPSHOT = path.join(import.meta.dirname, "snapshot.mjs");
-const TEMPLATE = withoutBar(
-  readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8"),
-);
+const TEMPLATE = withoutBar(wholeTemplate());
 const planned = (text: string) =>
   text.replace(/\*\*Length:\*\*.*/, "**Length:** 3,000\\-4,000 words");
 const FILLED = planned(TEMPLATE).replace(

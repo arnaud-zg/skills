@@ -13,7 +13,7 @@ chart goes in as its source.
 
 A convention is honoured on top of the brief, never instead of it, and never by writing words the
 check does not see. So it goes into the brief's `convention`, by
-[domain/brief.md](../domain/brief.md#the-convention), before the check runs.
+[domain/convention.md](../domain/convention.md), before the check runs.
 
 1. **Find it.** Use the pointer the caller passed. Otherwise read both of the repository's own
    sources, matching names in any case:

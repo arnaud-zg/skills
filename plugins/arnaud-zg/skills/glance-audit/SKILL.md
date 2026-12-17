@@ -41,4 +41,5 @@ renders the result (`present`). [ports/PORTS.md](ports/PORTS.md) names each port
 | -------------------------------------------------- | ------------------------------------------------------------- |
 | [domain/lenses.md](domain/lenses.md)               | auditing: the seven lenses, the three tests, severity, proof  |
 | [domain/result.md](domain/result.md)               | writing the result: verdict, findings, comments, questions    |
+| [domain/example.md](domain/example.md)             | the shape of a whole result is unclear                        |
 | [scripts/check-audit.mjs](scripts/check-audit.mjs) | checking the result against its source before it is presented |

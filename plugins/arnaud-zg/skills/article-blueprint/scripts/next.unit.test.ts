@@ -7,9 +7,10 @@ import { codeOf } from "./authorship.mjs";
 import { nextLine, repair } from "./next.mjs";
 import { CHECKS, GOLDEN } from "./publish.mjs";
 import { ACCEPTED, sample } from "./sample.mjs";
+import { wholeTemplate } from "./template.mjs";
 import { chapterStatus } from "./workbook.mjs";
 
-const TEMPLATE = readFileSync(path.join(import.meta.dirname, "..", "template.md"), "utf8");
+const TEMPLATE = wholeTemplate();
 
 type Options = Parameters<typeof sample>[0] & { draft?: string };
 /** The next step of the invented article, whose OK already has its code. */

@@ -1,8 +1,10 @@
 # The workbook
 
-**Every new workbook is one Claude Doc built from [template.md](template.md), and from nothing
-else.** Same format each time: the person jumps from link to link without thinking, and the scripts
-can read it.
+**Every new workbook is one Claude Doc built from the template, and from nothing else.** Three pages
+hold it, copied in this order: [template.md](template.md) (dashboard and chapters),
+[template-plan.md](template-plan.md) and [template-notes.md](template-notes.md) (your material).
+Same format each time: the person jumps from link to link without thinking, and the scripts can read
+it.
 
 ## Build it
 
@@ -58,7 +60,7 @@ pictures. Never leave a decision or an open question only in the conversation.
 
 A link inside the doc is `[text](#<heading id>)`. The ids come from the reply to the write that made
 the headings, or from an outline read: so write the headings first, then set the links, and replace
-every `#` link of the template, which only stands for its heading.
+every link of the template with a `#`, which only stands for its heading.
 
 - **Under each box**: `**Next:**` and the next box of the chapter. The last one gives the words to
   say.

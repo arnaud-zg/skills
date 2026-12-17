@@ -102,3 +102,6 @@ plugins/<name>/
    [doc-compass](../plugins/arnaud-zg/docs/doc-compass/README.md) check. It wants every page
    reachable from its index, every link and anchor resolving, a breadcrumb on every page, and no em
    dash.
+8. `pnpm lint:context` holds each `SKILL.md` and every page in its folder to the token budget in the
+   skill's `context-budget.config.json`, linked from `SKILL.md` or not. Split a page that is over.
+   Never raise the limit.

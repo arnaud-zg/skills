@@ -19,7 +19,7 @@ the form. [scripts/check-brief.mjs](../scripts/check-brief.mjs) holds these limi
 | `people`     | optional: who owns the work, each `{name, role, avatar}`. The avatar is a picture address, never an email | 6; `name` required                                                          |
 | `fold`       | `{heading, text}` entries, collapsed, outside the minute                                                  | 2 entries                                                                   |
 | `sources`    | `read` (a list, not empty), `notRead` (a list, `[]` when nothing), `notTested` (text)                     | all three                                                                   |
-| `convention` | optional: a caller's own format, held on top of the brief (below)                                         | its sections fit the blocks                                                 |
+| `convention` | optional: a caller's own format, held on top of the brief, by [convention.md](convention.md)              | its sections fit the blocks                                                 |
 
 ```json
 {
@@ -48,34 +48,6 @@ the form. [scripts/check-brief.mjs](../scripts/check-brief.mjs) holds these limi
 }
 ```
 
-## The convention
-
-When a caller's format applies (a pull request template, a house style), it is written into the
-brief, so the check sees every word that will be drawn. Every field is optional.
-
-| Field      | Holds                                                           | The check refuses                                         |
-| ---------- | --------------------------------------------------------------- | --------------------------------------------------------- |
-| `lead`     | the name of the opening slot, such as "Why it matters"          | nothing: the TLDR is drawn in it, so it needs no block    |
-| `headings` | a list of every section the convention requires, lead included  | a required heading no block carries, or one in the fold   |
-| `picture`  | `"image"` when the convention requires a screenshot, or `"any"` | `"image"` with no block carrying an image picture         |
-| `banned`   | a list of characters the convention forbids                     | any text a reader sees holding one (below)                |
-| `footer`   | a line or a list of lines the convention requires word for word | nothing to reword: a hit in it is reported for the caller |
-
-A required section is never folded and never dropped. Headings match whatever their case and
-spacing, and a block heading that is a required one is exempt from the 6-word cap: it is the
-caller's wording. When the convention requires more sections than the block limit, the check says so
-and the caller decides: trim the convention, or split the work.
-
-The footer is drawn after the sources line, outside the word budget. An em dash or a banned
-character in it is still reported, with the fix "the caller's own text: ask the caller".
-
-The banned scan reads only what a reader sees: the title, the TLDR, headings, lines, table cells,
-every line of a chart, alt text, copy snippets, the fold, the sources and the footer. Never the
-target, or a picture's kind or file. Of a chart it skips only styling lines (`classDef`, `class`,
-`style`, `linkStyle`, `%%` comments) and the diagram type, and takes out only syntax: arrows and
-links, a node id with its shape brackets, quotes, and a line's leading keyword (`participant`, `as`,
-`loop`, `subgraph`, `section`, `title`, `x-axis`, `quadrant-1` and the like).
-
 ## The numbers
 
 The numbers are the second thing read, so pull them before writing anything else: counts, sizes,
@@ -90,31 +62,4 @@ At most 200 words, under one minute. What is read counts: the title, the TLDR, t
 heading, every line and every table cell. What is looked at does not: Mermaid source, an image, copy
 snippets and the fold.
 
-## The level
-
-Write the TLDR, the headings and the lines at **standard** level, by
-[plain-language](../../plain-language/domain/levels.md) if installed: 25 words per sentence at most,
-one idea each, no filler. After `BRIEF OK`, fix each `plain:` note the check prints. A note never
-fails the check.
-
-| Too much                                   | Right level                          |
-| ------------------------------------------ | ------------------------------------ |
-| a summary of every section                 | the answer, then only what proves it |
-| a paragraph per idea                       | one idea per block                   |
-| ids such as F1 that need a legend          | plain titles                         |
-| a picture that needs a caption             | a picture labelled in place          |
-| a picture that repeats the line above it   | the line alone, picture `none`       |
-| a decision, an open item or a limit folded | a block: the fold holds proof only   |
-
-The first block holds the one picture that shows the answer; the check refuses `none` there. When
-the reader must approve something, order the blocks: the value, one picture of how it fits, what is
-still open, what they decide.
-
-## The words
-
-- No em dashes anywhere, charts included. Use a comma, a colon or a period. The check catches the
-  character and its HTML entities.
-- Every number and quote comes from something read, and the line above the picture says so; in a
-  chart, a number nobody read is left out.
-- Judgement says it is judgement.
-- A ticket key, pull request number or commit is a link to its source.
+How plain to write it, and what is too much: [words.md](words.md).
