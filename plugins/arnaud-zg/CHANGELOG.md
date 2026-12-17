@@ -1,5 +1,81 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.23.0
+
+### Features
+
+- [#136](https://github.com/arnaud-zg/skills/pull/136)
+  [`a2d4766`](https://github.com/arnaud-zg/skills/commit/a2d476693db06c7ebc9e99dbed4d7c07b79b4f3d)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - article-blueprint shows how much of the
+  article comes from you, and guides you to at least 60%. Claude asks a few open questions, at most
+  7, and turns your spoken answers into the passages it had written. Then it checks at most 5 of its
+  own claims with you. The scoreboard splits the words into your exact words, your answers reworded
+  by AI, AI text you reviewed and the rest. A script counts every number from the saved files and
+  checks the rules to publish, and the levels follow maturity-score. You can still publish anyway:
+  your reason is kept in the workbook. Every reply now ends on one next step, picked by the script:
+  what to do, where, and what to write back. Before anything is written, you agree on a section map:
+  one job for each section, and each idea told once. Claude reads the whole article for its shape
+  before you read it aloud, and goes back to the map when your feedback is about the structure. A
+  photo's credit no longer counts as AI text, and an older workbook loses the "To review" dropdowns
+  that ask nothing of you.
+
+  The workbook is now a dashboard and one tab per chapter, with only one chapter open at a time: you
+  say "Chapter done", Claude corrects it, closes it and opens the next. A navigation bar on top of
+  every tab leads to each chapter and to the draft. For a how-to article, a fresh agent that has
+  only the article tries your method before your last reading, and Claude asks you for each rule it
+  missed. Claude can also prefill a chapter from your own words, for you to pick OK or Not OK. The
+  article's words taken from an answer you approved count as yours, and a rule marked "(Claude
+  suggestion)" never does. A chapter shows only what you must answer or review: Claude's working
+  material has its own tab. In the read-aloud chapter, each part and each fact links to its place in
+  the draft. Theory is told through stories anyone gets, and each example refers back to them. Your
+  comments on the draft are fixed in the workbook first. Before you review, Claude says the share
+  that would be yours if you picked OK everywhere.
+
+- [#135](https://github.com/arnaud-zg/skills/pull/135)
+  [`76c5101`](https://github.com/arnaud-zg/skills/commit/76c5101eb74f9d8d90c417ef95cf2303ac4c8556)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - article-blueprint runs your article from one
+  link: it asks for the Claude Doc, picks up at the first step not done, marks each step, and saves
+  the workbook with a script. Every new workbook has the same layout, with Next links to follow and
+  a scoreboard at the top. The exam now grades each box out of 10 and proposes a highlighted
+  correction, and you pick OK or Not OK. For each Not OK, it asks you what is wrong and rebuilds the
+  passage from your answer. Once every box is accepted, it writes the full draft in its own Draft
+  tab, with its own text highlighted, and makes the visuals while you read aloud, in one style and
+  readable on a phone. It sorts your raw spoken feedback into a Feedback section, changes the
+  workbook, generates the draft again from it, and marks the article Ready only once you say you are
+  satisfied. Stories stay in everyday words and examples go deeper, by explain-climb when installed.
+  You can switch between Claude chat and Claude Code at any time with "Continue this workbook", and
+  each step done in Claude Code is committed and pushed to your articles repo by its own rules. The
+  scoreboard also shows the draft's words and reading time, with a verdict from "Not enough" to
+  "Great" whose levels you can change. In Claude Code, the main diagram carries a pale watermark
+  made of your GitHub login.
+
+- [#136](https://github.com/arnaud-zg/skills/pull/136)
+  [`a2d4766`](https://github.com/arnaud-zg/skills/commit/a2d476693db06c7ebc9e99dbed4d7c07b79b4f3d)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - article-blueprint now goes from the idea to
+  the draft on your platform with fewer calls and fewer mistakes. Four things are one command each:
+  change a few words in the workbook, the draft and both tabs of the doc; record your OK under every
+  passage, code blocks included; close a chapter and open the next; update only the numbers of the
+  scoreboard that changed. Each next step also says how long it takes and what you will see. From
+  the doc's link, the first reply says the chapter, the percent and the next step, and the same list
+  of steps works in a chat with no terminal. The last chapter is one copy and one paste: the Draft
+  tab holds only the article, and "draft created" is 100%. Under 60% of your own words, you can
+  choose to go on. A new save of the workbook keeps your OKs on every text that did not change.
+
+### Fixes
+
+- [#139](https://github.com/arnaud-zg/skills/pull/139)
+  [`acc03dd`](https://github.com/arnaud-zg/skills/commit/acc03dda5f46452ca83574bc6638cde46f1f020a)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - article-blueprint plays its levels with
+  `maturity-score` 0.3.0 when your articles repo has it.
+
+- [#140](https://github.com/arnaud-zg/skills/pull/140)
+  [`f3deba0`](https://github.com/arnaud-zg/skills/commit/f3deba099bc4bb91ed3610011be7a5c6f1e83e08)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Every page that article-blueprint,
+  glance-audit and glance-first read now fits the 2,000-token budget. The parts needed only
+  sometimes sit on pages of their own, so a task that does not need them loads less, and one that
+  needs them all loads slightly more. The article workbook's template keeps the same words, in three
+  pages.
+
 ## 0.22.1
 
 ### Fixes
