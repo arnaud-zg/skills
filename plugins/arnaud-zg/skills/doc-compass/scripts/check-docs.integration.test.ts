@@ -139,6 +139,43 @@ describe("given an index above the docs folder", () => {
   });
 });
 
+describe("given one page as the path, such as a README beside notes that are not docs", () => {
+  test("when the check runs on it, then it checks that page alone", () => {
+    const cwd = projectWith({
+      "README.md": "# Kit\n\n[Notes](docs/notes.md)\n",
+      "docs/notes.md": "# Notes\n\nNo link home, [gone](nowhere.md).\n",
+    });
+    const { status, stdout } = check(cwd, "README.md");
+    expect(stdout).toContain("✓ 1 page in README.md holds.");
+    expect(status).toBe(0);
+  });
+
+  test("when that page links to nothing, then the finding names it", () => {
+    const cwd = projectWith({ "README.md": "# Kit\n\n[Gone](docs/gone.md)\n" });
+    const { status, stdout } = check(cwd, "README.md");
+    expect(stdout).toContain("README.md:3  resolves");
+    expect(status).toBe(1);
+  });
+
+  test("when doc-compass.json lists it, then only that page is checked", () => {
+    const cwd = projectWith({
+      "doc-compass.json": JSON.stringify({ docs: ["README.md"] }),
+      "README.md": "# Kit\n\n[Notes](docs/notes.md)\n",
+      "docs/notes.md": "# Notes\n\n[gone](nowhere.md)\n",
+    });
+    const { status, stdout } = check(cwd);
+    expect(stdout).toContain("✓ 1 page in README.md holds.");
+    expect(status).toBe(0);
+  });
+
+  test("when --index comes with a page, then it says a page is its own index and exits 2", () => {
+    const cwd = projectWith({ "README.md": "# Kit\n" });
+    const { status, stderr } = check(cwd, "README.md", "--index", "README.md");
+    expect(stderr).toContain("is its own index");
+    expect(status).toBe(2);
+  });
+});
+
 describe("given a doc-compass.json", () => {
   const config = (value: unknown) => JSON.stringify(value);
 
