@@ -23,13 +23,14 @@
    the previous step's branch in a stack):
 
    ```sh
-   node ${CLAUDE_SKILL_DIR}/scripts/check-pr.mjs --title "<title>" --branch <branch> --body <file>
+   node ${CLAUDE_SKILL_DIR}/scripts/check-pr.mjs --title "<title>" --branch <branch> --base <base> --body <file>
    ```
 
    Fix each `plain:` note it prints under the result. A note never fails the check.
 
 7. **Register it** through the `board` port: the issue's estimate, the issue to In review
-   ([board.md](../domain/board.md)); in a phase, append it to the stack ([stack.md](stack.md)).
+   ([board.md](../domain/board.md)). **A PR whose base is not the default branch is in a stack**, in
+   a phase or not: create the stack or append to it ([stack.md](stack.md)) before the next step.
    Comments on issues and PRs follow the adapter's Conventions.
 8. **CI by hand.** When the adapter names a CI command, the project runs its checks by hand: a PR
    gets none on its own, and a run is started with that command when one is wanted.

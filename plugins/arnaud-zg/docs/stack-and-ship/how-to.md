@@ -18,7 +18,7 @@
 - [Ban a closing keyword, or allow one](#ban-a-closing-keyword-or-allow-one)
 - [Ship without phases](#ship-without-phases)
 - [Use another forge or board](#use-another-forge-or-board)
-- [Stack a phase](#stack-a-phase)
+- [Stack pull requests](#stack-pull-requests)
 
 ## Require a line in every body
 
@@ -59,11 +59,12 @@ Write `.agents/adapters/stack-and-ship/forge.gitlab.md` with `fulfils: forge` an
 each step, then bind it: `--bind "forge=gitlab"`. With no board, bind none and the board steps say
 they are skipped.
 
-## Stack a phase
+## Stack pull requests
 
-Ask _stack these PRs_. Each step branches from the previous one, and its PR is based on it. The
-stack is registered through the forge's calls that never push. A fix to a lower PR is merged up into
-every branch above, never rebased.
+Ask _stack these PRs_. Each step branches from the previous one, and its PR is based on it. Any PR
+based on a branch other than the default one is registered in a stack, in a phase or not, through
+the forge's calls that never push. A fix to a lower PR is merged up into every branch above, never
+rebased. Ask _merge the stack_ to land it in one call on its top PR.
 
 ## Example
 

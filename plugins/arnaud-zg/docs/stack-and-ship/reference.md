@@ -12,7 +12,7 @@
 | -------- | ----------------------------------------------------------------------------- |
 | `commit` | a branch named for its value, one commit per TDD step, nothing stray          |
 | `pr`     | the checks read, the branch pushed, a checked PR open, its issue on the board |
-| `stack`  | every PR of a phase in one stack, in order, nothing force-pushed              |
+| `stack`  | every PR based on another in one stack, in order, nothing force-pushed        |
 
 ## Ports
 
@@ -57,7 +57,9 @@ Patterns are case-insensitive. `shown` matches only the text outside HTML commen
 | yours            | each `required` pattern matches, no `banned` pattern does                 |
 
 Types without `types`: `feat`, `fix`, `test`, `refactor`, `chore`, `docs`, `perf`. Exit 0 when the
-PR holds, 1 on a finding, 2 when no project adapter is found.
+PR holds, 1 on a finding, 2 when the project adapter cannot be read. With no adapter, it checks with
+these defaults and warns on stderr. With `--base` other than the default branch, it prints a
+`stack:` reminder to register the PR in a stack; the reminder never changes the exit code.
 
 When plain-language is installed beside it, the check also prints one `plain: body:<line>:` note per
 sentence of the body that breaks a `standard` rule. A note never changes the exit code. Without

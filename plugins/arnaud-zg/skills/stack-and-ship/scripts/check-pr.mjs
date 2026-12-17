@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks a PR title, branch and body against the house rules; usage in ../SKILL.md#check.
-// When the plain-language skill is installed beside this one, it also prints a `plain:` note for each
+// Without a project adapter it checks with the defaults and warns. With --base other than the default
+// branch, it reminds to register the PR in a stack. When the plain-language skill is installed beside this one, it also prints a `plain:` note for each
 // sentence of the body that breaks a standard-level rule. A note never changes the exit code.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -186,9 +187,24 @@ if (isMain) {
   const args = process.argv.slice(2);
   const bodyFile = option(args, "--body");
   const body = bodyFile === undefined ? undefined : readFileSync(bodyFile, "utf8");
-  let project;
+  /** @type {Project} */
+  let project = {};
   try {
-    project = readProject(option(args, "--project") ?? findProjectFile());
+    const file = option(args, "--project");
+    if (file !== undefined) project = readProject(file);
+    else {
+      const { adapter, warnings } = findOneAdapter({
+        root: projectRoot(),
+        skill: SKILL,
+        port: "project",
+      });
+      for (const warning of warnings) console.warn(`warning: ${warning}`);
+      if (adapter === null)
+        console.warn(
+          `warning: no project adapter in ${adapterHome(projectRoot(), SKILL)}: checked with the defaults (main, the seven types, no body rules)`,
+        );
+      else project = readProject(adapter.path);
+    }
   } catch (error) {
     console.error(/** @type {Error} */ (error).message);
     process.exit(2);
@@ -202,6 +218,12 @@ if (isMain) {
     project,
   );
   for (const line of printCheck(findings)) console.info(line);
+  const base = option(args, "--base");
+  const defaultBranch = project.defaultBranch ?? "main";
+  if (base !== undefined && base !== defaultBranch)
+    console.info(
+      `  stack: the base is ${base}, not ${defaultBranch} → register this PR in a stack (verbs/stack.md)`,
+    );
   if (body !== undefined) for (const note of await plainNotes(body)) console.info(`  ${note}`);
   process.exit(findings.length === 0 ? 0 : 1);
 }

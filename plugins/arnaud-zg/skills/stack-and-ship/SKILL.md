@@ -29,21 +29,23 @@ that holds this file.
 The method belongs to no project and no host. Before the first command, read the project adapter:
 the one `project.<name>.md` in `.agents/adapters/stack-and-ship/` at the repository root, or the
 file passed with `--project`. It holds the repository, the commands, the checks, the board ids and
-the traps of this one. With none, say so, and stop at the first step that needs one of its keys,
-naming the key. Issues, pull requests and stacks go through the `forge` port, the board through the
-`board` port. [ports/PORTS.md](ports/PORTS.md) names their adapters and what a project adapter
-holds.
+the traps of this one. With none, say so in one line, and take each key from what the repository
+declares: the commit linter from `commitlint.config.*`, the hooks from `lefthook.yml`, the checks
+and install from `package.json` scripts, the PR template from `.github/`. Stop only at a key the
+repository does not answer, naming it. Issues, pull requests and stacks go through the `forge` port,
+the board through the `board` port. [ports/PORTS.md](ports/PORTS.md) names their adapters and what a
+project adapter holds.
 
 ## Pick the verb
 
-| The person wants to…                                 | Read                                           |
-| ---------------------------------------------------- | ---------------------------------------------- |
-| start a branch, or commit a step                     | [verbs/commit.md](verbs/commit.md)             |
-| push and open (or update) a pull request             | [verbs/pull-request.md](verbs/pull-request.md) |
-| stack a phase's PRs, or update a lower PR in a stack | [verbs/stack.md](verbs/stack.md)               |
+| The person wants to…                            | Read                                           |
+| ----------------------------------------------- | ---------------------------------------------- |
+| start a branch, or commit a step                | [verbs/commit.md](verbs/commit.md)             |
+| push and open (or update) a pull request        | [verbs/pull-request.md](verbs/pull-request.md) |
+| stack PRs, update a lower one, or merge a stack | [verbs/stack.md](verbs/stack.md)               |
 
-With no verb, follow them in that order: commit, pull request, then stack for every PR of a phase
-after the first.
+With no verb, follow them in that order: commit, pull request, then stack for every PR whose base is
+not the default branch.
 
 ## Map
 
@@ -55,10 +57,11 @@ after the first.
 ## Check
 
 ```sh
-node ${CLAUDE_SKILL_DIR}/scripts/check-pr.mjs --title "<title>" --branch <branch> --body <file> [--project <file>]
+node ${CLAUDE_SKILL_DIR}/scripts/check-pr.mjs --title "<title>" --branch <branch> --base <base> --body <file> [--project <file>]
 ```
 
 It prints one line per broken house rule (`rule → fix`) for a PR title, branch name and body, read
-from the project adapter's PR rules, and exits 1 on a finding, 0 when the PR holds, 2 when no
-project adapter is found. Run it before the PR is opened and before each update of its body.
-`--project` names an adapter kept outside the drop-in folder.
+from the project adapter's PR rules, and exits 1 on a finding, 0 when the PR holds, 2 when the
+adapter cannot be read. With no adapter, it checks with the defaults and warns. A base other than
+the default branch prints a reminder to register the stack. Run it before the PR is opened and
+before each update of its body. `--project` names an adapter kept outside the drop-in folder.
