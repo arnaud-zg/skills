@@ -1,7 +1,8 @@
 ---
 fulfils: forge
 delivers:
-  an issue's body, a pull request opened or updated, a comment, a stack created, appended and read
+  an issue's body, a pull request opened or updated, a comment, a stack created, appended, read and
+  merged
 takes: repo (owner/name, from the project adapter's Repository section)
 binds: the GitHub CLI, gh, and GitHub's stacks REST API
 ---
@@ -38,6 +39,17 @@ pushes force-push, which is never allowed.
   ```
 
 - Read the order: `gh api repos/<owner>/<repo>/stacks/<stack> --jq '[.pull_requests[].number]'`.
+
+- Merge it, only when asked: one call on the top PR, with its head SHA. The plain merge endpoint
+  answers 403 on a stacked PR, and changing a stacked PR's base answers 422.
+
+  ```sh
+  gh api -X PUT repos/<owner>/<repo>/pulls/<top PR>/merge-async \
+    -f merge_method=squash -f sha="$(gh pr view <top PR> --json headRefOid --jq .headRefOid)" --jq .id
+  ```
+
+  Then read `gh api repos/<owner>/<repo>/pulls/<top PR>/merge-async/<id> --jq .status` until it says
+  `merged`. Each PR of the stack lands as its own squash commit.
 
 ## Rendering
 
