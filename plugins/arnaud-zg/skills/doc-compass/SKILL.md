@@ -52,7 +52,8 @@ node ${CLAUDE_SKILL_DIR}/scripts/check-docs.mjs [<folder> [--index <page>]] [--b
   ```
 
 - A project that will run the check again gets that file, so every run checks the same sets.
-- It exits 0 when the docs hold, 1 on a finding, and 2 when there is nothing to check.
+- It exits 0 when the docs hold, 1 on a finding, and 2 when there is nothing to check. A default
+  `docs/` with no `README.md` is no docs set, such as a folder of notes: nothing to check.
 
 Eleven rules: `indexed`, `resolves`, `framed`, `superseded`, `generated`, `small`, `banned`,
 `examples`, `titled`, `listed` and `entry`. What each says and how to fix it is in

@@ -6,7 +6,8 @@
 //   node check-docs.mjs                     the folders listed in ./doc-compass.json, else docs/
 //   node check-docs.mjs <folder> [--index <page>] [--ban <text>]...
 //
-// Exit 0 when the docs hold, 1 on a finding, 2 when there is nothing to check.
+// Exit 0 when the docs hold, 1 on a finding, 2 when there is nothing to check, such as a default
+// docs/ with no README.md, which holds something other than docs (notes, say).
 //
 // With "plain": true in doc-compass.json and the plain-language skill installed beside this one, it
 // also prints plain-language notes: tutorials and how-to guides at strict level, the other pages at
@@ -45,7 +46,7 @@ Exit 0 when the docs hold, 1 on a finding, 2 when there is nothing to check.`;
 
 const SKIP = new Set(["node_modules", ".git", "dist", ".cache"]);
 
-/** @typedef {{ folder: string, index: string, examples?: string | null, readme?: string | null }} DocsSet */
+/** @typedef {{ folder: string, index: string, examples?: string | null, readme?: string | null, byDefault?: boolean }} DocsSet */
 
 const colour =
   (process.env.FORCE_COLOR ?? "") !== "" && process.env.FORCE_COLOR !== "0"
@@ -350,6 +351,10 @@ function check(cwd, set, ban, examples, checkText) {
   }
   const pages = pagesUnder(folder, base);
   if (pages.size === 0) stop(`${shown} holds no Markdown page.`);
+  // Read only because nothing named it, a folder with no index is no docs set: notes, say.
+  if (set.byDefault && !existsExactly(indexPath)) {
+    stop(`${shown} has no ${set.index}, so it is not a docs set: nothing to check.`);
+  }
   const index = posixOf(relative(base, indexPath));
   if (!inside && existsExactly(indexPath)) pages.set(index, readFileSync(indexPath, "utf8"));
 
@@ -409,7 +414,7 @@ const config = existsExactly(join(cwd, CONFIG)) ? readConfig(join(cwd, CONFIG)) 
 const sets =
   args.folder !== null
     ? [{ folder: args.folder, index: args.index ?? "README.md" }]
-    : (config?.sets ?? [{ folder: "docs", index: "README.md" }]);
+    : (config?.sets ?? [{ folder: "docs", index: "README.md", byDefault: true }]);
 const ban = [...new Set([...(config?.ban ?? []), ...args.ban])];
 
 /** The examples folder a docs set reads: its own, the project's, or examples/ beside it. */

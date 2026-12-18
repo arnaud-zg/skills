@@ -60,7 +60,8 @@ says what is wrong.
 
 - `0`: every page holds every rule
 - `1`: at least one finding
-- `2`: nothing to check: no such folder, no Markdown page, a bad option, or a bad `doc-compass.json`
+- `2`: nothing to check: no such folder, no Markdown page, a default `docs/` with no `README.md` (a
+  folder of notes, not docs), a bad option, or a bad `doc-compass.json`
 
 ## Rules
 
