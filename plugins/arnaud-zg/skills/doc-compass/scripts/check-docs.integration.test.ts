@@ -214,6 +214,21 @@ describe("given nothing to check", () => {
     expect(status).toBe(2);
   });
 
+  test("when the default docs/ has no README.md, such as a folder of notes, then it is no docs set and exits 2", () => {
+    const { status, stdout, stderr } = check(
+      projectWith({ "docs/todo.md": "# Todo\n\n[gone](nowhere.md)\n" }),
+    );
+    expect(stderr).toContain("docs has no README.md, so it is not a docs set: nothing to check.");
+    expect(stdout).not.toContain("resolves");
+    expect(status).toBe(2);
+  });
+
+  test("when a folder named on the command line has no README.md, then it is still checked", () => {
+    const { status, stdout } = check(projectWith({ "docs/page.md": "# Page\n" }), "docs");
+    expect(stdout).toContain("indexed");
+    expect(status).toBe(1);
+  });
+
   test("when --index is given without a folder, then it says so and exits 2", () => {
     const { status, stderr } = check(
       projectWith({ "docs/README.md": "# Docs\n" }),
