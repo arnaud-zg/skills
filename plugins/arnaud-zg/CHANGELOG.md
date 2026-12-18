@@ -1,5 +1,15 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.23.1
+
+### Fixes
+
+- [#145](https://github.com/arnaud-zg/skills/pull/145)
+  [`9e5fb4f`](https://github.com/arnaud-zg/skills/commit/9e5fb4f390f70a4882388f734eceff8ae9ab728e)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - stack-and-ship's GitHub adapter says how to
+  merge a registered stack: one `merge-async` call on the top PR, since GitHub's plain merge
+  endpoint refuses a stacked PR with a 403.
+
 ## 0.23.0
 
 ### Features

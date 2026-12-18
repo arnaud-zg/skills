@@ -1,6 +1,6 @@
 # 🏆 Maturity leaderboard
 
-Played on 2026-12-17 by `pnpm maturity-score`. Edit `maturity-score.config.ts`, not this file.
+Played on 2026-12-18 by `pnpm maturity-score`. Edit `maturity-score.config.ts`, not this file.
 
 📝 Draft (hold the four rules and show an example) → 🧱 Solid (write an eval case) → 🧪 Proven (stay calm for 3 months) → 🏅 Trusted
 
