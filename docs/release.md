@@ -45,8 +45,9 @@ reads where things stand first, so each run picks up where the last one stopped:
 To hold a plugin back, untick it at that first question: its changesets wait for the next release.
 
 The release PR branches off `main`, because `main` is protected. It holds each plugin's new version,
-in `package.json` and every agent manifest, its changelog, and the skills' new
-[maturity scores](test-and-document.md#score-the-skills), so the badges in the README stay true.
+in `package.json` and every agent manifest, and its changelog. The maturity badges are not part of
+it: `pnpm maturity-score:pr` [refreshes them](test-and-document.md#score-the-skills) in a pull
+request of their own.
 
 Once it merges, shiplane:
 

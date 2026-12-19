@@ -29,6 +29,12 @@ importers:
       '@ianvs/prettier-plugin-sort-imports':
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.9.10)
+      '@maturity-score/git':
+        specifier: 0.6.0
+        version: 0.6.0(maturity-score@0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
+      '@maturity-score/github':
+        specifier: 0.6.0
+        version: 0.6.0(maturity-score@0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
       '@shiplane/changesets':
         specifier: 0.6.0-rc.24
         version: 0.6.0-rc.24(shiplane@0.6.0-rc.24)
@@ -54,8 +60,8 @@ importers:
         specifier: ^2.2.2
         version: 2.2.2
       maturity-score:
-        specifier: 0.3.0
-        version: 0.3.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.6.0
+        version: 0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -87,7 +93,11 @@ importers:
         specifier: ^3.2.7
         version: 3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
 
-  plugins/arnaud-zg: {}
+  plugins/arnaud-zg:
+    devDependencies:
+      maturity-score:
+        specifier: 0.3.0
+        version: 0.3.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -625,6 +635,16 @@ packages:
   '@manypkg/tools@2.1.2':
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
+
+  '@maturity-score/git@0.6.0':
+    resolution: {integrity: sha512-P1bHjkj00aKV5ymTRt4chzDGroFVgAbjD+uPHrW6nj8/ysdQO38vyfHomxKRo65GQOT29vNV8iOC/vs/L8YYSw==}
+    peerDependencies:
+      maturity-score: 0.6.0
+
+  '@maturity-score/github@0.6.0':
+    resolution: {integrity: sha512-IcIFHJgVIzD028ziAoov2/1Chvb+tv7n4Q9wbZUDKylK3YENaoFaeyuj++OWSvMURb39YX8tCC5BOBbuCahE3g==}
+    peerDependencies:
+      maturity-score: 0.6.0
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -1663,6 +1683,15 @@ packages:
 
   maturity-score@0.3.0:
     resolution: {integrity: sha512-P6WIHaGW04FeNO9aTN/qg1VNxEiOB06jNSCy2MlSzHGzM81AT62I+vmd03l1ZveAYOY+OPrGjkmNXXTZRx4ioA==}
+    hasBin: true
+    peerDependencies:
+      vitest: '*'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
+
+  maturity-score@0.6.0:
+    resolution: {integrity: sha512-K08UodZR04F8j0RqqrgVmz5pdg6UU0qHfgIrGarqg4ygsBD3QGP2KgzOSg1W7yJ2/dC3cQgFTvycT3QvGhOuhQ==}
     hasBin: true
     peerDependencies:
       vitest: '*'
@@ -2998,6 +3027,14 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
+  '@maturity-score/git@0.6.0(maturity-score@0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))':
+    dependencies:
+      maturity-score: 0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
+
+  '@maturity-score/github@0.6.0(maturity-score@0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))':
+    dependencies:
+      maturity-score: 0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
+
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
@@ -3967,6 +4004,13 @@ snapshots:
   markdown-table@3.0.4: {}
 
   maturity-score@0.3.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)):
+    dependencies:
+      yaml: 2.9.1
+      zod: 4.6.7
+    optionalDependencies:
+      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
+
+  maturity-score@0.6.0(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       yaml: 2.9.1
       zod: 4.6.7
