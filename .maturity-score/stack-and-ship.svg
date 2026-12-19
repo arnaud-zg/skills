@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="20" role="img" aria-label="🧱 Solid: ▱ 0/1 · next: Evaluated">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="20" role="img" aria-label="🧱 Solid: ▱ 0/1 · next: Evaluated">
 <title>🧱 Solid: ▱ 0/1 · next: Evaluated</title>
-<rect width="26" height="20" rx="3" fill="#555"/>
-<rect x="26" width="62" height="20" rx="3" fill="#2f9e44"/>
-<rect x="26" width="4" height="20" fill="#2f9e44"/>
+<rect width="23" height="20" rx="3" fill="#555"/>
+<rect x="25" width="73" height="20" rx="3" fill="#2f9e44"/>
 <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
-<text x="6" y="14">🧱</text>
-<text x="32" y="14">Solid ▱</text>
+<text x="11.5" y="14" text-anchor="middle">🧱</text>
+<text x="29" y="14">Solid</text>
+<rect class="step" x="80" y="6" width="6" height="8" rx="1" fill-opacity=".35"/>
 </g>
 </svg>
