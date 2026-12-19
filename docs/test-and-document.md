@@ -54,6 +54,7 @@ Evals run on your machine, as you. Only evaluate plugins you trust.
 ```sh
 pnpm maturity-score         # plays a round, writes .maturity-score/
 pnpm maturity-score setup   # the same, and prints the README row of each skill
+pnpm maturity-score:pr      # plays a round and opens its own pull request
 ```
 
 It says where each skill stands, and the one thing to do next. A skill stands on the highest level
@@ -67,10 +68,12 @@ whose quests, and every quest below, are all met:
 | 🏅 Trusted | out for 3 months, with no `type(<skill>)!:` commit in the last 3               |
 
 The last round is in [the leaderboard](../.maturity-score/README.md), and as a badge per skill in
-the main README. Each release PR plays a new round (`changeset:version`), so nobody has to remember
-it. Change a level in `maturity-score.config.ts`, or what a quest asks in
-`maturity/skill-quests.ts`. An eval case counts when it exists: its last result stays on your
-machine, so the score cannot read it.
+the main README. A release does not refresh them. Run `pnpm maturity-score:pr` from an up-to-date
+`main` with nothing uncommitted and `gh` signed in: it opens a pull request holding
+`.maturity-score/` alone, or nothing when the scores did not change.
+
+Change a level in `maturity-score.config.ts`, or what a quest asks in `maturity/skill-quests.ts`. An
+eval case counts when it exists: its last result stays on your machine, so the score cannot read it.
 
 ## Document a plugin
 

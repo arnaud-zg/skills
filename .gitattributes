@@ -1,2 +1,2 @@
-# Written by pnpm maturity-score on each release PR.
+# Written by `pnpm maturity-score:pr`, in a pull request of its own.
 .maturity-score/** linguist-generated=true

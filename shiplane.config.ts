@@ -25,7 +25,6 @@ export default defineRelease({
     // `changeset version` consumes them in the release PR. Release
     // notes: one line per change, with a link to its PR.
     versioning: changesetsVersioning({
-      // Scores the skills too: the release PR commits .maturity-score/ with the versions.
       version: ["pnpm", "-s", "changeset:version"],
       line: lines.compact,
       thanks: presets.none,
