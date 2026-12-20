@@ -140,7 +140,7 @@ back. A script picks it from the saved files, always in the
 
 ## Scripts
 
-They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.3.0, it
+They need Node 22 or later, and nothing else. If your articles repo has `maturity-score` 0.7.0, it
 plays the levels; otherwise a built-in rule does, and tests hold the two to the same answers.
 
 | Command                                                                                      | Does                                                                                    | Exit codes                                                                |

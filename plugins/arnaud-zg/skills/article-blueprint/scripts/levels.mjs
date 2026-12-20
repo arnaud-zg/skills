@@ -14,7 +14,7 @@ import { pathToFileURL } from "node:url";
 import { minutes, shown } from "./length.mjs";
 import { PASS_MARK } from "./workbook.mjs";
 
-export const PACKAGE_VERSION = "0.3.0";
+export const PACKAGE_VERSION = "0.7.0";
 
 /**
  * @typedef {{ met: boolean, evidence: string }} Answer
