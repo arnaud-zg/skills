@@ -1,5 +1,14 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.23.2
+
+### Fixes
+
+- [#150](https://github.com/arnaud-zg/skills/pull/150)
+  [`3d6fb6f`](https://github.com/arnaud-zg/skills/commit/3d6fb6fc1742a942cb0df74b26071addeb777ed4)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `article-blueprint` plays its levels with
+  `maturity-score` 0.7.0 when your articles repo has it. The levels and results stay the same.
+
 ## 0.23.1
 
 ### Fixes
