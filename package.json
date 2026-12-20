@@ -62,7 +62,7 @@
     "shiplane": "0.6.0-rc.24",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.0"
   },
   "packageManager": "pnpm@10.10.0",
   "engines": {
