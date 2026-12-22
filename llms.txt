@@ -9,6 +9,7 @@
 ## Skills
 
 - [arnaud-zg plugin README](https://github.com/arnaud-zg/skills/blob/main/plugins/arnaud-zg/README.md): every skill, what it does, how to call it, and links to its tutorial, how-to guides, reference, explanation and SKILL.md
+- Install in every agent on the machine: `npx @arnaud-zg/skills install`
 - Install in Claude Code: `/plugin install arnaud-zg --marketplace arnaud-zg/skills`
 - Install in Codex: `codex plugin marketplace add arnaud-zg/skills`, then install arnaud-zg from `/plugins`
 - Install in GitHub Copilot CLI: `copilot plugin marketplace add arnaud-zg/skills`, then `copilot plugin install arnaud-zg@arnaud-zg-skills`

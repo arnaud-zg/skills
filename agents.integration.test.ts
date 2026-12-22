@@ -100,7 +100,16 @@ describe("the install instructions", () => {
     "npx skills add arnaud-zg/skills",
   ];
 
-  for (const file of ["README.md", "plugins/arnaud-zg/README.md", "llms.txt"]) {
+  for (const file of ["README.md", "plugins/arnaud-zg/README.md"]) {
+    test(`given ${file}, when a reader wants to install, then one command does it, before any other`, () => {
+      const text = readFileSync(path.join(root, file), "utf8");
+      const first = text.indexOf("npx @arnaud-zg/skills install");
+      expect(first).toBeGreaterThan(-1);
+      expect(text.indexOf(AGENT_COMMANDS[0] ?? "")).toBeGreaterThan(first);
+    });
+  }
+
+  for (const file of ["plugins/arnaud-zg/docs/install/how-to.md", "llms.txt"]) {
     test(`given ${file}, when its install commands are read, then each agent has one`, () => {
       const text = readFileSync(path.join(root, file), "utf8");
       for (const command of AGENT_COMMANDS) expect(text, `${file}: ${command}`).toContain(command);

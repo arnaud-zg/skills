@@ -12,6 +12,8 @@ the ones in [CLAUDE.md](./CLAUDE.md), which Claude Code reads: follow both the s
   `version`, `description` and `keywords` the same in all three.
 - Catalogues: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` (Codex),
   `.cursor-plugin/marketplace.json` (Cursor).
+- `installer/` is the npm package behind `npx @arnaud-zg/skills install`. It only picks the skills
+  CLI's arguments.
 - Field-by-field: [docs/manifests.md](./docs/manifests.md). Adding a plugin or skill:
   [docs/how-to.md](./docs/how-to.md).
 

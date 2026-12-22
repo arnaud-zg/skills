@@ -92,6 +92,17 @@ their next `claude plugin marketplace update`.
 The tag does a narrower job: it makes the plugin resolvable by a dependency range like
 `ts-base@^1.2.0`, and gives a `git-subdir` entry something to pin.
 
+## Publish the installer
+
+`installer/` is the one package on npm, `@arnaud-zg/skills`. Skills never need it republished: only
+a change to its own files does. It has no changeset and no tag. Raise `version` in
+`installer/package.json` in the pull request that changes it, then, once merged:
+
+```sh
+pnpm test:e2e
+cd installer && npm publish
+```
+
 ## Why plugins carry a package.json
 
 A plugin's real manifest is `.claude-plugin/plugin.json`. The `package.json` beside it is private,

@@ -33,6 +33,7 @@ skills/
 │       ├── commands/<command>.md
 │       ├── hooks/hooks.json
 │       └── .mcp.json
+├── installer/                    # npm package behind `npx @arnaud-zg/skills install`
 ├── templates/plugin-template/    # not listed in the catalogue; copy to start
 ├── docs/                         # this documentation
 ├── scripts/                      # lint-context.mjs: the context-budget check, on every skill page
@@ -40,9 +41,10 @@ skills/
 └── …                             # tooling, all from @arnaud-zg/configs
 ```
 
-The repository is the marketplace and nothing else: it is consumed with `git clone`, never from npm.
-Its tooling (Prettier, ESLint, TypeScript, remark, commitlint, Lefthook) comes from the
-[`@arnaud-zg/configs`](https://github.com/arnaud-zg/configs) package.
+The repository is the marketplace: skills and plugins are read from git, never from npm. Only the
+small `installer/` package is published there. Its tooling (Prettier, ESLint, TypeScript, remark,
+commitlint, Lefthook) comes from the [`@arnaud-zg/configs`](https://github.com/arnaud-zg/configs)
+package.
 
 ## Manifests
 
