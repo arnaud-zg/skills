@@ -28,6 +28,8 @@ export const TYPES = ["Challenge", "Ask", "Suggest", "Reply"];
 export const GROUPS = ["post first", "good to ask", "reply", "more"];
 /** @type {(string | undefined)[]} */
 export const TAGS = ["already raised", "can wait"];
+/** @type {(string | undefined)[]} */
+export const RETURNS = ["leverage", "neutral", "overhead"];
 export const PARTS = ["Problem", "Proposal", "Example"];
 export const LIMITS = {
   keptWithoutCritical: 2,
@@ -45,9 +47,9 @@ export const LIMITS = {
 /**
  * @typedef {{ field: string, message: string, fix: string }} Finding
  * @typedef {{ real?: boolean, covered?: boolean, raised?: boolean }} Tests
- * @typedef {{ title?: string, severity?: string, evidence?: string, tests?: Tests, kept?: boolean, tag?: string }} Item
+ * @typedef {{ title?: string, severity?: string, evidence?: string, tests?: Tests, kept?: boolean, tag?: string, lno?: string }} Item
  * @typedef {{ score?: number, why?: string }} Confidence
- * @typedef {{ type?: string, group?: string, quote?: string, text?: string, after?: string, confidence?: Confidence }} Comment
+ * @typedef {{ type?: string, group?: string, quote?: string, text?: string, after?: string, confidence?: Confidence, lno?: string }} Comment
  * @typedef {{ asked?: string, answer?: string }} Question
  * @typedef {{ verdict?: string, findings?: Item[], comments?: Comment[], good?: string[], questions?: Question[] }} Audit
  */
@@ -111,6 +113,15 @@ function tagFindings(item, field) {
   return [finding(`${field}.tag`, `must be one of ${TAGS.join(", ")}`, "tag why it was left out")];
 }
 
+// What the fix gives back, on what the reader acts on: every kept finding and every comment.
+/** @param {string | undefined} lno @param {string} field @returns {Finding[]} */
+function returnFindings(lno, field) {
+  if (RETURNS.includes(lno)) return [];
+  return [
+    finding(`${field}.lno`, `must be one of ${RETURNS.join(", ")}`, "say what the fix gives back"),
+  ];
+}
+
 /** @param {Item | undefined} item @param {string} field @param {number} top @returns {Finding[]} */
 function keepFindings(item, field, top) {
   if (!isKept(item) && item?.severity === "critical" && passes(item)) {
@@ -135,7 +146,12 @@ function itemFindings(item, index, top) {
   ];
   const tests = testFindings(item, field);
   if (tests.length > 0) return [...shape, ...tests];
-  return [...shape, ...tagFindings(item, field), ...keepFindings(item, field, top)];
+  return [
+    ...shape,
+    ...tagFindings(item, field),
+    ...(isKept(item) ? returnFindings(item?.lno, field) : []),
+    ...keepFindings(item, field, top),
+  ];
 }
 
 /** @param {Item[]} items @param {number} top @returns {Finding[]} */
@@ -259,6 +275,7 @@ function commentFindings(comment, index, source) {
       ? []
       : [finding(`${field}.type`, `must be one of ${TYPES.join(", ")}`, "pick its kind")]),
     ...groupFindings(comment, field),
+    ...returnFindings(comment?.lno, field),
     ...quoteFindings(comment?.quote, source, `${field}.quote`),
     ...textFindings(comment?.text, comment?.type, `${field}.text`),
     ...(comment?.type === "Suggest" && !isText(comment?.after)
@@ -296,6 +313,18 @@ function groupLimitFindings(comments, kept, questions) {
   ];
 }
 
+// In each group the reader starts at the top, so what gives back most comes first.
+/** @param {Comment[]} comments @returns {Finding[]} */
+function orderFindings(comments) {
+  return GROUPS.flatMap((group) => {
+    const ranks = comments
+      .filter((comment) => comment?.group === group && RETURNS.includes(comment.lno))
+      .map((comment) => RETURNS.indexOf(comment.lno));
+    if (ranks.every((rank, i) => i === 0 || rank >= (ranks[i - 1] ?? 0))) return [];
+    return [finding("comments", `${group} is not leverage first`, "order it by lno")];
+  });
+}
+
 /** @param {unknown} items @returns {number | null} */
 function keptCount(items) {
   if (!Array.isArray(items)) return null;
@@ -311,6 +340,7 @@ function commentsFindings(audit, source) {
   }
   return [
     ...groupLimitFindings(comments, keptCount(audit.findings), listOf(audit.questions).length),
+    ...orderFindings(comments),
     ...comments.flatMap((comment, index) => commentFindings(comment, index, source)),
   ];
 }

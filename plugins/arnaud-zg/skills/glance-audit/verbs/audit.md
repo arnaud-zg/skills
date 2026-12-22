@@ -24,8 +24,8 @@ If the kind of source is unclear from what was handed, ask one question. Never g
    not read. Keep credentials and personal data out of everything you write.
 2. **Audit.** Run all seven lenses in [domain/lenses.md](../domain/lenses.md) and list every
    candidate finding with its evidence. Include what other reviewers already said.
-3. **Decide** by the same page: the three tests, the severity, and the keep rule. Then write the
-   verdict by [domain/result.md](../domain/result.md).
+3. **Decide** by the same page: the three tests, the severity, the return on the fix, and the keep
+   rule. Then write the verdict by [domain/result.md](../domain/result.md).
 4. **Sort the reader's own questions out.** A comment that names the reader, or asks them directly,
    is a question for them, not feedback. Each gets a short answer and one Reply.
 5. **Write the comments** by [domain/result.md](../domain/result.md): each typed, grouped, and

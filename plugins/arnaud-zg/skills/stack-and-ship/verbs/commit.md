@@ -29,6 +29,7 @@
    over, nothing of anyone else's taken.
 6. **Cross-domain cleanup, or any small obvious change:** one commit, named in its message. Anything
    larger is not done here: it becomes a todo.
-7. **A todo is only for work deliberately deferred.** Log it with the adapter's todo command, and in
-   the same commit leave its anchor in the most relevant file. Work the person already approved is
-   done, not logged.
+7. **A todo is only for work deliberately deferred.** First ask the person for its `priority`, its
+   `due` date and its `lno`: leverage, neutral or overhead, what the work gives back. Suggest the
+   three, each with a reason. Then log it with the adapter's todo command, and in the same commit
+   leave its anchor in the most relevant file. Work the person already approved is done, not logged.

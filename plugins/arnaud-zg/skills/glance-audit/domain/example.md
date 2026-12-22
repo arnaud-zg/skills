@@ -14,6 +14,7 @@ because it compares their schemas before merge.", this result prints `AUDIT OK`:
     {
       "title": "The check runs too early",
       "severity": "critical",
+      "lno": "leverage",
       "evidence": "Both incidents broke at release, after the merge check had passed.",
       "tests": { "real": true, "covered": false, "raised": false },
       "kept": true
@@ -23,6 +24,7 @@ because it compares their schemas before merge.", this result prints `AUDIT OK`:
     {
       "type": "Challenge",
       "group": "post first",
+      "lno": "leverage",
       "quote": "makes a breaking change between the two apps impossible",
       "text": "Problem: The check runs at merge, but both incidents broke at release. I am not sure it would have stopped them.\nProposal: I think we could compare against the version live in production before each release.\nExample: App A ships on Monday and app B on Thursday. Monday's check never sees B's change, so users get a broken page on Thursday.",
       "confidence": {

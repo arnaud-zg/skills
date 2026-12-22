@@ -22,7 +22,7 @@ Strictly in this order. Each step works only on what survived the one before. Al
 | Step         | Does                                                                                                 |
 | ------------ | ---------------------------------------------------------------------------------------------------- |
 | 1 Question   | challenges every requirement, rule, step, field, screen, approval                                    |
-| 2 Remove     | deletes what creates no meaningful value, and prefers deleting to speeding up                        |
+| 2 Remove     | deletes what creates no meaningful value, overhead first, and prefers deleting to speeding up        |
 | 3 Simplify   | smart defaults, progressive disclosure, one primary action, simple language                          |
 | 4 Reimagine  | this skill's own step: rebuilds the experience from scratch, aiming for 10×. It asks what can vanish |
 | 5 Accelerate | shortens the whole cycle, from request to result, longest wait first                                 |

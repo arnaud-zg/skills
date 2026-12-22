@@ -51,6 +51,14 @@ _already raised_, and the reviewer is credited.
 Rate by the table, never up: nothing is critical by default, and a critical point is never invented
 to fill the page.
 
+## Return on the fix
+
+Severity says how bad a point is; `lno` says what its fix gives back. It never changes what is kept.
+
+- `leverage`: it unblocks other work, serves every later use, or cannot be made later.
+- `neutral`: it gives back about what it costs.
+- `overhead`: it must be made, but changes little.
+
 ## The keep rule
 
 This page owns it, and [scripts/check-audit.mjs](../scripts/check-audit.mjs) holds it.

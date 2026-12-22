@@ -27,6 +27,9 @@ is challenged like the rest, but only its owner can lift it: ask, never remove. 
 Delete everything that creates no meaningful value. **Prefer eliminating a step over making it
 faster.**
 
+**Start with the overhead**: what is done because it must be, and changes nothing for anyone. Then
+what gives back only what it costs. Keep the effort for the few parts that give back far more.
+
 **Say why it existed before it goes.** A reason that still holds makes it a question for its owner.
 
 **Cut until some of it may come back.** If you never add back about 10%, you did not delete enough.

@@ -28,6 +28,7 @@ const source = [
 const critical = {
   title: "The check runs too early",
   severity: "critical",
+  lno: "leverage",
   evidence: "Both incidents broke at release, after the merge check had passed.",
   tests: { real: true, covered: false, raised: false },
   kept: true,
@@ -36,6 +37,7 @@ const critical = {
 const raised = {
   title: "No pilot is planned",
   severity: "medium",
+  lno: "neutral",
   evidence: "The plan lists no pilot.",
   tests: { real: true, covered: false, raised: true },
   kept: false,
@@ -51,6 +53,7 @@ const good = {
     {
       type: "Challenge",
       group: "post first",
+      lno: "leverage",
       quote: "makes a breaking change between the two apps impossible",
       text: [
         "Problem: Both incidents broke at release, after this check had passed.",
@@ -65,6 +68,7 @@ const good = {
     {
       type: "Suggest",
       group: "post first",
+      lno: "leverage",
       quote: "compares their schemas before merge",
       text: "Say which version the check compares against.",
       after: "compares their schemas with the version live in production, before each release",
@@ -73,6 +77,7 @@ const good = {
     {
       type: "Reply",
       group: "reply",
+      lno: "leverage",
       quote: "could the reader say whether the registry keeps two versions?",
       text: "It keeps two. Not checked on our setup.",
       confidence: { score: 6, why: "Read in the registry docs, not tried on our setup." },
@@ -512,5 +517,37 @@ describe("checking an audit file against its source", () => {
     );
     assert.equal(result.status, 0);
     assert.match(result.stdout, /^ {2}plain-language not installed, style not checked$/m);
+  });
+});
+
+describe("the return on each fix", () => {
+  it("given a kept finding with no lno, then it asks what the fix gives back", () => {
+    const findings = validateAudit(
+      withAudit({ findings: [{ ...critical, lno: undefined }, raised] }),
+      source,
+    );
+    assert.deepEqual(fieldsOf(findings), ["findings[0].lno"]);
+  });
+
+  it("given a finding left out, then it needs no lno", () => {
+    const findings = [critical, { ...raised, lno: undefined }];
+    assert.deepEqual(validateAudit(withAudit({ findings }), source), []);
+  });
+
+  it("given a comment with an unknown lno, then it names the three", () => {
+    const comments = structuredClone(good.comments);
+    comments[0].lno = "high";
+    const [problem, ...others] = validateAudit(withAudit({ comments }), source);
+    assert.equal(problem.field, "comments[0].lno");
+    assert.match(problem.message, /leverage, neutral, overhead/);
+    assert.deepEqual(others, []);
+  });
+
+  it("given a neutral comment above a leverage one in its group, then leverage goes first", () => {
+    const comments = structuredClone(good.comments);
+    comments[0].lno = "neutral";
+    const [problem, ...others] = validateAudit(withAudit({ comments }), source);
+    assert.match(problem.message, /post first is not leverage first/);
+    assert.deepEqual(others, []);
   });
 });

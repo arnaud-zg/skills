@@ -8,17 +8,18 @@
 
 ## Result fields
 
-| Field       | Limit                                                                  |
-| ----------- | ---------------------------------------------------------------------- |
-| `subject`   | as the source names it                                                 |
-| `verdict`   | one line, answer first                                                 |
-| `good`      | 3 at most                                                              |
-| `findings`  | `{title, severity, evidence, tests, kept}`, plus `tag` when left out   |
-| `comments`  | `{type, group, quote, text, confidence}`, plus `after` for a Suggest   |
-| `questions` | `{asked, answer}`, both filled                                         |
-| `sources`   | `read` (list), `notRead` (list, `[]` when nothing), `notTested` (text) |
+| Field       | Limit                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------- |
+| `subject`   | as the source names it                                                                |
+| `verdict`   | one line, answer first                                                                |
+| `good`      | 3 at most                                                                             |
+| `findings`  | `{title, severity, evidence, tests, kept}`, plus `lno` when kept, `tag` when left out |
+| `comments`  | `{type, group, lno, quote, text, confidence}`, plus `after` for a Suggest             |
+| `questions` | `{asked, answer}`, both filled                                                        |
+| `sources`   | `read` (list), `notRead` (list, `[]` when nothing), `notTested` (text)                |
 
-Severity is `critical`, `medium` or `low`. A tag is `already raised` or `can wait`.
+Severity is `critical`, `medium` or `low`. A tag is `already raised` or `can wait`. `lno` is
+`leverage`, `neutral` or `overhead`: what the fix gives back. In each group, leverage comes first.
 
 ## Keep rule
 
@@ -60,7 +61,7 @@ never changes the exit code. Without plain-language, it prints
 | [`domain/lenses.md`](../../skills/glance-audit/domain/lenses.md)               | 7 lenses, 3 tests, severity, keep |
 | [`domain/result.md`](../../skills/glance-audit/domain/result.md)               | the result's shape and comments   |
 | [`domain/example.md`](../../skills/glance-audit/domain/example.md)             | a whole result that passes        |
-| [`scripts/check-audit.mjs`](../../skills/glance-audit/scripts/check-audit.mjs) | the rules as code, 49 tests       |
+| [`scripts/check-audit.mjs`](../../skills/glance-audit/scripts/check-audit.mjs) | the rules as code, 64 tests       |
 
 ## Example
 
