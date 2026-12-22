@@ -25,7 +25,7 @@ Strictly in this order. Each step works only on what survived the one before. Al
 | 2 Remove     | deletes what creates no meaningful value, and prefers deleting to speeding up                        |
 | 3 Simplify   | smart defaults, progressive disclosure, one primary action, simple language                          |
 | 4 Reimagine  | this skill's own step: rebuilds the experience from scratch, aiming for 10×. It asks what can vanish |
-| 5 Accelerate | shortens the whole cycle, from request to result, longest wait first                                 |
+| 5 Accelerate | shortens the whole cycle: what can lose data or block a release first, then the longest wait         |
 | 6 Automate   | automates repetitive, predictable, error-prone work, invisibly, and only now                         |
 
 ## Rules
@@ -53,7 +53,7 @@ A project's own go in `.agents/adapters/radical-simplify/constraints.<name>.md`.
 | Remove         | what goes, what breaks or "nothing", and which cuts may come back, with the sign to watch |
 | Simplify       | what remains, made simpler                                                                |
 | Reimagine      | the new experience, as steps or an ASCII sketch                                           |
-| Accelerate     | the waits and transitions cut                                                             |
+| Accelerate     | the risk fixed first, then the waits and transitions cut                                  |
 | Automate       | what runs on its own, and its trigger                                                     |
 | Next step      | how to make the change once you agree                                                     |
 

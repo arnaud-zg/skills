@@ -25,7 +25,8 @@ Then one section per step, in order. A step with nothing to do says "nothing" in
    each with the sign that would prove it wrong.
 3. **Simplify**: what remains, made simpler.
 4. **Reimagine**: the new experience, as a step list or an ASCII sketch of the screen.
-5. **Accelerate**: the longest wait in the cycle, then the waits and transitions cut.
+5. **Accelerate**: the risk fixed first, if any, then the longest wait in the cycle, then the waits
+   and transitions cut.
 6. **Automate**: what runs on its own, and what triggers it.
 
 Close with one line on how to make the change once the person agrees: the constraints' **After

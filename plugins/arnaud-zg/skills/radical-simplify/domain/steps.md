@@ -54,8 +54,10 @@ not from more features.
 ## 5. Accelerate
 
 **Shorten the whole cycle**, from the first request to the result in hand, not only the part on
-screen. Find its longest wait first. Then reduce handoffs, feedback loops, data entry and
-transitions. Show the result of an action at once, and let slow work finish behind it.
+screen. Mark where it waits and where problems surface too late. Fix what can lose data or block a
+release first, then the longest wait, if the time saved is worth the work. Undo a shortcut that
+saves no time. Then reduce handoffs, feedback loops, data entry and transitions. Show the result of
+an action at once, and let slow work finish behind it.
 
 ## 6. Automate
 
