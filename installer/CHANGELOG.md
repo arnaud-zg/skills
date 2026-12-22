@@ -1,5 +1,14 @@
 # @arnaud-zg/skills
 
+## 0.2.1
+
+### Fixes
+
+- [#160](https://github.com/arnaud-zg/skills/pull/160)
+  [`ab7c71d`](https://github.com/arnaud-zg/skills/commit/ab7c71dd7c82d70979236912278401a2f7e57478)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - New versions of the installer reach npm as
+  soon as they are released. The commands stay the same.
+
 ## 0.2.0
 
 ### Features
