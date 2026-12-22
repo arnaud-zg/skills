@@ -12,13 +12,14 @@ Restart your agent, then say _audit this_ or _explain this simply_.
 
 Keep the `@`: without it, npm looks for a GitHub repository instead.
 
-| To…                    | Run                                                  |
-| ---------------------- | ---------------------------------------------------- |
-| update the skills      | `npx @arnaud-zg/skills update`                       |
-| choose a skill         | `npx @arnaud-zg/skills install --skill glance-audit` |
-| install in one project | `npx @arnaud-zg/skills install -a cursor -y`         |
-| see what is installed  | `npx skills list -g`                                 |
-| remove a skill         | `npx skills remove glance-audit -g`                  |
+| To…                         | Run                                                  |
+| --------------------------- | ---------------------------------------------------- |
+| update the skills           | `npx @arnaud-zg/skills update`                       |
+| choose a skill              | `npx @arnaud-zg/skills install --skill glance-audit` |
+| install in one project      | `npx @arnaud-zg/skills install -a cursor -y`         |
+| see the installer's version | `npx @arnaud-zg/skills --version`                    |
+| see what is installed       | `npx skills list -g`                                 |
+| remove a skill              | `npx skills remove glance-audit -g`                  |
 
 With no option, the install asks nothing. Any option replaces that default and goes to the
 [skills CLI](https://github.com/vercel-labs/skills), which does the work. It needs Node 22.20 or
