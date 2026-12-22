@@ -22,6 +22,12 @@ unit test with its neighbours mocked keeps passing.
 Mocking a module the project owns removes the seam that breaks. Mocks stay at the edge. These are
 the network, the clock, a paid API.
 
+## A stand-in is safe only away from the change
+
+A stand-in, such as an in-memory database for the real one, makes tests faster. It proves nothing
+about the part it replaces. So it needs the same contract, tests on both versions, and a change that
+leaves that part alone. When the change touches it, only the real one can fail for the right reason.
+
 ## The name is the failure message
 
 A test titled by its behaviour says what broke when it fails. A test titled `checkLimit` says only
