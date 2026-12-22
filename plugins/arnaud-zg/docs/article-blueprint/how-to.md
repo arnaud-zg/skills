@@ -24,8 +24,9 @@ Start with the [Tutorial](tutorial.md).
 2. Connect the Claude Docs connector, by its own setup instructions.
 3. Start Claude Code in your articles repo, and type `/arnaud-zg:article-blueprint`.
 
-Claude asks for your workbook's link or a new idea, then checks the rest. No articles folder yet? It
-offers to create one by your repo's rules.
+Claude asks for your workbook's link or a new idea, then checks the rest. It asks which language the
+article is in, and runs the interview in it. No articles folder yet? It offers to create one by your
+repo's rules.
 
 ## Use it in Claude chat
 
@@ -51,8 +52,9 @@ Use article-blueprint. Continue this workbook: <link to the Claude Doc>
 ```
 
 Claude reads the doc, says in one line where things stand, and picks up at the first step that is
-not finished. In the doc, click **Do this next** on the Workbook tab to land on what is yours to do.
-The bar on top of every tab takes you to any chapter, and to the draft.
+not finished. Mid-interview, it recaps the title, the main idea and the examples first. In the doc,
+click **Do this next** on the Workbook tab to land on what is yours to do. The bar on top of every
+tab takes you to any chapter, and to the draft.
 
 ## Sync an article
 
@@ -134,7 +136,9 @@ question.
 2. Open the **Draft** tab: it holds only the article. Select all, copy, and paste it in a new post
    on your platform. Chapter 6 lists what a paste leaves out, such as the title's own field, and how
    many pictures to count.
-3. Say "draft created". That is 100%. Give the link of the post later, if you like.
+3. Check the post's URL in the platform's settings: short, with the main keywords. It can't change
+   safely once the email goes out.
+4. Say "draft created". That is 100%. Give the link of the post later, if you like.
 
 **Under 60% from you, and fine with it?** Say "go on as it is". Claude writes your choice down,
 stops the questions, and tells you the share. You can also ask it to suggest an answer, and approve

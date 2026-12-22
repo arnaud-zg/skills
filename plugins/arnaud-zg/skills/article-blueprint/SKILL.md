@@ -55,7 +55,8 @@ Report each item as ready or missing, in one list.
 2. With a terminal: `node ${CLAUDE_SKILL_DIR}/scripts/preflight.mjs .` reports the repo. Read the
    rules and the lessons it names, and apply them. Without one, ask for `LESSONS.md` to be pasted,
    for a new article only.
-3. A time box is agreed: what the workbook says is left, or 60 to 120 minutes.
+3. The article's language is agreed: ask it for a new article.
+4. A time box is agreed: what the workbook says is left, or 60 to 120 minutes.
 
 **No articles folder?** Offer to create it the way the repo's rules add a folder. On a yes, create
 and commit it, then carry on. Anything else missing? The next step is to set up the first one.

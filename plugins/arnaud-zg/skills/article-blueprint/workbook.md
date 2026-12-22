@@ -49,7 +49,8 @@ pictures. Never leave a decision or an open question only in the conversation.
 1. **In Claude Code**: [sync](save.md) first, then take `at` and `next` from the script. **In
    chat**: read the doc, then find the step in [the order](order.md).
 2. Say it in the first reply, with nothing before it: "Chapter 3 of 6, 45% done", then the next
-   step.
+   step. **Interview still open?** Recap in 3 lines at most before the question: the title, the main
+   idea and the examples.
 3. The "How Claude writes" rows of the Feedback table are your standing rules.
 4. A visual waits for a picture [from a repo](visuals.md#a-picture-from-a-repo)? Look there again.
 5. Go on with the [next step](next-step.md). Never redo a finished step. A Feedback row with no

@@ -33,6 +33,7 @@ Everything is from you unless it is marked _(Claude suggestion)_.
 
 - **Title:** <title> (backup: <second title>)
 - **Platform:** <platform, and what it allows>
+- **Language:** <the article's language>
 - **Audience:** <who it is for, and who it is not for>
 - **Length:** <low>-<high> words (OK from <half of low>)
 - **From you:** ready from 60%, great from 70%
@@ -183,6 +184,7 @@ Write what is wrong beside it.
 1. Open the Draft tab, select all and copy.
 2. Paste it in a new post on <platform>. <what the paste leaves out, such as the title's own field>
 3. Check that the <n> pictures are there.
+4. Before you publish, check the post's URL in its settings: short, with the main keywords.
 
 **Next:** say to Claude: `draft created`
 
