@@ -101,8 +101,8 @@ changed skill never needs it, because the command installs what `main` holds.
 Two things differ:
 
 - shiplane uploads it from your machine, so run `npm login` first.
-- npm holds the version until you approve it with 2FA, on npmjs.com under Staged Packages. Then
-  allow a minute or two: until npm has processed it, `npx` cannot find the new version.
+- npm may ask for your 2FA code while it publishes. Then allow a minute or two: until npm has
+  processed the version, `npx` cannot find it.
 
 ## Why plugins carry a package.json
 

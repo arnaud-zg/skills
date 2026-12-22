@@ -39,11 +39,7 @@ export default defineRelease({
   watch: true,
   // Changesets bumps each plugin's package.json; agentPlugin() writes the new version into its
   // agent manifests (.claude-plugin, .codex-plugin, .cursor-plugin) in the same release PR.
-  // The installer waits on npm until it is approved with 2FA.
-  modules: [
-    agentPlugin(),
-    publishedPackage({ packageRegistry: npmPackageRegistry({ staged: true }) }),
-  ],
+  modules: [agentPlugin(), publishedPackage({ packageRegistry: npmPackageRegistry() })],
   // A plugin has no test step: agents install what main holds.
   releasePath: ["tagged"],
   features: [
