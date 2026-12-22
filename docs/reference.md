@@ -37,7 +37,7 @@ skills/
 ├── templates/plugin-template/    # not listed in the catalogue; copy to start
 ├── docs/                         # this documentation
 ├── scripts/                      # lint-context.mjs: the context-budget check, on every skill page
-├── shiplane.config.ts            # how plugins release: tag format, versioning, module
+├── shiplane.config.ts            # how plugins and the installer release
 └── …                             # tooling, all from @arnaud-zg/configs
 ```
 

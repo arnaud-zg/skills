@@ -47,6 +47,7 @@
     "@shiplane/changesets": "0.6.0-rc.36",
     "@shiplane/git": "0.6.0-rc.36",
     "@shiplane/github": "0.6.0-rc.36",
+    "@shiplane/npm": "0.6.0-rc.36",
     "@types/node": "^22.20.5",
     "agent-context-budget": "0.1.0",
     "eslint": "^9.39.5",

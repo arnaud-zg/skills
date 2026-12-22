@@ -44,6 +44,9 @@ importers:
       '@shiplane/github':
         specifier: 0.6.0-rc.36
         version: 0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))
+      '@shiplane/npm':
+        specifier: 0.6.0-rc.36
+        version: 0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5
@@ -832,6 +835,11 @@ packages:
 
   '@shiplane/github@0.6.0-rc.36':
     resolution: {integrity: sha512-XIVbHnXVZ11THocdRxo7aFodM8+iMZaOAF552QQjt6lcYvWMz3hXjwTIu6DjXRLfejQ31mVxAX7VemMQxRWlrA==}
+    peerDependencies:
+      shiplane: ^0.6.0-rc.36
+
+  '@shiplane/npm@0.6.0-rc.36':
+    resolution: {integrity: sha512-grYnQQrnkrQ2RSu541PYp9wCDKnfyaR4sNm7tDfIUMNwuLEIPH03VEua7lyuQ9YlYln1oawxNiAhV+dloF+Njg==}
     peerDependencies:
       shiplane: ^0.6.0-rc.36
 
@@ -3156,6 +3164,10 @@ snapshots:
       shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
 
   '@shiplane/github@0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))':
+    dependencies:
+      shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
+
+  '@shiplane/npm@0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
       shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
 
