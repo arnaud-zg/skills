@@ -13,6 +13,7 @@
     "maturity/*.ts",
     "shiplane.config.ts",
     "vitest.config.ts",
+    "installer/*.mjs",
     "plugins/*/skills/*/scripts/*.mjs"
   ]
 }

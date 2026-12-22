@@ -1,5 +1,5 @@
 {
-  "name": "@arnaud-zg/skills",
+  "name": "@arnaud-zg/skills-workspace",
   "version": "0.0.0",
   "private": true,
   "description": "Arnaud Zheng's Agent Skills marketplace for Claude Code, Codex, Cursor, Copilot CLI and any SKILL.md agent.",

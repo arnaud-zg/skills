@@ -1,0 +1,41 @@
+{
+  "name": "@arnaud-zg/skills",
+  "version": "0.1.0",
+  "description": "Installs Arnaud Zheng's Agent Skills in every coding agent on your machine, with one command.",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "skill-md",
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot"
+  ],
+  "homepage": "https://github.com/arnaud-zg/skills#readme",
+  "bugs": {
+    "url": "https://github.com/arnaud-zg/skills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arnaud-zg/skills.git",
+    "directory": "installer"
+  },
+  "license": "MIT",
+  "author": "Arnaud Zheng <arnaud-zg@users.noreply.github.com>",
+  "type": "module",
+  "bin": {
+    "arnaud-zg-skills": "cli.mjs"
+  },
+  "files": [
+    "*.mjs"
+  ],
+  "dependencies": {
+    "skills": "^1.12.2"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
