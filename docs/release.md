@@ -92,6 +92,18 @@ their next `claude plugin marketplace update`.
 The tag does a narrower job: it makes the plugin resolvable by a dependency range like
 `ts-base@^1.2.0`, and gives a `git-subdir` entry something to pin.
 
+## The installer goes to npm
+
+`installer/` is the one package on npm, `@arnaud-zg/skills`. It releases like a plugin: a change to
+its files carries a changeset for `@arnaud-zg/skills`, and `pnpm release` does the rest. A new or
+changed skill never needs it, because the command installs what `main` holds.
+
+Two things differ:
+
+- shiplane uploads it from your machine, so run `npm login` first.
+- npm holds the version until you approve it with 2FA, on npmjs.com under Staged Packages. Then
+  allow a minute or two: until npm has processed it, `npx` cannot find the new version.
+
 ## Why plugins carry a package.json
 
 A plugin's real manifest is `.claude-plugin/plugin.json`. The `package.json` beside it is private,

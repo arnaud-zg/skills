@@ -44,6 +44,9 @@ importers:
       '@shiplane/github':
         specifier: 0.6.0-rc.36
         version: 0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))
+      '@shiplane/npm':
+        specifier: 0.6.0-rc.36
+        version: 0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5
@@ -92,6 +95,12 @@ importers:
       vitest:
         specifier: ^5.1.0
         version: 5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
+
+  installer:
+    dependencies:
+      skills:
+        specifier: ^1.12.2
+        version: 1.12.2
 
   plugins/arnaud-zg:
     devDependencies:
@@ -826,6 +835,11 @@ packages:
 
   '@shiplane/github@0.6.0-rc.36':
     resolution: {integrity: sha512-XIVbHnXVZ11THocdRxo7aFodM8+iMZaOAF552QQjt6lcYvWMz3hXjwTIu6DjXRLfejQ31mVxAX7VemMQxRWlrA==}
+    peerDependencies:
+      shiplane: ^0.6.0-rc.36
+
+  '@shiplane/npm@0.6.0-rc.36':
+    resolution: {integrity: sha512-grYnQQrnkrQ2RSu541PYp9wCDKnfyaR4sNm7tDfIUMNwuLEIPH03VEua7lyuQ9YlYln1oawxNiAhV+dloF+Njg==}
     peerDependencies:
       shiplane: ^0.6.0-rc.36
 
@@ -1852,6 +1866,9 @@ packages:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
 
+  nostics@1.4.0:
+    resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
+
   npm-install-checks@6.3.0:
     resolution: {integrity: sha512-W29RiK/xtpCGqn6f3ixfRYGk+zRyr+Ew9F2E20BfXxT5/euLdA/Nm7fO7OeTGuAmTs30cpgInyJ0cYe708YTZw==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
@@ -2120,6 +2137,11 @@ packages:
     resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
     engines: {node: '>=20'}
 
+  skills@1.12.2:
+    resolution: {integrity: sha512-pXKuBx29GnNqtZcXRmb8tyHhk+IrV62UCLWG0ADeKcsEmlybkWjyy5LG9Lk+JOHBj8g8DmJDj/pKhh/tNoRbeQ==}
+    engines: {node: '>=22.20.0'}
+    hasBin: true
+
   sort-object-keys@2.1.0:
     resolution: {integrity: sha512-SOiEnthkJKPv2L6ec6HMwhUcN0/lppkeYuN1x63PbyPRrgSPIuBJCiYxYyvWRTtjMlOi14vQUCGUJqS6PLVm8g==}
 
@@ -2199,6 +2221,10 @@ packages:
   supports-color@9.4.0:
     resolution: {integrity: sha512-VL+lNrEoIXww1coLPOmiEmK/0sGigko5COxI09KzHc2VJXJsQ37UaQ+8quuxjDeA7+KnLGTWRyOXSLLR2Wb4jw==}
     engines: {node: '>=12'}
+
+  tar@8.1.12:
+    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
+    engines: {node: '>=22'}
 
   text-table@0.2.0:
     resolution: {integrity: sha512-N+8UisAXDGk8PFXP4HAzVR9nbfmVJ3zYLAWiTIoqC5v5isinhr+r5uaO8+7r3BMfuNIufIsA7RdpVgacC2cSpw==}
@@ -3138,6 +3164,10 @@ snapshots:
       shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
 
   '@shiplane/github@0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))':
+    dependencies:
+      shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
+
+  '@shiplane/npm@0.6.0-rc.36(shiplane@0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
       shiplane: 0.6.0-rc.36(vitest@5.1.2(@types/node@22.20.5)(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))
 
@@ -4316,6 +4346,8 @@ snapshots:
 
   normalize-path@3.0.0: {}
 
+  nostics@1.4.0: {}
+
   npm-install-checks@6.3.0:
     dependencies:
       semver: 7.8.5
@@ -4739,6 +4771,12 @@ snapshots:
 
   sisteransi@2.0.0: {}
 
+  skills@1.12.2:
+    dependencies:
+      nostics: 1.4.0
+      tar: 8.1.12
+      yaml: 2.9.1
+
   sort-object-keys@2.1.0: {}
 
   sort-package-json@4.1.0:
@@ -4826,6 +4864,8 @@ snapshots:
       has-flag: 4.0.0
 
   supports-color@9.4.0: {}
+
+  tar@8.1.12: {}
 
   text-table@0.2.0: {}
 

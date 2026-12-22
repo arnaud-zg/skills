@@ -23,4 +23,4 @@ That is why Gemini installs these skills through the skills CLI, not a `gemini-e
 `v0.3.1`, `skill-builder--v0.1.0` and `hexagonal-skill-builder--v0.1.0` are older tags in another
 format. They stay, so nobody pinned to them breaks.
 
-It needs `gh auth login` and the `claude` CLI on your `PATH`. Nothing goes to npm.
+It needs `gh auth login` and the `claude` CLI on your `PATH`. No plugin goes to npm.

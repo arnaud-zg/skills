@@ -3,16 +3,14 @@
 **Skills that make your coding agent work like a careful engineer, in any agent you use.**
 
 `arnaud-zg` bundles [Agent Skills](https://code.claude.com/docs/en/skills) (`SKILL.md` folders) for
-docs, tests, skills, reviews and writing, listed below. It installs in Claude Code, Codex, Cursor
-and Copilot CLI as a plugin, and in Gemini CLI, OpenCode and others through the
-[skills CLI](https://github.com/vercel-labs/skills). MIT.
+docs, tests, skills, reviews and writing, listed below. One command installs them in Claude Code,
+Codex, Cursor, Copilot CLI, Gemini CLI, OpenCode and others. MIT.
 
 ```sh
-/plugin install arnaud-zg --marketplace arnaud-zg/skills
-npx skills add arnaud-zg/skills --skill <skill>
+npx @arnaud-zg/skills install
 ```
 
-See [Install](#install) to pin a version or enable the plugin for a whole team.
+It finds your agents and installs every skill. See [Install](#install) for the other ways.
 
 ## Skills
 
@@ -37,15 +35,22 @@ they are.
 
 ## Install
 
-| Agent                        | Install                                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| Claude Code                  | `/plugin install arnaud-zg --marketplace arnaud-zg/skills`                                |
-| Codex                        | `codex plugin marketplace add arnaud-zg/skills`, then install `arnaud-zg` from `/plugins` |
-| Copilot CLI                  | `copilot plugin marketplace add arnaud-zg/skills`                                         |
-| Cursor                       | add `arnaud-zg/skills` as a plugin marketplace in Cursor's settings                       |
-| Gemini CLI, OpenCode, others | `npx skills add arnaud-zg/skills --skill <skill>`                                         |
+```sh
+npx @arnaud-zg/skills install
+```
 
-[Install](docs/install/how-to.md) pins a version, sets up a whole team, and covers each agent.
+It finds your agents and installs every skill in them, for all your projects. Restart your agent,
+then say _audit this_ or _explain this simply_. To update, run `npx @arnaud-zg/skills update`.
+
+**In Claude Code, you can install the plugin instead**, which can update itself. Use one or the
+other, or each skill shows up twice:
+
+```sh
+/plugin install arnaud-zg --marketplace arnaud-zg/skills
+```
+
+[Install](docs/install/how-to.md) covers the rest: one skill, one project, a pinned version, a whole
+team, and the Codex, Copilot CLI and Cursor plugins.
 
 ## 🔒 Know what you're installing
 
