@@ -1,5 +1,22 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.24.0
+
+### Features
+
+- [#155](https://github.com/arnaud-zg/skills/pull/155)
+  [`78531d7`](https://github.com/arnaud-zg/skills/commit/78531d7626643e1f85e85e04c97b64f1439eb375)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `npx @arnaud-zg/skills install` finds your
+  coding agents and installs every skill in them.
+
+### Fixes
+
+- [#154](https://github.com/arnaud-zg/skills/pull/154)
+  [`1cf129c`](https://github.com/arnaud-zg/skills/commit/1cf129cf26843eb9aa7dd53c04be32406a3d20c2)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - glance-first's artifact page wraps a long
+  path or word on a phone, so it no longer widens the page, and the callout's label is in sentence
+  case.
+
 ## 0.23.2
 
 ### Fixes
