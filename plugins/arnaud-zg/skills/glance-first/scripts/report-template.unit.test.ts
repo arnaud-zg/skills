@@ -115,6 +115,11 @@ describe("the design rules hold in the markup", () => {
     assert.deepEqual(bare, [], "use minmax(0, 1fr) so a wide child cannot widen the page");
   });
 
+  it("given a child wider than the page, then the page never scrolls sideways and long words wrap", () => {
+    assert.match(template, /html,\s*body\s*\{\s*overflow-x: clip;/);
+    assert.match(template, /overflow-wrap: break-word;/, "clip alone would cut a long word off");
+  });
+
   it("given a comment sheet, then the exact text is kept in a hidden textarea", () => {
     assert.match(template, /<textarea\s+class="raw"\s+hidden>/);
   });
