@@ -1,5 +1,14 @@
 # @arnaud-zg/skills
 
+## 0.2.2
+
+### Fixes
+
+- [#170](https://github.com/arnaud-zg/skills/pull/170)
+  [`6ac08af`](https://github.com/arnaud-zg/skills/commit/6ac08afde4075e3172cd2551ac6ef22cbf6b81f7)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - A mistyped command is named in the error,
+  above the list of commands.
+
 ## 0.2.1
 
 ### Fixes
