@@ -100,9 +100,26 @@ changed skill never needs it, because the command installs what `main` holds.
 
 Two things differ:
 
-- shiplane uploads it from your machine, so run `npm login` first.
-- npm may ask for your 2FA code while it publishes. Then allow a minute or two: until npm has
-  processed the version, `npx` cannot find it.
+- shiplane asks where to publish from. **GitHub Actions** runs `.github/workflows/ship.yml` and
+  needs no npm sign-in. **This machine** needs `npm login` first, and npm may ask for your 2FA code.
+- Allow a minute or two after it publishes: until npm has processed the version, `npx` cannot find
+  it.
+
+GitHub Actions can publish once npm trusts the workflow. Set it once, in the settings of
+`@arnaud-zg/skills` on npmjs.com, under Trusted publishing: repository `arnaud-zg/skills`, workflow
+`ship.yml`, no environment.
+
+## Try a branch before the merge
+
+Neither way changes what users get.
+
+| To try        | Do                                                                                |
+| ------------- | --------------------------------------------------------------------------------- |
+| the installer | run `pnpm shiplane try` on the branch, then `npx @arnaud-zg/skills@<tag> install` |
+| a plugin      | push the branch, then `/plugin marketplace add arnaud-zg/skills#<branch>`         |
+
+A try needs a pending changeset for the installer. shiplane prints the `<tag>`, made from the
+branch's name. It tries the installer only: the skills it installs still come from `main`.
 
 ## Why plugins carry a package.json
 

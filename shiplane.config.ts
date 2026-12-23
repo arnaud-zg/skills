@@ -33,15 +33,16 @@ export default defineRelease({
       headings: headings.impact,
     }),
   }),
-  // From this machine, with your own npm sign-in: no npm token or permission is kept on GitHub.
-  via: "local",
+  // No `via`: each installer publish asks, GitHub Actions or this machine. No npm token is kept on
+  // GitHub: npm trusts ship.yml.
   // Follow the run each release starts until it ends.
   watch: true,
   // Changesets bumps each plugin's package.json; agentPlugin() writes the new version into its
   // agent manifests (.claude-plugin, .codex-plugin, .cursor-plugin) in the same release PR.
   modules: [agentPlugin(), publishedPackage({ packageRegistry: npmPackageRegistry() })],
-  // A plugin has no test step: agents install what main holds.
-  releasePath: ["tagged"],
+  // No test step: `pnpm shiplane try` publishes a branch of the installer, and agents install a plugin
+  // from any branch.
+  releasePath: ["production"],
   features: [
     // Once a version is released, each PR it holds gets one comment saying so.
     releaseComments({
