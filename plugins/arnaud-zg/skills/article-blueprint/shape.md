@@ -36,6 +36,9 @@ Inside a section, go from wide to narrow, and never say again what a step above 
 **Adapt it, never force it.** No measurement? Skip step 3, and never invent a number. The opening
 and the closing keep their own form.
 
+**Theory first, but not for long**: start the full examples about a third of the way into the
+article. Until then, each idea has [its small example](voice.md#theory-is-a-story).
+
 **No jump between topics**: each section closes its own idea, then introduces the next one, in the
 body text. A heading alone is no transition.
 

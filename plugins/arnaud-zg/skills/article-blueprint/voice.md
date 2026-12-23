@@ -38,18 +38,23 @@ a link for the details. The steps never show on the page.
 
 ## Theory is a story
 
-**Tell the theory only through stories that anyone gets**, with no job or tool to know first. Right
-after the story, say who is who, in a short list:
+**Open each idea with what it means in real work**, in one sentence. Then tell a short story that
+anyone gets, with no job or tool to know first. Right after it, say who is who, in a short list.
+Close on a small real example, in one or two sentences:
 
 ```markdown
+A form check that takes two seconds can save a ten-minute test run.
+
 The baker tastes one spoon of dough before she bakes forty loaves.
 
 - **The spoon of dough** = a quick check
 - **The forty loaves** = the slow, full run
+
+On our booking form, that check caught an empty date before the full run started.
 ```
 
-**Each example then refers back to the story by name**, and maps its own parts to it: "Here, the
-form check is the spoon of dough." Its title can carry the story too: "A spoon of dough for the
+**Each full example then refers back to the story by name**, and maps its own parts to it: "Here,
+the form check is the spoon of dough." Its title can carry the story too: "A spoon of dough for the
 booking form". A story must be theirs, or a [suggestion](chapters.md#prefill) they approve.
 
 **Takeaways are short**: one bold line, then one sentence each. The full method stays in the
