@@ -42,9 +42,11 @@ Tokens are an estimate, characters / 4. Tests: `node --test` in `scripts/` (43 p
 ```text
 FINDING <skill> | slow, wrong or expensive | <evidence> | <adapter>
 RETRO   <n> findings, <m> booked, <k> dropped
-BOOKED  <pull request> <skill> <one line> <before -> after>
+BOOKED  <L or N> <pull request> <skill> <one line> <before -> after>
 DROPPED <skill> <why>
 ```
+
+`L` is leverage and `N` neutral: what the fix saves later sessions. Overhead is dropped.
 
 `RETRO 0 findings` when nothing is left after Gather.
 

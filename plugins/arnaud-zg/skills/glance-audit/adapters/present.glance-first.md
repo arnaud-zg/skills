@@ -42,16 +42,18 @@ elsewhere it is drawn as text to select.
 - **Line**: how many points are kept and why they lead, such as "Two points stop the plan as it
   stands."
 - **Picture**: a table, one row per kept finding, its columns `Finding`, `Severity` and `Evidence`,
-  filled from each finding's `title`, `severity` and `evidence`. Every kept finding has its row.
-  When the brief check refuses the table, for the word budget or for the target's width, shorten the
-  evidence cells in the brief and keep the full evidence in the result; never drop a row.
+  filled from each finding's `title`, `severity` with its `lno` ("critical, leverage") and
+  `evidence`. Every kept finding has its row. When the brief check refuses the table, for the word
+  budget or for the target's width, shorten the evidence cells in the brief and keep the full
+  evidence in the result; never drop a row.
 - When nothing was kept, block 1 is dropped and the blocks move up.
 
 ## Copy and fold
 
-- A comment's `copy` label is its type and the start of its quote:
-  `Challenge, on "makes a breaking change"`. Its text is the comment, and for a Suggest, "Before:"
-  the quote and "After:" the new wording. Its `score` and `why` are the comment's `confidence`.
+- A comment's `copy` label is its type, its `lno` and the start of its quote:
+  `Challenge, leverage, on "makes a breaking change"`. Its text is the comment, and for a Suggest,
+  "Before:" the quote and "After:" the new wording. Its `score` and `why` are the comment's
+  `confidence`.
 - A fold entry's text joins its items with semicolons. The fold is proof: a point the reader must
   act on is a block, never folded.
 

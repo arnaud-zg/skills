@@ -16,9 +16,9 @@ runs them against the source text you saved, never against the context.
 | `questions` | the questions addressed to the reader, each `{asked, answer}`              | both filled            |
 | `sources`   | `read` (a list), `notRead` (a list, `[]` when nothing), `notTested` (text) | passed on as they are  |
 
-A finding is `{title, severity, evidence, tests: {real, covered, raised}, kept}`, plus `tag` when it
-is left out. The severity is `critical`, `medium` or `low`, and the tag `already raised` or
-`can wait`. Which findings are listed and which are kept is
+A finding is `{title, severity, evidence, tests: {real, covered, raised}, kept}`, plus `lno` when it
+is kept and `tag` when it is left out. The severity is `critical`, `medium` or `low`, and the tag
+`already raised` or `can wait`. Which findings are listed and which are kept is
 [the keep rule in lenses.md](lenses.md#the-keep-rule); the check holds it.
 
 ## The words
@@ -47,10 +47,11 @@ help." The kept point is presented as the one worth raising, never as a fix that
 | Suggest   | reword the one sentence that is wrong     | the quote is the before; `after` holds the new wording       |
 | Reply     | answer a question addressed to the reader | the answer first, then one limit: "not checked on our setup" |
 
-A comment is `{type, group, quote, text, confidence}`, plus `after` for a Suggest. The `confidence`
-is `{score, why}`: the score is 1 to 10 in halves, and the `why` is three sentences at most. It
-names what was checked and what holds the score back, as in [lenses.md](lenses.md#confidence). Group
-the comments so the reader never ranks them:
+A comment is `{type, group, lno, quote, text, confidence}`, plus `after` for a Suggest. The
+`confidence` is `{score, why}`: the score is 1 to 10 in halves, and the `why` is three sentences at
+most, as in [lenses.md](lenses.md#confidence). The `lno` is
+[what the fix gives back](lenses.md#return-on-the-fix). Group the comments, leverage on top of each
+group, so the reader never ranks them:
 
 | Group         | Holds                                                        | Limit                                  |
 | ------------- | ------------------------------------------------------------ | -------------------------------------- |

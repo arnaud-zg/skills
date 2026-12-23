@@ -22,9 +22,16 @@ Nothing left: report `RETRO 0 findings` and stop.
 
 ## 2. Rank
 
-`wrong` findings first: each one cost a rerun. Then `expensive` and `slow` ones, by how often their
-cost is paid at the rates in rule 4; a slow step is paid each time it runs. Ties go to the finding
-with more evidence. Write the ranked list down before trimming anything.
+Tag each finding by what its fix saves later sessions, then rank **L**, **N**, **O**:
+
+- **L**, leverage: every session, or every one that fires the skill. A `wrong` finding is here when
+  it can happen again: each one costs a rerun.
+- **N**, neutral: only the sessions that read one page or run one step.
+- **O**, overhead: less than the review of its pull request costs. Drop it, and say so.
+
+Within a tag, `wrong` first, then by how often the cost is paid at the rates in rule 4; a slow step
+is paid each time it runs. Ties go to the finding with more evidence. Write the ranked list down
+before trimming anything.
 
 Each fix touches one skill, with one exception: a repeat across skills is fixed in both.
 
@@ -54,7 +61,7 @@ After the last, report:
 
 ```text
 RETRO   <n> findings, <m> booked, <k> dropped
-BOOKED  <pull request> <skill> <one line> <before -> after>
+BOOKED  <L or N> <pull request> <skill> <one line> <before -> after>
 DROPPED <skill> <why>
 ```
 
