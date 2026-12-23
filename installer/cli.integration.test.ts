@@ -18,9 +18,10 @@ describe("the installer's command line", () => {
     expect(status).toBe(0);
   });
 
-  test("given an unknown command, then it fails and shows the usage", () => {
+  test("given an unknown command, then it fails, names the command and shows the usage", () => {
     const { status, stderr } = run("instal");
     expect(status).toBe(1);
+    expect(stderr).toContain("Unknown command: instal\n");
     expect(stderr).toContain("npx @arnaud-zg/skills install");
   });
 });

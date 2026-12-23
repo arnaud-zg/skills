@@ -31,6 +31,7 @@ if (args) {
   console.info(JSON.parse(manifest).version);
 } else {
   const asked = argv.length === 0 || ["-h", "--help", "help"].includes(argv[0]);
+  if (!asked) console.error(`Unknown command: ${argv[0]}\n`);
   (asked ? process.stdout : process.stderr).write(USAGE);
   process.exitCode = asked ? 0 : 1;
 }
