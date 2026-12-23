@@ -40,9 +40,11 @@ Each fix touches one skill, with one exception: a repeat across skills is fixed 
 1. Take the fix's worktree from the `stack` adapter, and run `weight.mjs` on the skills folder
    inside it. That output is the before.
 2. Make the smallest change that removes the friction.
-3. Text said twice: keep it in the one page whose reader needs it, and point the others there.
-4. A description says what the skill does, then "Use when" and the words a person types.
-5. A changed script gets its test changed in the same fix.
+3. When a script, a type or a lint rule can catch a `wrong` finding, write that check instead of a
+   sentence.
+4. Text said twice: keep it in the one page whose reader needs it, and point the others there.
+5. A description says what the skill does, then "Use when" and the words a person types.
+6. A changed script gets its test changed in the same fix.
 
 ## 4. Check
 

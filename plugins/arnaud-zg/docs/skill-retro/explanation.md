@@ -30,6 +30,12 @@ branch and worktree, and lands only after a person merges it.
 A guessed cause produces a guessed fix. Every finding carries a quote, an error line or a count
 copied from a script, and one without is dropped.
 
+## A check beats a sentence
+
+A sentence is paid for each time it is read, and it can still be missed. A script, a type or a lint
+rule catches the same mistake every time and costs no tokens until it fails. So a `wrong` finding
+that code can detect becomes a check.
+
 ## Tokens are paid at three rates
 
 A description is paid every session, an entry body every session that fires the skill, another page
