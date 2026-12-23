@@ -1,5 +1,40 @@
 # @arnaud-zg/plugin-arnaud-zg
 
+## 0.25.0
+
+### Features
+
+- [#164](https://github.com/arnaud-zg/skills/pull/164)
+  [`0bb3c3c`](https://github.com/arnaud-zg/skills/commit/0bb3c3cc4cff1363bca1799197993114b2664716)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `skill-retro` fixes a mistake that code can
+  detect with a script, a type or a lint rule, not with one more sentence to read.
+
+- [#165](https://github.com/arnaud-zg/skills/pull/165)
+  [`a87d726`](https://github.com/arnaud-zg/skills/commit/a87d7269d74a9c707166eb587f3a526888293f6c)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `article-blueprint` opens each idea with real
+  work and closes it on a small real example, starts the full examples about a third of the way in,
+  runs the interview in the language of the article, recaps the article when you resume, and checks
+  the URL of the post before you publish.
+
+- [#166](https://github.com/arnaud-zg/skills/pull/166)
+  [`51ba2fc`](https://github.com/arnaud-zg/skills/commit/51ba2fc59982fe948aad00ccd0628cadfa1b003b)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Skills that rank work now say what each item
+  gives back: leverage, neutral or overhead. `glance-audit` marks each kept finding and comment and
+  puts leverage first, `skill-retro` ranks by it and drops overhead fixes, `radical-simplify`
+  removes overhead first, and `stack-and-ship` asks for the priority, the due date and the leverage
+  of a todo before it writes one.
+
+- [#163](https://github.com/arnaud-zg/skills/pull/163)
+  [`69c739a`](https://github.com/arnaud-zg/skills/commit/69c739a714a8b43590756c059bca7c7decb9fc25)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `radical-simplify` fixes what can lose data
+  or block a release before the longest wait, and undoes a shortcut that saves no time.
+
+- [#162](https://github.com/arnaud-zg/skills/pull/162)
+  [`edbcee2`](https://github.com/arnaud-zg/skills/commit/edbcee2763cc55098fa8dd015591062326e6e585)
+  Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - `testing-trophy` uses a stand-in, such as an
+  in-memory database, only when it keeps the same contract, both versions are tested, and the change
+  does not touch what it replaces. Otherwise it tests on the real one.
+
 ## 0.24.0
 
 ### Features
