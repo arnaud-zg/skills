@@ -1,5 +1,5 @@
 // How this marketplace releases its plugins, with shiplane: `pnpm shiplane` opens the release PR,
-// and once it merges, tags each plugin `<name>--v<version>` and publishes its changelog section as
+// merges it with no review (`autoRelease`), then tags each plugin `<name>--v<version>` and publishes its changelog section as
 // the GitHub release. Nothing deploys a plugin: merging the release PR is what ships it. The
 // installer behind `npx @arnaud-zg/skills` is the one unit that also goes to npm.
 import { changesetsVersioning, headings, lines, presets } from "@shiplane/changesets";
@@ -42,7 +42,7 @@ export default defineRelease({
   modules: [agentPlugin(), publishedPackage({ packageRegistry: npmPackageRegistry() })],
   // No test step: `pnpm shiplane try` publishes a branch of the installer, and agents install a plugin
   // from any branch.
-  releasePath: ["production"],
+  releasePath: [{ name: "production", autoRelease: true }],
   features: [
     // Once a version is released, each PR it holds gets one comment saying so.
     releaseComments({

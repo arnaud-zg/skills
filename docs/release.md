@@ -5,7 +5,7 @@
 One command releases every plugin, and you never edit a version, a changelog or a tag by hand.
 
 ```sh
-pnpm release    # opens the release PR, waits for its merge, then tags and creates the GitHub releases
+pnpm release    # opens and merges the release PR, then tags and creates the GitHub releases
 ```
 
 `pnpm release` runs
@@ -35,12 +35,12 @@ version. Once it merges, `pnpm release` tags it.
 Run `pnpm release` from an up-to-date `main` with a clean working tree. It refuses anything else. It
 reads where things stand first, so each run picks up where the last one stopped:
 
-| Where things stand            | What `pnpm release` does                                                            |
-| ----------------------------- | ----------------------------------------------------------------------------------- |
-| changesets pending, no PR     | shows each plugin's next version, asks which to release, then opens the release PR  |
-| a release PR is open          | waits for its merge: merge it on GitHub, or press `m` to merge it from the terminal |
-| merged or new, not tagged yet | tags each plugin `<name>--v<version>` and creates its GitHub release                |
-| nothing pending               | says so and stops                                                                   |
+| Where things stand            | What `pnpm release` does                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| changesets pending, no PR     | shows each plugin's next version, asks which to release, then opens the release PR |
+| a release PR is open          | merges it with no review, once GitHub allows it (`autoRelease` in the config)      |
+| merged or new, not tagged yet | tags each plugin `<name>--v<version>` and creates its GitHub release               |
+| nothing pending               | says so and stops                                                                  |
 
 To hold a plugin back, untick it at that first question: its changesets wait for the next release.
 
@@ -58,8 +58,8 @@ Once it merges, shiplane:
 A failed step undoes what it ran and says so: fix what stopped it and run `pnpm release` again. To
 see where each plugin stands without changing anything, run `pnpm shiplane status`.
 
-Run `pnpm lint:plugins` before merging the release PR. shiplane tags with git, so nothing else
-validates the plugin at release time.
+Run `pnpm lint:plugins` before `pnpm release`, which merges its own PR. shiplane tags with git, so
+nothing else validates the plugin at release time.
 
 Leave `version` out of the plugin's marketplace entry. Claude Code reads `plugin.json` first, so a
 version there is ignored at install time and can only go stale. `marketplace.unit.test.ts` fails if
