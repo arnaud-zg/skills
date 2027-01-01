@@ -38,7 +38,7 @@ reads where things stand first, so each run picks up where the last one stopped:
 | Where things stand            | What `pnpm release` does                                                           |
 | ----------------------------- | ---------------------------------------------------------------------------------- |
 | changesets pending, no PR     | shows each plugin's next version, asks which to release, then opens the release PR |
-| a release PR is open          | merges it with no review, once GitHub allows it (`autoRelease` in the config)      |
+| a release PR is open          | merges it with no review, once GitHub allows it (`releasePath` in the config)      |
 | merged or new, not tagged yet | tags each plugin `<name>--v<version>` and creates its GitHub release               |
 | nothing pending               | says so and stops                                                                  |
 
