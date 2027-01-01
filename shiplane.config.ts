@@ -41,8 +41,8 @@ export default defineRelease({
   // agent manifests (.claude-plugin, .codex-plugin, .cursor-plugin) in the same release PR.
   modules: [agentPlugin(), publishedPackage({ packageRegistry: npmPackageRegistry() })],
   // No test step: `pnpm shiplane try` publishes a branch of the installer, and agents install a plugin
-  // from any branch.
-  releasePath: [{ name: "production", autoRelease: true }],
+  // from any branch. The step has autoRelease: the release PR is merged with no review.
+  releasePath: "straight-to-production",
   features: [
     // Once a version is released, each PR it holds gets one comment saying so.
     releaseComments({
